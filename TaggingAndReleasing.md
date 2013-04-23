@@ -68,11 +68,11 @@ Finally it will patch the spec files and upload them back to CVS.  This will tri
 <pre>
 sfoulkes@cmscvs.cern.ch's password: 
 **** Access allowed: Personal Karma exceeds Environmental Karma.
-/local/reps/CMSSW/COMP/CMSDIST/wmagent.spec,v  <--  wmagent.spec
+/local/reps/CMSSW/COMP/CMSDIST/wmagent.spec,v    wmagent.spec
 new revision: 1.179; previous revision: 1.178
-/local/reps/CMSSW/COMP/CMSDIST/wmagent-dev.spec,v  <--  wmagent-dev.spec
+/local/reps/CMSSW/COMP/CMSDIST/wmagent-dev.spec,v    wmagent-dev.spec
 new revision: 1.74; previous revision: 1.73
-/local/reps/CMSSW/COMP/CMSDIST/comp.releases,v  <--  comp.releases
+/local/reps/CMSSW/COMP/CMSDIST/comp.releases,v    comp.releases
 new revision: 1.393; previous revision: 1.392
 Notifying hn-cmscvs-cvsnotify@cern.ch
 Requested rpm build - should take 30 mins
