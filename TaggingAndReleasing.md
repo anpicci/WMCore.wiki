@@ -81,3 +81,20 @@ https://twiki.cern.ch/twiki/bin/view/CMS/DMWMBuildsStatusPreReleases
 or https://twiki.cern.ch/twiki/bin/viewauth/CMS/DMWMBuildsStatusReleases
 </pre>
 
+This works like clockwork for about 99% of releases.  Occasionally I've had to apply a single patch to a previous release usually because we want to limit changes that get pushed to CMSWEB.  To facilitate this I will apply the patch to the HEAD of the repository.  Next I will create a branch in git from the tag or commit I want.  Finally I will use git cherry-pick to bring the single commit into my new branch.  The branch can then be tagged and pushed up to github.
+
+Building RPMs for this needs to be done by hand as the buildrelease.sh script does not have the smarts to do this.  First check the spec files out of CVS:
+<pre>
+export CVSROOT="cmscvs.cern.ch:/local/reps/CMSSW"
+cvs -d $CVSROOT co -r builder_2011-08-02_16-19-02_wmagent CMSDIST
+cd CMSDIST
+cvs -d $CVSROOT update -A wmagent.spec wmagent-dev.spec comp.releases
+</pre>
+
+You'll need to edit the appropriate spec file by hand, probably one of wmagent.spec, workqueue.spec or reqmgr.spec.  Here is an example change I made for the workqueue:
+  http://cmssw.cvs.cern.ch/cgi-bin/cmssw.cgi/COMP/CMSDIST/workqueue.spec?r1=1.66&r2=1.67
+
+Normally the version at the top of the file has to be changed.  If you want to pull off of a branch the Source line also needs to be changed.  After that commit the changes:
+<pre>
+cvs commit SPECFILE.spec comp.releases
+</pre>
