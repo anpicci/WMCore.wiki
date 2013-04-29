@@ -38,3 +38,6 @@ config.DBSUpload.dbs3UploadOnly = True
 </pre>
 
 Note that the database connection information is different for each machine and will have to do changed.  I copied this from the existing agent's config.  Once this is in place you can start the single component and it will upload to DBS3.  The DBS2 uploader in the production agent will sort the files into blocks and upload them to DBS2.  The DBS3 uploader when configured with the "dbs3UploadOnly" tag will not create any blocks and will just look for block that are already in DBS2 to upload to DBS3.  There is a column in the dbsbuffer_block table "status3" that it uses to keep track of which blocks are in DBS3.
+
+# The easy way
+If the agents are reasonably current (>0.9.36) then the DBS3Upload component can simply be added to the config.  Use the config snippet posted above.
