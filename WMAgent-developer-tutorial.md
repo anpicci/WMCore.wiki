@@ -1,4 +1,4 @@
-# Matt Norman's and Diego Ballesteros' WMCore Documentation Page
+## Matt Norman's and Diego Ballesteros' WMCore Documentation Page
 Overview
 
 This page is a concise (hopefully) summary of what I know regarding the WMCore system and the WMComponents, which are the heart of the deployed agent. I'll try to include everything important that I know about how the agent works.
