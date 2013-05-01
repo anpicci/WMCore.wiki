@@ -8,21 +8,23 @@ But you don't really care about that, do you? Chances are that if you're here, y
 * Something is broken
 * Someone wants to add new functionality to one of the components.
 * Both
+
 I'll try and write down what can possibly go wrong, and also how to add most of the functionality that you normally have to, but that's going to have to involve some familiarity with the code itself. To do that I'll have to start with the general flow of the components, and then go component by component.
 
-The Basics
+### The Basics
 
-The Databases
+#### The Databases
 
-We use two different databases in the WMAgent, the first is a SQL based database, usually MySQL or Oracle for the normal Agent and Oracle for the Tier0 variant. Second is  CouchDB, a non-relational database used to store documents like the Framework Job Reports (FWJRs). All the software for this is normally handled below the level that you will have to deal with. Database transactions for couch are almost all carried out through the ChangeState? class in WMCore.JobStateMachine?.ChangeState?. The SQL stuff is a bit more complicated, but the database connections are generally initialized in the setup of whatever you're doing, and then attached to python's threading class. You'll often see code like this scattered throughout the WMCore software:
-
+We use two different databases in the WMAgent, the first is a SQL based database, it's either MySQL or Oracle [This is the current production deployment](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowOperatorResponsiblities#WMAgent_Production_Teams). Second is CouchDB, a non-relational database used to store documents like the Framework Job Reports (FWJRs). All the software for this is normally handled below the level that you will have to deal with. Database transactions for couch are almost all carried out through the ChangeState? class in WMCore.JobStateMachine?.ChangeState?. The SQL stuff is a bit more complicated, but the database connections are generally initialized in the setup of whatever you're doing, and then attached to python's threading class. You'll often see code like this scattered throughout the WMCore software:
+```
 myThread = threading.currentThread()
 myThread.transaction.begin()
 ...
 myThread.transaction.commit()
+```
 The init code attached the SQLAlchemy engine and DB gear to the current thread. This can then be accessed by any part of the code through the threading module's currentThread() method, which returns a data object with anything attached to it that you put there.
 
-The Database Objects
+#### The Database Objects
 
 The WMAgent runs on a number of object types which are stored in the SQL database with unique IDs: workflows, subscriptions, jobs, files, jobgroups, filesets, etc. These objects are defined as classes in  WMCore.WMBS, which basically defines all their functionality. These classes are essentially interface layers, connecting an instance of that class with the underlying database through the WMBS DAO layer, which is located in the same directory (by convention, library objects or others with DAOs often have directories named MySQL or Oracle).
 
