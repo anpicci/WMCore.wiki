@@ -28,20 +28,22 @@ The init code attached the SQLAlchemy engine and DB gear to the current thread. 
 
 The WMAgent runs on a number of object types which are stored in the SQL database with unique IDs: workflows, subscriptions, jobs, files, jobgroups, filesets, etc. These objects are defined as classes in  WMCore.WMBS, which basically defines all their functionality. These classes are essentially interface layers, connecting an instance of that class with the underlying database through the WMBS DAO layer, which is located in the same directory (by convention, library objects or others with DAOs often have directories named MySQL or Oracle).
 
-WMBS Structure
+#### WMBS Structure
 
 To see an example, let's look at a basic object, the Fileset object.
 
 A Fileset is defined by an entry into the wmbs_fileset database table, defined in WMCore.WMBS.CreateWMBSBase:
-
+```
 CREATE TABLE wmbs_fileset (
 id          INTEGER      PRIMARY KEY AUTO_INCREMENT,
 name        VARCHAR(500) NOT NULL,
 open        INT(1)       NOT NULL DEFAULT 0,
 last_update INTEGER      NOT NULL,
 UNIQUE (name))
-The code that accesses it is in the Fileset class in WMCore.WMBS.Fileset, which has a number of methods. For one example, we can look at the exists() method, a basic method which determines whether the Fileset you've defined actually exists:
+```
 
+The code that accesses it is in the Fileset class in WMCore.WMBS.Fileset, which has a number of methods. For one example, we can look at the exists() method, a basic method which determines whether the Fileset you've defined actually exists:
+```
     def exists(self):
         """
         Does a fileset exist with this name in the database
@@ -58,6 +60,8 @@ The code that accesses it is in the Fileset class in WMCore.WMBS.Fileset, which 
                 self.id = result
 
         return result
+```
+
 The class, using a pre-defined factory object (a glorified import statement), loads the WMCore.WMBS.MySQL.Fileset.ExistsByID or Exists object and runs it using the current transation (WMBS objects have special getDBConn() and existingTransaction() methods). The code in Exists is the code that holds both the SQL statement and the execute instruction, building the binds and executing them on the SQL database:
 
 class ExistsByID(DBFormatter):
