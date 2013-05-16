@@ -1,5 +1,3 @@
-# WMCore Wiki
-
 Welcome to the WMCore wiki, powered by GitHub.
 
 ## Introduction
@@ -12,10 +10,19 @@ If you are a non-developer, this should contain all the information you want (or
 
 ## Projects
 
-### [WMAgent](WMAgent)
+The following pages contained detailed information about the different projects and how they work.
 
-### [ReqMgr](ReqMgr)
+### [WMAgent](wiki/WMAgent)
 
-### [WorkQueue](WorkQueue)
+### [ReqMgr](wiki/ReqMgr)
 
-### [WMStats](WMStats)
+### [WorkQueue](wiki/WorkQueue)
+
+### [WMStats](wiki/WMStats)
+
+## Quick Reference
+
+This section contains special pages which describe a particular phenomenon in the system, usually the information here can be inferred after reading the project pages completely. 
+
+### [How is the location of data resolved?](wiki/Location-Flow)
+
