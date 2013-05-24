@@ -14,7 +14,7 @@ The following pages contained detailed information about the different projects 
 
 ### [WMAgent](wiki/WMAgent)
 
-### [ReqMgr](wiki/ReqMgr)
+### [[ReqMgr | Request-Manager]]
 
 ### [WorkQueue](wiki/WorkQueue)
 
