@@ -6,14 +6,14 @@ These are all accessible for the users to specify when creating a request. The r
 
 ## Navigating this page
 
-0. [[Common Arguments|Request-Types-Arguments#Common-arguments-(Top)]]
-   0. [[MonteCarlo|Request-Types-Arguments#MonteCarlo-(Top)]]
-   0. [[DataProcessing|Request-Types-Arguments#DataProcessing-(Top)]]
-     0. [[MonteCarloFromGEN|Request-Types-Arguments#MonteCarloFromGEN-(Top)]]
-     0. [[ReReco|Request-Types-Arguments#ReReco-(Top)]]
-     0. [[ReDigi|Request-Types-Arguments#ReDigi-(Top)]]
-   0. [[TaskChain|Request-Types-Arguments#TaskChain-(Top)]]
-0. [[Resubmission|Request-Types-Arguments#Resubmission-(Top)]]
+0. [[Common Arguments|Request-Types-Arguments#common-arguments-top]]
+   0. [[MonteCarlo|Request-Types-Arguments#montecarlo-top]]
+   0. [[DataProcessing|Request-Types-Arguments#dataprocessing-top]]
+     0. [[MonteCarloFromGEN|Request-Types-Arguments#montecarlofromgen-top]]
+     0. [[ReReco|Request-Types-Arguments#rereco-top]]
+     0. [[ReDigi|Request-Types-Arguments#redigi-top]]
+   0. [[TaskChain|Request-Types-Arguments#taskchain-top]]
+0. [[Resubmission|Request-Types-Arguments#resubmission-top]]
 
 ## Common arguments [[(Top)|Request-Types-Arguments]]
 
