@@ -1,5 +1,3 @@
-## Request Types Arguments
-
 The following tables contain the description of all the parameters that can be used to configure a request, it adds a small explanation of the parameter and the possible values.
 
 These are all accessible for the users to specify when creating a request. The required arguments MUST be specified by the user, otherwise a validation error will occur; the optional arguments will take the specified default value if no value is given by the user.
