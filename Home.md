@@ -25,4 +25,5 @@ The following pages contained detailed information about the different projects 
 This section contains special pages which describe a particular phenomenon in the system, usually the information here can be inferred after reading the project pages completely. 
 
 ### [How is the location of data resolved?](wiki/Location-Flow)
+### [[Deterministic Pileup | Deterministic-Pileup]]
 
