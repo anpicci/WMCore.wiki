@@ -12,18 +12,18 @@ If you are a non-developer, this should contain all the information you want (or
 
 The following pages contained detailed information about the different projects and how they work.
 
-### [WMAgent](wiki/WMAgent)
+### [[WMAgent | WMAgent]]
 
 ### [[ReqMgr | Request-Manager]]
 
-### [WorkQueue](wiki/WorkQueue)
+### [[WorkQueue | WorkQueue]]
 
-### [WMStats](wiki/WMStats)
+### [[WMStats | WMStats]]
 
 ## Quick Reference
 
 This section contains special pages which describe a particular phenomenon in the system, usually the information here can be inferred after reading the project pages completely. 
 
-### [How is the location of data resolved?](wiki/Location-Flow)
+### [[How is the location of data resolved? | Location-Flow]]
 ### [[Deterministic Pileup | Deterministic-Pileup]]
 
