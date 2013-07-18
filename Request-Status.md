@@ -4,6 +4,11 @@ This page describes the different status for a request in ReqMgr.
 
 ![alt text](https://raw.github.com/dballesteros7/WMCore/figure/img/Request_status.png "The different states and transitions")
 
+__Legend:__ 
+
+  * M: It represents a transition that requires human intervention.
+  * A: It represents a transition made automatically by some component in the system, e.g. global WorkQueue or WMAgent.
+
 ## States
 
 ### new
