@@ -1,0 +1,1 @@
+The JobStatusLite role is to keep track of the jobs in the batch system and record any status change in BossAir. It records when jobs move from pending to running or error states in BossAir and kills those jobs that have been stuck in a state for too long or appear in error states. Note that this component only modifies BossAir.
