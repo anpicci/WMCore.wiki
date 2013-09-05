@@ -27,6 +27,6 @@ This section contains special pages which describe a particular phenomenon in th
 ### [[How is the location of data resolved? | Location-Flow]]
 ### [[Deterministic Pileup | Deterministic-Pileup]]
 
-## Development Turorial
+## Development Tutorial
 
 ### [[How to set up unittest env (linux) | setup-wmcore-unittest]]
