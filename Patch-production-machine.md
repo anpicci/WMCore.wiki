@@ -14,6 +14,6 @@ The procedure goes I like this.
   
    `$manage execute-agent --restart --component JobCreator`
 
-4. update the patch list in the wiki [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
+4. update the patch list in the twiki [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
 
 
