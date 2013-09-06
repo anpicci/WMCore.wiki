@@ -14,7 +14,7 @@ The procedure goes I like this.
 
 3. restart component affected by patch and monitor
   
-   `$ $manage execute-agent --restart --component JobCreator`
+   `$ $manage execute-agent wmcoreD --restart --component AnlayticsDataCollector`
 
 4. update the patch list in the twiki [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
 
