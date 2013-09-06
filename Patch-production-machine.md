@@ -1,0 +1,19 @@
+Sometimes we need to patch directly production wmagent. (It is not always possible to redeploy the production machine) In that case, we SHOUDN'T directly change the source code in production agent.
+
+The procedure goes I like this.
+
+1. Identify the problem, and if you need to create the patch. Need to create the fetch according to the production version of agent.
+   
+   i.e. If production version is 0.9.7, create the patch against 0.9.7. not the master branch
+
+2. Throughly test the patch and apply to production. 
+
+  `patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.6/site-packages/ -p3 < ~/patches/my.patch`
+
+3. restart component affected by patch and monitor
+  
+   `$manage execute-agent --restart --component JobCreator`
+
+4. update the patch list in the wiki [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
+
+
