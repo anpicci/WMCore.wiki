@@ -8,11 +8,13 @@ The procedure goes I like this.
 
 2. Throughly test the patch and apply to production. 
 
-  `patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.6/site-packages/ -p3 < ~/patches/my.patch`
+  `$ curl pathch-url-from-github > ~/patches/my.patch`
+
+  `$ patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.6/site-packages/ -p3 < ~/patches/my.patch`
 
 3. restart component affected by patch and monitor
   
-   `$manage execute-agent --restart --component JobCreator`
+   `$ $manage execute-agent --restart --component JobCreator`
 
 4. update the patch list in the twiki [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
 
