@@ -29,6 +29,8 @@ This section contains special pages which describe a particular phenomenon in th
 
 ## Development Tutorial
 
+### [[How to set up all-in-one test | all-in-one test]]
+
 ### [[How to set up unittest env (linux) | setup-wmcore-unittest]]
 
 ### [[How to patch production machine | patching-production-machine]]
