@@ -14,6 +14,8 @@
 
    `$ export ADMIN_DIR=/data/admin/wmagent`
 
+   `$ export DEPLOY_DIR=/data/srv/wmagent`
+
    `$ mkdir -p $ADMIN_DIR` # for env script.  
        
 ### 2. get deployment script
