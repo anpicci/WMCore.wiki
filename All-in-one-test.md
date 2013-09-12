@@ -1,6 +1,6 @@
  Brief Summary (for Linux) : this set up is not complete so submitting request might not work. Need to improve
 
-* This is the set up for quick integration test. This set up is providing the same environment as real system.
+* This is the set up for quick integration test. This set up is **NOT** providing the same environment as real system.
 * It doesn't contain apatch frontend, no authentication.
 * reqmgr and workqueue is set as component other than the cherrypy daemon.
 * don't use this set up if you want to test cmsweb application (reqmgr, workqueue, reqmon) use this for agent test
