@@ -2,7 +2,7 @@
 
 * This is the set up for quick integration test. This set up is **NOT** providing the same environment as real system.
 * It doesn't contain apatch frontend, no authentication.
-* reqmgr and workqueue is set as component other than the cherrypy daemon.
+* reqmgr and workqueue is set as component rather than the cherrypy daemon.
 * don't use this set up if you want to test cmsweb application (reqmgr, workqueue, reqmon) use this for agent test
 * This tutorial assumes condor is installed in the testing machine and proper cert is available to submit the jobs 
 
