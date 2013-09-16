@@ -69,7 +69,7 @@
 
    `$ vi env.sh`
         
-        `#change this block according to your directory setting`
+        #change this block according to your directory setting
 
         # Necessary variables
         export WMAGENT_SECRETS_LOCATION=/data/admin/wmagent/WMAgent.secrets.sryu
@@ -88,31 +88,30 @@
    
 ### 1. start server and create the db
       
-      `$ source $ADMIN_DIR/env.sh`
+      $ source $ADMIN_DIR/env.sh
 
-      `$ $manage activate-agent`
+      $ $manage activate-agent
 
-      `$ $manage activate-reqmgr`
+      $ $manage activate-reqmgr
   
-      `$ $manage activate-workqueue`
+      $ $manage activate-workqueue
 
-      `$ $manage start-services`
+      $ $manage start-services
       
-      `$ $manage init-agent`
+      $ $manage init-agent
 
-      `$ $manage start-agent`
+      $ $manage start-agent
 
-      `Setting up threshold so you can submit the job`
-      `$ $manage execute-agent wmagent-resource-control --add-all-sites --plugin=CondorPlugin`
+      Setting up threshold so you can submit the job
+      $ $manage execute-agent wmagent-resource-control --add-all-sites --plugin=CondorPlugin
 
-      `if you change config file manually need to remove init files and start agent again`
-      `i.e rm $install/.init; rm $install/../workqueue/.init; rm $install/../reqmgr/.init`
+      if you change config file manually need to remove init files and start agent again
+      i.e rm $install/.init; rm $install/../workqueue/.init; rm $install/../reqmgr/.init
 
        
 ### 2. add user and sumbit the request (need to be added)
        
-      `python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://cmssrv101.fnal.gov:8687 -f /uscms/home/sryu/cms/GitWMCore/dev-scripts/data/RequestJSONs/LHEStepZeroWithLHE.json -j '{"createRequest" : {"RequestString" : "test_LHE_Files", "RequestPriority" : 1000}}' --createRequest --assignRequests
-` 
+      python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://cmssrv101.fnal.gov:8687 -f /uscms/home/sryu/cms/GitWMCore/dev-scripts/data/RequestJSONs/LHEStepZeroWithLHE.json -j '{"createRequest" : {"RequestString" : "test_LHE_Files", "RequestPriority" : 1000}}' --createRequest --assignRequests
 
    
 
