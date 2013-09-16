@@ -70,6 +70,7 @@
    `$ vi env.sh`
         
         #change this block according to your directory setting
+        export DEPLOY_DIR=/data/srv/wmagent
 
         # Necessary variables
         export WMAGENT_SECRETS_LOCATION=/data/admin/wmagent/WMAgent.secrets.sryu
@@ -79,8 +80,8 @@
         export X509_USER_KEY=/data/certs/servicekey.pem
 
         #Very convenient variables
-        export install=/data/srv/wmagent_sryu/current/install/wmagent
-        export config=/data/srv/wmagent_sryu/current/config/wmagent
+        export install=$DEPLOY_DIR/current/install/wmagent
+        export config=$DEPLOY_DIR/current/config/wmagent
         export manage=$config/manage
 
 
