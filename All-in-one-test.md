@@ -125,7 +125,7 @@
    
      $ vi $config/config.py 
 
-     Then change following config parameters according to the 
+     Then change following config parameters according to the secrete file setup
      
      config.TaskArchiver.ReqMgrServiceURL = 'http://131.225.206.104:8687/reqmgr'
      config.TaskArchiver.workloadSummaryCouchURL = 'http://devrecoagent:passwd@131.225.206.104:5984'
