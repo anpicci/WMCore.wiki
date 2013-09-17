@@ -148,9 +148,35 @@
       wmstats (There need some manual changes to make inner link to work)
       http://131.225.206.104:5984/wmstats/_design/WMStats/index.html
 
-### 3. add user and submit the request (need to be added - not done yet)
-       
-      python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://131.225.206.104:8687/reqmgr -f /uscms/home/sryu/cms/GitWMCore/dev-scripts/data/RequestJSONs/LHEStepZeroWithLHE.json -j '{"createRequest" : {"RequestString" : "test_LHE_Files", "RequestPriority" : 1000}}' --createRequest --assignRequests
+### 3. add user and group
 
+      add 'fbloggs' as user (this is the default user for wmagent test)
+      http://cmssrv101.fnal.gov:8687/reqmgr/admin/users/
+      
+      add DATAOPS as group (this should be matched with your request)
+      http://131.225.206.104:8687/reqmgr/admin/groups/
+      
+      add DATAOPS group to the user
+      http://131.225.206.104:8687/reqmgr/admin/user/fbloggs
+
+
+### 3. add user and group
+    
+      This doesn't have to be in the same machine (unless the test request manager is under firewall)
+      Just assume python is installed.
+      in any directory
+      
+      $ git clone git@github.com:dmwm/WMCore.git
+      
+      $ cd WMCore
+
+      change parameters on the test. (i.e. MonteCarlo test)
+      make config cache exist in the config cache db (default config cache db is pointed to the 
+      cmsweb-testbed)
+       
+      $ vi test/data/ReqMgr/requests/MonteCarlo.json
+
+      inject the request
+      $ python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://131.225.206.104:8687 -f test/data/ReqMgr/requests/MonteCarlo.json -j '{"createRequest" : {"RequestString" : "test_Mont_Files"}}' --createRequest --assignRequest
 
 ###
