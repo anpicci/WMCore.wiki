@@ -84,6 +84,20 @@
         export config=$DEPLOY_DIR/current/config/wmagent
         export manage=$config/manage
 
+### 2.1 temp step to prevent crash for activate-reqmgr and init-workqueue
+    
+      This step won't be necessary after following request gets in rpm.
+      https://github.com/dmwm/WMCore/pull/4778
+
+      $ mkdir -p /data/patch
+      
+      $ curl https://github.com/ticoann/WMCore/commit/0d61608bd0c2ac2ec65fc1e83ada412602971d86.patch > /data/patch/config.patch
+
+      $ patch -d $DEPLOY_DIR/v0.9.79/sw/slc5_amd64_gcc461/cms/wmagent/0.9.79/ -p 1< ~/data/patch/config.patch
+
+      
+      
+
 
 ## Start components and setting up other thing for request submission.
    
@@ -101,18 +115,27 @@
       
       $ $manage init-agent
 
-      $ $manage start-agent
+      if you change config file manually need to remove init files and start agent again
+      i.e rm $install/.init; rm $install/../workqueue/.init; rm $install/../reqmgr/.init
 
       Setting up threshold so you can submit the job
       $ $manage execute-agent wmagent-resource-control --add-all-sites --plugin=CondorPlugin
 
-      if you change config file manually need to remove init files and start agent again
-      i.e rm $install/.init; rm $install/../workqueue/.init; rm $install/../reqmgr/.init
+### 1.1 temp step to modify agent (wmagent-mod-config needs to be updated)
+   
+     $ vi $config/config.py 
 
-       
-### 2. add user and sumbit the request (need to be added)
+     Then change following config parameters according to the 
+     
+     config.TaskArchiver.ReqMgrServiceURL = 'http://131.225.206.104:8687/reqmgr'
+     config.TaskArchiver.workloadSummaryCouchURL = 'http://devrecoagent:passwd@131.225.206.104:5984'
+
+### 2. start agent
+
+      $ $manage start-agent
+ 
+### 3. add user and sumbit the request (need to be added)
        
       python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://cmssrv101.fnal.gov:8687 -f /uscms/home/sryu/cms/GitWMCore/dev-scripts/data/RequestJSONs/LHEStepZeroWithLHE.json -j '{"createRequest" : {"RequestString" : "test_LHE_Files", "RequestPriority" : 1000}}' --createRequest --assignRequests
 
    
-
