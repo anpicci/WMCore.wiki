@@ -3,7 +3,8 @@
 * This is the set up for quick integration test. This set up is **NOT** providing the same environment as real system.
 * It doesn't contain apatch frontend, no authentication.
 * reqmgr and workqueue is set as component rather than the cherrypy daemon.
-* don't use this set up if you want to test cmsweb application (reqmgr, workqueue, reqmon) use this for agent test
+* To make wmstats working there will be manual changes required (not added in this tutorial)
+* don't use this set up if you want to test cmsweb application (reqmgr, workqueue, reqmon), use this only for agent side integration test.
 * This tutorial assumes condor is installed in the testing machine and proper cert is available to submit the jobs 
 
 # Setting up all in one agent (wmagent, reqmgr, reqmon, workqueue)
@@ -93,9 +94,8 @@
       
       $ curl https://github.com/ticoann/WMCore/commit/0d61608bd0c2ac2ec65fc1e83ada412602971d86.patch > /data/patch/config.patch
 
-      $ patch -d $DEPLOY_DIR/v0.9.79/sw/slc5_amd64_gcc461/cms/wmagent/0.9.79/ -p 1< ~/data/patch/config.patch
+      $ patch -d $DEPLOY_DIR/v0.9.79/sw/slc5_amd64_gcc461/cms/wmagent/0.9.79/ -p 1 < ~/data/patch/config.patch
 
-      
       
 
 
@@ -133,9 +133,24 @@
 ### 2. start agent
 
       $ $manage start-agent
- 
-### 3. add user and sumbit the request (need to be added)
-       
-      python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://cmssrv101.fnal.gov:8687 -f /uscms/home/sryu/cms/GitWMCore/dev-scripts/data/RequestJSONs/LHEStepZeroWithLHE.json -j '{"createRequest" : {"RequestString" : "test_LHE_Files", "RequestPriority" : 1000}}' --createRequest --assignRequests
 
-   
+### 3. check the status (url and port is from secrete file)
+      
+      agent and db
+      $ $manage status 
+      
+      request manager
+      http://131.225.206.104:8687/reqmgr/
+
+      couchdb
+      http://131.225.206.104:5984/_utils/
+
+      wmstats (There need some manual changes to make inner link to work)
+      http://131.225.206.104:5984/wmstats/_design/WMStats/index.html
+
+### 3. add user and submit the request (need to be added - not done yet)
+       
+      python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://131.225.206.104:8687/reqmgr -f /uscms/home/sryu/cms/GitWMCore/dev-scripts/data/RequestJSONs/LHEStepZeroWithLHE.json -j '{"createRequest" : {"RequestString" : "test_LHE_Files", "RequestPriority" : 1000}}' --createRequest --assignRequests
+
+
+###
