@@ -92,7 +92,7 @@
 
       $ mkdir -p /data/patch
       
-      $ curl https://github.com/ticoann/WMCore/commit/0d61608bd0c2ac2ec65fc1e83ada412602971d86.patch > /data/patch/config.patch
+      $ curl -k -o /data/patch/config.patch https://github.com/ticoann/WMCore/commit/0d61608bd0c2ac2ec65fc1e83ada412602971d86.patch
 
       $ patch -d $DEPLOY_DIR/v0.9.79/sw/slc5_amd64_gcc461/cms/wmagent/0.9.79/ -p 1 < /data/patch/config.patch
 
