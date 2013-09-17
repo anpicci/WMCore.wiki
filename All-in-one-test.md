@@ -148,8 +148,7 @@
       wmstats (There need some manual changes to make inner link to work)
       http://131.225.206.104:5984/wmstats/_design/WMStats/index.html
 
-### 3. add user and group
-
+### 3. add user, group team (this should be exactly like this unless you want to change config.py)
       add 'fbloggs' as user (this is the default user for wmagent test)
       http://cmssrv101.fnal.gov:8687/reqmgr/admin/users/
       
@@ -159,6 +158,8 @@
       add DATAOPS group to the user
       http://131.225.206.104:8687/reqmgr/admin/user/fbloggs
 
+      add cmsdataops as team
+      http:///131.225.206.104:8687/reqmgr/admin/teams/
 
 ### 3. add user and group
     
@@ -175,6 +176,8 @@
       cmsweb-testbed)
        
       $ vi test/data/ReqMgr/requests/MonteCarlo.json
+      
+        "Team": "Team--OVERRIDE-ME", should be "Team": "cmsdataops"
 
       inject the request
       $ python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://131.225.206.104:8687 -f test/data/ReqMgr/requests/MonteCarlo.json -j '{"createRequest" : {"RequestString" : "test_Mont_Files"}}' --createRequest --assignRequest
