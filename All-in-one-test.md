@@ -23,7 +23,7 @@
 
    `$ cd /data`
 
-   `$ git clone git@github.com:dmwm/deployment.git`
+   `$ git clone https://github.com/dmwm/deployment.git`
 
    `$ git checkout branch/tag`  (optional if need specific tag or branch)
 
