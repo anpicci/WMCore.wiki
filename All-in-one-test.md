@@ -124,13 +124,16 @@
       Setting up threshold so you can submit the job
       $ $manage execute-agent wmagent-resource-control --add-all-sites --plugin=CondorPlugin
 
-### 1.1 temp step to modify agent (wmagent-mod-config needs to be updated)
+### 1.1 step to modify agent 
    
-     $ vi $config/config.py 
+     $ vi $config/config.py (These changes are not required if wmagent talks other services through
+     certificate using https protocol. Passwd needs to be added in following url to give the write access)
 
      Then change following config parameters according to the secrete file setup
      
      config.TaskArchiver.workloadSummaryCouchURL = 'http://devrecoagent:passwd@131.225.206.104:5984'
+     
+     TODO: to abort the workflow there is one one workqueue url should include the passwd.
 
 ### 2. start agent
 
