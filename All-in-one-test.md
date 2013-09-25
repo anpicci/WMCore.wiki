@@ -65,7 +65,7 @@
        WMSTATS_URL=http://devrecoagent:passwd@131.225.206.104:5994/wmstats
        COUCH_CERT_FILE=/data/certs/servicecert.pem
        COUCH_KEY_FILE=/data/certs/servicekey.pem
-       REQMGR_URL=http://131.225.206.104:8687/reqmgr/ReqMgr
+       REQMGR_URL=http://131.225.206.104:8687/reqmgr/rest
 
 ### 2. set the environment script
 
