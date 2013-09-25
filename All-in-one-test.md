@@ -45,7 +45,9 @@
 
    `$ vi WMAgent.secretes`
        
-       type following information (change user/password and port)
+       type following information (change user/password and port - don't use port 9999,
+       it is used by WMBSService component - need to be changed to getting in from secrete file)
+       
        
        MYSQL_USER=devrecoagent
        MYSQL_PASS=passwd
@@ -63,6 +65,7 @@
        WMSTATS_URL=http://devrecoagent:passwd@131.225.206.104:5994/wmstats
        COUCH_CERT_FILE=/data/certs/servicecert.pem
        COUCH_KEY_FILE=/data/certs/servicekey.pem
+       REQMGR_URL=http://131.225.206.104:8687
 
 ### 2. set the environment script
 
@@ -127,7 +130,6 @@
 
      Then change following config parameters according to the secrete file setup
      
-     config.TaskArchiver.ReqMgrServiceURL = 'http://131.225.206.104:8687/reqmgr'
      config.TaskArchiver.workloadSummaryCouchURL = 'http://devrecoagent:passwd@131.225.206.104:5984'
 
 ### 2. start agent
