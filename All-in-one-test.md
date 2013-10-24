@@ -27,23 +27,21 @@
 
    `$ git checkout branch/tag`  (optional if need specific tag or branch)
 
-### 3. Deploy wmagent rpm (example shows 0.9.79 version)
+### 3. Deploy wmagent rpm (example shows 0.9.82 version)
 
    `$ cd /data/deployment`
 
-   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.79 $DEPLOY_DIR wmagent@0.9.79`
+   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.82 $DEPLOY_DIR wmagent@0.9.82`
 
-   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.79 $DEPLOY_DIR wmagent@0.9.79`
+   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.82 $DEPLOY_DIR wmagent@0.9.82`
 
-   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.79 $DEPLOY_DIR wmagent@0.9.79`
+   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.82 $DEPLOY_DIR wmagent@0.9.82`
 
 ## Setting up environment
 
 ### 1. create secrete file (set db password and port)
    
-   `$ cd $ADMIN_DIR`
-
-   `$ vi WMAgent.secretes`
+   `$ vi $ADMIN_DIR/WMAgent.secrets`
        
        type following information (change user/password and port - don't use port 9999,
        it is used by WMBSService component - need to be changed to getting in from secrete file)
@@ -68,16 +66,16 @@
        REQMGR_URL=http://131.225.206.104:8687/reqmgr/rest
 
 ### 2. set the environment script
-
-   `$ cd $ADMIN_DIR`
-
-   `$ vi env.sh`
+   
+    servicecert and servicekey can be your own cert. but make sure key is not encrypted.
+   
+   `$ vi $ADMIN_DIR/env.sh`
         
         #change this block according to your directory setting
         export DEPLOY_DIR=/data/srv/wmagent
 
         # Necessary variables
-        export WMAGENT_SECRETS_LOCATION=/data/admin/wmagent/WMAgent.secrets.sryu
+        export WMAGENT_SECRETS_LOCATION=/data/admin/wmagent/WMAgent.secrets
         export X509_HOST_CERT=/data/certs/servicecert.pem
         export X509_HOST_KEY=/data/certs/servicekey.pem
         export X509_USER_CERT=/data/certs/servicecert.pem 
@@ -87,20 +85,6 @@
         export install=$DEPLOY_DIR/current/install/wmagent
         export config=$DEPLOY_DIR/current/config/wmagent
         export manage=$config/manage
-
-### 2.1 temp step to prevent crash for activate-reqmgr and init-workqueue
-    
-      This step won't be necessary after following request gets in rpm.
-      https://github.com/dmwm/WMCore/pull/4778
-
-      $ mkdir -p /data/patch
-      
-      $ curl -k -o /data/patch/config.patch https://github.com/ticoann/WMCore/commit/0d61608bd0c2ac2ec65fc1e83ada412602971d86.patch
-
-      $ patch -d $DEPLOY_DIR/v0.9.79/sw/slc5_amd64_gcc461/cms/wmagent/0.9.79/ -p 1 < /data/patch/config.patch
-
-      
-
 
 ## Start components and setting up other thing for request submission.
    
@@ -133,6 +117,11 @@
      
      config.TaskArchiver.workloadSummaryCouchURL = 'http://devrecoagent:passwd@131.225.206.104:5984'
      
+    $ vi $config/../reqmgr/config.py (These changes are not required if config cache is locally stored. If config cache is stored in cmsweb-testbed, this part needed to be changed)
+
+     config.JobStateMachine.configCacheDBName = 'reqmgr_config_cache'
+     config.reqmgr.configDBName = 'reqmgr_config_cache'
+
      TODO: to abort the workflow there is one one workqueue url should include the passwd.
 
 ### 2. start agent
@@ -166,6 +155,9 @@
       add cmsdataops as team
       http:///131.225.206.104:8687/reqmgr/admin/teams/
 
+      add cmssw versions (click update from tc button)
+      http://131.225.206.104:8687/reqmgr/admin/versions/
+
 ### 3. add user and group
     
       This doesn't have to be in the same machine (unless the test request manager is under firewall)
@@ -178,13 +170,23 @@
 
       change parameters on the test. (i.e. MonteCarlo test)
       make config cache exist in the config cache db (default config cache db is pointed to the 
-      cmsweb-testbed)
+      cmsweb-testbed which should work)
        
       $ vi test/data/ReqMgr/requests/MonteCarlo.json
       
         "Team": "Team--OVERRIDE-ME", should be "Team": "cmsdataops"
+        
+        other OVERRIDE-ME needs to be over written whatever string you want
+        
+        "Campaign": "Test_sryu"
+        "RequestString": "sryu_test"
+        "AcquisitionEra": "AcquisitionEra-test",
+        "ProcessingString" : "TestSryu",
+        "SiteWhitelist": ['T1_US_FNAL'],
+        "dashboard": "mc"
+
 
       inject the request
-      $ python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://131.225.206.104:8687 -f test/data/ReqMgr/requests/MonteCarlo.json -j '{"createRequest" : {"RequestString" : "test_Mont_Files"}}' --createRequest --assignRequest
+      $ python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://131.225.206.104:8687 -f test/data/ReqMgr/requests/MonteCarlo.json -j '{"createRequest" : {"RequestString" : "test_MC_Files"}}' --createRequest
 
 ###
