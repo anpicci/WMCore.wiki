@@ -12,6 +12,17 @@ The procedure goes I like this.
 
   `$ patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.6/site-packages/ -p3 < ~/patches/my.patch`
 
+2.1 adding couch patch. 
+
+  `$ curl pathch-url-from-github > ~/patches/my.patch`
+
+  `$ patch -d /data/srv/wmagent/current/apps/wmagent/data -p2 < ~/patches/my.patch`
+
+2.2 push the couchapp to right application (execute-reqmgr, execute-workqueue, execute-wmagent)
+  
+   `$ $manage execute-reqmgr wmagnet-couchapp-init`
+
+
 3. restart component affected by patch and monitor
   
    `$ $manage execute-agent wmcoreD --restart --component AnlayticsDataCollector`
