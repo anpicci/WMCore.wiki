@@ -34,3 +34,9 @@ This section contains special pages which describe a particular phenomenon in th
 ### [[How to set up unittest env (linux) | setup-wmcore-unittest]]
 
 ### [[How to patch production machine | patching-production-machine]]
+
+## Issue tracking and release procedure
+
+### [[Creating issues | create-issues]]
+
+### [[release document | release document]]
