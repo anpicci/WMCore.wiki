@@ -40,3 +40,7 @@ This section contains special pages which describe a particular phenomenon in th
 ### [[Creating issues | create-issues]]
 
 ### [[release document | release document]]
+
+### Operation related documents
+
+https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam
