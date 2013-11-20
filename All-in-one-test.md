@@ -158,7 +158,7 @@
       add cmssw versions (click update from tc button)
       http://131.225.206.104:8687/reqmgr/admin/versions/
 
-### 3. add user and group
+### 3. Create the Request and submit to ReqMgr
     
       This doesn't have to be in the same machine (unless the test request manager is under firewall)
       Just assume python is installed.
