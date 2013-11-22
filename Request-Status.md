@@ -91,6 +91,10 @@ Problem: Site is not assigned properly. Some workflows need to be submitted to s
 Solution: There is no one solution to this, you have to check each case. If the site where the block is available is not set in the whitelist, send an elog about this. 
 
 Problem: White list only includes the _Disk of a site. 
-Solution: For sites where disk and tape are separated, elog and recommend to send the request to both T1_XX_XXXX and T1_XX_XXXX_Disk. [[https://cmslogbook.cern.ch/elog/Workflow+processing/11311][Read this]]
+Solution: For sites where disk and tape are separated, elog about this and recommend to send the request to both T1_XX_XXXX and T1_XX_XXXX_Disk. [Read this](https://cmslogbook.cern.ch/elog/Workflow+processing/11311)
 
 ### acquired
+
+1. Issue: Too many workflows acquired and not moving in an agent
+
+Problem:
