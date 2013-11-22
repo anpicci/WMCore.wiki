@@ -76,3 +76,21 @@ A request is marked as aborted completed after all left-over jobs have been proc
 ### aborted-archived
 
 A request is moved to aborted-archived after it is aborted-completed and all monitoring information related to it has been cleaned up.
+
+## Stuck Issues
+
+Common issues among different states, and their solution:
+
+### assigned
+1. Issue: Too many workflows stuck in assigned state
+
+Problem: team is not set properly. A block is going to be pulled by an agent only if the team is set properly. The teams are: mc, mc_highprio, repro_lowprio, repro_highprio, step0, hlt, relval.
+Solution: elog about the problem, the workflow has to be resubmitted.
+
+Problem: Site is not assigned properly. Some workflows need to be submitted to specific places (i.e. ACDCs)
+Solution: There is no one solution to this, you have to check each case. If the site where the block is available is not set in the whitelist, send an elog about this. 
+
+Problem: White list only includes the _Disk of a site. 
+Solution: For sites where disk and tape are separated, elog and recommend to send the request to both T1_XX_XXXX and T1_XX_XXXX_Disk. [[https://cmslogbook.cern.ch/elog/Workflow+processing/11311][Read this]]
+
+### acquired
