@@ -77,7 +77,7 @@ A request is marked as aborted completed after all left-over jobs have been proc
 
 A request is moved to aborted-archived after it is aborted-completed and all monitoring information related to it has been cleaned up.
 
-## Stuck Issues
+## Stuck Requests
 
 Common issues among different states, and their solution:
 
