@@ -151,7 +151,7 @@
 
 ### 4. run the unittest (select all the unit test under the patch to run)
 
-      `python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/RequestManager_t/ --testTotalSlices=10 --testCurrentSlice=2 --testingRoot=test/python`
+      `python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/RequestManager_t/ --testingRoot=test/python`
 
    
 
