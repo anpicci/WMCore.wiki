@@ -21,7 +21,7 @@ These arguments affect all request types, unless otherwise specified in the spec
 
 | Argument | Type | Restrictions | Description |
 |:--------:|:----:|:------------:|:-----------:|
-| Priority | Integer | 1 to 1M | Absolute priority of the request |
+| Priority | Integer | 1 to 1M | Absolute priority of the request (higher number has higher priority) |
 | Requestor | String | - | Login for the user creating the request |
 | Group | String | - | Requestor's user group |
 | CMSSWVersion | String | CMSSW release valid name | CMSSW release to be used |
