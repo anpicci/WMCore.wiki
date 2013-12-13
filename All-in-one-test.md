@@ -185,7 +185,9 @@
         "SiteWhitelist": ['T1_US_FNAL'],
         "dashboard": "mc"
 
-
+      get right python version
+      $ source /data/srv/wmagent/current/apps/wmagent/etc/profile.d/init.sh
+      
       inject the request
       $ python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://131.225.206.104:8687 -f test/data/ReqMgr/requests/MonteCarlo.json -j '{"createRequest" : {"RequestString" : "test_MC_Files"}}' --createRequest
 
