@@ -64,6 +64,7 @@
        COUCH_CERT_FILE=/data/certs/servicecert.pem
        COUCH_KEY_FILE=/data/certs/servicekey.pem
        REQMGR_URL=http://131.225.206.104:8687/reqmgr/rest
+       ACDC_URL=http://131.225.206.104:8687:5994/acdcserver
 
 ### 2. set the environment script
    
