@@ -1,4 +1,4 @@
-## Building BigCouch
+### Building BigCouch
 
 To build BigCouch RPM we need the following set of spec/patch files:
 
@@ -31,7 +31,7 @@ of environment variables is limited in Erlang. Therefore CMS specific
 configuration will be provided separately to replaced erlang OTP ones during
 deployment step.
 
-## Installation
+### Installation
 
 Please find all configuration files, including CMS deploy/manage scripts, in
 /afs/cern.ch/user/v/valya/public/bigcouch/cfg/ area. Here is complete list:
@@ -86,7 +86,7 @@ apps which redirect their stdout into pipe of rotatelogs app). But the location
 of bigcouch log file I made configurable via local.ini and its destination is
 set during deploy script.
 
-## Deployment                                                                                                        
+### Deployment                                                                                                        
 
 To deploy BigCouch into CERN VM I followed standard cmsweb deployment procedure
 outlined in
