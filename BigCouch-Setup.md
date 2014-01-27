@@ -97,12 +97,19 @@ be taken care once bigcouch app will be included by HTTP group into full list of
 supported apps on VMs):
 
 `sudo /usr/sbin/groupadd _bigcouch`
+
 `sudo /usr/sbin/useradd -M -g _bigcouch -s /bin/nologin -c "CMSWEB BigCouch App" -d /data/empty _bigcouch`
+
 `sudo chgrp _bigcouch /data/logs/bigcouch`
+
 `sudo chgrp _bigcouch /data/state/bigcouch`
+
 `mkdir -p /data/state/bigcouch/{database,replication,stagingarea}`
+
 `sudo chgrp _bigcouch /data/state/bigcouch/{database,replication,stagingarea}`
+
 `mkdir /data/cfg/bigcouch/`
+
 `cp /afs/cern.ch/user/v/valya/public/bigcouch/cfg/* /data/cfg/bigcouch/`
 
 Then I follow standard cmsweb deployment procedure.
@@ -124,8 +131,11 @@ be open across participating nodes:
 As such I applied the following set of iptables rules
 
 `sudo /sbin/iptables -I INPUT -s $host -p tcp --dport 4369 -j ACCEPT`
+
 `sudo iptables -I INPUT -s $host -m state --state NEW -m tcp -p tcp --dport 9100:9105 -j ACCEPT`
+
 `sudo /etc/init.d/iptables status`
+
 `sudo /etc/init.d/iptables save`
 
 here the $host specifies the hostname of the node which will participate in a
@@ -174,7 +184,8 @@ we can replicate one DB into another as following:
 
 - start replication from CouchDB into BigCouch
 
-`curl -H "Content-Type: application/json" -X POST http://127.0.0.1:5984/_replicator -d '{"target":"http://127.0.0.1:15984/wmstats","source":"wmstats"}'`
+`curl -H "Content-Type: application/json" -X POST http://127.0.0.1:5984/_replicator \`
+`-d '{"target":"http://127.0.0.1:15984/wmstats","source":"wmstats"}'`
 
 here we replicate content of wmstats CouchDB database running on 127.0.0.1:5984
 into BigCouch wmstats database running on 127.0.0.1:15984.
