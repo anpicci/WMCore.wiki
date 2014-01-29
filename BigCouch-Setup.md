@@ -197,3 +197,5 @@ into BigCouch wmstats database running on 127.0.0.1:15984.
 - http://bigcouch.cloudant.com/use
 - http://wiki.apache.org/couchdb/Replication
 - http://guide.couchdb.org/draft/replication.html
+- http://wiki.apache.org/couchdb/HTTP_view_API
+- http://guide.couchdb.org/draft/views.html
