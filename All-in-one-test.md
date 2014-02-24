@@ -27,15 +27,15 @@
 
    `$ git checkout branch/tag`  (optional if need specific tag or branch)
 
-### 3. Deploy wmagent rpm (example shows 0.9.82 version)
+### 3. Deploy wmagent rpm (example shows 0.9.94 version)
 
    `$ cd /data/deployment`
 
-   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.82 $DEPLOY_DIR wmagent@0.9.82`
+   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.94 $DEPLOY_DIR wmagent@0.9.94`
 
-   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.82 $DEPLOY_DIR wmagent@0.9.82`
+   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.94 $DEPLOY_DIR wmagent@0.9.94`
 
-   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.82 $DEPLOY_DIR wmagent@0.9.82`
+   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.94 $DEPLOY_DIR wmagent@0.9.94`
 
 ## Setting up environment
 
@@ -64,7 +64,10 @@
        COUCH_CERT_FILE=/data/certs/servicecert.pem
        COUCH_KEY_FILE=/data/certs/servicekey.pem
        REQMGR_URL=http://131.225.206.104:8687/reqmgr/rest
-       ACDC_URL=http://131.225.206.104:8687:5994/acdcserver
+       ACDC_URL=http://131.225.206.104:5984/acdcserver
+       DBS3_URL=https://cmsweb-testbed.cern.ch/dbs/int/global/DBSWriter
+       PHEDEX_URL=https://cmsweb-testbed.cern.ch/phedex/datasvc/json/prod/
+       DQM_URL=https://cmsweb-testbed.cern.ch/dqm/offline/
 
 ### 2. set the environment script
    
@@ -110,20 +113,10 @@
       $ $manage execute-agent wmagent-resource-control --add-all-sites --plugin=CondorPlugin
 
 ### 1.1 step to modify agent 
-   
-     $ vi $config/config.py (These changes are not required if wmagent talks other services through
-     certificate using https protocol. Passwd needs to be added in following url to give the write access)
-
-     Then change following config parameters according to the secrete file setup
      
-     config.TaskArchiver.workloadSummaryCouchURL = 'http://devrecoagent:passwd@131.225.206.104:5984'
-     
-    $ vi $config/../reqmgr/config.py (These changes are not required if config cache is locally stored. If config cache is stored in cmsweb-testbed, this part needed to be changed)
-
-     config.JobStateMachine.configCacheDBName = 'reqmgr_config_cache'
-     config.reqmgr.configDBName = 'reqmgr_config_cache'
-
-     TODO: to abort the workflow there is one one workqueue url should include the passwd.
+     To be able to abort workflow
+     in reqmgr db reqmgr_assigned_prodmgr table workqueue url should include the passwd.
+     TODO: fix this in secure way.
 
 ### 2. start agent
 
