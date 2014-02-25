@@ -176,7 +176,7 @@
         "RequestString": "sryu_test"
         "AcquisitionEra": "AcquisitionEra-test",
         "ProcessingString" : "TestSryu",
-        "SiteWhitelist": ['T1_US_FNAL'],
+        "SiteWhitelist": ["T1_US_FNAL"],
         "dashboard": "mc"
 
       get right python version
