@@ -27,15 +27,15 @@
 
    `$ git checkout branch/tag`  (optional if need specific tag or branch)
 
-### 3. Deploy wmagent rpm (example shows 0.9.94 version)
+### 3. Deploy wmagent rpm (example shows 0.9.94c version)
 
    `$ cd /data/deployment`
 
-   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.94 $DEPLOY_DIR wmagent@0.9.94`
+   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.94c $DEPLOY_DIR wmagent@0.9.94c`
 
-   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.94 $DEPLOY_DIR wmagent@0.9.94`
+   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.94c $DEPLOY_DIR wmagent@0.9.94c`
 
-   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.94 $DEPLOY_DIR wmagent@0.9.94`
+   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.94c $DEPLOY_DIR wmagent@0.9.94c`
 
 ## Setting up environment
 
