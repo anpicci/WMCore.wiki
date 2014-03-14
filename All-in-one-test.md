@@ -56,8 +56,7 @@
        GLOBAL_WORKQUEUE_URL=http://devrecoagent:passwd@131.225.206.104:5994/globalwq
        GLOBAL_WORKQUEUE_DBNAME=globalwq
        LOCAL_WORKQUEUE_DBNAME=localwq
-       WORKLOAD_SUMMARY_HOSTNAME=131.225.206.104
-       WORKLOAD_SUMMARY_PORT=5994
+       WORKLOAD_SUMMARY_URL=http://devrecoagent:passwd@131.225.206.104:5984/workloadsummary
        REQMGR_HOSTNAME=131.225.206.104
        REQMGR_PORT=8687
        WMSTATS_URL=http://devrecoagent:passwd@131.225.206.104:5994/wmstats
