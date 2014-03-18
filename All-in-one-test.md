@@ -63,7 +63,7 @@
        COUCH_CERT_FILE=/data/certs/servicecert.pem
        COUCH_KEY_FILE=/data/certs/servicekey.pem
        REQMGR_URL=http://131.225.206.104:8687/reqmgr/rest
-       ACDC_URL=http://131.225.206.104:5984/acdcserver
+       ACDC_URL=http://devrecoagent:passwd@131.225.206.104:5984/acdcserver
        DBS3_URL=https://cmsweb-testbed.cern.ch/dbs/int/global/DBSWriter
        PHEDEX_URL=https://cmsweb-testbed.cern.ch/phedex/datasvc/json/prod/
        DQM_URL=https://cmsweb-testbed.cern.ch/dqm/offline/
