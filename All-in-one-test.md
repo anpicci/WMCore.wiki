@@ -51,19 +51,19 @@
        MYSQL_PASS=passwd
        COUCH_USER=devrecoagent
        COUCH_PASS=passwd
-       COUCH_PORT=5994
-       COUCH_HOST=131.225.206.104
-       GLOBAL_WORKQUEUE_URL=http://devrecoagent:passwd@131.225.206.104:5994/globalwq
+       COUCH_PORT=5984
+       COUCH_HOST=cmssrv101.fnal.gov
+       GLOBAL_WORKQUEUE_URL=http://devrecoagent:passwd@cmssrv101.fnal.gov:5984/globalwq
        GLOBAL_WORKQUEUE_DBNAME=globalwq
        LOCAL_WORKQUEUE_DBNAME=localwq
-       WORKLOAD_SUMMARY_URL=http://devrecoagent:passwd@131.225.206.104:5984/workloadsummary
-       REQMGR_HOSTNAME=131.225.206.104
+       WORKLOAD_SUMMARY_URL=http://devrecoagent:passwd@cmssrv101.fnal.gov:5984/workloadsummary
+       REQMGR_HOSTNAME=cmssrv101.fnal.gov
        REQMGR_PORT=8687
-       WMSTATS_URL=http://devrecoagent:passwd@131.225.206.104:5994/wmstats
+       WMSTATS_URL=http://devrecoagent:passwd@cmssrv101.fnal.gov:5984/wmstats
        COUCH_CERT_FILE=/data/certs/servicecert.pem
        COUCH_KEY_FILE=/data/certs/servicekey.pem
-       REQMGR_URL=http://131.225.206.104:8687/reqmgr/rest
-       ACDC_URL=http://devrecoagent:passwd@131.225.206.104:5984/acdcserver
+       REQMGR_URL=http://cmssrv101.fnal.gov:8687/reqmgr/rest
+       ACDC_URL=http://devrecoagent:passwd@1cmssrv101.fnal.gov:5984/acdcserver
        DBS3_URL=https://cmsweb-testbed.cern.ch/dbs/int/global/DBSWriter
        PHEDEX_URL=https://cmsweb-testbed.cern.ch/phedex/datasvc/json/prod/
        DQM_URL=https://cmsweb-testbed.cern.ch/dqm/offline/
@@ -127,29 +127,29 @@
       $ $manage status 
       
       request manager
-      http://131.225.206.104:8687/reqmgr/
+      http://cmssrv101.fnal.gov:8687/reqmgr/
 
       couchdb
-      http://131.225.206.104:5984/_utils/
+      http://cmssrv101.fnal.gov:5984/_utils/
 
       wmstats (There need some manual changes to make inner link to work)
-      http://131.225.206.104:5984/wmstats/_design/WMStats/index.html
+      http://cmssrv101.fnal.gov:5984/wmstats/_design/WMStats/index.html
 
 ### 3. add user, group team (this should be exactly like this unless you want to change config.py)
       add 'fbloggs' as user (this is the default user for wmagent test)
       http://cmssrv101.fnal.gov:8687/reqmgr/admin/users/
       
       add DATAOPS as group (this should be matched with your request)
-      http://131.225.206.104:8687/reqmgr/admin/groups/
+      http://cmssrv101.fnal.gov:8687/reqmgr/admin/groups/
       
       add DATAOPS group to the user
-      http://131.225.206.104:8687/reqmgr/admin/user/fbloggs
+      http://cmssrv101.fnal.gov:8687/reqmgr/admin/user/fbloggs
 
       add cmsdataops as team
-      http:///131.225.206.104:8687/reqmgr/admin/teams/
+      http://cmssrv101.fnal.gov:8687/reqmgr/admin/teams/
 
       add cmssw versions (click update from tc button)
-      http://131.225.206.104:8687/reqmgr/admin/versions/
+      http://cmssrv101.fnal.gov:8687/reqmgr/admin/versions/
 
 ### 3. Create the Request and submit to ReqMgr
     
