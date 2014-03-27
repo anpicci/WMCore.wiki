@@ -109,7 +109,12 @@
       i.e rm $install/.init; rm $install/../workqueue/.init; rm $install/../reqmgr/.init
 
       Setting up threshold so you can submit the job
-      $ $manage execute-agent wmagent-resource-control --add-all-sites --plugin=CondorPlugin
+      $ $manage execute-agent wmagent-resource-control --add-all-sites --plugin=CondorPlugin --pending-slots=10 --running-slots=10
+      
+      Or set up one T1 or T2s
+      $ $manage execute-agent wmagent-resource-control --add-T1s --plugin=CondorPlugin --pending-slots=50 --running-slots=50
+      
+      $ $manage execute-agent wmagent-resource-control --add-T2s --plugin=CondorPlugin --pending-slots=50 --running-slots=50
 
 ### 1.1 step to modify agent 
      
