@@ -55,13 +55,19 @@ Once these locations are updated then the local queues can compare with the avai
 The WorkQueue deals in blocks, but WMBS deals in files. When a WorkQueue element is injected into WMBS, the files in it are the elements that are injected in the file tables. 
 During a WorkQueue element injection the following steps occur:
 
-  1. DBS is queried for the SEs where the input block is located. These SEs are associated with the files in memory.
-  2. When injecting into WMBS, the SEs are associated with location entries in WMBS which were populated by SiteDB at the beginning of the agent lifetime.
+  1. DBS3Reasder is queried for the SEs where the input block is located (the same as above - connect PhEDEx first). 
+     * There are 3 different case of file location (all gets se name)
+     * acdc input files - gets se name from fwjr which is stored in acdc db when job failed
+     * input files without parents - gets the location using standard way (DBS3Reader)
+     * input files wit parents - child file gets location the same as above, parents files gets the location from dbs origin_site_name
+  2. When injecting into WMBS, the SEs are associated with location entries in WMBS which were populated by SiteDB at the beginning of the agent lifetime - setting the threshold combined with SSB. 
   3. The files are also injected in DBSBuffer for parentage but in the DBSBuffer tables the locations are associated directly with SEs instead of CMS sites.
+  4. So se name converted to CMS Site name using the table created initially when job gets submitted. (for resource matching)
 
-_Developer Note: This is not good, it is overriding the locations that come from the WorkQueue and doing the query work again, unnecessarily. Moreover it is using DBS instead of PhEDEx which is plain wrong. This should be corrected. About the locations in DBSBuffer they should be sites as well, but that is a bigger change._
+_Developer Note: This is not good, it is overriding the locations that come from the WorkQueue and doing the query work again, unnecessarily - it could be useful when location changes between the block location mapping and file creation. Better solution is mapping the file location directly from block location instead of storing it separately but that would change the schema and many other places  About the locations in DBSBuffer they should be sites as well, but that is a bigger change. (This eventually feed as origin_site_name)
 
-Once the files are associated with locations in WMBS it is possible for the JobCreator to create jobs grouping by SE and then the JobSubmitter can select the sites associated in WMBS to those SEs and submit to them.
+Once the files are associated with locations in WMBS it is possible for the JobCreator to create jobs grouping by SE and then the JobSubmitter can select the sites associated in WMBS to those SEs and submit to them. However before the submission se name changed to CMS site name since that is what factory requires.
+If we change the site name to node name, factiory config need to be changed as well. Krista pointed that factory config is not just for cms sites so need to consult with site admins.
 
 ### What happens with files produced in a WMAgent?
 
@@ -74,5 +80,6 @@ The following steps describe how a file produced by a WMAgent job is processed i
     _Developer Note: This is wrong because it uses SE to Node association based in the information in PhEDEx where the SEs are not guaranteed to be consistent, it should use SE -> SiteName (based on WMBS) -> PhEDEx Node (using SiteDB)._
   4. For merged files to be registered in DBS the SEs are stored directly in DBSBuffer, not using site names.
   5. Finally, the merged files are also injected to PhEDEx, the location is resolved using the information in DBSBuffer (i.e. SE) which is translated to a PhEDEx node (using the PhEDEx API).
-
+  6. In addition, PhEDEx subscription can be made from defined by spec (custodial and non custodial) which uses PhEDEx node name
+  
   _Developer Note: This is not what we want, we could store the sites in DBSBuffer and do a Site to PhEDEx node mapping with SiteDB instead of using the unreliable SE information in PhEDEx._
