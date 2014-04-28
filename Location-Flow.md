@@ -2,7 +2,11 @@
 
 This quick reference page describes how the system determines the location of data during its lifetime in the WorkQueue and WMAgent, and where this location is used. This assumes basic knowledge from the reader about WorkQueue elements and WMBS.
 
-## Block locations
+## Dataset locations (set by user input when request is created)
+
+SiteWhiteList, and SiteBlock List, This is not actually specifying the location of the dataset but used as filter since the block location is only contains CMS Site name, it doesn't make difference to set this with PhEDEx node name (which currently not prevent from doing that). But Datamapping will remove the post fix of the node name (i.e. _MSS, _Buffer, _Disk) 
+
+## Block locations (set by PhEDEx and dbs api from WQ)
 
 Except for MonteCarlo production, the WorkQueue talks in blocks. In order to acquire WorkQueue elements the local queues must compare the location of the input data with the available resources and the site whitelist/blacklist. The question this section answers is: Where does the location of the input data stored in the WorkQueue element come from?
 
@@ -31,19 +35,18 @@ For illustration, here is a reduced version of a WorkQueue element:
 ```
 The input block in this element has already a list of locations populated. This list of locations may come from 2 different places:
 
-  * When an element is created the locations are obtained as follows:
-    1. Query DBS for the Storage Elements (SEs) where the block is present.
+  * When an element is created the locations are obtained as follows (as initial wq splitting):
+    1. Query DBS3Reader for the Storage Elements (SEs) where the block is present. (The call actually made to PhEDEx but getting se names instead of node name, if the block doesn't exist in PhEDEx check DBS for original_site_name which is stored as se). (Previous version uses dls which does the same thing) (Happens WQ policy code)
     2. The list of SEs is translated to a list of CMS sites using the SiteDB v2 API. 
     3. This final list of CMS names is stored in the WorkQueue element.
   * While a WorkQueue element has not been acquired, i.e. it's in Available status, the DataLocationMapper thread will check if the locations for each available block have changed and update the WorkQueue elements if necessary. The DataLocationMapper update happens as follows:
     1. If the Dbs Url in the WorkQueue element is a global DBS then the locations will be updated from PhEDEx, otherwise they will be updated from DBS using the same process as above. The next steps explain the update from PhEDEx.
     2. The locations are obtained from PhEDEx by checking the [subscriptions](https://cmsweb.cern.ch/phedex/datasvc/doc/subscriptions) or the [replica info](https://cmsweb.cern.ch/phedex/datasvc/doc/blockreplicas) for the blocks, the first method is used in the global queue and the second in the local queues.
     3. The PhEDEx nodes provided in the previous step are translated to CMS names using the SiteDB service module. 
-    
-     _Developer Note: Currently the method doing this conversion doesn't communicate to SiteDB but rather does a hacky removal of leading _Buffer or _MSS. This needs to be changed to properly convert using SiteDB v2._
-    4. Finally, these CMS Names are stored in the WorkQueue element if there is any difference with the list of sites already stored in the element.
+     _Developer Note: Currently the method doing this conversion doesn't communicate to SiteDB but rather does a hacky removal of leading _Buffer or _MSS of _Disk. This needs to be changed to properly convert using SiteDB v2._
+    4. Finally, these CMS Names are stored in the WorkQueue element if there is any difference with the list of sites already stored in the element. 
 
-_Developer Note: This is inconsistent, DBS is not a reliable source of information for locations, also note that for a site with multiple SEs (disk/tape separation) there is no way to "disable" one of the SEs when acquiring work although we do want to avoid using the tape data and just the disk data. It should be changed to use PhEDEx as the only source from the beginning or maybe start with no locations at all and wait for the DataLocationMapper cycle._
+_Developer Note: This is inconsistent, DBS is not a reliable source of information for locations, also note that for a site with multiple SEs (disk/tape separation) there is no way to "disable" one of the SEs when acquiring work although we do want to avoid using the tape data and just the disk data. DBSLocation is only used when local dbs is set. (Store result case) - however it need to be consistent if we change to PhEDEx node names for the location. 
 
 Once these locations are updated then the local queues can compare with the available resources as obtained from WMBS (i.e. CMS site name) and with the site whitelist/blacklist which also contain CMS site names.
 
