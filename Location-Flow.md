@@ -1,6 +1,22 @@
-## How is the location of data resolved?
+## Overview: How is the location of data resolved?
 
 This quick reference page describes how the system determines the location of data during its lifetime in the WorkQueue and WMAgent, and where this location is used. This assumes basic knowledge from the reader about WorkQueue elements and WMBS.
+
+This can be divided by 2 parts
+  * Location for input:
+     * Input location is used to submit the job including resource matching. 
+     * This depends on the Glide in factory setting (CMS Site name)
+     * WMAgent convert the location info from PhEDEx (node name) and DBS (se name - only local dbs cases) to CMS site name (hacky way and using siteDB api)
+     * For resource control, 
+        * SSB/SiteDB is used for threshold setting (CMS site name)
+        * Site white list and black list (user input - should be CMS site name but we don't validate- so sometimes user uses PhEDEx node name)
+      
+  * Location for output:
+     * When Jobs are finished output location is recorded (from fwjr - se name is returned, not sure node name is also returned)
+     * DBS: origin_site_name for block - from fwjr
+     * PhEDEx injection: node name - converting se name from fwjr to node name (using PhEDEx api -adhoc way when one se mapped to multiple nodes)
+     * PhEDEx subscription: node name - from user input (custodial and non custodial site from spec) 
+
 
 ## Dataset locations (set by user input when request is created)
 
