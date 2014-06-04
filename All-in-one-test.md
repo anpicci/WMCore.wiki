@@ -52,7 +52,7 @@
        COUCH_USER=devrecoagent
        COUCH_PASS=passwd
        COUCH_PORT=5984
-       COUCH_HOST=131.225.206.104
+       COUCH_HOST=131.225.206.104 (WARNING: this has to be ip address not hostname)
        GLOBAL_WORKQUEUE_URL=http://devrecoagent:passwd@131.225.206.104:5984/globalwq
        GLOBAL_WORKQUEUE_DBNAME=globalwq
        LOCAL_WORKQUEUE_DBNAME=localwq
