@@ -145,7 +145,7 @@
 
 ### 3. run the unittest (sample test for spec which doesn't use db)
       
-      `$ cd $TEST_DIR/WMCore/test/python/WMSpec_t`
+      `$ cd $TEST_DIR/WMCore/test/python/WMCore_t/WMSpec_t`
       
       `python WMStep_t.py`  
 
