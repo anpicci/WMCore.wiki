@@ -147,7 +147,7 @@
       
       `$ cd $TEST_DIR/WMCore/test/python/WMSpec_t`
       
-      `python WMStept`  
+      `python WMStep_t.py`  
 
 ### 4. run the unittest (select all the unit test under the patch to run)
 
