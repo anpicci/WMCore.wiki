@@ -31,11 +31,11 @@
 
    `$ cd /data/deployment`
 
-   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.95 $DEPLOY_DIR wmagent@0.9.95`
+   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.95c $DEPLOY_DIR wmagent@0.9.95c`
 
-   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.95 $DEPLOY_DIR wmagent@0.9.95`
+   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.95c $DEPLOY_DIR wmagent@0.9.95c`
 
-   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.95 $DEPLOY_DIR wmagent@0.9.95`
+   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.95c $DEPLOY_DIR wmagent@0.9.95c`
 
 ## Setting up environment
 
@@ -67,6 +67,7 @@
        DBS3_URL=https://cmsweb-testbed.cern.ch/dbs/int/global/DBSWriter
        PHEDEX_URL=https://cmsweb-testbed.cern.ch/phedex/datasvc/json/prod/
        DQM_URL=https://cmsweb-testbed.cern.ch/dqm/offline/
+       DASHBOARD_URL==http://dashb-ssb.cern.ch/dashboard
 
 ### 2. set the environment script
    
