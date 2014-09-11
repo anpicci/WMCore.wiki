@@ -31,15 +31,17 @@
 
    `$ git checkout branch/tag`  (optional if need specific tag or branch)
 
-### 3. Deploy wmagent rpm (example shows 0.9.79 version) (for slc6 use slc6_amd64_gcc481)
+### 3. Deploy wmagent rpm (example shows 0.9.95b.patch2 version) 
+
+   (for slc5 use: -A slc5_amd64_gcc461)
 
    `$ cd /data/deployment`
 
-   `$ ./Deploy -r comp=comp.pre -s prep -A slc5_amd64_gcc461  -t v0.9.95b.patch2 $DEPLOY_DIR wmagent@0.9.95b.patch2`
+   `$ ./Deploy -r comp=comp.pre -s prep -A slc6_amd64_gcc481  -t v0.9.95b.patch2 $DEPLOY_DIR wmagent@0.9.95b.patch2`
 
-   `$ ./Deploy -r comp=comp.pre -s sw -A slc5_amd64_gcc461  -t v0.9.95b.patch2 $DEPLOY_DIR wmagent@0.9.95b.patch2`
+   `$ ./Deploy -r comp=comp.pre -s sw -A slc6_amd64_gcc481  -t v0.9.95b.patch2 $DEPLOY_DIR wmagent@0.9.95b.patch2`
 
-   `$ ./Deploy -r comp=comp.pre -s post -A slc5_amd64_gcc461  -t v0.9.95b.patch2 $DEPLOY_DIR wmagent@0.9.95b.patch2`
+   `$ ./Deploy -r comp=comp.pre -s post -A slc6_amd64_gcc481  -t v0.9.95b.patch2 $DEPLOY_DIR wmagent@0.9.95b.patch2`
 
 ## checkout the source code for your test
 
