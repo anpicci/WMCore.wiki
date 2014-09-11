@@ -35,11 +35,11 @@
 
    `$ cd /data/deployment`
 
-   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.79 $DEPLOY_DIR wmagent@0.9.79`
+   `$ ./Deploy -r comp=comp.pre -s prep -A slc5_amd64_gcc461  -t v0.9.95b.patch2 $DEPLOY_DIR wmagent@0.9.95b.patch2`
 
-   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.79 $DEPLOY_DIR wmagent@0.9.79`
+   `$ ./Deploy -r comp=comp.pre -s sw -A slc5_amd64_gcc461  -t v0.9.95b.patch2 $DEPLOY_DIR wmagent@0.9.95b.patch2`
 
-   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.79 $DEPLOY_DIR wmagent@0.9.79`
+   `$ ./Deploy -r comp=comp.pre -s post -A slc5_amd64_gcc461  -t v0.9.95b.patch2 $DEPLOY_DIR wmagent@0.9.95b.patch2`
 
 ## checkout the source code for your test
 
