@@ -33,7 +33,7 @@
 
 ### 3. Deploy wmagent rpm (example shows 0.9.95b.patch2 version) 
 
-   (for slc5 use: -A slc5_amd64_gcc461)
+   (for slc5 use: -A slc5_amd64_gcc461 instead of -A slc6_amd64_gcc481)
 
    `$ cd /data/deployment`
 
