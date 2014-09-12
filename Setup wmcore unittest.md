@@ -31,9 +31,9 @@
 
    `$ git checkout branch/tag`  (optional if need specific tag or branch)
 
-### 3. Deploy wmagent rpm (example shows 0.9.95b.patch2 version) 
+### 3. Deploy wmagent rpm (example shows 0.9.95b.patch2 version on slc6) 
 
-   (for slc5 use: -A slc5_amd64_gcc461 instead of -A slc6_amd64_gcc481)
+   (for slc5, use: -A slc5_amd64_gcc461 instead of -A slc6_amd64_gcc481)
 
    `$ cd /data/deployment`
 
