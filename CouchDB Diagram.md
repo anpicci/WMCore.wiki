@@ -1,0 +1,34 @@
+![couch diagram](https://raw.githubusercontent.com/ticoann/wmcore_doc/master/img/couch.png)
+
+### CMSWEB CouchDB
+* reqmgr_workload_cache (P) - request(workflow) data (inserted/updated by reqmgr, updated by GQ, wmagent)
+* reqmgr_config_cache (P) - config cache data  which used by request (inserted by McM)
+* reqmgr_auxiliary (P) - meta data used in reqmgr (user, cmssw version, etc) (inserted/updated by reqmgr)
+* workqueue_inbox (T) - request(workflow) data inserted/updated by workqueue (data pulled down form reqmgr_workload_cache)
+* workqueue (T) - request(workflow) data inserted/updated by workqueue (data pulled down form workqueue_inbox and dbs) (partially replicated to and from local workqueue_inbox)
+* wmstats (T) - job and agent information (replicated from agents)
+* workloadsummary (P) - summary of request (workflow) when it is done (inserted/updated by agents)
+* acdcserver (P) - information about failed job/files (inserted/updated by agent)
+* wmdatamining (P) - temporal summary of wmstats (inserted/updated by reqmgr)
+* alertscollector (T) - error log information from agent (replicated by agent)
+* t0_request (P) - T0 equivalent of reqmgr_workload_cache 
+* tier0_wmstats (T) - T0 equivalent of wmstats
+* t0_workloadsummary (P) - T0 equivalent of workloadsummary
+* asynctransfer (?) - not sure
+
+### WMAgent CouchDB
+* wmagent_jobdump/fwjrs - frame work job report information inserted/updated by agent
+* wmagent_jobdump/jobs - job status information inserted/updated by agent
+* stat_summary - summary snap shot of wmagent_jobdump/fwjrs inserted/updated by agent
+* wmagent_summary - summary inforamtion from wmagent_jobdump/jobs and stat_summary inserted/updated by agent (replicated to wmstats)
+* workqueue_inbox - partially replicated from and to global workqueue (updated by agent (WorkQueueManager))
+* workqueue - copy of workqueue_inbox (updated by agent (WorkQueueManager))
+* alert_soft - error log message inserted by agent (replicated to alertscollector)
+* alert_critical - error log message inserted by agent (replicated to alertscollector)
+
+> in diagram solid line indicates replication, dotted line indicates data flow
+
+
+
+
+
