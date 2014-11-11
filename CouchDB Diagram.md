@@ -26,7 +26,8 @@
 * alert_soft - error log message inserted by agent (replicated to alertscollector)
 * alert_critical - error log message inserted by agent (replicated to alertscollector)
 
-> in diagram solid line indicates replication, dotted line indicates data flow
+ _in diagram solid line indicates replication, dotted line indicates data flow_
+ _(P) - permanent data, (T) - temporary data_
 
 
 
