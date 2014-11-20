@@ -83,6 +83,7 @@
         export X509_HOST_KEY=/data/certs/servicekey.pem
         export X509_USER_CERT=/data/certs/servicecert.pem 
         export X509_USER_KEY=/data/certs/servicekey.pem
+        export X509_USER_PROXY=/data/certs/myproxy.pem #(need to set proxy for condor)
 
         #Very convenient variables
         export install=$DEPLOY_DIR/current/install/wmagent
