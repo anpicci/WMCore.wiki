@@ -31,11 +31,11 @@
 
    `$ cd /data/deployment`
 
-   `$ ./Deploy -r comp=comp -s prep -A slc5_amd64_gcc461  -t v0.9.95c $DEPLOY_DIR wmagent@0.9.95c`
+   `$ ./Deploy -r comp=comp.pre -s prep -A slc6_amd64_gcc481  -t v1.0.0.patch3 $DEPLOY_DIR wmagent@1.0.0.patch3`
 
-   `$ ./Deploy -r comp=comp -s sw -A slc5_amd64_gcc461  -t v0.9.95c $DEPLOY_DIR wmagent@0.9.95c`
+   `$ ./Deploy -r comp=comp -s sw -A slc6_amd64_gcc481  -t v1.0.0.patch3 $DEPLOY_DIR wmagent@1.0.0.patch3`
 
-   `$ ./Deploy -r comp=comp -s post -A slc5_amd64_gcc461  -t v0.9.95c $DEPLOY_DIR wmagent@0.9.95c`
+   `$ ./Deploy -r comp=comp -s post -A slc6_amd64_gcc481  -t v1.0.0.patch3 $DEPLOY_DIR wmagent@1.0.0.patch3`
 
 ## Setting up environment
 
