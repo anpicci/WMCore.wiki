@@ -62,6 +62,7 @@
        COUCH_CERT_FILE=/data/certs/servicecert.pem
        COUCH_KEY_FILE=/data/certs/servicekey.pem
        REQMGR_URL=http://cmssrv95.fnal.gov:8687/reqmgr/rest
+       REQUESTCOUCH_URL=http://cmssrv95.fnal.gov:5984/reqmgr_workload_cache
        ACDC_URL=http://devrecoagent:passwd@cmssrv95.fnal.gov:5984/acdcserver
        DBS3_URL=https://cmsweb-testbed.cern.ch/dbs/int/global/DBSWriter
        PHEDEX_URL=https://cmsweb-testbed.cern.ch/phedex/datasvc/json/prod/
