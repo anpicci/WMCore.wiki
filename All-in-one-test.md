@@ -54,6 +54,7 @@
        COUCH_PORT=5984
        COUCH_HOST=0.0.0.0 (WARNING: this has to be ip address not hostname)
        GLOBAL_WORKQUEUE_URL=http://devrecoagent:passwd@cmssrv95.fnal.gov:5984/globalwq
+       GLOBAL_WORKQUEUE_DBNAME=globalwq
        LOCAL_WORKQUEUE_DBNAME=localwq
        WORKLOAD_SUMMARY_URL=http://devrecoagent:passwd@cmssrv95.fnal.gov:5984/workloadsummary
        REQMGR_HOSTNAME=131.225.206.104
