@@ -135,29 +135,29 @@
       $ $manage status 
       
       request manager
-      http://cmssrv101.fnal.gov:8687/reqmgr/
+      http://cmssrv95.fnal.gov:8687/reqmgr/
 
       couchdb
-      http://cmssrv101.fnal.gov:5984/_utils/
+      http://cmssrv95.fnal.gov:5984/_utils/
 
       wmstats (There need some manual changes to make inner link to work)
-      http://cmssrv101.fnal.gov:5984/wmstats/_design/WMStats/index.html
+      http://cmssrv95.fnal.gov:5984/wmstats/_design/WMStats/index.html
 
 ### 3. add user, group team (this should be exactly like this unless you want to change config.py)
       add 'fbloggs' as user (this is the default user for wmagent test)
-      http://cmssrv101.fnal.gov:8687/reqmgr/admin/users/
+      http://cmssrv95.fnal.gov:8687/reqmgr/admin/users/
       
       add DATAOPS as group (this should be matched with your request)
-      http://cmssrv101.fnal.gov:8687/reqmgr/admin/groups/
+      http://cmssrv95.fnal.gov:8687/reqmgr/admin/groups/
       
       add DATAOPS group to the user
-      http://cmssrv101.fnal.gov:8687/reqmgr/admin/user/fbloggs
+      http://cmssrv95.fnal.gov:8687/reqmgr/admin/user/fbloggs
 
       add cmsdataops as team
-      http://cmssrv101.fnal.gov:8687/reqmgr/admin/teams/
+      http://cmssrv95.fnal.gov:8687/reqmgr/admin/teams/
 
       add cmssw versions (click update from tc button)
-      http://cmssrv101.fnal.gov:8687/reqmgr/admin/versions/
+      http://cmssrv95.fnal.gov:8687/reqmgr/admin/versions/
 
 ### 3. Create the Request and submit to ReqMgr
     
