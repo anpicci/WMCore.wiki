@@ -123,6 +123,7 @@
      
      To be able to abort workflow
      in reqmgr db reqmgr_assigned_prodmgr table workqueue url should include the passwd.
+     update reqmgr_assigned_prodmgr set prodmgr_id='http://devrecoagent:passwd@cmssrv95.fnal.gov:5984';
      TODO: fix this in secure way.
 
 ### 2. start agent
