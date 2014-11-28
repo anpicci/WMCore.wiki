@@ -177,7 +177,7 @@
       $ vi test/data/ReqMgr/requests/MonteCarlo.json
       
         "Team": "Team--OVERRIDE-ME", should be "Team": "cmsdataops"
-        
+        "Requestor": fbloggs
         other OVERRIDE-ME needs to be over written whatever string you want
         
         "Campaign": "Test_sryu"
@@ -191,6 +191,6 @@
       $ source /data/srv/wmagent/current/apps/wmagent/etc/profile.d/init.sh
       
       inject the request
-      $ python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://cmssrv101.fnal.gov:8687 -f test/data/ReqMgr/requests/MonteCarlo.json -j '{"createRequest" : {"RequestString" : "test_MC_Files","Campaign": "Test_Campaign"}}' --createRequest
+      $ python test/data/ReqMgr/reqmgr.py --reqMgrUrl http://cmssrv101.fnal.gov:8687 -f test/data/ReqMgr/requests/MonteCarlo.json -j '{"createRequest" : {"RequestString" : "test_MC_Files","Campaign": "Test_Campaign"}}' --createRequest --assignRequests
 
 ###
