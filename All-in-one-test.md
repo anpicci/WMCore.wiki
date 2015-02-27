@@ -27,7 +27,7 @@
 
    `$ git checkout branch/tag`  (optional if need specific tag or branch)
 
-### 3. Deploy wmagent rpm (example shows 0.9.94c version)
+### 3. Deploy wmagent rpm (example shows 1.0.0.patch4 version)
 
    `$ cd /data/deployment`
 
