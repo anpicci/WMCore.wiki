@@ -69,7 +69,8 @@
        PHEDEX_URL=https://cmsweb-testbed.cern.ch/phedex/datasvc/json/prod/
        DQM_URL=https://cmsweb-testbed.cern.ch/dqm/offline/
        DASHBOARD_URL==http://dashb-ssb.cern.ch/dashboard
-       REQMGR2_URL=http://cmssrv95.fnal.gov:8688/reqmgr2 (This is not working yet)
+       REQMGR2_URL=http://cmssrv95.fnal.gov:8688/reqmgr2
+       CENTRAL_LOGDB_URL=https://cmsweb-testbed.cern.ch/couchdb/wmstats_logdb
 
 ### 2. set the environment script
    
