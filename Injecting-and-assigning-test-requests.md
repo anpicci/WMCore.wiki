@@ -19,6 +19,8 @@ in the test directory you want to install test code
 > cd test_injection
 > curl https://raw.githubusercontent.com/dmwm/WMCore/master/bin/inject-test-wfs.py
 > python inject-test-wfs.py -u "https://reqmgr2-dev.cern.ch" -m Integration -f TaskChainPyquenZeemumuJets_PU.json -c Agent105_Validation -r Agent105_CDB16_forceComplete -t testbed-dev -a Integ_Test -p forceComplete_Alan_TEST_v13
+
+```
 -----
 
 In summary, here is what this script can do for you:
