@@ -1,8 +1,24 @@
 This is a quick tutorial aimed for creation and assignment of tests requests into cmsweb(-testbed) or your own private machine. In order to create these requests, you need to:
 
 1. have a valid proxy in your environment (X509_USER_PROXY)
-1. download this script: https://github.com/dmwm/WMCore/blob/master/bin/inject-test-wfs.py
+2. download this script: https://github.com/dmwm/WMCore/blob/master/bin/inject-test-wfs.py
 
+Here is the quick inject one workflow example
+```
+If you use key and cert. (need to set the correct location not exact copy of following
+
+> export X509_USER_CERT=/data/srv/current/auth/reqmgr/dmwm-service-cert.pem
+> export X509_USER_KEY=/data/srv/current/auth/reqmgr/dmwm-service-key.pem
+
+If you use proxy
+
+> export X509_USER_PROXY=/data/cert/myproxy.pem
+
+in the test directory you want to install test code
+> mkdir test_injection
+> cd test_injection
+> curl https://raw.githubusercontent.com/dmwm/WMCore/master/bin/inject-test-wfs.py
+> python inject-test-wfs.py -u "https://reqmgr2-dev.cern.ch" -m Integration -f TaskChainPyquenZeemumuJets_PU.json -c Agent105_Validation -r Agent105_CDB16_forceComplete -t testbed-dev -a Integ_Test -p forceComplete_Alan_TEST_v13
 -----
 
 In summary, here is what this script can do for you:
