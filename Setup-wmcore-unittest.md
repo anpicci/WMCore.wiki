@@ -20,7 +20,13 @@
       
    `$ cd $TEST_DIR/WMCore/test/python/WMCore_t/WMSpec_t`
       
-   `$ python WMStep_t.py`  
+   `$ python WMStep_t.py` 
+
+### 2.1 run the unittest (using nose - http://nose.readthedocs.org/en/latest/usage.html)
+      
+   `$ cd $TEST_DIR/WMCore/test/python/WMCore_t`
+      
+   `$ nosetests WMSpec_t` 
 
 ### 2.2 run the unittest (select all the unit test under the patch to run)
     
