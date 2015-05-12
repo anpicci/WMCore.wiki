@@ -20,7 +20,7 @@
       
     `$ cd $TEST_DIR/WMCore/test/python/WMCore_t/WMSpec_t`
       
-    `python WMStep_t.py`  
+    `$ python WMStep_t.py`  
 
 ### 2.2 run the unittest (select all the unit test under the patch to run)
     
@@ -31,6 +31,20 @@
 ### 3. shutdown mysql server and couch server
  
     `$ $manage stop-services`
+
+### 4. update the current code base. (Once unittest is set you don't have go through the first step for new update)
+     
+    Assume everything was set up before. go to the directory initial set  up is made.
+
+    `$ source env_unittest.sh`
+    
+    `$ cd $TEST_DIR/WMCore/`
+
+    `$ git fetch origin/master`
+
+    `$ $manage start-services`
+
+     Then you can run the test again.
 
 
    
