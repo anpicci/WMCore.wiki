@@ -4,9 +4,7 @@
 * This tutorial assumes condor is installed in the testing machine and proper cert is available to submit the jobs and git client. (Some unittest require these to run the unit test - i.e. BossAirt_t package
 * Deployment of wmagent-dev rpm is only used for setting up external sources (including nose). Actual WMCore code will be checked out from git and linked with symbolic link.
 
-# Unittest set up for WMCore
-
-## First set up all the necessary library. Then run the unittest. When you are done don't forget to shutdown services
+# Set up for WMCore Unittest
 
 ### 1. download the script to set up unittests (in the directory you want to set up unittest)
 
