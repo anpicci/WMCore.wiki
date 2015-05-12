@@ -26,7 +26,7 @@
     
    `$ cd $TEST_DIR/WMCore/`
 
-   `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/RequestManager_t/ --testingRoot=test/python`
+   `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/ReqMgr_t/ --testingRoot=test/python`
 
 ### 3. shutdown mysql server and couch server
  
