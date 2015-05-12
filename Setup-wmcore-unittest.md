@@ -1,0 +1,41 @@
+ Brief Summary (for Linux)
+
+* WMCore unittest requires setting up db, (mysql/oracle and couchdb) other various external library, cherrypy etc. The easiest way getting or required external sources is deploying wmagent rpm from cmsrep.
+* This tutorial assumes condor is installed in the testing machine and proper cert is available to submit the jobs and git client. (Some unittest require these to run the unit test - i.e. BossAirt_t package
+* Deployment of wmagent-dev rpm is only used for setting up external sources (including nose). Actual WMCore code will be checked out from git and linked with symbolic link.
+
+# Unittest set up for WMCore
+
+## First set up all the necessary library. Then run the unittest. When you are done don't forget to shutdown services
+
+### 1. download the script to set up unittests (in the directory you want to set up unittest)
+
+   `$ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/deploy_unittest.sh > deploy_unittest.sh`
+
+   `$ sh deploy_unittest.sh`
+
+    If everything goes well it will prompt to set up db password, type 'passwd'
+
+   `$ source env_unittest.sh`
+
+### 2.1 run the unittest (sample test for spec which doesn't use db)
+      
+    `$ cd $TEST_DIR/WMCore/test/python/WMCore_t/WMSpec_t`
+      
+    `python WMStep_t.py`  
+
+### 2.2 run the unittest (select all the unit test under the patch to run)
+    
+    `$ cd $TEST_DIR/WMCore/`
+
+    `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/RequestManager_t/ --testingRoot=test/python`
+
+### 3. shutdown mysql server and couch server
+ 
+    `$ $manage stop-services`
+
+
+   
+
+   
+
