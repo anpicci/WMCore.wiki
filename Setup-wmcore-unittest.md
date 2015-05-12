@@ -18,33 +18,33 @@
 
 ### 2.1 run the unittest (sample test for spec which doesn't use db)
       
-    `$ cd $TEST_DIR/WMCore/test/python/WMCore_t/WMSpec_t`
+   `$ cd $TEST_DIR/WMCore/test/python/WMCore_t/WMSpec_t`
       
-    `$ python WMStep_t.py`  
+   `$ python WMStep_t.py`  
 
 ### 2.2 run the unittest (select all the unit test under the patch to run)
     
-    `$ cd $TEST_DIR/WMCore/`
+   `$ cd $TEST_DIR/WMCore/`
 
-    `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/RequestManager_t/ --testingRoot=test/python`
+   `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/RequestManager_t/ --testingRoot=test/python`
 
 ### 3. shutdown mysql server and couch server
  
-    `$ $manage stop-services`
+   `$ $manage stop-services`
 
 ### 4. update the current code base. (Once unittest is set you don't have go through the first step for new update)
      
-    Assume everything was set up before. go to the directory initial set  up is made.
+   Assume everything was set up before. go to the directory initial set  up is made.
 
-    `$ source env_unittest.sh`
+   `$ source env_unittest.sh`
     
-    `$ cd $TEST_DIR/WMCore/`
+   `$ cd $TEST_DIR/WMCore/`
 
-    `$ git fetch origin/master`
+   `$ git fetch origin/master`
 
-    `$ $manage start-services`
+   `$ $manage start-services`
 
-     Then you can run the test again.
+    Then you can run the test again. (2, 3)
 
 
    
