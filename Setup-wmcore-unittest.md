@@ -3,10 +3,11 @@
 * WMCore unittest requires setting up db, (mysql/oracle and couchdb) other various external library, cherrypy etc. The easiest way getting or required external sources is deploying wmagent rpm from cmsrep.
 * This tutorial assumes condor is installed in the testing machine and proper cert is available to submit the jobs and git client. (Some unittest require these to run the unit test - i.e. BossAirt_t package
 * Deployment of wmagent-dev rpm is only used for setting up external sources (including nose). Actual WMCore code will be checked out from git and linked with symbolic link.
+* deploy_unittest.sh will do all the work for you. There is no need to deploy anything in advance.
 
 # Set up for WMCore Unittest
 
-### 1. download the script to set up unittests (in the directory you want to set up unittest)
+### 1. download the script to set up unittests (in the directory you want to set up unittest). You can also change the WMA_TAG inside the script to the WMAgent version you want to deploy.
 
    `$ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/deploy_unittest.sh > deploy_unittest.sh`
 
