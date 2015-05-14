@@ -11,8 +11,12 @@
 
    `$ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/deploy_unittest.sh > deploy_unittest.sh`
 
-   `$ sh deploy_unittest.sh` (This will deploy whatever version specified in the script and update the src to current master head)
-    Alternatively (you can specify version (-v) and git repository (-r) and branch (-b) 
+   Command below will deploy whatever version specified in the script and update the src to current master head
+   
+   `$ sh deploy_unittest.sh` 
+
+   Or Alternatively (you can specify version (-v) and git repository (-r) and branch (-b) 
+
    `$ sh deploy_unittest.sh -v 1.0.7.pre3 -r dmwm -b master`
 
     If everything goes well it will prompt to set up db password, type 'passwd'
