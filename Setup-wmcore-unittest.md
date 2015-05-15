@@ -7,51 +7,59 @@
 
 # Set up for WMCore Unittest
 
-### 1. download the script to set up unittests (in the directory you want to set up unittest). You can also change the WMA_TAG inside the script to the WMAgent version you want to deploy.
+### 1. Download script to deploy services
+First we need to dowload the script to set up unittests (in the directory you want to set up unittest).
 
    `$ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/deploy_unittest.sh > deploy_unittest.sh`
 
-   Command below will deploy whatever version specified in the script and update the src to current master head
-   
+Command below will deploy whatever version specified in the script and update the src to current master head.
+You can also change the WMA_TAG inside the script to the WMAgent version you want to deploy.
+
    `$ sh deploy_unittest.sh` 
 
-   Or Alternatively (you can specify version (-v) and git repository (-r) and branch (-b) 
+Or Alternatively (you can specify version (-v) and git repository (-r) and branch (-b) 
 
    `$ sh deploy_unittest.sh -v 1.0.7.pre3 -r dmwm -b master`
 
-    If everything goes well it will prompt to set up db password, type 'passwd'
+If everything goes well it will prompt to set up db password, type 'passwd'
 
    `$ source env_unittest.sh`
 
-### 2.1 run the unittest (sample test for spec which doesn't use db)
-      
+### 2.1 Run a simple unittest
+This example test spec which doesn't use db.
+
    `$ cd $TEST_DIR/WMCore/test/python/WMCore_t/WMSpec_t`
-      
+
    `$ python WMStep_t.py` 
 
-### 2.1 run the unittest (using nose - http://nose.readthedocs.org/en/latest/usage.html)
-      
+### 2.1 Run a simple unittest with nose
+For more info about nose, see http://nose.readthedocs.org/en/latest/usage.html
+
    `$ cd $TEST_DIR/WMCore/test/python/WMCore_t`
-      
+
    `$ nosetests WMSpec_t` 
 
-### 2.2 run the unittest (select all the unit test under the patch to run)
-    
+### 2.2 Running several unittests
+You can also select all the unit tests under the patch to run.
+
    `$ cd $TEST_DIR/WMCore/`
 
    `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/ReqMgr_t/ --testingRoot=test/python`
 
-### 3. shutdown mysql server and couch server
- 
+### 3. Shutdown mysql and couch server
+
    `$ $manage stop-services`
 
-### 4. update the current code base. (Once unittest is set you don't have go through the first step for new update)
-     
-   Assume everything was set up before. go to the directory initial set  up is made.
+### 4. Update the current code base.
+Once unittest is set you don't have go through the first step for new update.
+Assume everything was set up before, go to the directory where the initial setup was made.
+(-u for update, -r for git repository name, -b for branch name)
 
-   `$ ssh deploy_unittest.sh -u -r dmwm -b master` (-u for update, -r for git repository name, -b for branch name)
+   `$ ssh deploy_unittest.sh -u -r dmwm -b master`
 
+### 5. In case your unittests need to access central services:
+   In order to contact central services (DBS, PhEDEx, etc), we need to also create a proxy and copy this file into (example):
 
+   `$ cp myproxy.pem $TEST_DIR../certs/servicecert.pem`
 
-   
-
+   `$ cp myproxy.pem $TEST_DIR../certs/servicekey.pem`
