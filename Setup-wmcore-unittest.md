@@ -43,7 +43,7 @@ For more info about nose, see http://nose.readthedocs.org/en/latest/usage.html
 
 Like above, but say you just want to run the one test you are trying to fix:
 
-   `nosetests TaskChain_t.py:TaskChainTests.testMultithreadedTasksTaskChain`
+   `$ nosetests TaskChain_t.py:TaskChainTests.testMultithreadedTasksTaskChain`
 
 where before the : you have the file name, after the : the class and function names. 
 
