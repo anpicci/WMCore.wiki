@@ -39,6 +39,15 @@ For more info about nose, see http://nose.readthedocs.org/en/latest/usage.html
 
    `$ nosetests WMSpec_t` 
 
+### 2.1.1 Run a single test with nose
+
+Like above, but say you just want to run the one test you are trying to fix:
+
+   `nosetests TaskChain_t.py:TaskChainTests.testMultithreadedTasksTaskChain`
+
+where before the : you have the file name, after the : the class and function names. 
+
+
 ### 2.2 Running several unittests
 You can also select all the unit tests under the patch to run.
 
