@@ -56,6 +56,8 @@ This section contains special pages which describe a particular phenomenon in th
 
 ## Operation related documents
 
+[[WMAgent deployment script | WMAgent-deployment]]
+
 [[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
 
 [[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
