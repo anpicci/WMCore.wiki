@@ -19,12 +19,14 @@ At this point, you should have gone through the pre-requisites, especially the c
 From lxplus or aiadm, access the node with your own account and then switch to cmst1.
 
 `$ ssh vocmsXXX`
+
 `$ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc`
 
 
 Download the deployment script:
 
 `$ cd /data/srv`
+
 `$ wget -nv https://raw.githubusercontent.com/dmwm/WMCore/master/bin/deploy-wmagent.sh`
 
 ## 2. Deploying the agent
