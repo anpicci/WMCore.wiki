@@ -17,13 +17,15 @@
 ## 1. Initial setup (example for CERN agents)
 At this point, you should have gone through the pre-requisites, especially the changes required to WMAgent.secrets (if not, go back there!)
 From lxplus or aiadm, access the node with your own account and then switch to cmst1.
-`$ ssh vocmsXXX
-$ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc`
+
+`$ ssh vocmsXXX`
+`$ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc`
+
 
 Download the deployment script:
 
-`$ cd /data/srv
-$ wget -nv https://raw.githubusercontent.com/dmwm/WMCore/master/bin/deploy-wmagent.sh`
+`$ cd /data/srv`
+`$ wget -nv https://raw.githubusercontent.com/dmwm/WMCore/master/bin/deploy-wmagent.sh`
 
 ## 2. Deploying the agent
 First, read the help/usage of the script by:
@@ -39,8 +41,8 @@ The command above would deploy WMAgent version 1.0.7.pre10, using HG1506c dmwm/d
 ## 3. Final check and starting services
 Once you finish the deployment of the agent, it's worth it to check whether the config.py contains the correct configuration (according to arguments from the command line and the secrets file). Run:
 
-`$ source /data/admin/wmagent/env.sh
-$ less config/wmagent/config.py`
+`$ source /data/admin/wmagent/env.sh`
+`$ less config/wmagent/config.py`
 
 IF everything is Ok, you just need to start the components, since the services (couchdb and mysql) are started during the deployment procedure. To start all the components (the agent itself), run:
 
@@ -49,8 +51,8 @@ IF everything is Ok, you just need to start the components, since the services (
 ## 4. Additional commands
 If you made some changes to the code and want to restart the agent (all components), type:
 
-`$ $manage stop-agent
-$ $manage start-agent`
+`$ $manage stop-agent`
+`$ $manage start-agent`
 
 If you want restart only specific components, type:
 
