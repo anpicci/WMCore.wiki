@@ -19,7 +19,7 @@ You can also change the WMA_TAG inside the script to the WMAgent version you wan
 
 Or Alternatively (you can specify version (-v) and git repository (-r) and branch (-b) 
 
-   `$ sh deploy_unittest.sh -v 1.0.7.pre3 -r dmwm -b master`
+   `$ sh deploy_unittest.sh -v 1.0.8.pre7 -r dmwm -b master`
 
 If everything goes well it will prompt to set up db password, type 'passwd'
 
