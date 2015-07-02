@@ -55,18 +55,26 @@ You can also select all the unit tests under the patch to run.
 
    `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/ReqMgr_t/ --testingRoot=test/python`
 
-### 3. Shutdown mysql and couch server
+### 3. Checking code quality
+
+We use pylint to automatically analyze our code for errors and bad coding practice. We keep our own standards file which allows us to use camel case for variables, etc. To run a report, execute a command like this:
+
+   `$ pylint --rcfile=$TEST_DIR/WMCore/standards/.pylintrc some_python_file_or_directory/`
+
+Most of the codes are self explanatory, but there is more help available for some at http://pylint-messages.wikidot.com/all-codes 
+
+### 4. Shutdown mysql and couch server
 
    `$ $manage stop-services`
 
-### 4. Update the current code base.
+### 5. Update the current code base.
 Once unittest is set you don't have go through the first step for new update.
 Assume everything was set up before, go to the directory where the initial setup was made.
 (-u for update, -r for git repository name, -b for branch name)
 
    `$ ssh deploy_unittest.sh -u -r dmwm -b master`
 
-### 5. In case your unittests need to access central services:
+### 6. In case your unittests need to access central services:
    In order to contact central services (DBS, PhEDEx, etc), we need to also create a proxy and copy this file into (example):
 
    `$ cp myproxy.pem $TEST_DIR../certs/servicecert.pem`
