@@ -86,3 +86,7 @@ Assume everything was set up before, go to the directory where the initial setup
    `$ cp myproxy.pem $TEST_DIR../certs/servicecert.pem`
 
    `$ cp myproxy.pem $TEST_DIR../certs/servicekey.pem`
+
+### 7. Setup GitHub access
+
+`$ git remote set-url origin https://GHUSERNAME@github.com/GHUSERNAME/WMCore.git` will setup git so that pushes go to the right place (with password)
