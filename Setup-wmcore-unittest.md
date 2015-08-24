@@ -55,6 +55,12 @@ You can also select all the unit tests under the patch to run.
 
    `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/ReqMgr_t/ --testingRoot=test/python`
 
+### 2.3 Recovering from a corrupt database
+
+If you screw up the underlying MySQL/MariaDB database, you may need to drop and recreate it:
+   `$ mysql -u unittestagent -p --sock $INSTALL_DIR/current/install/mysql/logs/mysql.sock`
+and at the DB prompt type  `drop database wmcore_unittest; create database wmcore_unittest;`
+
 ### 3. Checking code quality
 
 We use pylint to automatically analyze our code for errors and bad coding practice. We keep our own standards file which allows us to use camel case for variables, etc. To run a report, execute a command like this:
