@@ -112,4 +112,4 @@ $ (cd /storage/local/data1/ewv/wmcore_unittest/WMCore; git bisect good)
 Bisecting: 400 revisions left to test after this (roughly 9 steps)
 error: You have local changes to 'src/couchapps/AlertsCollector/vendor/couchapp/_attachments/jquery.js'; cannot switch branches.
 ```
-Ok, now the checkout failed to switch because of local changes. This is probably because git is changing end-of-line characters on me. Easy enough to figure out. Just do a force checkout of the last commit mentioned in `git bisect log` and carry on.
+Ok, now the checkout failed to switch because of local changes. This is probably because git is changing end-of-line characters on me. Change your config settings with `git config core.autocrlf false`, do a force checkout of the last commit mentioned in `git bisect log`, and carry on.
