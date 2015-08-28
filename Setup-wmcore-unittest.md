@@ -90,3 +90,26 @@ Assume everything was set up before, go to the directory where the initial setup
 ### 7. Setup GitHub access
 
 `$ git remote set-url origin https://GHUSERNAME@github.com/GHUSERNAME/WMCore.git` will setup git so that pushes go to the right place (with password)
+
+### 8. Using git bisect to find which commit breaks a particular test
+
+First, take a look at https://www.kernel.org/pub/software/scm/git/docs/git-bisect.html which is full documentation for git bisect. Strangely, git bisect has to be run from the root directory of the git tree, so you will see all my commands have `(cd blah` prepended to them.
+
+Verify a patch is broken in master:
+   `$ git checkout master`
+   `$ nosetests MonteCarlo_t:MonteCarloTestCase.testLHEProductionWorkload`
+Ok, it's broken. Let's try to find a place it's still working. Because the testing infrastructure may have changed, it doesn't make sense to go as far back as possible, so let's try going back in 1-year steps:
+   ```$ git checkout `git rev-list -n 1 --before="2015-01-01 00:00" master```
+Here the test is OK, so let's tell git bisect this:
+
+```
+$ git checkout master
+$ (cd /storage/local/data1/ewv/wmcore_unittest/WMCore; git bisect start)
+$ (cd /storage/local/data1/ewv/wmcore_unittest/WMCore; git bisect bad)
+$ git checkout `git rev-list -n 1 --before="2015-01-01 00:00" master`
+Note: checking out '267b8164a534ea3bf7b649ac122f0bc4f5e86961'.
+$ (cd /storage/local/data1/ewv/wmcore_unittest/WMCore; git bisect good)
+Bisecting: 400 revisions left to test after this (roughly 9 steps)
+error: You have local changes to 'src/couchapps/AlertsCollector/vendor/couchapp/_attachments/jquery.js'; cannot switch branches.
+```
+Ok, now the checkout failed to switch because of local changes. This is probably because git is changing end-of-line characters on me. Easy enough to figure out. Just do a force checkout of the last commit mentioned in `git bisect log` and carry on.
