@@ -78,7 +78,7 @@ Once unittest is set you don't have go through the first step for new update.
 Assume everything was set up before, go to the directory where the initial setup was made.
 (-u for update, -r for git repository name, -b for branch name)
 
-   `$ ssh deploy_unittest.sh -u -r dmwm -b master`
+   `$ sh deploy_unittest.sh -u -r dmwm -b master`
 
 ### 6. In case your unittests need to access central services:
    In order to contact central services (DBS, PhEDEx, etc), we need to also create a proxy and copy this file into (example):
