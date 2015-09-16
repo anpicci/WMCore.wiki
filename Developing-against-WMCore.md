@@ -44,6 +44,8 @@ That's the basic workflow. Remember to keep your master up to date and to never 
 
 ## Squashing commits
 
+## Cherry-picking
+
 # Useful tools
 
 On a Mac, Eric finds the following tools useful:
