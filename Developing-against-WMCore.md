@@ -36,4 +36,17 @@ It's always best to start development against the latest *master* tag if you can
     - `git push origin my_feature` 
     - No need to make another PR, GitHub already knows you updated your branch. Jenkins will run again.
 
- 
+That's the basic workflow. Remember to keep your master up to date and to never develop on your master branch, only on branches you've created from master with `git checkout -b`. You can also develop against release branches like 1.0.9_wmagent, but only if you know what you are doing. These branches are used for patches (hot fixes).
+
+# What to do when things go wrong
+
+## Rebasing
+
+## Squashing commits
+
+# Useful tools
+
+On a Mac, Eric finds the following tools useful:
+ * SourceTree - this gives a visual representation of the git repository and any remotes you have configured. It can also be used to give single button clicks to most all of the commands in the standard workflow
+ * PyCharm - This is a full featured IDE for python. Eric uses it mostly as a glorified editor, but one that knows how to reformat code to PEP-8 standards, spot variable typos, etc.
+ * MacFusion - mount any SSH-accessible directory as if it was local so that I can edit, with PyCharm, remote files 
