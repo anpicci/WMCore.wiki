@@ -67,6 +67,8 @@ The last useful tool is `git cherry-pick COMMIT_ID`. This can be used to copy co
 
 # Useful tools
 
+The Pro Git book: http://www.git-scm.com/book/en/v2 is a great resource.
+
 On a Mac, Eric finds the following tools useful:
  * SourceTree - this gives a visual representation of the git repository and any remotes you have configured. It can also be used to give single button clicks to most all of the commands in the standard workflow
  * PyCharm - This is a full featured IDE for python. Eric uses it mostly as a glorified editor, but one that knows how to reformat code to PEP-8 standards, spot variable typos, etc.
