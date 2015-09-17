@@ -55,7 +55,15 @@ As long as you start from a recent "master" branch and complete your work quickl
 
 ## Squashing commits
 
+Sometime you will be asked to "squash" your commits. For instance, if you have one commit and then find a bug in that code, you can create another commit that fixes it. It makes sense to squash those two commits into one so that anyone looking at them sees the finished product. You do that with the commands
+1. `git checkout my_feature`
+1. `git rebase -i HEAD~3` which says "I want to do something to rewrite the history of the last 3 commits"
+
+Take a look at http://www.git-scm.com/book/en/v2/Git-Tools-Rewriting-History to see exactly how to use the resulting tool, but keep in mind you can combine (squash), erase, reorder, or even break apart commits in this way. It's a very useful way to turn a chaotic set of commits into something orderly that a reviewer can follow.
+
 ## Cherry-picking
+
+The last useful tool is `git cherry-pick COMMIT_ID`. This can be used to copy commits from one branch to another (maybe a patch release and a regular release). Or maybe you accidentally committed commits from two features into one branch, so you can split them apart this way. In any case, this command will take the "patch" from COMMIT_ID and apply it to your current branch and commit it immediately to your current branch.
 
 # Useful tools
 
