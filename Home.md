@@ -74,5 +74,5 @@ This section contains special pages which describe a particular phenomenon in th
 ### [[WMAgent/ReqMgr/WorkQueue trouble shooting | trouble shooting]]
 
 ## GitHub
-### [[Working together using Github | github-workflow]]
+### [[Developing against WMCore | Developing-against-WMCore]]
 ### [[Useful git commands | git-commands]]
