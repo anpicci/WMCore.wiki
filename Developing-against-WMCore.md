@@ -40,7 +40,18 @@ That's the basic workflow. Remember to keep your master up to date and to never 
 
 # What to do when things go wrong
 
+You will notice that some of these recipes show a "force push" which, if you read about git, you will see mentions "don't do this" or at least "don't do this to shared repositories". The key here is that **your** GH repo is not really shared. You should not, under any circumstances, force push to a repository like DMWM.
+
 ## Rebasing
+
+As long as you start from a recent "master" branch and complete your work quickly, you may never have to do this. But if your code can't be merged with the current master branch, it will tell you on the PR. In that case you have to rebase your code onto a new master branch.
+
+1. Follow the instructions for updating your code to the latest master
+1. `git checkout my_feature` - check out your feature branch (based on some earlier master) 
+1. `git rebase master` - rebase your code onto the master branch
+1. You will almost certainly encounter conflicts doing this. They are clearly marked in the conflicting files. Edit those files to resolve the conflict 
+1. `git rebase --continue` - continue the rebase until the next conflict arises and repeat
+1. `git push -f origin my_feature` - this overwrites what had been the my_feature branch on your GitHub repository with the new one
 
 ## Squashing commits
 
