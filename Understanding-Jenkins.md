@@ -19,6 +19,18 @@ If you do have a failure and want to see the unit test output
 * click on *Test Result*
 * find the failing test you are interested in and click on it. This will give you all the info that nose captured while it was running your test.
 
+### pylint code quality checks
+
+Jenkins runs a full pylint check on both the master (or other) branch you are pulling towards and your proposed branch. It fails your PR under certain circumstances:
+1. You add a new file with a pylint score less than 8.0
+1. You modify a file and the pylint score is less than 8.0
+
+It will spit out a report on a file (but not fail the PR) in other cases
+1. You add a new file
+1. You change a file such that its score is less than it was before or you increase the number of warnings or errors in the file
+1. You change a file that has easy to fix errors like unused arguments, variables, or imports (only these warnings are displayed)
+
+### python future code quality checks
 
 
 ## How to debug Jenkins when it doesn't produce results
