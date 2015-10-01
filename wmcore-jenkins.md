@@ -10,4 +10,6 @@ In principle, none of these sub-jobs is supposed to fail. It doesn't work out th
 * Unit test slices can fail because they get stuck or take too long, in which case Jenkins kills them
 * PR-27 can fail if the proposed code introduces a python syntax error. That never happens because everyone runs their code, right?
 
-Any time a failure occurs, the jobs that started it also fail. If this is the case, DMWM-PR-test fails and is restarted (up to four times). It is not restarted if it determines that your code was bad, only if there is a problem with the infrastructure.
+Any time a failure occurs, the job that started it also fails. If this is the case, DMWM-PR-test fails and is restarted (up to four times). It is not restarted if it determines that your code was bad, only if there is a problem with the infrastructure.
+
+Ok, so let's look back at that top level page:  https://cmssdt.cern.ch/jenkins/view/DMWM/ You may see DMWM-PR-test as red and with stormy skies (previous builds failed). You shouldn't see the other tests mentioned with anything but green and sunny skies.
