@@ -36,6 +36,8 @@ This section contains special pages which describe a particular phenomenon in th
 
 ### [[How to set up unittest env (linux) | setup-wmcore-unittest]]
 
+### [[All about Jenkins and our automated tests | wmcore-jenkins]]
+
 ### [[How to patch production machine | patching-production-machine]]
 
 ### [[Injecting and assigning test requests | Injecting and assigning test requests]]
