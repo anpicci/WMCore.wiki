@@ -17,3 +17,21 @@ Ok, so let's look back at that top level page:  https://cmssdt.cern.ch/jenkins/v
 Now, you can click on [DMWM-PR-test](https://cmssdt.cern.ch/jenkins/view/DMWM/job/DMWM-PR-test/) and see the history of tests on our pull requests. On the left you will see a list of pull requests and Jenkins build numbers. If you see a little green arrow in that column, that means Jenkins had to automatically restart the pull request for one of the reasons above. If not, that build was started because of a new commit or someone saying "test this please" on the pull request.
 
 Now lets say you want to see why the unit tests were unable to complete. 
+* Click on the build # next to the red dot
+* Click on console log (these two steps can be combined with a dropdown)
+* Scroll down to the bottom and you will see something like 
+```
+Waiting for the completion of DMWM-PR-unittests
+DMWM-PR-unittests #642 completed. Result was FAILURE
+```
+* This tells you the build # of the sub-build (642). Click on that link, not the generic one for all  DMWM-PR-unittests
+* Scroll to the bottom. You will see the status of each slice. Yellow is OK (tests failing). Red is not. Find the red one and click on that
+* Click on console output (again these can be combined using the drop down)
+* Usually at the end you will see the problem. It should be one of the causes listed above.
+
+The steps to diagnose pylint or "27" (the python 2.7 future checker) are a little easier since they don't have slices. And in the "27" case at the end you might find something like this:
+```
+RefactoringTool: There was 1 error:
+RefactoringTool: Can't parse src/python/CRABInterface/HTCondorDataWorkflow.py: ParseError: bad input: type=8, value=u')', context=('', (643, 107))
+```
+This means that line 643 of the proposed version of HTCondorDataWorkflow.py had a syntax error. 
