@@ -10,8 +10,10 @@ In principle, none of these sub-jobs is supposed to fail. It doesn't work out th
 * Unit test slices can fail because they get stuck or take too long, in which case Jenkins kills them
 * PR-27 can fail if the proposed code introduces a python syntax error. That never happens because everyone runs their code, right?
 
-Any time a failure occurs, the job that started it also fails. If this is the case, DMWM-PR-test fails and is restarted (up to four times). It is not restarted if it determines that your code was bad, only if there is a problem with the infrastructure.
+Any time a failure occurs, the job that started it also fails. If this is the case, DMWM-PR-test fails and is restarted (up to four times). It is not restarted if it determines that your code was bad, only if there is a problem with the infrastructure. If Jenkins posts something about pylint and unit tests being good or bad, the build "succeeded". If it doesn't and instead says it is starting tests again, it did not.
 
 Ok, so let's look back at that top level page:  https://cmssdt.cern.ch/jenkins/view/DMWM/ You may see DMWM-PR-test as red and with stormy skies (previous builds failed). You shouldn't see the other tests mentioned with anything but green and sunny skies.
 
 Now, you can click on [DMWM-PR-test](https://cmssdt.cern.ch/jenkins/view/DMWM/job/DMWM-PR-test/) and see the history of tests on our pull requests. On the left you will see a list of pull requests and Jenkins build numbers. If you see a little green arrow in that column, that means Jenkins had to automatically restart the pull request for one of the reasons above. If not, that build was started because of a new commit or someone saying "test this please" on the pull request.
+
+Now lets say you want to see why the unit tests were unable to complete. 
