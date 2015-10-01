@@ -1,8 +1,22 @@
+## Introduction
+
 The homepage for our Jenkins tests is https://cmssdt.cern.ch/jenkins/view/DMWM/ which is behind the CERN SSO service. 
 
 There are two tests that ultimately decide what Jenkins thinks about your pull request: DMWM-PR-test and DMWM-WMAgent-TestAll. Each of these tests or "builds" starts other builds that test specific aspects.
 
 DMWM-PR-test starts DMWM-PR-unittests, DMWM-WMCore-PR-pylint, and DMWM-WMCore-PR-27. DMWM-PR-unittests actually starts 10 jobs each of which tests a "slice" of the unit tests since running them all in one process would take too long. Each of these slices feeds up when done to DMWM-PR-unittests and DMWM-PR-unittests, DMWM-WMCore-PR-pylint, and DMWM-WMCore-PR-27 all feed their information up to DMWM-PR-test which does a final analysis of the results and decides if your PR passes or fails.
+
+## How to interpret Jenkins's comments on your pull request
+
+These sub-builds allow Jenkins to break down your pull request into three different checks:
+
+### Unit tests
+
+Jenkins runs every unit test we have in the code base (currently about 1100) and compare them with the last time the baseline unit tests were run against the master branch (this should happen twice per day). It reports on the differences it finds. Your PR is failed if you add a failing unit test or cause any existing unit tests to fail that previously succeeded. Unit tests that are known to be unstable (https://github.com/dmwm/WMCore/blob/master/test/etc/UnstableTests.txt) are reported on, but won't trigger a failure of your pull request.
+
+
+
+## How to debug Jenkins when it doesn't produce results
 
 In principle, none of these sub-jobs is supposed to fail. It doesn't work out that way, though
 * Any of them can fail because they can't install the WMAgent RPMs from cmsweb
