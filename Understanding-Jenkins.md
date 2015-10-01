@@ -34,6 +34,12 @@ It will spit out a report on a file (but not fail the PR) in other cases
 
 ### python future code quality checks
 
+The last set of checks run is to verify that our code did not regress when it comes to our python 3 compatibility. This is the "27" (python 2.7) check.
+
+Three checks are done: 
+ 1. The entire code base is checked for the "futurize stage 1" changes that were already made. If any regressions are found, your PR is failed.
+ 1. Any new files you add are checked to make sure you are using python3 versions of print and division. If **new** files do not contain `from __future__ import (print_function, division)` your PR is failed
+ 1. Any files you change are checked for non-breaking but suggested future changes. This is mostly for things like `type(var) == int` instead of the preferred `isintance(var, int)`. Your PR is not failed for these infractions, but you should fix it if you can to be more pythonic
 
 ## How to debug Jenkins when it doesn't produce results
 
