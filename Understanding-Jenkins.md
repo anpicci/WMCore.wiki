@@ -12,7 +12,12 @@ These sub-builds allow Jenkins to break down your pull request into three differ
 
 ### Unit tests
 
-Jenkins runs every unit test we have in the code base (currently about 1100) and compare them with the last time the baseline unit tests were run against the master branch (this should happen twice per day). It reports on the differences it finds. Your PR is failed if you add a failing unit test or cause any existing unit tests to fail that previously succeeded. Unit tests that are known to be unstable (https://github.com/dmwm/WMCore/blob/master/test/etc/UnstableTests.txt) are reported on, but won't trigger a failure of your pull request.
+Jenkins runs every unit test we have in the code base (currently about 1100) and compare them with the last time the baseline unit tests were run against the master branch (this should happen twice per day). It reports on the differences it finds. Your PR is failed if you add a failing unit test or cause any existing unit tests to fail that previously succeeded. Unit tests that are known to be unstable ([test/etc/UnstableTests.txt](https://github.com/dmwm/WMCore/blob/master/test/etc/UnstableTests.txt)) are reported on, but won't trigger a failure of your pull request.
+
+If you do have a failure and want to see the unit test output
+* click on "details" in the merge status box or on the link in the message *Beginning pylint and unit tests* that is posted on your PR.
+* click on *Test Result*
+* find the failing test you are interested in and click on it. This will give you all the info that nose captured while it was running your test.
 
 
 
