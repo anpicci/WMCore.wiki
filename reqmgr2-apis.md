@@ -25,43 +25,45 @@ json format of data example: [ReReco example](https://github.com/dmwm/WMCore/blo
 ## To retrieve the data
 
 ```
-GET /reqmgr2/data/request/name=[request_name] HTTP/1.1
+GET /reqmgr2/data/request?name=[request_name] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-GET /reqmgr2/data/request/status=[request_status] HTTP/1.1
+GET /reqmgr2/data/request?status=[request_status] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-GET /reqmgr2/data/request/request_type=[request_type] HTTP/1.1
+* you can't retrieve *-archived status with this call.
+
+GET /reqmgr2/data/request?request_type=[request_type] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-GET /reqmgr2/data/request/prep_id=[prep_id] HTTP/1.1
+GET /reqmgr2/data/request?prep_id=[prep_id] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-GET /reqmgr2/data/request/inputdataset=[inputdataset] HTTP/1.1
+GET /reqmgr2/data/request?inputdataset=[inputdataset] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-GET /reqmgr2/data/request/outputdataset=[outputdataset] HTTP/1.1
+GET /reqmgr2/data/request?outputdataset=[outputdataset] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-GET /reqmgr2/data/request/campaign=[campaign] HTTP/1.1
+GET /reqmgr2/data/request?campaign=[campaign] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-GET /reqmgr2/data/request/team=[team] HTTP/1.1
+GET /reqmgr2/data/request?team=[team] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-GET /reqmgr2/data/request/mc_pileup=[mc_pileup] HTTP/1.1
+GET /reqmgr2/data/request?mc_pileup=[mc_pileup] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-GET /reqmgr2/data/request/data_pileup=[data_pileup] HTTP/1.1
+GET /reqmgr2/data/request?data_pileup=[data_pileup] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 ```
