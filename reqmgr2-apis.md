@@ -9,7 +9,7 @@ Accept: application/json
 Host: cmsweb.cern.ch
 ```
 
-json format of data is
+json format of data example:
 [ReReco example](https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/requests/DMWM/ReReco.json#L3)
 
 2. update
@@ -20,7 +20,7 @@ Accept: application/json
 Host: cmsweb.cern.ch
 ```
 
-[ReReco example](https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/requests/DMWM/ReReco.json#L3)
+json format of data example: [ReReco example](https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/requests/DMWM/ReReco.json#L3)
 
 ## To retrieve the data
 
