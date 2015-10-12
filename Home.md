@@ -67,6 +67,7 @@ This section contains special pages which describe a particular phenomenon in th
 
 ## ReqMgr2 Transition
 ### [[ReqMgr2 requirements | reqmgr2-requirements]]
+### [[ReqMgr2 APIs | reqmgr2-apis]]
 
 ## Python3 Transition
 ### [[list of things need to be done manually | python3-transition]]
