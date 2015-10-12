@@ -1,4 +1,4 @@
-### IMPORTANT new REST framework requires to specify Accept header to get the result back. It should set "Accept: application/json" for json return type
+### **IMPORTANT:** new REST framework requires to specify Accept header to get the result back. It should set "Accept: application/json" for json return type
 
 ## To create and update request (data need to passed as request body part)
 1. To create the request - need POST request
