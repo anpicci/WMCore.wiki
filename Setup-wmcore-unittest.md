@@ -117,6 +117,9 @@ Ok, now the checkout failed to switch because of local changes. This is probably
 # Set up for WMCore Unittest with Oracle
 
 It follows basically the same procedure as above. However, we do need to change and adapt the following 3 files.
+
 1. WMAgent_unittest.secrets: replace the MYSQL by the ORACLE credentials
+
 2. env_unittest.sh: remove DBSOCK and update the DATABASE and the DIALECT (Oracle) variables.
+
 3. deploy_unittest.sh: make sure these files won't be overwrite by this script. Remove the mysql database creation.
