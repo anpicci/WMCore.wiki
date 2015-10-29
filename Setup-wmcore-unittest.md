@@ -53,7 +53,7 @@ You can also select all the unit tests under the patch to run.
 
    `$ cd $TEST_DIR/WMCore/`
 
-   `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/ReqMgr_t/ --testingRoot=test/python`
+   `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/WMSpec_t/StdSpecs_t/`
 
 ### 2.3 Recovering from a corrupt database
 
