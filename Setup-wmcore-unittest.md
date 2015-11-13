@@ -66,8 +66,11 @@ code is the directory where the checkout was done. SLICES is the number of slice
 ### 2.4 Recovering from a corrupt database
 
 If you screw up the underlying MySQL/MariaDB database, you may need to drop and recreate it:
+
    `$ mysql -u unittestagent -p --sock $INSTALL_DIR/current/install/mysql/logs/mysql.sock`
-and at the DB prompt type  `drop database wmcore_unittest; create database wmcore_unittest;`
+
+and at the DB prompt type  
+   `drop database wmcore_unittest; create database wmcore_unittest;`
 
 ### 3. Checking code quality
 
