@@ -61,7 +61,7 @@ You can also select all the unit tests under the patch to run.
 ### 2.3 Running tests like Jenkins
 code is the directory where the checkout was done. SLICES is the number of slices you want create for all the unittests (jenkins use 10). SLICE is the slice number you want to run, usually it's the same SLICE that failed in Jenkins.
 
-   `$ python code/setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=code/test/python --testTotalSlices=$SLICES --testCurrentSlice=$SLICE`
+   `$ python ./wmcore_unittest/WMCore/setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=wmcore_unittest/WMCore/test/python/ --testTotalSlices=$SLICES --testCurrentSlice=$SLICE`
 
 ### 2.4 Recovering from a corrupt database
 
