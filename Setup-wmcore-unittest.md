@@ -51,7 +51,6 @@ Like above, but say you just want to run the one test you are trying to fix:
 
 where before the : you have the file name, after the : the class and function names. 
 
-
 ### 2.2 Running several unittests
 You can also select all the unit tests under the patch to run.
 
@@ -59,7 +58,12 @@ You can also select all the unit tests under the patch to run.
 
    `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/WMSpec_t/StdSpecs_t/`
 
-### 2.3 Recovering from a corrupt database
+### 2.3 Running tests like Jenkins
+code is the directory where the checkout was done. SLICES is the number of slices you want create for all the unittests (jenkins use 10). SLICE is the slice number you want to run, usually it's the same SLICE that failed in Jenkins.
+
+   `$ python code/setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=code/test/python --testTotalSlices=$SLICES --testCurrentSlice=$SLICE`
+
+### 2.4 Recovering from a corrupt database
 
 If you screw up the underlying MySQL/MariaDB database, you may need to drop and recreate it:
    `$ mysql -u unittestagent -p --sock $INSTALL_DIR/current/install/mysql/logs/mysql.sock`
