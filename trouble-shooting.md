@@ -1,6 +1,6 @@
 ## WMAgent trouble shoot
 
-* Workqueue is not acquiring request: acquired status but not moving to running open status. 
+**Workqueue is not acquiring request: acquired status but not moving to running open status.**
   1. Check WorkQueueManager Component Log.
   2. If the error message is showing json parse error, wq view is corrupted. 
      ```
@@ -15,7 +15,7 @@
      4. If the view rebuild is finished, start the agent. 
 
 
-* Datasets were produced with None either for AcquisitionEra or ProcessingString.
+**Datasets were produced with None either for AcquisitionEra or ProcessingString.**
   1. In these cases these blocks and files will bug DBS3Upload all the time since it does not pass the Lexicon validation in DBS. So, what we need to do is basically to close those blocks and mark them (and its files) as injected in dbsbuffer tables.
     1. Shutdown PhEDExInjector and DBS3Upload
     2. Find the blocks and files that needs manual intervention (just to keep record)
