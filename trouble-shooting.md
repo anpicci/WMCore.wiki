@@ -14,6 +14,8 @@
         ```
      4. If the view rebuild is finished, start the agent. 
 
+Note, however, in case this issue is happening to all the agents, then it probably is an issue with central workqueue.
+
 
 **Datasets were produced with None either for AcquisitionEra or ProcessingString.**
   1. In these cases these blocks and files will bug DBS3Upload all the time since it does not pass the Lexicon validation in DBS. So, what we need to do is basically to close those blocks and mark them (and its files) as injected in dbsbuffer tables.
