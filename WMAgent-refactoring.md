@@ -2,29 +2,29 @@
 
 We are targeting to have a new mode of operation for WMAgent in place during LS2 and ready for Run3. We wish to make WMAgent more flexible in how it assigns work to leverage opportunistic or limited duration resources as well as new processing models such as event processors.
 
-1 WMAgent will generate a track work to be done for each task in a workflow. Work is defined as the events and/or lumis to be processed or generated
+1. WMAgent will generate a track work to be done for each task in a workflow. Work is defined as the events and/or lumis to be processed or generated
 
-1 Work will be assigned to jobs or pseudo-jobs (hereafter "jobs") in a late binding process such that the relationship between jobs and work is not static
+1. Work will be assigned to jobs or pseudo-jobs (hereafter "jobs") in a late binding process such that the relationship between jobs and work is not static
 
-1 The need for recovery workflows (ACDC) will be reduced or eliminated
+1. The need for recovery workflows (ACDC) will be reduced or eliminated
 
-1 Data structures and as much code as feasible will be designed such that sub-lumi work units will be supported should such functionality be possible with CMSSW
+1. Data structures and as much code as feasible will be designed such that sub-lumi work units will be supported should such functionality be possible with CMSSW
 
-1 Job splitting for a workflow will be a continuous process until all work is either completed or failed
+1. Job splitting for a workflow will be a continuous process until all work is either completed or failed
 
-1 Work from jobs will be able to be marked successful, failed, or not attempted. All work assigned to a job will not have to be marked the same. 
+1. Work from jobs will be able to be marked successful, failed, or not attempted. All work assigned to a job will not have to be marked the same. 
 
-1 The amount of work assigned to a job will be dynamic adapting to results of the workflow and with an attempt to minimize "tails"
+1. The amount of work assigned to a job will be dynamic adapting to results of the workflow and with an attempt to minimize "tails"
 
-1 WMAgent will continue to attempt to complete work in a workflow until the smallest work unit (initially a lumi) has been assigned to a dedicated job at least once. Only then will be be marked "not completable" 
+1. WMAgent will continue to attempt to complete work in a workflow until the smallest work unit (initially a lumi) has been assigned to a dedicated job at least once. Only then will be be marked "not completable" 
 
-1 Pseudo-jobs will be supported where units of work will be delegated to intermediate systems for processing
+1. Pseudo-jobs will be supported where units of work will be delegated to intermediate systems for processing
 
-1 Development will proceed in stages where the results from each stage of development can be utilized in the production system even if all requirements are not met
+1. Development will proceed in stages where the results from each stage of development can be utilized in the production system even if all requirements are not met
 
-1 Work will be tracked in the system by task (or another workflow related unit), run, lumi (or range), and event range
+1. Work will be tracked in the system by task (or another workflow related unit), run, lumi (or range), and event range
 
-1 No job will process part of one lumi and part of another lumi. Either whole/multiple lumis or fractions of a lumi will be processed
+1. No job will process part of one lumi and part of another lumi. Either whole/multiple lumis or fractions of a lumi will be processed
 
 # Milestones
 
