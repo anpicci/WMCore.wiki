@@ -12,7 +12,7 @@ We are targeting to have a new mode of operation for WMAgent in place during LS2
 
 1. Job splitting for a workflow will be a continuous process until all work is either completed or failed
 
-1. Work from jobs will be able to be marked successful, failed, or not attempted. All work assigned to a job will not have to be marked the same. 
+1. Work from jobs will be able to be marked successful, failed, or not attempted. All work assigned to a job will not have to be marked the same. Failed jobs are not resubmitted, but the work is returned to the list of work needed to be done.
 
 1. The amount of work assigned to a job will be dynamic adapting to results of the workflow and with an attempt to minimize "tails"
 
