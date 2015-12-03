@@ -45,8 +45,7 @@
        
        type following information (change user/password and port - don't use port 9999,
        it is used by WMBSService component - need to be changed to getting in from secrete file)
-       
-       
+
        MYSQL_USER=devrecoagent
        MYSQL_PASS=passwd
        COUCH_USER=devrecoagent
@@ -71,6 +70,35 @@
        DASHBOARD_URL==http://dashb-ssb.cern.ch/dashboard
        REQMGR2_URL=http://cmssrv95.fnal.gov:8688/reqmgr2
        CENTRAL_LOGDB_URL=https://cmsweb-testbed.cern.ch/couchdb/wmstats_logdb
+
+       for Oracle version of unittest, env.sh file need to contain oracle variables instead of mysql 
+
+       ORACLE_USER=(oracle user name)
+       ORACLE_PASS=(oracle password)
+       ORACLE_TNS=(tns name)
+       COUCH_USER=devrecoagent
+       COUCH_PASS=passwd
+       COUCH_PORT=5984
+       COUCH_HOST=0.0.0.0 (WARNING: this has to be ip address not hostname)
+       GLOBAL_WORKQUEUE_URL=http://devrecoagent:passwd@cmssrv95.fnal.gov:5984/globalwq
+       GLOBAL_WORKQUEUE_DBNAME=globalwq
+       LOCAL_WORKQUEUE_DBNAME=localwq
+       WORKLOAD_SUMMARY_URL=http://devrecoagent:passwd@cmssrv95.fnal.gov:5984/workloadsummary
+       REQMGR_HOSTNAME=131.225.206.104
+       REQMGR_PORT=8687
+       WMSTATS_URL=http://devrecoagent:passwd@cmssrv95.fnal.gov:5984/wmstats
+       COUCH_CERT_FILE=/data/certs/servicecert.pem
+       COUCH_KEY_FILE=/data/certs/servicekey.pem
+       REQMGR_URL=http://cmssrv95.fnal.gov:8687/reqmgr/rest
+       REQUESTCOUCH_URL=http://cmssrv95.fnal.gov:5984/reqmgr_workload_cache
+       ACDC_URL=http://devrecoagent:passwd@cmssrv95.fnal.gov:5984/acdcserver
+       DBS3_URL=https://cmsweb-testbed.cern.ch/dbs/int/global/DBSWriter
+       PHEDEX_URL=https://cmsweb-testbed.cern.ch/phedex/datasvc/json/prod/
+       DQM_URL=https://cmsweb-testbed.cern.ch/dqm/offline/
+       DASHBOARD_URL==http://dashb-ssb.cern.ch/dashboard
+       REQMGR2_URL=http://cmssrv95.fnal.gov:8688/reqmgr2
+       CENTRAL_LOGDB_URL=https://cmsweb-testbed.cern.ch/couchdb/wmstats_logdb
+       
 
 ### 2. set the environment script
    
