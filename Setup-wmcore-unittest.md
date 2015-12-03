@@ -129,8 +129,17 @@ Ok, now the checkout failed to switch because of local changes. This is probably
 
 It follows basically the same procedure as above. However, we do need to change and adapt the following 3 files.
 
+0. create a new oracle account
+https://resources.web.cern.ch/resources/Manage/Oracle/NewOracleAccount.aspx
+
 1. WMAgent_unittest.secrets: replace the MYSQL by the ORACLE credentials
 
+  ORACLE_USER=(REPLACE to your oracle user name)
+  ORACLE_PASS=(REPLACE to your oracle password)
+  ORACLE_TNS=(REPLACE to your tns name)
+
 2. env_unittest.sh: remove DBSOCK and update the DATABASE and the DIALECT (Oracle) variables.
+
+  export DATABASE=(REPLACE oracle://oracle_user:oracle_passwd@tns_name/wmcore_unittest)
 
 3. deploy_unittest.sh: make sure these files won't be overwrite by this script. Remove the mysql database creation.
