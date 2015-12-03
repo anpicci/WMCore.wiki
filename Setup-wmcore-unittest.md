@@ -135,7 +135,9 @@ https://resources.web.cern.ch/resources/Manage/Oracle/NewOracleAccount.aspx
 1. WMAgent_unittest.secrets: replace the MYSQL by the ORACLE credentials
 
   ORACLE_USER=(REPLACE to your oracle user name)
+
   ORACLE_PASS=(REPLACE to your oracle password)
+
   ORACLE_TNS=(REPLACE to your tns name)
 
 2. env_unittest.sh: remove DBSOCK and update the DATABASE and the DIALECT (Oracle) variables.
