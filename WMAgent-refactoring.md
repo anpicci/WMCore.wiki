@@ -6,6 +6,8 @@ We are targeting to have a new mode of operation for WMAgent in place during LS2
 
 1. Work will be assigned to jobs or pseudo-jobs (hereafter "jobs") in a late binding process such that the relationship between jobs and work is not static
 
+1. Monitoring will be by lumi section rather than jobs
+
 1. The need for recovery workflows (ACDC) will be reduced or eliminated
 
 1. Data structures and as much code as feasible will be designed such that sub-lumi work units will be supported should such functionality be possible with CMSSW
