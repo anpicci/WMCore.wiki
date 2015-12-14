@@ -35,3 +35,9 @@ We are targeting to have a new mode of operation for WMAgent in place during LS2
 * Agent with static binding to jobs but using new data structures works
 * ???
 * Profit
+
+# Other ideas
+
+* In order to minimize tails, we could bump the priority of every retried job (by the retry number).
+* Data location would be a constant process of active workflows, such that the assigner don't need to set a site white list anymore (only black list, if needed). The agent would be constantly updating the database and submitting jobs to where a block is available.
+* Still on the data location, we could apply the same for intermediate output samples (taskChain cases). One could transfer these intermediate output data to other sites in order to split work for the subsequent tasks.
