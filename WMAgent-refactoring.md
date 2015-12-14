@@ -20,7 +20,7 @@ We are targeting to have a new mode of operation for WMAgent in place during LS2
 
 1. WMAgent will continue to attempt to complete work in a workflow until the smallest work unit (initially a lumi) has been assigned to a dedicated job at least once. Only then will be be marked "not completable" 
 
-1. Pseudo-jobs will be supported where units of work will be delegated to intermediate systems for processing
+1. Pseudo-jobs will be supported where units of work will be delegated to intermediate systems for processing [needs clarification]
 
 1. Development will proceed in stages where the results from each stage of development can be utilized in the production system even if all requirements are not met
 
