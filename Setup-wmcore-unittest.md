@@ -102,9 +102,15 @@ Alternatively you can use your certificate and key directly (however, the key ne
 
 To create the cert and unencrypted key (with -nodes option) from p12 file.
 
-   `$ openssl pkcs12 -in myCert.p12 -out $TEST_DIR../certs/servicecert.pem -nokeys`
+   `$ openssl pkcs12 -in myCert.p12 -clcerts -out $TEST_DIR../certs/servicecert.pem -nokeys`
 
-   `$ openssl pkcs12 -in myCert.p12 -clcerts -out $TEST_DIR../certs/servicekey.pem -nocerts -nodes` 
+   `$ openssl pkcs12 -in myCert.p12 -out $TEST_DIR../certs/servicekey.pem -nocerts -nodes`
+
+and change the cert, key file permission
+   
+   `$ chmod 600 $TEST_DIR../certs/servicecert.pem`
+
+   `$ chmod 400 $TEST_DIR../certs/servicekey.pem`
 
 ### 7. Setup GitHub access
 
