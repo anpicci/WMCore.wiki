@@ -104,7 +104,7 @@ To create the cert and unencrypted key (with -nodes option) from p12 file.
 
    `$ openssl pkcs12 -in myCertificate.p12 -out $TEST_DIR../certs/servicecert.pem -nokey`
 
-   `$ openssl pkcs12 -in myCertificate.p12 -out $TEST_DIR../certs/servicekey.pem -nocerts -nodes` 
+   `$ openssl pkcs12 -in myCertificate.p12 -out $TEST_DIR../certs/servicekey.pem  -nocerts -nodes` 
 
 ### 7. Setup GitHub access
 
