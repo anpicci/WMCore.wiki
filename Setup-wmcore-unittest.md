@@ -98,7 +98,7 @@ Assume everything was set up before, go to the directory where the initial setup
 
    `$ cp myproxy.pem $TEST_DIR../certs/servicekey.pem`
 
-Alternatively you can use your certificate and key directly (however, the key needs to be unencrypted so above option is better (Although you need to renew the proxy often).
+Alternatively you can use your certificate and key directly (however, the key needs to be unencrypted so above option is recommended although you need to renew the proxy often).
 
 To create the cert and unencrypted key (with -nodes option) from p12 file.
 
