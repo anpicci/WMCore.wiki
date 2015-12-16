@@ -98,6 +98,14 @@ Assume everything was set up before, go to the directory where the initial setup
 
    `$ cp myproxy.pem $TEST_DIR../certs/servicekey.pem`
 
+Alternatively you can use your certificate and key directly (however, the key needs to be unencrypted so above option is better (Although you need to renew the proxy often).
+
+To create the cert and unencrypted key (with -nodes option) from p12 file.
+
+   `$ openssl pkcs12 -in myCertificate.p12 -out $TEST_DIR../certs/servicecert.pem -nokey`
+
+   `$ openssl pkcs12 -in myCertificate.p12 -out $TEST_DIR../certs/servicekey.pem -nocerts -nodes` 
+
 ### 7. Setup GitHub access
 
 `$ git remote set-url origin https://GHUSERNAME@github.com/GHUSERNAME/WMCore.git` will setup git so that pushes go to the right place (with password)
