@@ -82,4 +82,4 @@ This section contains special pages which describe a particular phenomenon in th
 
 ## WMAgent Refactoring
 ### [[Overview | WMAgent-refactoring]]
-### [[Implementation | Lumibased-WMAgent]]
+### [[Implementation | Implementation-WMAgent-Refactoring]]
