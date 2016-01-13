@@ -1,0 +1,34 @@
+# From Requirements
+
+## schema changes
+1. need a new work unit table to keep track the which lumis/events are successfully processed.
+   
+```
+   wmbs_work_unit
+   CREATE TABLE wmbs_work_unit (
+             id           INTEGER          PRIMARY KEY AUTO_INCREMENT,
+             taskid       INTEGER          NOT NULL,
+             fileid       INTEGER          NOT NULL, #(fake file for mc)
+             run          INTEGER          NOT NULL,
+             lumi         INTEGER          NOT NULL,
+             firstevent   INTEGER          NOT NULL,
+             lastevent    INTEGER          NOT NULL,
+             status       INT(1)           DEFAULT 0,
+             FOREIGN KEY (taskid)
+             REFERENCES wmbs_workflow(id) ON DELETE CASCADE)  
+```
+  fileid, run, lum can be replaced by one id if add unique id in wmbs_file_runlumi_map table.
+
+1. above table need to be populated when fileset and subscription is created (before job splitting happens)
+
+1. wmbs_job_mask table should be modified (or replaced) so it contains relationship between work unit and job id.
+
+1. wmbs_job table contains 3 states (success, failure, partial_success) Not sure this is needed but maybe need for retrying logic
+
+1. We might need the association between output file and wmbs_work_unit
+
+## job splitting changes. (Job splitting need to happen multiple times not just for initially over the input. To make this simpler, splitting happens over wmbs_work_unit not over files.
+
+## job accounting changes (JobAccounter needs to update wmbs_work_unit status, also wmbs_work_unit and output file accociation)
+
+## monitoring changes??
