@@ -1,4 +1,4 @@
-# From Requirements
+# Initial plan for implementation
 
 ## schema changes
 1. need a new work unit table to keep track the which lumis/events are successfully processed.
