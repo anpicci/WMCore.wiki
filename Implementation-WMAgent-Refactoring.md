@@ -33,5 +33,8 @@
 ## job accounting changes 
 1. (JobAccounter needs to update wmbs_work_unit status, also wmbs_work_unit and output file accociation)
 
+## Retry logic changes (requirement #9)
+1. How to define retry rules (by work_unit or jobs)
+
 ## monitoring changes??
 1. we might still able to track jobs which would contain work unit information.
