@@ -23,7 +23,7 @@
 
 1. wmbs_job_mask table should be modified (or replaced) so it contains relationship between work unit and job id.
 
-1. wmbs_job table contains 3 states (success, failure, partial_success) Not sure this is needed but maybe need for retrying logic
+1. wmbs_job table contains 4 states (success, failure, partial_success, not_attempt) Not sure this is needed but maybe need for retrying logic. (in case total failure don't reshuffle the work unit, etc)
 
 1. We might need the association between output file and wmbs_work_unit
 
