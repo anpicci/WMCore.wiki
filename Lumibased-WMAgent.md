@@ -1,7 +1,7 @@
 # Initial plan for implementation
 
 ## schema changes
-1. need a new work unit table to keep track the which lumis/events are successfully processed.
+1. need a new work unit table to keep track the which lumis/events are successfully processed. (not considering optimization but minimal changes)
    
 ```
    wmbs_work_unit
@@ -34,3 +34,4 @@
 1. (JobAccounter needs to update wmbs_work_unit status, also wmbs_work_unit and output file accociation)
 
 ## monitoring changes??
+1. we might still able to track jobs which would contain work unit information.
