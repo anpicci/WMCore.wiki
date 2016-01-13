@@ -27,8 +27,10 @@
 
 1. We might need the association between output file and wmbs_work_unit
 
-## job splitting changes. (Job splitting need to happen multiple times not just for initially over the input. To make this simpler, splitting happens over wmbs_work_unit not over files.
+## job splitting changes. 
+1. (Job splitting need to happen multiple times not just for initially over the input. To make this simpler, splitting happens over wmbs_work_unit not over files.
 
-## job accounting changes (JobAccounter needs to update wmbs_work_unit status, also wmbs_work_unit and output file accociation)
+## job accounting changes 
+1. (JobAccounter needs to update wmbs_work_unit status, also wmbs_work_unit and output file accociation)
 
 ## monitoring changes??
