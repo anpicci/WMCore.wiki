@@ -79,3 +79,6 @@ This section contains special pages which describe a particular phenomenon in th
 ## GitHub
 ### [[Developing against WMCore | Developing-against-WMCore]]
 ### [[Useful git commands | git-commands]]
+
+## WMAgent Refactoring
+### [[Overview | WMAgent-refactoring]]
