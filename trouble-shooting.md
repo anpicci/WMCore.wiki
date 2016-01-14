@@ -23,7 +23,7 @@ Note, however, in case this issue is happening to all the agents, then it probab
     2. Find the blocks and files that needs manual intervention (just to keep record)
     ```
     select * from dbsbuffer_block where blockname like '/%/None-%';
-    select * from dbsbuffer_file where lfn like '/store/mc/None/%';
+    select * from dbsbuffer_file where lfn like '/store/%/None/%';
     ```
     3. Close and mark them as injected
     ```
