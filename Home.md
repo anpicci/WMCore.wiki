@@ -83,3 +83,6 @@ This section contains special pages which describe a particular phenomenon in th
 ## WMAgent Refactoring
 ### [[Overview | WMAgent-refactoring]]
 ### [[Implementation | Implementation-WMAgent-Refactoring]]
+
+## WMCore dependencies for other project
+## [[library used by other application][Package-List-for-other-application]]
