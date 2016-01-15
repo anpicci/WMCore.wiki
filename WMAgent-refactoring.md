@@ -6,7 +6,7 @@ We are targeting to have a new mode of operation for WMAgent in place during LS2
 
 1. Work will be assigned to jobs or pseudo-jobs (hereafter "jobs") in a late binding process such that the relationship between jobs and work is not static
 
-1. Monitoring will be by lumi section rather than jobs
+1. Monitoring will be by work units rather than jobs
 
 1. The need for recovery workflows (ACDC) will be reduced or eliminated
 
@@ -14,7 +14,7 @@ We are targeting to have a new mode of operation for WMAgent in place during LS2
 
 1. Job splitting for a workflow will be a continuous process until all work is either completed or failed
 
-1. Work from jobs will be able to be marked successful, failed, or not attempted. All work assigned to a job will not have to be marked the same. Failed jobs are not resubmitted, but the work is returned to the list of work needed to be done.
+1. Work from jobs will be able to be marked successful, failed, or not attempted. All work assigned to a job will not have to be marked the same. Failed jobs are not resubmitted, but the work is returned to the list of work needed to be done. (We may keep the ability to do resubmissions of jobs as-is before returning work to the queue for maximum flexibility.)
 
 1. The amount of work assigned to a job will be dynamic adapting to results of the workflow and with an attempt to minimize "tails"
 
@@ -38,6 +38,6 @@ We are targeting to have a new mode of operation for WMAgent in place during LS2
 
 # Other ideas
 
-* In order to minimize tails, we could bump the priority of every retried job (by the retry number).
-* Data location would be a constant process of active workflows, such that the assigner don't need to set a site white list anymore (only black list, if needed). The agent would be constantly updating the database and submitting jobs to where a block is available.
+* In order to minimize tails, we could bump the priority of every retried job (by the retry number). Need to sort out the impact on Condor of such a process (limit the unique # of job requirements.)
+* Data location would be a constant process of active workflows, such that the assigner don't need to set a site white list anymore (only black list, if needed). The agent would be constantly updating the database and submitting jobs to where a block is available. Should also be mindful of data federation without hacks in the agent.
 * Still on the data location, we could apply the same for intermediate output samples (taskChain cases). One could transfer these intermediate output data to other sites in order to split work for the subsequent tasks.
