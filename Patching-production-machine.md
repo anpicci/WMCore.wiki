@@ -10,7 +10,7 @@ The procedure goes I like this.
 
   `$ curl pathch-url-from-github > ~/patches/my.patch`
 
-  `$ patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.6/site-packages/ -p3 < ~/patches/my.patch`
+  `$ patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.7/site-packages/ -p3 < ~/patches/my.patch`
 
 2.1 adding couch patch. 
 
