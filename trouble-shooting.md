@@ -22,12 +22,12 @@ Note, however, in case this issue is happening to all the agents, then it probab
     1. Shutdown PhEDExInjector and DBS3Upload
     2. Find the blocks and files that needs manual intervention (just to keep record)
     ```
-    select * from dbsbuffer_block where blockname like '/%/None-%';
-    select * from dbsbuffer_file where lfn like '/store/%/None/%';
+    SELECT * FROM dbsbuffer_block WHERE blockname LIKE '/%/None-%' AND status!='Closed';
+    SELECT * FROM dbsbuffer_file WHERE lfn LIKE '/store/%/None/%' AND status!='InDBS';
     ```
     3. Close and mark them as injected
     ```
-    UPDATE dbsbuffer_block SET status='Closed' where blockname like '/%/None-%';
-    UPDATE dbsbuffer_file SET status='InDBS', in_phedex='1' where lfn like '/store/%/None/%';
+    UPDATE dbsbuffer_block SET status='Closed' WHERE blockname LIKE '/%/None-%' AND status!='Closed';
+    UPDATE dbsbuffer_file SET status='InDBS', in_phedex='1' WHERE lfn LIKE '/store/%/None/%' AND status!='InDBS';
     ```
     4. elog them in the workflow team.
