@@ -2,7 +2,7 @@
 
 We are targeting to have a new mode of operation for WMAgent in place during LS2 and ready for Run3. We wish to make WMAgent more flexible in how it assigns work to leverage opportunistic or limited duration resources as well as new processing models such as event processors.
 
-1. WMAgent will generate a track work to be done for each task in a workflow. Work is defined as the events and/or lumis to be processed or generated
+1. WMAgent will track work to be done for each task in a workflow. Work is defined as the events and/or lumis to be processed or generated
 
 1. Work will be assigned to jobs or pseudo-jobs (hereafter "jobs") in a late binding process such that the relationship between jobs and work is not static
 
@@ -20,7 +20,7 @@ We are targeting to have a new mode of operation for WMAgent in place during LS2
 
 1. WMAgent will continue to attempt to complete work in a workflow until the smallest work unit (initially a lumi) has been assigned to a dedicated job at least once. Only then will be be marked "not completable" 
 
-1. Pseudo-jobs will be supported where units of work will be delegated to intermediate systems for processing [needs clarification]
+1. Pseudo-jobs will be supported where units of work will be delegated to intermediate systems for processing. I.e. WMAgent does not submit a job, just registers the state of work and an API is provided to ask for available work.
 
 1. Development will proceed in stages where the results from each stage of development can be utilized in the production system even if all requirements are not met
 
