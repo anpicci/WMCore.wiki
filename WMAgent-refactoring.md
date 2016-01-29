@@ -33,7 +33,7 @@ We are targeting to have a new mode of operation for WMAgent in place during LS2
 
 1. Work requested will be timestamped and timeouts applied such that work is declared failed if it does not complete in time. Stopping the initial job is not a pre-requisite.
 
-1. Work from jobs declared failed must not be accepted or appear in final datasets. Covers pre-emption and other cases.
+1. Jobs declared failed must not, in any way, interact with or pollute subsequent jobs assigned (some of) the same work. Work from jobs declared failed must not be accepted or appear in final datasets. Covers pre-emption and other cases.
 
 1. Stretch requirement: The ability to have multiple workers attempting to complete the same work and both be considered active.
 
