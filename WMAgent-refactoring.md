@@ -29,9 +29,18 @@ We are targeting to have a new mode of operation for WMAgent in place during LS2
 
 1. No job will process part of one lumi and part of another lumi. Either whole/multiple lumis or fractions of a lumi will be processed
 
+1. Partially reconstructed lumis must be merged together into a single file in the next step or at the end of the workflow. A failure in any part of a lumi means the entire lumi is discarded to maintain full-lumi accounting.
+
+1. Work requested will be timestamped and timeouts applied such that work is declared failed if it does not complete in time. Stopping the initial job is not a pre-requisite.
+
+1. Work from jobs declared failed must not be accepted or appear in final datasets. Covers pre-emption and other cases.
+
+1. Stretch requirement: The ability to have multiple workers attempting to complete the same work and both be considered active.
+
 # Milestones
 
 * Requirements agreed to
+* Requirements ordered by when functionality is needed
 * Data structures defined and prototyped to verify scalability
 * Agent with static binding to jobs but using new data structures works
 * ???
