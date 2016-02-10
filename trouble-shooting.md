@@ -47,3 +47,16 @@ Note, however, in case this issue is happening to all the agents, then it probab
     UPDATE dbsbuffer_file SET status='InDBS', in_phedex='1' WHERE lfn LIKE '/store/%/None/%' AND status!='InDBS';
     ```
     5. elog them in the workflow team.
+
+  1. If there are children of these None samples (usually correctly named), they will fail DBS injection because their parent information is missing as well. Those will also have to be marked as injected, we better perform the following procedure for them:
+    1. Find the exact block name in the DBS3Upload logs
+    2. Then we mark all its files as injected in DBS and PhEDEx (**replace BLOCKNAME** in the query below):
+    ```
+    UPDATE dbsbuffer_file SET status='InDBS', in_phedex='1'
+  WHERE block_id=(SELECT id FROM dbsbuffer_block WHERE blockname='BLOCKNAME' AND status!='Closed')
+  AND status!='InDBS';
+    ```
+    3. Finally, we mark the same block as Closed (**replace BLOCKNAME** in the query below):
+    ```
+    UPDATE dbsbuffer_block SET status='Closed' WHERE blockname='BLOCKNAME' AND status!='Closed';
+    ```
