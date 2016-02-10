@@ -53,8 +53,8 @@ Note, however, in case this issue is happening to all the agents, then it probab
     2. Then we mark all its files as injected in DBS and PhEDEx (**replace BLOCKNAME** in the query below):
     ```
     UPDATE dbsbuffer_file SET status='InDBS', in_phedex='1'
-  WHERE block_id=(SELECT id FROM dbsbuffer_block WHERE blockname='BLOCKNAME' AND status!='Closed')
-  AND status!='InDBS';
+      WHERE block_id=(SELECT id FROM dbsbuffer_block WHERE blockname='BLOCKNAME' AND status!='Closed')
+      AND status!='InDBS';
     ```
     3. Finally, we mark the same block as Closed (**replace BLOCKNAME** in the query below):
     ```
