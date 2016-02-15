@@ -22,7 +22,7 @@ For ACDCs this has some complications. ACDCs do not pick up exact jobs that were
 1. Don't worry about duplicated events in the combined WF + ACDC output (make the premixed sample large enough that it's very rare)
 1. We could, potentially, do additional development to remove any premixed file used in the first step of the workflow from consideration in the ACDC.
 
-See the [https://github.com/dmwm/WMCore/wiki/Deterministic-Pileup#possible-pitfalls]["possible pitfalls"] at the end of the document as well
+See [possible pitfalls](https://github.com/dmwm/WMCore/wiki/Deterministic-Pileup#possible-pitfalls) at the end of the document as well
 
 # Details
 
