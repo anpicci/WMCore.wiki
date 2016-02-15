@@ -1,3 +1,10 @@
+# Current implementation and pre-mixing
+
+The latest modification to deterministic pileup occurred here: https://github.com/dmwm/WMCore/pull/5954/files
+
+
+# Old information
+
 ## Introduction
 
 This reference page explains how the concept of deterministic pileup is implemented in the WMAgent system. The first section can be skipped if you are familiar with the WMAgent and WorkQueue and how pileup is treated, otherwise read on.
@@ -95,4 +102,3 @@ def modifyPSetForPileup(dataFilesInSE, mcFilesInSE, eventsToSkip):
 
    * In the WorkQueue, the input dataset is split by blocks and each block is acquired individually by the WMAgents. It is possible that two blocks from the input dataset land in different WMAgents, then the job counts are not known between WMAgents so the jobs in each WMAgent will start using the pileup dataset from the beginning.
    * If the input dataset doesn't have an uniform number of events per lumi (e.g. due to filter efficiencies in MC datasets), then the calculation of events to skip in the pileup dataset won't be accurate and there could be holes in the intervals of events used from the pileup dataset in the jobs.
-
