@@ -2,6 +2,24 @@
 
 The latest modification to deterministic pileup occurred here: https://github.com/dmwm/WMCore/pull/5954/files
 
+Since pre-mixing should use "data" mode for pileup (same as if you were mixing in actual minimum bias events [do we support this for real?]) this is what the behavior is:
+
+1. Initialize a random number seeder based on the task name (which contains the workflow name). 
+1. Shuffle the order that the files will be read in based on this random # generator
+   * Each workflow will have a unique order of files read (e.g. order of events)
+1. Each job in the workflow reads the events from the files in order globally
+   * Job 2 picks up right where job 1 left off
+
+So unless a workflow has more events to generate than exist in the pre-mixed minimum bias sample, no event will be unused in a workflow. When comparing between workflows (output data sets) there will be overlap if the workflows used the same files. But just because you have one file in common with another dataset does not mean you have more. (The files are shuffled, not rotated in a random way.)
+
+For ACDCs this has some complications. ACDCs do not pick up exact jobs that were not completed in the original workflow, so you cannot "fill in the gaps". ACDCs are new workflows so there will be, statistically, the same amount of overlap as two unrelated workflows. There are ways to mitigate this:
+
+1. Don't use ACDCs. Request enough additional events that an ACDC is not needed (resubmit workflows from scratch that fall far short of what's needed.)
+1. Don't worry about duplicated events in the combined WF + ACDC output (make the premixed sample large enough that it's very rare)
+1. We could, potentially, do additional development to remove any premixed file used in the first step of the workflow from consideration in the ACDC.
+
+
+
 
 # Old information
 
