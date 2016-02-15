@@ -1,4 +1,8 @@
-# Current implementation and pre-mixing
+# Introduction
+
+This reference page explains how the concept of deterministic pileup is implemented in the WMAgent system. 
+
+# Summary
 
 The latest modification to deterministic pileup occurred here: https://github.com/dmwm/WMCore/pull/5954/files
 
@@ -18,24 +22,17 @@ For ACDCs this has some complications. ACDCs do not pick up exact jobs that were
 1. Don't worry about duplicated events in the combined WF + ACDC output (make the premixed sample large enough that it's very rare)
 1. We could, potentially, do additional development to remove any premixed file used in the first step of the workflow from consideration in the ACDC.
 
+See the "Possible Pitfalls" at the end of the document as well
 
+# Details
 
-
-# Old information
-
-## Introduction
-
-This reference page explains how the concept of deterministic pileup is implemented in the WMAgent system. The first section can be skipped if you are familiar with the WMAgent and WorkQueue and how pileup is treated, otherwise read on.
-
-This is based on the idea of this [document](https://dl.dropboxusercontent.com/u/2077046/CMS/CompOps/130502_pre_mixing.pdf)
-
-## How does non-deterministic pileup works?
+## How does non-deterministic pileup work?
 
 In an nutshell, when a request specifies a MCPileup or DataPileup dataset, the workload definition includes this information in the processing task in order to have the files in these datasets included in the PSet file for the cmsRun processes in the jobs.
 
 ### WorkQueue
 
-The role of the WorkQueue for workloads with pileup is to read from DBS2 the list of all blocks with locations, and files in the dataset and store this in a JSON file that is used as a payload for the jobs.
+The role of the WorkQueue for workloads with pileup is to read from DBS the list of all blocks with locations, and files in the dataset and store this in a JSON file that is used as a payload for the jobs.
 
 ### WMRuntime
 
@@ -120,3 +117,4 @@ def modifyPSetForPileup(dataFilesInSE, mcFilesInSE, eventsToSkip):
 
    * In the WorkQueue, the input dataset is split by blocks and each block is acquired individually by the WMAgents. It is possible that two blocks from the input dataset land in different WMAgents, then the job counts are not known between WMAgents so the jobs in each WMAgent will start using the pileup dataset from the beginning.
    * If the input dataset doesn't have an uniform number of events per lumi (e.g. due to filter efficiencies in MC datasets), then the calculation of events to skip in the pileup dataset won't be accurate and there could be holes in the intervals of events used from the pileup dataset in the jobs.
+   * If jobs are submitted to multiple sites and those sites have different lists of available pileup blocks, one can again get duplication because the lists will be shuffled in different ways.
