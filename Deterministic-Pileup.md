@@ -6,7 +6,7 @@ This reference page explains how the concept of deterministic pileup is implemen
 
 The latest modification to deterministic pileup occurred here: https://github.com/dmwm/WMCore/pull/5954/files
 
-Since pre-mixing should use "data" mode for pileup (same as if you were mixing in actual minimum bias events [do we support this for real?]) this is what the behavior is:
+Since pre-mixing uses "data" mode for pileup (same as if you were mixing in actual minimum bias events [do we support this for real?]) this is what the behavior is:
 
 1. Initialize a random number seeder based on the task name (which contains the workflow name). 
 1. Shuffle the order that the files will be read in based on this random # generator
