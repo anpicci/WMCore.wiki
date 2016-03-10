@@ -38,8 +38,8 @@ Note, however, in case this issue is happening to all the agents, then it probab
     ```
     3. Find the blocks and files that needs manual intervention (just to keep record)
     ```
-    SELECT * FROM dbsbuffer_block WHERE blockname LIKE '/%/None-%' AND status!='Closed';
-    SELECT * FROM dbsbuffer_file WHERE lfn LIKE '/store/%/None/%' AND status!='InDBS';
+    SELECT blockname FROM dbsbuffer_block WHERE blockname LIKE '/%/None-%' AND status!='Closed';
+    SELECT lfn FROM dbsbuffer_file WHERE lfn LIKE '/store/%/None/%' AND status!='InDBS';
     ```
     4. Close and mark them as injected
     ```
