@@ -44,6 +44,8 @@ This section contains special pages which describe a particular phenomenon in th
 
 ## Issue tracking and release procedure
 
+### [[Tagging and Releasing | TaggingAndReleasing]]
+
 ### [[Creating issues | create-issues]]
 
 ### [[release document | release document]]
