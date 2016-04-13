@@ -12,7 +12,7 @@ Host: cmsweb.cern.ch
 json format of data example:
 [ReReco example](https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/requests/DMWM/ReReco.json#L3)
 
-2. update
+2. update ([] here means user input not the list)
 
 ```
 PUT /reqmgr2/data/request/[request_name] HTTP/1.1
@@ -35,9 +35,19 @@ Host: cmsweb.cern.ch
 
 * you can't retrieve *-archived status with this call.
 
-GET /reqmgr2/data/request?request_type=[request_type] HTTP/1.1
+GET /reqmgr2/data/request?status=[request_status]&request_type=[request_type] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
+
+* you can't just use request_type only it needs to combined with status
+
+GET /reqmgr2/data/request?status=[request_status]&team=[team] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
+* you can't just use team only it needs to combined with status
+
+** following calls can be combined with other key
 
 GET /reqmgr2/data/request?prep_id=[prep_id] HTTP/1.1
 Accept: application/json
@@ -52,10 +62,6 @@ Accept: application/json
 Host: cmsweb.cern.ch
 
 GET /reqmgr2/data/request?campaign=[campaign] HTTP/1.1
-Accept: application/json
-Host: cmsweb.cern.ch
-
-GET /reqmgr2/data/request?team=[team] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
