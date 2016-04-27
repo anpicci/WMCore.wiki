@@ -19,9 +19,9 @@ You can also change the WMA_TAG inside the script to the WMAgent version you wan
 
 Or Alternatively (you can specify version (-v) and git repository (-r) and branch (-b) 
 
-   `$ sh deploy_unittest.sh -v 1.0.11.pre8 -r dmwm -b master`
+   `$ sh deploy_unittest.sh -v 1.0.16.pre2 -r dmwm -b master`
 
-Or if you don't specify the version you will get the latest version in the repository (comp.pre) (still set git repository (-r) and branch (-b) 
+Or if you don't specify the version you will get the latest version in the repository (comp) (still set git repository (-r) and branch (-b) 
 
    `$ sh deploy_unittest.sh -r dmwm -b master`
 
