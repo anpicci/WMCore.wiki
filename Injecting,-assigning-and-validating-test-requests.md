@@ -1,9 +1,11 @@
-This is a quick tutorial aimed for creation and assignment of tests requests into cmsweb(-testbed) or your own private machine. In order to create these requests, you need to:
+# Injecting and assigning requests
+
+This is a quick tutorial aimed for the creation and assignment of test requests into cmsweb(-testbed) or in your own private machine. In order to create these requests, you need to:
 
 1. have a valid proxy in your environment (X509_USER_PROXY)
-2. download this script: https://github.com/dmwm/WMCore/blob/master/bin/inject-test-wfs.py
+2. download this script: https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/inject-test-wfs.py
 
-Here is the quick inject one workflow example
+Here is a simple example on how to quickly inject a test workflow
 ```
 If you use key and cert. (need to set the correct location not exact copy of following
 
@@ -17,7 +19,7 @@ If you use proxy
 in the test directory you want to install test code
 > mkdir test_injection
 > cd test_injection
-> curl https://raw.githubusercontent.com/dmwm/WMCore/master/bin/inject-test-wfs.py > inject-test-wfs.py
+> curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/inject-test-wfs.py > inject-test-wfs.py
 > python inject-test-wfs.py -u "https://reqmgr2-dev.cern.ch" -m Integration -f TaskChainPyquenZeemumuJets_PU.json -c Agent105_Validation -r Agent105_CDB16_forceComplete -t testbed-dev -a Integ_Test -p forceComplete_Alan_TEST_v13
 
 ```
@@ -25,7 +27,7 @@ in the test directory you want to install test code
 
 In summary, here is what this script can do for you:
 * it will clone WMCore repository (or it can use a local WMCore copy)
-* it will use json templates available under "WMCore/test/data/ReqMgr/requests/", either from DMWM or Integration directories.
+* it will use the json templates available under "WMCore/test/data/ReqMgr/requests/", either from DMWM or Integration directories.
  * in general, DMWM templates should create less and smaller jobs, so you get faster results
  * the Integration templates are meant for full WMAgent or CMSWEB validations, usually longer jobs.
 * it will create AND assign requests for you, according to the parameters given in the command line
@@ -54,3 +56,27 @@ where:
 **1. Only injecting a specific workflow but do not assigning it:**
 
 `python inject-test-wfs.py -m DMWM -f MonteCarlo_eff.json -c Agent105_Validation -r Agent105_CDB16_forceComplete --injectOnly`
+
+-----
+
+# Validating requests
+
+When these workflows move to 'completed' status, then we can use a secondary script to do some request
+validation against couch/dbs/phedex. It would check the input x output lumi section, events, number of
+files and etc.
+
+Here is how you can use this script to validate a workflow (you need to have the env variable set):
+```
+> curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/validate-test-wfs.py > validate-test-wfs.py
+> python validate-test-wfs.py -r alan-cloud1.cern.ch -w WORKFLOW_NAME -v
+
+or, you can pass a text file with the workflow names you want to validate, like
+> python validate-test-wfs.py -i FILE_NAME -v
+```
+
+where:
+* **-w**: a workflow name
+* **-i**: a input text file
+* **-c**: Url for DBS/PhEDEx (it defaults to cmsweb-testbed)
+* **-r**: Url for the reqmgr instance (it defaults to cmsweb-testbed)
+* **-v**: enables verbose mode
