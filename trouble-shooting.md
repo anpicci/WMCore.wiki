@@ -68,8 +68,13 @@ Note, however, in case this issue is happening to all the agents, then it probab
     ```
 
 **JobAccountant crashes with duplicate entry error**
+    
     This seems to be caused by UUID collision
+    
     1. Use Alan's script to find the fwjr which contains duplicate file
+    ```
+    https://github.com/amaltaro/ProductionTools/blob/master/removeDupJobAccountant.py
+    ```
     2. By removing that it will fail the job.
     
     Error message example
