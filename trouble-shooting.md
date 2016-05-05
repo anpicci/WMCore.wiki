@@ -152,4 +152,4 @@ line 960, in _cursor_executemany
 "/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/external/py2-sqlalchemy/0.5.2-comp7/lib/python2.6/site-packages/sqlalchemy/engine/base.py",
 line 931, in _handle_dbapi_exception
     raise exc.DBAPIError.instance(statement, parameters, e, connection_invalidated=is_disconnect)
-   ```
+    ```
