@@ -66,3 +66,85 @@ Note, however, in case this issue is happening to all the agents, then it probab
     ```
     UPDATE dbsbuffer_block SET status='Closed' WHERE blockname='BLOCKNAME' AND status!='Closed';
     ```
+
+**JobAccountant crashes with duplicate entry error**
+    This seems to be caused by UUID collision
+    1. Use Alan's script to find the fwjr which contains duplicate file
+    2. By removing that it will fail the job.
+    
+    Error message example
+    ``` 
+ERROR:BaseWorkerThread:Error in event loop (2):
+<WMComponent.JobAccountant.JobAccountantPoller.JobAccountantPoller instance at 0x26d4ab8> AccountantWorkerException
+Message: Error while adding files to WMBS!
+(IntegrityError) (1062, "Duplicate entry '/store/unmerged/logs/prod/2014/6/16/boudoul_RVCMSSW_6_2_0_SLHC14' for
+key 'lfn'") 'INSERT INTO wmbs_file_details (lfn, filesize, events,\n                                           
+first_event, merged)\n             VALUES (%s, %s, %s, %s,\n                     %s)'
+[('/store/unmerged/logs/prod/2014/6/16/boudoul_RVCMSSW_6_2_0_SLHC14SingleElectronPt35Extended__UPG2023SHNoTaper_140615_171930_4391/SingleElectronPt35Extended_Extended2023SHCalNoTaper_GenSimFull/SingleElectronPt35Extended_Extended2023SHCalNoTaper_GenSimFullMergeFEVTDEBUGoutput/DigiFull_Extended2023SHCalNoTaper/DigiFull_Extended2023SHCalNoTaperMergeFEVTDEBUGHLToutput/RecoFull_Extended2023SHCalNoTaper/RecoFull_Extended2023SHCalNoTaperMergeDQMoutput/RecoFull_Extended2023SHCalNoTaperMergeDQMoutputEndOfRunDQMHarvestMerged/0000/1/0e6169c8-f542-11e3-b6db-003048c9c3fe-EndOfRun-Harvest-1-1-logArchive.tar.gz',
+0, 0, 0, 0),
+('/store/unmerged/CMSSW_6_2_0_SLHC14/RelValSingleElectronPt1000/GEN-SIM-RECO/DES23_62_V1_UPG2023SHNoTaper-v1/00000/C4C0AC11-46F5-E311-8999-0025905A60A6.root',
+36213656, 50, 0, 0),
+('/store/unmerged/CMSSW_6_2_0_SLHC14/RelValSingleElectronPt1000/DQM/DES23_62_V1_UPG2023SHNoTaper-v1/00000/C836D311-46F5-E311-8999-0025905A60A6.root',
+6334400, 50, 0, 0),
+('/store/unmerged/logs/prod/2014/6/16/boudoul_RVCMSSW_6_2_0_SLHC14SingleElectronPt1000__UPG2023SHNoTaper_140615_172119_1332/SingleElectronPt1000_Extended2023SHCalNoTaper_GenSimFull/SingleElectronPt1000_Extended2023SHCalNoTaper_GenSimFullMergeFEVTDEBUGoutput/DigiFull_Extended2023SHCalNoTaper/DigiFull_Extended2023SHCalNoTaperMergeFEVTDEBUGHLToutput/RecoFull_Extended2023SHCalNoTaper/0000/0/9be962e8-f545-11e3-b6db-003048c9c3fe-7-0-logArchive.tar.gz',
+0, 0, 0, 0)]
+	ModuleName : WMComponent.JobAccountant.AccountantWorker
+	MethodName : handleWMBSFiles
+	ClassInstance : None
+	FileName :
+/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/cms/wmagent/0.9.91/lib/python2.6/site-packages/WMComponent/JobAccountant/AccountantWorker.py
+	ClassName : None
+	LineNumber : 822
+	ErrorNr : 0
+
+Traceback: 
+  File
+"/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/cms/wmagent/0.9.91/lib/python2.6/site-packages/WMComponent/JobAccountant/AccountantWorker.py",
+line 794, in handleWMBSFiles
+    transaction = self.existingTransaction())
+
+  File
+"/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/cms/wmagent/0.9.91/lib/python2.6/site-packages/WMCore/WMBS/MySQL/Files/Add.py",
+line 40, in execute
+    conn = conn, transaction = transaction)
+
+  File
+"/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/cms/wmagent/0.9.91/lib/python2.6/site-packages/WMCore/Database/DBCore.py",
+line 167, in processData
+    returnCursor=returnCursor))
+
+  File
+"/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/cms/wmagent/0.9.91/lib/python2.6/site-packages/WMCore/Database/MySQLCore.py",
+line 140, in executemanybinds
+    returnCursor)
+
+  File
+"/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/cms/wmagent/0.9.91/lib/python2.6/site-packages/WMCore/Database/DBCore.py",
+line 114, in executemanybinds
+    result = connection.execute(s, b)
+
+  File
+"/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/external/py2-sqlalchemy/0.5.2-comp7/lib/python2.6/site-packages/sqlalchemy/engine/base.py",
+line 824, in execute
+    return Connection.executors[c](self, object, multiparams, params)
+
+  File
+"/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/external/py2-sqlalchemy/0.5.2-comp7/lib/python2.6/site-packages/sqlalchemy/engine/base.py",
+line 888, in _execute_text
+    return self.__execute_context(context)
+
+  File
+"/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/external/py2-sqlalchemy/0.5.2-comp7/lib/python2.6/site-packages/sqlalchemy/engine/base.py",
+line 894, in __execute_context
+    self._cursor_executemany(context.cursor, context.statement, context.parameters, context=context)
+
+  File
+"/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/external/py2-sqlalchemy/0.5.2-comp7/lib/python2.6/site-packages/sqlalchemy/engine/base.py",
+line 960, in _cursor_executemany
+    self._handle_dbapi_exception(e, statement, parameters, cursor, context)
+
+  File
+"/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/external/py2-sqlalchemy/0.5.2-comp7/lib/python2.6/site-packages/sqlalchemy/engine/base.py",
+line 931, in _handle_dbapi_exception
+    raise exc.DBAPIError.instance(statement, parameters, e, connection_invalidated=is_disconnect)
+   ```
