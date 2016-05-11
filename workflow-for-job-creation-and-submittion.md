@@ -57,7 +57,7 @@ calling [getWorks()](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/WMCom
    * slots are counted as pending + running slots for each site but subtact running jobs
    * include even for drain site 
 2. Pulls available elements from GQ and match with the resources
-   * randomly select the site from site from 5 then  
+   * randomly select the site from site from 1 then  
    * check the site whitelist/blacklist with input block location and pile up data location (also xrootd option)
    * check whether given site has empty slot (counting only jobs with higher or same priority as WQE)
 3. Creates wmbs subscription.
