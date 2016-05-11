@@ -81,4 +81,7 @@ step 1-3 done by [getWork()](https://github.com/dmwm/WMCore/blob/1.0.16/src/pyth
 
 Both GQE and LQE locations are updated periodically from cronjob and WorkQueueManager respectfully using PhEDEx block replica call.  (Only "Available" WQE locations are updated) So if data is copied in new location after request is assigned it will still update locations for "Available" WQE.
 
+
+### Dataflow diagram
+
 ![Dataflow Diagram](https://raw.githubusercontent.com/ticoann/WMCore/add_doc/document/Dataflow_diagram.png)
