@@ -11,6 +11,10 @@ DB stated here are all couchdbs (_reqmgr_workload_cache_, _workqueue_, _workqueu
 
 Both workqueue (GQ, LQ) each contains two dbs (_workqueue_inbox_ and _workqueue_)
 
+Site threshold is getting from SSB. (Code is [here](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/WMComponent/AgentStatusWatcher/ResourceControlUpdater.py#L143))
+
+Pending threshold is defined by percentage of available slots. (Code is [here](https://github.com/dmwm/WMCore/blob/master/src/python/WMComponent/AgentStatusWatcher/ResourceControlUpdater.py#L249))
+
 ### From ReqMgr to GQ
 
 calling [queueNewRequest()](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/WMCore/WorkQueue/WorkQueueReqMgrInterface.py#L73)
