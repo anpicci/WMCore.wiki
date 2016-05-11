@@ -68,7 +68,7 @@ calling [getWorks()](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/WMCom
 2. Pulls available elements from GQ and match with the resources
    * randomly select the site from site from 1 then  
    * check the site whitelist/blacklist with input block location and pile up data location (also xrootd option)
-   * sort WQE by priority check whether given site has empty slots (by counting only jobs with higher or same priority as WQE)
+   * sort WQE by priority check whether given site has empty slots (by counting only jobs with higher or same priority as WQE) - This means higher priority WQE will gets matched first also if it has the same priority, request created first matches first.
 3. Creates wmbs subscription.
 
 At this point LQE status in _workqueue_ db set to "Running" and propagate to all the GQ db (_workqueue_ and _workqueue_inbox_)  - To do: couldn't find the code doing this yet.
