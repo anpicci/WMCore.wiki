@@ -2,6 +2,15 @@
 
 This quick reference page describes how the request is propagated through Global Queue, Local Queue and WMAgent
 
+### Base Information
+There are two status mentioned in document. (request status is different from WorkQueue element status)
+
+Request status (starts with lower case) is the collection of WQE (workqueue elements) status (starts with upper case).
+
+DB stated here are all couchdbs (_reqmgr_workload_cache_, _workqueue_, _workqueue_inbox_).
+
+Both workqueue (GQ, LQ) each contains two dbs (_workqueue_inbox_ and _workqueue_)
+
 ### From ReqMgr to GQ
 
 calling [queueNewRequest()](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/WMCore/WorkQueue/WorkQueueReqMgrInterface.py#L73)
@@ -27,9 +36,9 @@ calling [pullWork() 1-4](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/W
    * slots are counted as pending + running slots for each site (don't subtract running jobs)
    * drain site is excluded
 2. Pulls available elements from GQ and match with the resources
-   * randomly select the site from site from 5 then  
+   * randomly select the site from sites returned from step 1 above, then  
    * check the site whitelist/blacklist with input block location and pile up data location (also xrootd option)
-   * check whether given site has empty slot (counting only jobs with higher or same priority as WQE)
+   * sort WQE by priority check whether given site has empty slots (by counting only jobs with higher or same priority as WQE) - This means higher priority WQE will gets matched first also if it has the same priority, request created first matches first.
 3. If there is a match, updates GQE with LQ address and set GQE status to "Negotiating"
 4. Replication is set to replicate the data from GQ. (GQE with LQ address will be replicated to LQ _workqueue_inbox_)
 5. split work from LQ _workqueue_inbox_ to _workqueue_ (set WQE status in _workqueue_ to "Available")
@@ -49,17 +58,17 @@ step 4 is set by [replication in AgentStatusWatcher](https://github.com/dmwm/WMC
 
 step 5 done by [processInboundWork()](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/WMCore/WorkQueue/WorkQueue.py#L1012) - called in [queueWork()](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/WMCore/WorkQueue/WorkQueue.py#L630)
 
-### From GQ to WMBS
+### From LQ to WMBS
 
 calling [getWorks()](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/WMComponent/WorkQueueManager/WorkQueueManagerWMBSFileFeeder.py#L53)
 
 1. Gets the resource information from wmbs resource db. 
-   * slots are counted as pending + running slots for each site but subtact running jobs
+   * slots are counted as pending + running slots for each site but subtract running jobs
    * include even for drain site 
 2. Pulls available elements from GQ and match with the resources
    * randomly select the site from site from 1 then  
    * check the site whitelist/blacklist with input block location and pile up data location (also xrootd option)
-   * check whether given site has empty slot (counting only jobs with higher or same priority as WQE)
+   * sort WQE by priority check whether given site has empty slots (by counting only jobs with higher or same priority as WQE)
 3. Creates wmbs subscription.
 
 At this point LQE status in _workqueue_ db set to "Running" and propagate to all the GQ db (_workqueue_ and _workqueue_inbox_)  - To do: couldn't find the code doing this yet.
