@@ -4,23 +4,23 @@ This quick reference page describes how the system determines the location of da
 
 This can be divided by 2 parts
   * Location for input:
-     * Input location is used to submit the job including resource matching. 
+     * Input location is used to submit jobs for resource matching. 
      * This depends on the Glide in factory setting (CMS Site name)
-     * WMAgent convert the location info from PhEDEx (node name) and DBS (se name - only local dbs cases) to CMS site name (hacky way and using siteDB api)
+     * WMAgent convert the location info from PhEDEx (PNN) and DBS (PNN - only for local dbs cases) to CMS site name (hacky way and using siteDB api)
      * For resource control, 
         * SSB/SiteDB is used for threshold setting (CMS site name)
-        * Site white list and black list (user input - should be CMS site name but we don't validate- so sometimes user uses PhEDEx node name)
+        * Site whitelist and black list (user input - should be CMS site name but we don't validate- so sometimes user uses PhEDEx node name)
       
   * Location for output:
-     * When Jobs are finished output location is recorded (from fwjr - se name is returned, not sure node name is also returned)
+     * When Jobs are finished output location is recorded (from fwjr - PNN is returned)
      * DBS: origin_site_name for block - from fwjr
-     * PhEDEx injection: node name - converting se name from fwjr to node name (using PhEDEx api -adhoc way when one se mapped to multiple nodes)
-     * PhEDEx subscription: node name - from user input (custodial and non custodial site from spec) 
+     * PhEDEx injection: PNN
+     * PhEDEx subscription: PNN - from user input (custodial and non custodial site from spec) 
 
 
 ## Dataset locations (set by user input when request is created)
 
-SiteWhiteList, and SiteBlock List, This is not actually specifying the location of the dataset but used as filter since the block location is only contains CMS Site name, it doesn't make difference to set this with PhEDEx node name (which currently not prevent from doing that). But Datamapping will remove the post fix of the node name (i.e. _MSS, _Buffer, _Disk) 
+SiteWhiteList, and SiteBlackList, This is not actually specifying the location of the dataset but used as filter since the block location is only contains CMS Site name, it doesn't make difference to set this with PhEDEx node name (which currently not prevent from doing that). But Datamapping will remove the post fix of the node name (i.e. _MSS, _Buffer, _Disk) 
 
 ## Block locations (set by PhEDEx and dbs api from WQ)
 
