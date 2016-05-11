@@ -1,4 +1,4 @@
-## Overview: How request is turn in to jobs and submitted?
+## Overview: How a request is pull down to agent?
 
 This quick reference page describes how the request is propagated through Global Queue, Local Queue and WMAgent
 
@@ -67,3 +67,7 @@ At this point LQE status in _workqueue_ db set to "Running" and propagate to all
 #### code reference
 
 step 1-3 done by [getWork()](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/WMCore/WorkQueue/WorkQueue.py#L326)
+
+### Input data (block) location update
+
+Both GQE and LQE locations are updated periodically from cronjob and WorkQueueManager respectfully using PhEDEx block replica call.  (Only "Available" WQE locations are updated) So if data is copied in new location after request is assigned it will still update locations for "Available" WQE.
