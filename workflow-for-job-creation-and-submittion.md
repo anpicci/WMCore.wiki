@@ -44,8 +44,8 @@ calling [pullWork() 1-4](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/W
    * check the site whitelist/blacklist with input block location and pile up data location (also xrootd option)
    * sort WQE by priority check whether given site has empty slots (by counting only jobs with higher or same priority as WQE) - This means higher priority WQE will gets matched first also if it has the same priority, request created first matches first.
 3. If there is a match, updates GQE with LQ address and set GQE status to "Negotiating"
-4. Replication is set to replicate the data from GQ. (GQE with LQ address will be replicated to LQ _workqueue_inbox_)
-5. split work from LQ _workqueue_inbox_ to _workqueue_ (set WQE status in _workqueue_ to "Available")
+4. Replication is set to replicate the data from GQ. (GQE with LQ address will be replicated to LQ _workqueue_inbox_), This means all LQE in _workqueue_inbox_ have exactly identical elements (including id) in GQ _workqueue_ db. But # of GQE > # of LQE.
+5. split work from LQ _workqueue_inbox_ to _workqueue_ (set WQE status in _workqueue_ to "Available"). Elements in _workqueue_inbox_ and _workqueue_ are identical except the status
 
 At this point, GQE status in  _workqueue_inbox_ and _workqueue_  status changed to "Acquired"
 and WQE status in _workqueue_inbox_ and _workqueue_ are "Acquired" and "Available" respectfully
@@ -69,7 +69,7 @@ calling [getWorks()](https://github.com/dmwm/WMCore/blob/1.0.16/src/python/WMCom
 1. Gets the resource information from wmbs resource db. 
    * slots are counted as pending + running slots for each site but subtract running jobs
    * include even for drain site 
-2. Pulls available elements from GQ and match with the resources
+2. Pulls available elements from LQ and match with the resources
    * randomly select the site from site from 1 then  
    * check the site whitelist/blacklist with input block location and pile up data location (also xrootd option)
    * sort WQE by priority check whether given site has empty slots (by counting only jobs with higher or same priority as WQE) - This means higher priority WQE will gets matched first also if it has the same priority, request created first matches first.
