@@ -1,4 +1,5 @@
 This wiki is meant to describe some aspects of WMAgent that requires a better monitoring, aiming to ease the debugging process. In general, there will be two major tasks (maybe 3...):
+
 1. fetch the necessary information with AgentStatusWatcher component (following a defined polling cycle and keeping in mind the additional load on the agent)
 2. publish and make this information retrievable via http
 3. work on data visualization (possible in the far future) 
