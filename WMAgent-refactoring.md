@@ -27,7 +27,7 @@ These are statements of how development will proceed and the guarantees on data 
 1. We will keep the ability to do resubmissions of jobs as-is before returning work to the queue for maximum flexibility.
 
 
-## Dynamically splitting work from failures
+## Dynamically splitting resubmitted work
 
 1. The work from failed jobs is returned to the list of work needed to be done. 
 
