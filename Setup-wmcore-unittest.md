@@ -35,7 +35,9 @@ If everything goes well it will prompt to set up db password, type 'passwd'
 
 Download and run the docker container which contains an SLC6 distribution, all our software, and some extras:
 
-```docker run  -v ~/DMWM/certs:/home/dmwm/certs -v ~/DMWM/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash vondo/wmcore_tests```
+```
+docker run  -v ~/DMWM/certs:/home/dmwm/certs -v ~/DMWM/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash vondo/wmcore_tests
+```
 
 The 2nd `-v` option above mounts code from your host machine into the container making it easy to use your editor. 
 Setup the environment, start couch and MySQL:
