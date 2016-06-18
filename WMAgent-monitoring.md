@@ -60,3 +60,11 @@ Most of what will be listed here belong to WMAgent, however there are some other
     2. number of WQE, estimated number of possible AND unique jobs sorted by team name
     3. number of WQE, estimated number of possible AND unique jobs sorted by agent (ChildQueueUrl)
     4. number of WQE, estimated number of possible AND unique jobs sorted by request priority
+
+### HTCondor Data Path
+
+One channel the monitoring data is reported is through the HTCondor ClassAd.  The ClassAd is a simple key-expression format (here, we'll use it as key-values) that is slightly more expressive than JSON.  The monitoring data from AgentStatusWatcher will be converted from JSON to ClassAd format, and sent as a part of the schedd ClassAd to the global pool collector.
+
+Once in the collector, the key/values can be queried by various monitoring infrastructure (Ganglia, Kibana, Grafana, ElasticSearch) utilized by the Submit Infrastructure team.
+
+To integrate with HTCondor, `AgentStatusWatcher` will ship with a script that converts the current JSON to ClassAd format, writing the output from JSON.  Periodically, the `condor_schedd` process will call this script in a non-blocking manner.  The schedd will take the output ClassAd, merge it with its internal ClassAd, and send the merged version in the next update.
