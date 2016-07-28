@@ -41,8 +41,6 @@ The WMAgent is made up of threaded WMComponents which function independently and
 
 ### [JobAccountant](JobAccountant)
 
-### [DBSUpload](DBSUpload)
-
 ### [DBS3Upload](DBS3Upload)
 
 ### [PhEDExInjector](PhEDExInjector)
