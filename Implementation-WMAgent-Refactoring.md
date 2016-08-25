@@ -5,7 +5,7 @@
    
 ```
    wmbs_work_unit
-   CREATE TABLE wmbs_work_unit (
+   CREATE TABLE wmbs_workunit (
              id           INTEGER          PRIMARY KEY AUTO_INCREMENT,
              taskid       INTEGER          NOT NULL,
              fileid       INTEGER          NOT NULL, #(fake file for mc)
@@ -22,6 +22,16 @@
 1. above table need to be populated when fileset and subscription is created (before job splitting happens)
 
 1. wmbs_job_mask table should be modified (or replaced) so it contains relationship between work unit and job id.
+
+```
+CREATE TABLE wmbs_job_workunit_assoc (
+             jobid            INTEGER          NOT NULL,
+             workunitid       INTEGER          NOT NULL,
+             FOREIGN KEY (jobid)
+             REFERENCES wmbs_job(id) ON DELETE CASCADE,
+             FOREIGN KEY (workunitid)
+             REFERENCES wmbs_workunit(id) ON DELETE CASCADE)
+```
 
 1. wmbs_job table contains 4 states (success, failure, partial_success, not_attempt) Not sure this is needed but maybe need for retrying logic. (in case total failure don't reshuffle the work unit, etc)
 
