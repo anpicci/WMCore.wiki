@@ -17,7 +17,8 @@
              FOREIGN KEY (taskid)
              REFERENCES wmbs_workflow(id) ON DELETE CASCADE)  
 ```
-  fileid, run, lum can be replaced by one id if add unique id in wmbs_file_runlumi_map table.
+  fileid, run, lumi can be replaced by one id, if we add unique id in wmbs_file_runlumi_map table.
+  If one lumi can be spread out in multiple files, we need association table for work unit and wmbs_file_runlumi_map table.  
 
 1. above table need to be populated when fileset and subscription is created (before job splitting happens)
 
