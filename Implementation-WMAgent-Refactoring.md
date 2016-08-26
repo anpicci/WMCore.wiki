@@ -18,6 +18,9 @@
              REFERENCES wmbs_workflow(id) ON DELETE CASCADE)  
 ```
   fileid, run, lumi can be replaced by one id, if we add unique id in wmbs_file_runlumi_map table.
+
+  EWV: I think we would need 2-3 other fields here too. Retry count for the work unit, how *many* work units ended up in the last job to try this work unit (remember we want to try a work unit by itself before giving up completely), and perhaps a timestamp. But that might not be necessary if we have a timeout on the jobs themselves.
+
   If one lumi can be spread out in multiple files, we need association table for work unit and wmbs_file_runlumi_map table.  
 
 1. above table need to be populated when fileset and subscription is created (before job splitting happens)
