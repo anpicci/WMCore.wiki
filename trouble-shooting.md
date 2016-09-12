@@ -74,9 +74,24 @@ Note, however, in case this issue is happening to all the agents, then it probab
 ```
  https://github.com/amaltaro/ProductionTools/blob/master/removeDupJobAccountant.py
 ```
+
+```
+cmst1@vocms0304:/data/srv/wmagent/current $ python ~/Alan_script/removeDupJobAccountant.py 
+Found 300 pickle files to open
+with a total of 200 output files
+Retrieved 764442 lfns from wmbs_file_details
+
+Found 1 duplicate files: ['/store/unmerged/RunIISummer15GSBackfill/InclusiveBtoJpsitoMuMu_JpsiPt8_TuneCUEP8M1_13TeV-pythia8-evtgen/GEN-SIM/BACKFILL-v4/90114/B205B040-DA76-E611-96E1-10983627C3C1.root']
+The bad pkl files are:
+/data/srv/wmagent/v1.0.19.patch1/install/wmagent/JobCreator/JobCache/vlimant_BPH-RunIISummer15GS-Backfill-00030_00212_v0__160907_112626_808/Production/JobCollection_74138_0/job_750147/Report.0.pkl
+Remove them, restart the component and be happy!
+
+```
     
     2. By removing that it will fail the job.
-    
+```
+rm /data/srv/wmagent/v1.0.19.patch1/install/wmagent/JobCreator/JobCache/vlimant_BPH-RunIISummer15GS-Backfill-00030_00212_v0__160907_112626_808/Production/JobCollection_74138_0/job_750147/Report.0.pkl
+```
     Error message example
      
 > ERROR:BaseWorkerThread:Error in event loop (2):
