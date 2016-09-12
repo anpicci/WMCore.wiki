@@ -67,7 +67,7 @@ Note, however, in case this issue is happening to all the agents, then it probab
     UPDATE dbsbuffer_block SET status='Closed' WHERE blockname='BLOCKNAME' AND status!='Closed';
     ```
 
-**JobAccountant crashes with duplicate entry error** (This seems to be caused by UUID collision)
+**JobAccountant crashes with duplicate entry error** (This seems to be caused by UUID collision)**
     
     1. Use Alan's script to find the fwjr which contains duplicate file
     ```
