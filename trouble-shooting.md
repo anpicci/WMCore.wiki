@@ -1,6 +1,6 @@
 ## WMAgent trouble shoot
 
-**Workqueue is not acquiring request: acquired status but not moving to running open status.**
+### **Workqueue is not acquiring request: acquired status but not moving to running open status.**
   1. Check WorkQueueManager Component Log.
   2. If the error message is showing json parse error, wq view is corrupted. 
      ```
@@ -17,7 +17,7 @@
 Note, however, in case this issue is happening to all the agents, then it probably is an issue with central workqueue.
 
 
-**Datasets were produced with None either for AcquisitionEra or ProcessingString.**
+### **Datasets were produced with None either for AcquisitionEra or ProcessingString.**
   1. In these cases these blocks and files will bug DBS3Upload all the time since it does not pass the Lexicon validation in DBS. So, what we need to do is basically to close those blocks and mark them (and its files) as injected in dbsbuffer tables.
     1. Shutdown PhEDExInjector and DBS3Upload
     2. Gather a list of workflow names and their bad output dataset names:
@@ -67,7 +67,7 @@ Note, however, in case this issue is happening to all the agents, then it probab
     UPDATE dbsbuffer_block SET status='Closed' WHERE blockname='BLOCKNAME' AND status!='Closed';
     ```
 
-**JobAccountant crashes with duplicate entry error** (This seems to be caused by UUID collision)**
+### **JobAccountant crashes with duplicate entry error** (This seems to be caused by UUID collision)
     
     1. Use Alan's script to find the fwjr which contains duplicate file
     ```
