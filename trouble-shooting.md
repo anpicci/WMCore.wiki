@@ -76,7 +76,11 @@ Note, however, in case this issue is happening to all the agents, then it probab
 ```
 
 ```
-cmst1@vocms0304:/data/srv/wmagent/current $ python ~/Alan_script/removeDupJobAccountant.py 
+cmst1@vocms0304: curl https://github.com/amaltaro/ProductionTools/blob/master/removeDupJobAccountant.py > ~/removeDupJobAccountant.py
+cmst1@vocms0304: source /data/srv/wmagent/current/apps/wmagent/etc/profile.d/init.sh
+cmst1@vocms0304: cd /data/srv/wmagent/current
+
+cmst1@vocms0304:/data/srv/wmagent/current $ python ~/removeDupJobAccountant.py 
 Found 300 pickle files to open
 with a total of 200 output files
 Retrieved 764442 lfns from wmbs_file_details
