@@ -20,7 +20,7 @@ The procedure goes I like this.
 
 2.2 push the couchapp to right application (execute-reqmgr, execute-workqueue, execute-wmagent)
   
-   `$ $manage execute-reqmgr wmagent-couchapp-init`
+   `$ $manage execute-agent wmagent-couchapp-init`
 
 
 3. restart component affected by patch and monitor
