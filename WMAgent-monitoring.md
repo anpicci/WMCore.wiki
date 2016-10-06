@@ -6,7 +6,7 @@ This wiki is meant to describe some aspects of WMAgent that requires a better mo
 
 The main idea behind these improvements is to make the agent status (internal queues, database tables, job status, site/task thresholds, component status, etc) information easily accessible (and make the operator/developer life easier).
 
-### How to proceed
+## How to proceed
 A proposal on how to progress on this development would be (Alan's opinion):
 
 1. implement a reasonable part (50%?) of the monitoring points as described below
@@ -16,7 +16,7 @@ A proposal on how to progress on this development would be (Alan's opinion):
 3. At this point, stop sending this info to the component log.
 4. In the future (> several months ahead), we could work on another service/tool that would make those json data user friendly (graphs, tables, etc) and centralized, hoping to get rid of most of the personal monitoring scripts.
 
-### What to monitor
+## What to monitor
 Most of what will be listed here belong to WMAgent, however there are some other aspects from central Global Queue that would be needed to monitor as well. The initial and most important aspects are listed as:
 
 1. For a given agent, WMBS info for:
@@ -61,10 +61,42 @@ Most of what will be listed here belong to WMAgent, however there are some other
     3. number of WQE, estimated number of possible AND unique jobs sorted by agent (ChildQueueUrl)
     4. number of WQE, estimated number of possible AND unique jobs sorted by request priority
 
-### HTCondor Data Path
-
+## HTCondor Data Path
 One channel the monitoring data is reported is through the HTCondor ClassAd.  The ClassAd is a simple key-expression format (here, we'll use it as key-values) that is slightly more expressive than JSON.  The monitoring data from AgentStatusWatcher will be converted from JSON to ClassAd format, and sent as a part of the schedd ClassAd to the global pool collector.
 
 Once in the collector, the key/values can be queried by various monitoring infrastructure (Ganglia, Kibana, Grafana, ElasticSearch) utilized by the Submit Infrastructure team.
 
 To integrate with HTCondor, `AgentStatusWatcher` will ship with a script that converts the current JSON to ClassAd format, writing the output from JSON.  Periodically, the `condor_schedd` process will call this script in a non-blocking manner.  The schedd will take the output ClassAd, merge it with its internal ClassAd, and send the merged version in the next update.
+
+## Description of the metrics already collected
+This list is still expanding, however the metrics already available as of 1.0.19.patch4 and their short description are:
+* **activeRunJobByStatus**: represents all the jobs active in the BossAir database, which are also in the condor pool. Jobs should not remain in the “New” status longer than a JobStatusLite component cycle.
+* **completeRunJobByStatus**: represents jobs no longer active in the BossAir database, which are also gone from condor pool. TODO: how the cleanup and state transition happens in this case?
+* **sitePendCountByPrio**: `freeSlots(minusRunning=True)` code-wise. Number of pending jobs keyed by the request priority, for each site. Affects data acquisition from LQ to WMBS.
+* **thresholds**: provides the state, the pending and running thresholds for each site.
+* **thresholdsGQ2LQ**: `freeSlots(minusRunning=True)` code-wise. Calculates the number of free slots for each site, the same call used for data acquisition from GQ to LQ. Divided in two huge queries that are aggregated to define the final available thresholds.
+  * assigned jobs: check jobs with a location assigned and in several states, like created, *cooloff, executing, etc. Skips jobs Running in condor.
+  * unassigned jobs: check jobs without a location assigned and in all states but killed and cleanup.
+* **wmbsCountByState**: number of webs jobs in each status. Data is cleaned up as workflows get archived.
+* **wmbsCreatedTypeCount**: number of wmbs jobs created for each job type.
+* **wmbsExecutingTypeCount**: number of wmbs jobs in executing state for each job type. An executing job can be either pending, running or just gone from condor.
+* **total_query_time**: time it took to collect all these SQL database information.
+
+## Use cases to be implemented at the visualization layer
+### Use case 1 - amount of work in the agents local queue
+* sub case 1: getting the number of ‘created’ jobs from ‘wmbsCountByState’. This gives us a hint of how much work/jobs JobSubmitter has in its local queue for submission to condor.
+* sub case 2: we could even split this info into ‘CPUbound’ x ‘Inbound’ jobs, looking at ‘wmbsCreatedTypeCount’ and summing up all the ‘Processing’ and ‘Production’ jobs for the former case, all the job types are considered IObound jobs.
+* note: this information is useful both in an agent basis and aggregated to all the agents.
+
+### Use case 2 - amount of job failures
+* sub case 1: plot the number of non-final failures for each agent by looking at keys like ‘*cooloff’ (e.g. jobcooloff), from wmbsCountByState.
+* sub case 2: plot the number of final failures for each agent by looking at keys like ‘*failed’ (e.g. jobfailed), from wmbsCountByState.
+* note: both agent and aggregate view are interesting.
+
+### Use case 3 - amount of work in condor queue
+* sub case 1: checking the number of jobs running in condor by looking at ‘Running’ value for ’activeRunJobByStatus’.
+* sub case 2: checking the number of jobs pending in condor by summing up ‘New’ and ‘Idle’ values for ‘activeRunJobByStatus’.
+* note: both agent and aggregated view are important.
+
+### Use case 4 - idea of the wmagent load
+* sub case 1: the ‘total_query_time’ metric should give us a rough idea of how the agent and the SQL database performance is. If this arises to a level of minutes, then something is not healthy in the agent.
