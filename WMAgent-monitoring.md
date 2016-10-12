@@ -85,7 +85,7 @@ This list is still expanding, however the metrics already available as of 1.0.19
 ## Use cases to be implemented at the visualization layer
 ### Use case 1 - amount of work in the agents local queue
 * sub case 1: getting the number of ‘created’ jobs from ‘wmbsCountByState’. This gives us a hint of how much work/jobs JobSubmitter has in its local queue for submission to condor.
-* sub case 2: we could even split this info into ‘CPUbound’ x ‘Inbound’ jobs, looking at ‘wmbsCreatedTypeCount’ and summing up all the ‘Processing’ and ‘Production’ jobs for the former case, all the job types are considered IObound jobs.
+* sub case 2: we could even split this info into ‘CPUbound’ x ‘IObound’ jobs, looking at ‘wmbsCreatedTypeCount’ and summing up all the ‘Processing’ and ‘Production’ jobs for the former case, all the job types are considered IObound jobs.
 * note: this information is useful both in an agent basis and aggregated to all the agents.
 
 ### Use case 2 - amount of job failures
