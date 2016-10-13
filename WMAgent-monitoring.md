@@ -72,7 +72,7 @@ To integrate with HTCondor, `AgentStatusWatcher` will ship with a script that co
 This list is still expanding, however the metrics already available as of 1.0.19.patch4 and their short description are:
 * **activeRunJobByStatus**: represents all the jobs active in the BossAir database, which are also in the condor pool. Jobs should not remain in the “New” status longer than a JobStatusLite component cycle.
 * **completeRunJobByStatus**: represents jobs no longer active in the BossAir database, which are also gone from condor pool. TODO: how the cleanup and state transition happens in this case?
-* **sitePendCountByPrio**: `freeSlots(minusRunning=True)` code-wise. Number of pending jobs keyed by the request priority, for each site. Affects data acquisition from LQ to WMBS.
+* **sitePendCountByPrio**: `freeSlots(minusRunning=True)` code-wise. Number of pending jobs to be processed (not jobs pending in condor) keyed by the request priority, for each site. Affects data acquisition from LQ to WMBS.
 * **thresholds**: provides the state, the pending and running thresholds for each site.
 * **thresholdsGQ2LQ**: `freeSlots(minusRunning=True)` code-wise. Calculates the number of free slots for each site, the same call used for data acquisition from GQ to LQ. Divided in two huge queries that are aggregated to define the final available thresholds.
   * assigned jobs: check jobs with a location assigned and in several states, like created, *cooloff, executing, etc. Skips jobs Running in condor.
