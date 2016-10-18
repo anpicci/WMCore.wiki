@@ -76,7 +76,7 @@ Note, however, in case this issue is happening to all the agents, then it probab
 ```
 
 ```
-cmst1@vocms0304: curl https://github.com/amaltaro/ProductionTools/blob/master/removeDupJobAccountant.py > ~/removeDupJobAccountant.py
+cmst1@vocms0304: curl https://raw.githubusercontent.com/amaltaro/ProductionTools/master/removeDupJobAccountant.py > ~/removeDupJobAccountant.py
 cmst1@vocms0304: source /data/srv/wmagent/current/apps/wmagent/etc/profile.d/init.sh
 cmst1@vocms0304: cd /data/srv/wmagent/current
 
