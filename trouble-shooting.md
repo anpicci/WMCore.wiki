@@ -99,7 +99,8 @@ rm /data/srv/wmagent/v1.0.19.patch1/install/wmagent/JobCreator/JobCache/vlimant_
 
     3. Restart JobAccountant.
 
-    Error message example
+
+Error message example
      
 > ERROR:BaseWorkerThread:Error in event loop (2):
 > <WMComponent.JobAccountant.JobAccountantPoller.JobAccountantPoller instance at 0x26d4ab8> AccountantWorkerException
