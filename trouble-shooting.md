@@ -96,6 +96,9 @@ Remove them, restart the component and be happy!
 ```
 rm /data/srv/wmagent/v1.0.19.patch1/install/wmagent/JobCreator/JobCache/vlimant_BPH-RunIISummer15GS-Backfill-00030_00212_v0__160907_112626_808/Production/JobCollection_74138_0/job_750147/Report.0.pkl
 ```
+
+    3. Restart JobAccountant.
+
     Error message example
      
 > ERROR:BaseWorkerThread:Error in event loop (2):
