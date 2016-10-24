@@ -31,12 +31,16 @@ If everything goes well it will prompt to set up db password, type 'passwd'
 
    `$ source env_unittest.sh`
 
-### 1.1 Alternate using docker
+### 1.1 Alternate using docker (If you use docker container, test can run in different OS)
 
-Download and run the docker container which contains an SLC6 distribution, all our software, and some extras:
+Prerequisite:
+Download docker
+https://www.docker.com/products/overview/
+
+Run the docker container which contains an SLC6 distribution, all our software, and some extras:
 
 ```
-docker run  -v ~/DMWM/certs:/home/dmwm/certs -v ~/DMWM/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash vondo/wmcore_tests
+docker run  -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash vondo/wmcore_tests
 ```
 
 This will download the container image from Docker Hub and start it. You don't have to "get" the image yourself.
@@ -44,6 +48,8 @@ This will download the container image from Docker Hub and start it. You don't h
 The first -v option maps a directory on the local host (~/DMWM/certs) to a certs/ directory in the container which is presumed to contain the servicekey.pem and servicecert.pem from step 6 below.
 
 While the container comes with a version of our code (current at the time of creation), the 2nd `-v` option above mounts code from your host machine into the container making it easy to use your editor. 
+
+
 Setup the environment, start couch and MySQL:
 
 ```
