@@ -30,7 +30,7 @@ In summary, here is what this script can do for you:
 * it will use the json templates available under "WMCore/test/data/ReqMgr/requests/", either from DMWM or Integration directories.
  * in general, DMWM templates should create less and smaller jobs, so you get faster results
  * the Integration templates are meant for full WMAgent or CMSWEB validations, usually longer jobs.
-* it will create AND assign requests for you, according to the parameters given in the command line
+* it will create AND assign requests for you (against ReqMgr2, by default), according to the parameters given in the command line
 * you can also only inject workflows, skipping the assignment part.  
 
 -----
