@@ -33,7 +33,7 @@ GET /reqmgr2/data/request?status=[request_status] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-* you can't retrieve *-archived status with this call.
+* you can't retrieve *-archived status with this call. There is special status **ACTIVE** which retrieves all non archived status
 
 GET /reqmgr2/data/request?status=[request_status]&request_type=[request_type] HTTP/1.1
 Accept: application/json
@@ -72,6 +72,13 @@ Host: cmsweb.cern.ch
 GET /reqmgr2/data/request?data_pileup=[data_pileup] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
+
+* You can also filter out output by adding mask following will return only OutputDatasets and InputDatasets
+
+GET /reqmgr2/data/request?data_pileup=[data_pileup]&mask=OutputDatasets&mask=InputDataset HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
 ```
 
 return format
