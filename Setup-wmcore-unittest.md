@@ -39,7 +39,13 @@ https://www.docker.com/products/overview/
 
 Run the docker container which contains an SLC6 distribution, all our software, and some extras:
 
+
 ```
+cd ~/your_local_path
+git clone https://github.com/dmwm/WMCore.git
+
+# assume there is certs directory with your certificates in ~/your_local_path/
+
 docker run  -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash vondo/wmcore_tests
 ```
 
