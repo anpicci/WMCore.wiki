@@ -1,4 +1,4 @@
-Eric has started building some docker images that are stored on Docker Hub. The Dockerfiles (instructions on how to build the images) are stored in a DMWM repository: https://github.com/dmwm/Docker. Notice how wmcore_test depends on cms_grid. To modify or rebuild these images, just check out the repository, cd into one of the directories and:
+Eric has started building some docker images that are stored on Docker Hub. The Dockerfiles (instructions on how to build the images) are stored in a DMWM repository: https://github.com/dmwm/Docker. Notice how wmcore_test depends on cms_grid. To build your own copy of these images, just check out the repository, cd into one of the directories and:
 
 ```docker build .; docker tag `docker images -q | head -1` [your label]```
 
@@ -12,3 +12,9 @@ source env_unittest.sh
 $manage start-services
 ``` 
 inside the container to have something with CouchDB and MariaDB running. From there you can run tests, etc. With some changes, you may be able to run the entire agent stack.
+
+The ```dmwm/Docker``` GitHub repository is mirrored to CERN gitlab at https://gitlab.cern.ch/CMSDOCKS/dmwm and changes to GitHub will, after an hour or so, trigger a build of the image(s) at CERN. You can get these copies of the images with commands like
+```
+docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_test
+docker run gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_test
+```
