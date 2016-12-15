@@ -46,10 +46,12 @@ git clone https://github.com/dmwm/WMCore.git
 
 # assume there is certs directory with your certificates in ~/your_local_path/
 
-docker run  -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash vondo/wmcore_tests
+# Pull down the latest image. This is optional the first time and only needs to be done when you want to update
+docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
+docker run  -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
 ```
 
-This will download the container image from Docker Hub and start it. You don't have to "get" the image yourself.
+This will download the container image from Docker Hub and start it. You don't have to "get" the image yourself if you don't want to, but without the ```docker pull``` command it will not be kept up to date.
 
 The first -v option maps a directory on the local host (~/DMWM/certs) to a certs/ directory in the container which is presumed to contain the servicekey.pem and servicecert.pem from step 6 below.
 
