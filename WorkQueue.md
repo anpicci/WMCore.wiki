@@ -5,6 +5,8 @@ Any WMCore WorkQueue will consist of two databases in a CouchDB backend to store
    * Inbox: The inbox represents the elements to be processed by the queue and that come from a higher entity, this can be either a parent queue or a provider of work such as the [ReqMgr](Request-Manager).
    * Queue: The database where processed inbox elements are moved to when they are ready for a lower level queue or processing by a WMAgent/WMBS.
 
+REF : https://twiki.cern.ch/twiki/bin/view/CMS/WMCoreWorkQueue
+
 ## Global WorkQueue
 
 A global WorkQueue takes work from a ReqMgr and splits it in order to make it available for a local queue to acquire and posteriorly inject it into WMBS.
