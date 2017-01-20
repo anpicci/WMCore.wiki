@@ -36,7 +36,7 @@ First, read the help/usage of the script by:
 
 There are several things you need to provide in the command line, again, read the script help from the above command. Otherwise, this would be an example of WMAgent deployment:
 
-`$ sh deploy-wmagent.sh -w 1.0.17.patch2 -c HG1607i -t testbed-dev -p "6986" -r comp=comp`
+`$ sh deploy-wmagent.sh -w 1.0.21.patch4 -c HG1611b -t testbed-dev -p "6986" -r comp=comp`
 
 The command above would deploy WMAgent version 1.0.7.pre10, using HG1506c dmwm/deployment tag, setting the agent name to alan-devvm, applying the 5932 and 5949 official pull requests from WMCore repo and, finally, retrieving the wmagent RPM from Alan's private repository (comp.pre.amaltaro).
 
