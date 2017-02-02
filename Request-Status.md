@@ -25,15 +25,20 @@ Assigned requests have been reviewed and modified by the CompOps L2s, these requ
 
 ### acquired
 
-Acquired requests have been split by the global WorkQueue into work elements, but no work element has been injected into the SQL database (i.e. WMBS) of any WMAgent and therefore not considered as running yet.
+Acquired requests have been split by the global WorkQueue into work elements, but no work element has been injected into the Local Workqueue of any WMAgent and therefore not considered as running yet.
 
 ### running-open
 
-Running open requests have at least one work element injected into WMBS and likely jobs running as well, however these are marked as open because it is still possible for new work elements to be acquired from the input data. If there is an open block in the input dataset then the request will remain in running-open until all input blocks are closed and a specified time has passed since the last block closing. Production requests, i.e. MonteCarlo and LHEStepZero, skip the running-open state.
+Running open requests have at least one work element injected into Local Workqueue and may be jobs are created running. It is running-open for historical reason when DBS allows open blocks and data still can be added but this definition is not valid anymore since DBS3 only allows closed blocked
 
 ### running-closed
 
-Running closed requests are requests that were in running-open state enough time such that it is unlikely for new input data to appear, i.e. more blocks in the input dataset. Running closed requests are guaranteed to have at least one work element injected into WMBS in one of the WMAgents and likely to have jobs running.
+Running closed requests are requests that all the workqueue element are in Running states or further.
+Which means all the work is in WMBS. And no work is remain in GQ or LQ as Available. (All the element will Running)
+
+### force-complete
+
+Set by user which will kill all remaining work. But workflow will still move to completed status.
 
 ### completed
 
