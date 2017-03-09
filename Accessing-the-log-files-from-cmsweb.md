@@ -1,6 +1,6 @@
 # Make Web Accessible log (condor.log, condor.err, condor.out)
 
-## Basic Goal (ref #7224)
+## Basic Goal (ref [#7224](https://github.com/dmwm/WMCore/issues/7224))
 
 1. Collect sample logs (5) per each workflow + task + exit code + site for only failed and cool off jobs)
 2. Upload to central location (crab cache) so users can access through cmsweb (wmstats?)
