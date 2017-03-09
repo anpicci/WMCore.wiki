@@ -19,6 +19,10 @@ PUT /reqmgr2/data/request/[request_name] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 ```
+```
+To update request status
+i.e PUT /reqmgr2/data/request/[request_name]?RequestStatus=assignment-approved
+```
 
 json format of data example: [ReReco example](https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/requests/DMWM/ReReco.json#L3)
 
