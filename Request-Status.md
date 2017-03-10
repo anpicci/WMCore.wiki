@@ -2,7 +2,7 @@ This page describes the different status for a request in ReqMgr.
 
 ## State transitions
 
-![State diagram not displayed](https://www.draw.io/?lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=RequestStateTransition.xml#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fdmwm%2FWMCore%2Fmaster%2Fdoc%2Fwmcore%2FRequestStateTransition.xml)
+![State diagram not displayed](https://raw.githubusercontent.com/dmwm/WMCore/master/doc/wmcore/RequestStateTransition.png)
 
 ## States
 
