@@ -37,17 +37,53 @@ CREATE TABLE wmbs_job_workunit_assoc (
              REFERENCES wmbs_workunit(id) ON DELETE CASCADE)
 ```
 
+1.
+ ```
+CREATE TABLE file_run_lumi_map (
+             fileid            INTEGER          NOT NULL,  (PK)
+             run               INTEGER          NOT NULL,  (PK)
+             lumi              INTEGER          NOT NULL,  (PK)
+             num_events        INTEGER          NOT NULL,
+             FOREIGN KEY (fileid)
+             REFERENCES wmbs_file_deatails(id) ON DELETE CASCADE)
+
+```
+
 1. wmbs_job table contains 4 states (success, failure, partial_success, not_attempt) Not sure this is needed but maybe need for retrying logic. (in case total failure don't reshuffle the work unit, etc)
 
 1. We might need the association between output file and wmbs_work_unit
 
+# Global Workqueue change 
+
+1. No change - Could keep the current estimate of the job using mask and EventPerJobs and EventsPerLumis
+2. There to be more changes to sport various StepChain (out of scope for this implementation)
+
+## WorkQueueManager (WMBS file feeder change)
+1. When file info is retrieved in DBS, populate file_run_lumi_map table above)
+
 ## job splitting changes. 
-1. (Job splitting need to happen multiple times not just for initially over the input. To make this simpler, splitting happens over wmbs_work_unit not over files.
 
+1. Splitting Algo can be 2 steps. First splitting to work unit then create the jobs over work unit. (This way retrying logic can used the same logic on second step - by only selecting the work where work unit is failed)
+(Job splitting need to happen multiple times not just for initially over the input. To make this simpler, splitting happens over wmbs_work_unit not over files.)
+
+1. We still need to support old way of job splitting since most of DBS input files doesn't contain the event number information by file, run, lumi.
+
+## FWJR changes (pre condition - CMSSW fwjr should contain information which lumi event were failed or successful)
+
+1. WMAgent FWJR need to contain list of work_unit and success/failed work_unit information.
+
+1. Does CMSSW knows work_unit? If it just returns what lumi/events failed we need to consider subrange event for work unit from the beginning
+ 
 ## job accounting changes 
-1. (JobAccounter needs to update wmbs_work_unit status, also wmbs_work_unit and output file accociation)
 
+1. JobAccounter needs to update wmbs_work_unit status, also wmbs_work_unit and output file accociation
+
+1. In sub events support is needed, It needs to break work_unit to sub work_unit and mark correct status.
+
+2. Is job status meaningful or only work_unit status matters (in that case we have to tract the status not by job but work_unit) - The problem is we might have to support both always.
+ 
 ## Retry logic changes (requirement #9)
+
 1. How to define retry rules (by work_unit or jobs)
 
 ## monitoring changes??
