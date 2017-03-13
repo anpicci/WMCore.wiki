@@ -68,6 +68,8 @@ CREATE TABLE file_run_lumi_map (
 
 1. We still need to support old way of job splitting since most of DBS input files doesn't contain the event number information by file, run, lumi.
 
+1. Don't create the merge jobs unless all the work units are successful for given input file in initial job with the same lumi. If one of the work_unit fails, fail whole work_units given the job belong to the same lumi. 
+
 ## FWJR changes (pre condition - CMSSW fwjr should contain information which lumi event were failed or successful)
 
 1. WMAgent FWJR need to contain list of work_unit and success/failed work_unit information.
