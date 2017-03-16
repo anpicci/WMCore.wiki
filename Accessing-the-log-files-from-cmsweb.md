@@ -14,9 +14,28 @@
 
 ## Implementation
 
-1. Create the table to store exit code and and url for log file (or try to find a way to handle in couch doc agent_job type document
-2. In ErrorHanlder when job is failed create the tarball and upload to the crab cache - need to check the upload count in above db.
-3. create the view in wmstats db for the search option needed.
+### First step
+
+1. Create a new view on WMStatsAgent couchapp which emits 
+   'tarstatus, workflow, task, site, exitcode,'
+   with reduce function with _count.
+   tarstatus will be 1 if tar is created and uploaded.
+
+2. In JobStateMachine/ChangeState.py, whenever failed job occurs check above view.
+   If the tarstatus count is less then threshold (5),
+   Create the tar and upload to cache area. Then update couch document tarstatus and uploadedURL    
+
+3. We have to have some logic to organize url to store the errors in the same location with same category.
+
+4. Need to handle failure to upload or create tar. (Maybe just ignore).
+
+### Second step
+
+1. Need to gather requirement for identifying query need to search the error.
+
+2. Create the new view in central wmstats according to the requirement
+
+3. Define clean up policy (i.e. keep the log 2 weeks after request are announced)
 
 
 
