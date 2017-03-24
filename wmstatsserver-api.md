@@ -8,6 +8,7 @@
 GET /wmstatsserver/data/filtered_requests?[key]=[value]&mask=[key] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
+```
 
 * 'key' is the property in the request document (i.e. RequestStatus, PrepID, etc) 'value' is the specific value matches the property value in the request document. (key and value are case sensitive)
 
@@ -18,6 +19,7 @@ Host: cmsweb.cern.ch
 * mask controls output property. It will returns specified output by mask, i.e.) mask=Campaign&mask=PrepID will return only Campaign and PrepID (also RequestName is always returned without setting the mask explicitly)
 
 * if the key specified for mask doesn't exists it returns null for that key
+
 
 * example
 ```
