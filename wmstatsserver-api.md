@@ -1,6 +1,6 @@
-### **IMPORTANT:** new REST framework requires to specify Accept header to get the result back. It should set "Accept: application/json" for json return type
+#### **IMPORTANT:** new REST framework requires to specify Accept header to get the result back. It should set "Accept: application/json" for json return type
 
-### Data is from the cache not directly from db, so response will be quick (few seconds) but cache gets updated every 10 min so polling faster than that doesn't give any advantage.
+#### Data is from the cache not directly from db, so response will be quick (few seconds) but cache gets updated every 10 min so polling faster than that doesn't give any advantage.
 
 ###  To retrieve the data from **Active** requests (active requests mean request whose states are not "*-archived") 
 
