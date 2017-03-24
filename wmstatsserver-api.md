@@ -2,7 +2,7 @@
 
 ### Data is from the cache not directly from db, so response will be quick (few seconds) but cache gets updated every 10 min so polling faster than that doesn't give any advantage.
 
-## To retrieve the data from active requests (active requests mean request whose states are not "*-archived") 
+###  To retrieve the data from **Active** requests (active requests mean request whose states are not "*-archived") 
 
 ```
 GET /wmstatsserver/data/filtered_requests?[key]=[value]&mask=[key] HTTP/1.1
