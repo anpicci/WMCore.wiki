@@ -6,7 +6,7 @@ The main parameter used for job splitting is "events_per_job" (in splitting algo
 events_per_job = int((8.0 * 3600.0) / timePerEvent)
 ```
 
-### EventAwareLumiBased algorithm [(code)](https://github.com/dmwm/WMCore/blob/1.1.3.pre2/src/python/WMCore/JobSplitting/EventAwareLumiBased)
+### EventAwareLumiBased algorithm [(code)](https://github.com/dmwm/WMCore/blob/1.1.3.pre2/src/python/WMCore/JobSplitting/EventAwareLumiBased.py)
 
 1. It converts events_per_job to lumis_per_job then create the job by iterating through files in the same location
    If the job cannot be created on multiple input files. "halt_job_on_file_boundaries == True"  
@@ -28,4 +28,4 @@ events_per_job = int((8.0 * 3600.0) / timePerEvent)
  
    If an inputfile has only one lumi and avgEvtsPerLumi (events in the file/lumis in the file) is bigger than max_events_per_lumi (default 20K) - fail this job (on creation).
 
-### EventBased algorithm [(code)](https://github.com/dmwm/WMCore/blob/1.1.3.pre2/src/python/WMCore/JobSplitting/EventBased)
+### EventBased algorithm [(code)](https://github.com/dmwm/WMCore/blob/1.1.3.pre2/src/python/WMCore/JobSplitting/EventBased.py)
