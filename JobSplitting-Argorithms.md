@@ -9,14 +9,16 @@ events_per_job = int((8.0 * 3600.0) / timePerEvent)
 ### EventAwareLumiBased algorithm [(code)](https://github.com/dmwm/WMCore/blob/1.1.3.pre2/src/python/WMCore/JobSplitting/EventAwareLumiBased.py)
 
 1. It converts events_per_job to lumis_per_job then create the job by iterating through files in the same location
-   If the job cannot be created on multiple input files. "halt_job_on_file_boundaries == True"  
+   
+   In case a job cannot be created on multiple input files. "halt_job_on_file_boundaries == True"  
    ```
    For each file f,
-   if file has events
+   if the file contains events below formula is how lumisPerJob is calculated
+
    f['avgEvtsPerLumi'] = round(float(f['events'])/f['lumiCount'])
    lumisPerJob  = events_per_job / f['avgEvtsPerLumi']
    
-   if file has 0 event,
+   if the file has 0 event,
    lumisPerJob = f['lumiCount']
    ```
    If the job can be created over multiple input files, 
