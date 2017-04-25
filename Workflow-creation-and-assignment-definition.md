@@ -10,7 +10,8 @@ The definition of these arguments follow a hierarchy where [StdBase](https://git
 Most of the other requests inherit from StdBase and they can override the base arguments definition with specific arguments or data type, see each of them according to the request type you want to create.
 In addition to that, data processing requests (requests that always have an input dataset) inherit the arguments definition from [DataProcessing](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/StdSpecs/DataProcessing.py), which also has StdBase as a super class.
 This flowchart should make these dependencies clear:
-ADD IMAGE
+
+![Dependency of requests](https://github.com/dmwm/WMCore/blob/master/doc/wmcore/RequestSpecDependency.png)
 
 So, for instance, if one wants to create a MonteCarloFromGEN request, you need to:
 1. get the StdBase create args
