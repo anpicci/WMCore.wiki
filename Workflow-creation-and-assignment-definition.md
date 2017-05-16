@@ -52,6 +52,7 @@ These arguments are better seen in the code itself [getSkimArguments()](https://
 DQMHarvest requests are considered data processing (processing input data), so it relies on StdBase + DataProcessing + DQMHarvest create args. The final dictionary of supported arguments can be found here: [DQMHarvest_createSpec.json](https://github.com/dmwm/WMCore/blob/master/doc/createSpecs/DQMHarvest_createSpec.json)
 
 ## Creating a StoreResults request
+StoreResults are meant to be created only by CompOps (Production & Reprocessing team).
 Besides being a data processing request, StoreResults still relies on StdBase + StoreResults create args only (it needs to be updated!!!). Anyways, the final dictionary of supported arguments can be found here: [StoreResults_createSpec.json](https://github.com/dmwm/WMCore/blob/master/doc/createSpecs/StoreResults_createSpec.json
 )
 
@@ -76,4 +77,5 @@ The argument definition for a **chain (Task)** dictionary can have different man
 In case you want to see where it's in the code, the task definition follows [StdBase.getChainCreateArgs()](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/StdSpecs/StdBase.py#L1124) + [TaskChain.getChainCreateArgs()](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/StdSpecs/TaskChain.py#L527), where the TaskChain definition can add or override any argument from StdBase.
 
 ## Creating a Resubmission request
+Resubmission are meant to be created only by CompOps (Production & Reprocessing team).
 Resubmission is a joker, meaning it can be any of these requests above. It has its own argument definition on top of the original request type that's being "resubmitted". These additional arguments can be found here [Resubmission. getWorkloadCreateArgs()](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/StdSpecs/Resubmission.py#L60)
