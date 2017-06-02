@@ -69,7 +69,7 @@ Once in the collector, the key/values can be queried by various monitoring infra
 To integrate with HTCondor, `AgentStatusWatcher` will ship with a script that converts the current JSON to ClassAd format, writing the output from JSON.  Periodically, the `condor_schedd` process will call this script in a non-blocking manner.  The schedd will take the output ClassAd, merge it with its internal ClassAd, and send the merged version in the next update.
 
 ## Description of the local agent metrics collected
-This list is still expanding, however a short description of the metrics already available as of 1.1.2.patch4 release can be found below.
+These metrics are collected every 5 minutes inside each agent. This list is still expanding, however a short description of the metrics already available as of 1.1.2.patch4 release can be found below.
 For WMBS_INFO data, which is mostly information coming from the relational database (wmbs and bossair tables):
 * **activeRunJobByStatus**: represents all the jobs active in the BossAir database, which are also in the condor pool. Jobs should not remain in the “New” status longer than a JobStatusLite component cycle.
 * **completeRunJobByStatus**: represents jobs no longer active in the BossAir database, which are also gone from condor pool. TODO: how the cleanup and state transition happens in this case?
@@ -94,6 +94,28 @@ For LocalWQ_INFO, which shows information from the local workqueue (not from wor
  Any common site (dataLocality=True) is considered a potential site to run all the Jobs. 
  E.g. WQE with 100 jobs with 4 common sites, each site has 100 jobs and 1 WQ element
 * **total_query_time**: time spent collecting all these workqueue metrics in the agent.
+
+## Description of the global workqueue metrics collected
+These metrics are collected every 10 minutes from the Global WorkQueue service that runs on CMSWEB.
+* **workByStatus**: collects top level Jobs information grouped by WQE Status from the global workqueue database (which gets replicated to local workqueue_inbox one).
+* **workByStatusAndPriority**: collects top level Jobs information grouped by WQE Status and Priority from the global workqueue database (which gets replicated to local workqueue_inbox one).
+* **workByAgentAndStatus**: collects top level Jobs information grouped by Agent and Status from the global workqueue database (which gets replicated to local workqueue_inbox one).
+ In case none of the agents has pulled work down (still in Available), then the agent should be marked as Null. "sum" is the total number of top level jobs, "count" is the number
+ of WQE, "min" and "max" correspond to the minimum and maximum number of Jobs found in a single WQE.
+* **workByAgentAndPriority**: collects top level Jobs information grouped by Agent and Priority from the global workqueue database (which gets replicated to local workqueue_inbox one).
+ In case none of the agents has pulled work down, then the agent should be marked as Null. "sum" is the total number of top level jobs, "count" is the number
+ of WQE, "min" and "max" correspond to the minimum and maximum number of Jobs found in a single WQE.
+* **uniqueJobsPerSiteAAA**: given WQEs in status Available, Negotiating or Acquired from the global workqueue database, calculates the number of unique top level jobs per site and status.
+ Jobs are normalised among all the possible sites (sitewhitelist - siteblacklist). E.g. WQE with 100 jobs with 4 possible sites, each site has 25 jobs and 1 WQ element.
+* **possibleJobsPerSiteAAA**: given WQEs in status Available, Negotiating or Acquired from the global workqueue database, calculates the number of unique top level jobs per site and status.
+ Any possible site (sitewhitelist - siteblacklist) is considered a potential site to run all these Jobs. E.g. WQE with 100 jobs with 4 common sites, each site has 100 jobs and 1 WQ element
+* **uniqueJobsPerSite**: given WQEs in status Available, Negotiating or Acquired from the global workqueue database, calculates the number of unique top level jobs per site and status.
+ Jobs are normalised among all the common sites (dataLocality=True, thus intersection of inputLocation + parentLocation + pileupLocation + sitewhitelist).
+ E.g. WQE with 100 jobs with 4 common sites, each site has 25 jobs and 1 WQ element.
+* **possibleJobsPerSite**: given WQEs in status Available, Negotiating or Acquired from the global workqueue database, calculates the number of unique top level jobs per site and status.
+ Any common site (dataLocality=True) is considered a potential site to run all the Jobs. 
+ E.g. WQE with 100 jobs with 4 common sites, each site has 100 jobs and 1 WQ element
+* **total_query_time**: time spent collecting all these global workqueue metrics on the cmsweb backend.
 
 
 ## Use cases to be implemented at the visualization layer
