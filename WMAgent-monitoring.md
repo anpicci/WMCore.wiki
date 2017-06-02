@@ -68,8 +68,9 @@ Once in the collector, the key/values can be queried by various monitoring infra
 
 To integrate with HTCondor, `AgentStatusWatcher` will ship with a script that converts the current JSON to ClassAd format, writing the output from JSON.  Periodically, the `condor_schedd` process will call this script in a non-blocking manner.  The schedd will take the output ClassAd, merge it with its internal ClassAd, and send the merged version in the next update.
 
-## Description of the metrics already collected
-This list is still expanding, however the metrics already available as of 1.0.19.patch4 and their short description are:
+## Description of the local agent metrics collected
+This list is still expanding, however a short description of the metrics already available as of 1.1.2.patch4 release can be found below.
+For WMBS_INFO data, which is mostly information coming from the relational database (wmbs and bossair tables):
 * **activeRunJobByStatus**: represents all the jobs active in the BossAir database, which are also in the condor pool. Jobs should not remain in the “New” status longer than a JobStatusLite component cycle.
 * **completeRunJobByStatus**: represents jobs no longer active in the BossAir database, which are also gone from condor pool. TODO: how the cleanup and state transition happens in this case?
 * **sitePendCountByPrio**: `freeSlots(minusRunning=True)` code-wise. Number of pending jobs to be processed (not jobs pending in condor) keyed by the request priority, for each site. Affects data acquisition from LQ to WMBS.
@@ -81,6 +82,19 @@ This list is still expanding, however the metrics already available as of 1.0.19
 * **wmbsCreatedTypeCount**: number of wmbs jobs created for each job type.
 * **wmbsExecutingTypeCount**: number of wmbs jobs in executing state for each job type. An executing job can be either pending, running or just gone from condor.
 * **total_query_time**: time it took to collect all these SQL database information.
+
+For LocalWQ_INFO, which shows information from the local workqueue (not from workqueue_inbox!) couchdb database:
+* **workByStatus**: collects top level Jobs information grouped by WQE Status from the local workqueue database (which is not replicated from cmsweb).
+ Thus there can be work units in central workqueue in Acquired while they are all Available in local workqueue.
+* **workByStatusAndPriority**: collects top level Jobs information grouped by WQE Status and Priority from the local workqueue database (which is not replicated).
+* **uniqueJobsPerSite**: given WQEs in status Available or Acquired from the local workqueue database, calculates the number of unique top level jobs per site and status.
+ Jobs are normalised among all the common sites (dataLocality=True, thus intersection of inputLocation + parentLocation + pileupLocation + sitewhitelist).
+ E.g. WQE with 100 jobs with 4 common sites, each site has 25 jobs and 1 WQ element.
+* **possibleJobsPerSite**: given WQEs in status Available or Acquired from the local workqueue database, calculates the number of possible top level jobs per site and status.
+ Any common site (dataLocality=True) is considered a potential site to run all the Jobs. 
+ E.g. WQE with 100 jobs with 4 common sites, each site has 100 jobs and 1 WQ element
+* **total_query_time**: time spent collecting all these workqueue metrics in the agent.
+
 
 ## Use cases to be implemented at the visualization layer
 ### Use case 1 - amount of work in the agents local queue
