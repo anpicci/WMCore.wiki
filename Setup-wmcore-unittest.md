@@ -207,10 +207,8 @@ amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup env_unittest.sh.ori en
 3. deploy_unittest.sh: two things to change here. 1) comment out the mysql database creation line and 2) make sure init.sh, env_unittest.sh and WMAgent_unittest.secrets files are not going to get overwritten. Diff would be something like:
 ```
 amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup deploy_unittest.sh.ori deploy_unittest.sh | colordiff
--    curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/init.sh > init.sh
 -    curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/env_unittest.sh > env_unittest.sh
 -    curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/WMAgent_unittest.secrets > WMAgent_unittest.secrets
-+    #curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/init.sh > init.sh
 +    #curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/env_unittest.sh > env_unittest.sh
 +    #curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/WMAgent_unittest.secrets > WMAgent_unittest.secrets
  
