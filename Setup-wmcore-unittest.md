@@ -181,21 +181,40 @@ Ok, now the checkout failed to switch because of local changes. This is probably
 
 # Set up for WMCore Unittest with Oracle
 
-It follows basically the same procedure as above. However, we do need to change and adapt the following 3 files.
+It follows basically the same procedure as above. However, we need to make a few local changes to 3 files before we run the deployment.
 
 0. create a new oracle account
-https://resources.web.cern.ch/resources/Manage/Oracle/NewOracleAccount.aspx
+[NewOracleAccount](https://resources.web.cern.ch/resources/Manage/Oracle/NewOracleAccount.aspx)
 
-1. WMAgent_unittest.secrets: replace the MYSQL by the ORACLE credentials
+1. WMAgent_unittest.secrets file: replace MYSQL by the ORACLE credentials, for instance:
+```
+ORACLE_USER=(REPLACE with your oracle user name)
+ORACLE_PASS=(REPLACE with your oracle password)
+ORACLE_TNS=(REPLACE with your tns name, e.g. INT2R)
+```
 
-  ORACLE_USER=(REPLACE to your oracle user name)
+2. env_unittest.sh file: remove the DBSOCK line; update the DATABASE and the DIALECT (Oracle) variables. Diff would be something like:
+```
+amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup env_unittest.sh.ori env_unittest.sh | colordiff
+-export DBSOCK=$INSTALL_DIR/current/install/mysql/logs/mysql.sock
+ 
+-export DATABASE=mysql://unittestagent:passwd@localhost/wmcore_unittest
++export DATABASE=oracle://ORACLE_USER:ORACLE_PASS@ORACLE_TNS
+-export DIALECT=MySQL
++export DIALECT=Oracle
+```
 
-  ORACLE_PASS=(REPLACE to your oracle password)
-
-  ORACLE_TNS=(REPLACE to your tns name)
-
-2. env_unittest.sh: remove DBSOCK and update the DATABASE and the DIALECT (Oracle) variables.
-
-  export DATABASE=(REPLACE oracle://oracle_user:oracle_passwd@tns_name/wmcore_unittest)
-
-3. deploy_unittest.sh: make sure these files won't be overwrite by this script. Remove the mysql database creation.
+3. deploy_unittest.sh: two things to change here. 1) comment out the mysql database creation line and 2) make sure init.sh, env_unittest.sh and WMAgent_unittest.secrets files are not going to get overwritten. Diff would be something like:
+```
+amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup deploy_unittest.sh.ori deploy_unittest.sh | colordiff
+-    curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/init.sh > init.sh
+-    curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/env_unittest.sh > env_unittest.sh
+-    curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/WMAgent_unittest.secrets > WMAgent_unittest.secrets
++    #curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/init.sh > init.sh
++    #curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/env_unittest.sh > env_unittest.sh
++    #curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/WMAgent_unittest.secrets > WMAgent_unittest.secrets
+ 
+-    mysql -u unittestagent --password=passwd --sock $INSTALL_DIR/current/install/mysql/logs/mysql.sock --exec "create database wmcore_unittest"
++#    echo "--- when prompted type 'passwd' (without ')"
++#    mysql -u unittestagent -p --sock $INSTALL_DIR/current/install/mysql/logs/mysql.sock --exec "create database wmcore_unittest"
+```
