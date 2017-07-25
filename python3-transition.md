@@ -9,3 +9,8 @@ Python2 uses these keywords to and creates lists of them. This can take a lot of
  * And if you convert this *again* you now end up with list(items()) in your python3 code altering the performance under Python3 too
 
 Eric's proposal is to use the futurize fixer, but discard all changes that change iteritems() etc to the python 3 versions and use that as the python2 code. We would run it a second time to create a dedicated python3 version. We could also take this opportunity to review our uses of items(), etc in python2 since in most cases we could be using the iterator versions. The most common case where we can't do this is in doing something like len(items()).
+
+# Dangerous futurize stage2 changes:
+## iteritems by items
+blah
+
