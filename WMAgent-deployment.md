@@ -27,7 +27,7 @@ Download the deployment script:
 
 `$ cd /data/srv`
 
-`$ wget -nv https://raw.githubusercontent.com/dmwm/WMCore/master/bin/deploy-wmagent.sh`
+`$ wget -nv https://raw.githubusercontent.com/dmwm/WMCore/[wmcore_tag]/bin/deploy-wmagent.sh`
 
 ## 2. Deploying the agent
 First, read the help/usage of the script by:
