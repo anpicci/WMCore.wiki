@@ -20,19 +20,19 @@ A proposal on how to progress on this development would be (Alan's opinion):
 Most of what will be listed here belong to WMAgent, however there are some other aspects from central Global Queue that would be needed to monitor as well. The initial and most important aspects are listed as:
 
 1. For a given agent, WMBS info for:
-    1. number of jobs in WMBS in each state.
-    2. number of jobs in WMBS in 'created' status, sorted by job type
+    1. number of jobs in WMBS in each state. (_wmbsCountByState_)
+    2. number of jobs in WMBS in 'created' status, sorted by job type (_wmbsCreatedTypeCount_)
         1. BONUS: would be sorting by job priority and site as well
-    3. number of jobs in WMBS in 'executing' status, sorted by job type (should be equal to the numbers of jobs in condor)
-    4. thesholds for data acquisition from GQ to LQ
+    3. number of jobs in WMBS in 'executing' status, sorted by job type (should be equal to the numbers of jobs in condor) (_wmbsExecutingTypeCount_)
+    4. thesholds for data acquisition from GQ to LQ (_thresholdsGQ2LQ_)
     5. thresholds for job creation (LQ to WMBS)
     6. thresholds for job submission (WMBS to condor global pool)
-    7. total running and pending thresholds for each site in Drain or Normal status (and their status)
+    7. total running and pending thresholds for each site in Drain or Normal status (and their status) (_thresholds_)
 2. For a given agent, WorkQueue info for:
-    1. number of local workqueue elements in each state (+ the total number of possible AND unique number of jobs per site)
-    2. number of local workqueue_inbox elements in each state (+ the total number of possible AND unique number of jobs per site)
+    1. number of local workqueue elements in each state (+ the total number of possible AND unique number of jobs per site) (already available in the GQ monitoring)
+    2. number of local workqueue_inbox elements in each state (+ the total number of possible AND unique number of jobs per site) (_workByStatus_ and _possibleJobsPerSite_ + _uniqueJobsPerSite_)
     3. worst workqueue element offenders (single elements that create > 30k jobs) in workqueue_inbox in Acquired or Running status.
-    4. BONUS: number of workqueue elements in workqueue and number of jobs sorted by priority
+    4. BONUS: number of workqueue elements in workqueue and number of jobs sorted by priority (_workByStatusAndPriority_)
         1. NOTE: the number of jobs retrieved from workqueue elements cannot be taken for granted because it does not count utilitarian jobs nor has a precise number for chained requests.
 3. Agent health:
     1. for each registered thread in a Daemon, the current state (running/idle), the time since last successful execution, the time in the current state, the length of the last cycle, and the status of the last cycle (success / failure).
@@ -40,26 +40,18 @@ Most of what will be listed here belong to WMAgent, however there are some other
     3. For JobCreator, the number of jobs created in the last cycle.
     4. For JobSubmitter, the number of jobs submitted in the last cycle.
 4. Central Global Queue (job counts are not accurate since they do not count further steps):
-    1. for Available workqueue elements:
-        1. total number of elements and total number of estimated jobs
-        2. number of WQE, estimated number of possible AND unique jobs sorted by team name 
-        3. number of WQE, estimated number of possible AND unique jobs sorted by request priority
-        4. number of WQE, estimated number of possible AND unique jobs sorted by site
-        5. WQE without a common site list (that does not pass the work restrictions)
-        6. WQE older than 7 days (or whatever number we decide) 
-        7. WQE that create > 30k jobs (or whatever number we decide)
-    2. for Acquired workqueue elements
-        1. total number of elements and total number of estimated jobs
-        2. number of WQE, estimated number of possible AND unique jobs sorted by team name
-        3. number of WQE, estimated number of possible AND unique jobs sorted by agent (ChildQueueUrl)
-        4. number of WQE, estimated number of possible AND unique jobs sorted by request priority
-        5. number of WQE, estimated number of possible AND unique jobs sorted by site
-        6. WQE older than 7 days (or whatever the number is)
-    3. for Running workqueue elements
-        1. total number of elements and total number of estimated jobs
-        2. number of WQE, estimated number of possible AND unique jobs sorted by team name
-        3. number of WQE, estimated number of possible AND unique jobs sorted by agent (ChildQueueUrl)
-        4. number of WQE, estimated number of possible AND unique jobs sorted by request priority
+    1. for workqueue elements in **[Available, Acquired and Running]** status:
+        1. total number of elements and estimated jobs (_workByStatus_)
+        2. by team name: number of WQE, estimated number of possible AND unique jobs
+        3. by agent: number of WQE, estimated number of possible AND unique jobs (_workByAgentAndPriority_ and _workByStatusAndPriority_ and _workByAgentAndStatus_)
+        4. by priority: number of WQE, estimated number of possible AND unique jobs (_workByAgentAndPriority_ and _workByStatusAndPriority_)
+        5. by site: number of WQE, estimated number of possible AND unique jobs (_uniqueJobsPerSite_ and _possibleJobsPerSite_)
+        6. WQE that create > 50k jobs (or whatever number we decide)
+    2. specific use cases for workqueue elements in **Available** status
+        1. WQE without a common site list (which does not pass the work restrictions)
+        7. WQE older than 7 days (or whatever number we decide) 
+    3. specific use cases for workqueue elements in **Acquired** status
+        1. WQE older than 7 days (or whatever number we decide) 
 
 ## HTCondor Data Path
 One channel the monitoring data is reported is through the HTCondor ClassAd.  The ClassAd is a simple key-expression format (here, we'll use it as key-values) that is slightly more expressive than JSON.  The monitoring data from AgentStatusWatcher will be converted from JSON to ClassAd format, and sent as a part of the schedd ClassAd to the global pool collector.
