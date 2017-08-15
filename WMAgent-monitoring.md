@@ -19,7 +19,7 @@ A proposal on how to progress on this development would be (Alan's opinion):
 ## What to monitor
 Most of what will be listed here belong to WMAgent, however there are some other aspects from central Global Queue that would be needed to monitor as well. The initial and most important aspects are listed as:
 
-**1. For a given agent, WMBS info for:**
+1. **For a given agent, WMBS info for:**
     1. number of jobs in WMBS in each state. (_wmbsCountByState_)
     2. number of jobs in WMBS in 'created' status, sorted by job type (_wmbsCreatedTypeCount_)
         1. BONUS: would be sorting by job priority and site as well
@@ -28,18 +28,18 @@ Most of what will be listed here belong to WMAgent, however there are some other
     5. thresholds for job creation (LQ to WMBS)
     6. thresholds for job submission (WMBS to condor global pool)
     7. total running and pending thresholds for each site in Drain or Normal status (and their status) (_thresholds_)
-**2. For a given agent, WorkQueue info for:**
+2. **For a given agent, WorkQueue info for:**
     1. number of local workqueue elements in each state (+ the total number of possible AND unique number of jobs per site) (already available in the GQ monitoring)
     2. number of local workqueue_inbox elements in each state (+ the total number of possible AND unique number of jobs per site) (_workByStatus_ and _possibleJobsPerSite_ + _uniqueJobsPerSite_)
     3. worst workqueue element offenders (single elements that create > 30k jobs) in workqueue_inbox in Acquired or Running status.
     4. BONUS: number of workqueue elements in workqueue and number of jobs sorted by priority (_workByStatusAndPriority_)
         1. NOTE: the number of jobs retrieved from workqueue elements cannot be taken for granted because it does not count utilitarian jobs nor has a precise number for chained requests.
-**3. Agent health:**
+3. **Agent health:**
     1. for each registered thread in a Daemon, the current state (running/idle), the time since last successful execution, the time in the current state, the length of the last cycle, and the status of the last cycle (success / failure).
     2. For WorkQueueManager, the # of blocks obtained from GQ and # of blocks obtained by LQ
     3. For JobCreator, the number of jobs created in the last cycle.
     4. For JobSubmitter, the number of jobs submitted in the last cycle.
-**4. Central Global Queue (job counts are not accurate since they do not count further steps):**
+4. **Central Global Queue (job counts are not accurate since they do not count further steps):**
     1. for workqueue elements in **[Available, Acquired and Running]** status:
         1. total number of elements and estimated jobs (_workByStatus_)
         2. by team name: number of WQE, estimated number of possible AND unique jobs
