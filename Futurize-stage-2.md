@@ -23,7 +23,7 @@ The complete list of fixers applied in Stage 2 is:
 21. libfuturize.fixes.fix_metaclass - https://github.com/dmwm/WMCore/pull/8069
 22. libpasteurize.fixes.fix_newstyle - https://github.com/dmwm/WMCore/pull/8070
 23. libfuturize.fixes.fix_object - https://github.com/dmwm/WMCore/pull/8071
-24. libfuturize.fixes.fix_unicode_keep_u
-25. libfuturize.fixes.fix_xrange_with_import
+24. libfuturize.fixes.fix_unicode_keep_u - https://github.com/dmwm/WMCore/pull/8072 
+25. libfuturize.fixes.fix_xrange_with_import - https://github.com/dmwm/WMCore/pull/8073
 
 [source](http://python-future.org/futurize.html)
