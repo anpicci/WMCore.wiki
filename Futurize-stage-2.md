@@ -1,4 +1,4 @@
-The complete [list](http://python-future.org/futurize.html) of fixers applied in Stage 2 is:
+The complete [list](http://python-future.org/futurize.html) of fixers applied in futurize stage 2 is:
 1. lib2to3.fixes.fix_basestring - https://github.com/dmwm/WMCore/pull/8033 
 2. lib2to3.fixes.fix_dict - ****not applied yet****
 3. lib2to3.fixes.fix_exec - no files need to be modified
