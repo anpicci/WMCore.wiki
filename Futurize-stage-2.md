@@ -9,19 +9,19 @@ The complete list of fixers applied in Stage 2 is:
 8. lib2to3.fixes.fix_filter - https://github.com/dmwm/WMCore/pull/8043
 9. lib2to3.fixes.fix_long - https://github.com/dmwm/WMCore/pull/8042
 10. lib2to3.fixes.fix_map - ****not applied yet****
-11. lib2to3.fixes.fix_nonzero
-12. lib2to3.fixes.fix_operator
-13. lib2to3.fixes.fix_raw_input
-14. lib2to3.fixes.fix_zip
+11. lib2to3.fixes.fix_nonzero - no files need to be modified
+12. lib2to3.fixes.fix_operator - no files need to be modified
+13. lib2to3.fixes.fix_raw_input - https://github.com/dmwm/WMCore/pull/8047
+14. lib2to3.fixes.fix_zip - no files need to be modified
 
-15. libfuturize.fixes.fix_cmp
-16. libfuturize.fixes.fix_division
-17. libfuturize.fixes.fix_execfile
-18. libfuturize.fixes.fix_future_builtins
-19. libfuturize.fixes.fix_future_standard_library
-20. libfuturize.fixes.fix_future_standard_library_urllib
-21. libfuturize.fixes.fix_metaclass
-22. libpasteurize.fixes.fix_newstyle
-23. libfuturize.fixes.fix_object
+15. libfuturize.fixes.fix_cmp - https://github.com/dmwm/WMCore/pull/8063
+16. libfuturize.fixes.fix_division - ****not applied yet****
+17. libfuturize.fixes.fix_execfile - https://github.com/dmwm/WMCore/pull/8064
+18. libfuturize.fixes.fix_future_builtins - https://github.com/dmwm/WMCore/pull/8065
+19. libfuturize.fixes.fix_future_standard_library - https://github.com/dmwm/WMCore/pull/8067
+20. libfuturize.fixes.fix_future_standard_library_urllib - https://github.com/dmwm/WMCore/pull/8068
+21. libfuturize.fixes.fix_metaclass - https://github.com/dmwm/WMCore/pull/8069
+22. libpasteurize.fixes.fix_newstyle - https://github.com/dmwm/WMCore/pull/8070
+23. libfuturize.fixes.fix_object - https://github.com/dmwm/WMCore/pull/8071
 24. libfuturize.fixes.fix_unicode_keep_u
 25. libfuturize.fixes.fix_xrange_with_import
