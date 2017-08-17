@@ -26,4 +26,4 @@ The complete list of fixers applied in Stage 2 is:
 24. libfuturize.fixes.fix_unicode_keep_u
 25. libfuturize.fixes.fix_xrange_with_import
 
-[[source]](http://python-future.org/futurize.html)
+[source](http://python-future.org/futurize.html)
