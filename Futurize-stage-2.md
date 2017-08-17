@@ -1,4 +1,4 @@
-The complete list of fixers applied in Stage 2 is:
+The complete [list](http://python-future.org/futurize.html) of fixers applied in Stage 2 is:
 1. lib2to3.fixes.fix_basestring - https://github.com/dmwm/WMCore/pull/8033 
 2. lib2to3.fixes.fix_dict - ****not applied yet****
 3. lib2to3.fixes.fix_exec - no files need to be modified
@@ -25,5 +25,3 @@ The complete list of fixers applied in Stage 2 is:
 23. libfuturize.fixes.fix_object - https://github.com/dmwm/WMCore/pull/8071
 24. libfuturize.fixes.fix_unicode_keep_u - https://github.com/dmwm/WMCore/pull/8072 
 25. libfuturize.fixes.fix_xrange_with_import - https://github.com/dmwm/WMCore/pull/8073
-
-[source](http://python-future.org/futurize.html)
