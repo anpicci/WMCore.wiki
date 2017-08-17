@@ -1,4 +1,4 @@
-The complete list of fixers applied in Stage 2 is:[source](http://python-future.org/automatic_conversion.html)
+The complete list of fixers applied in Stage 2 is:
 1. lib2to3.fixes.fix_basestring
 2. lib2to3.fixes.fix_dict
 3. lib2to3.fixes.fix_exec
