@@ -1,6 +1,6 @@
 The complete [list](http://python-future.org/futurize.html) of fixers applied in futurize stage 2 is:
 1. lib2to3.fixes.fix_basestring - https://github.com/dmwm/WMCore/pull/8033 
-2. lib2to3.fixes.fix_dict - ****not applied yet****
+2. lib2to3.fixes.fix_dict - https://github.com/dmwm/WMCore/pull/8081
 3. lib2to3.fixes.fix_exec - no files need to be modified
 4. lib2to3.fixes.fix_getcwdu - no files need to be modified
 5. lib2to3.fixes.fix_input - https://github.com/dmwm/WMCore/pull/8066
@@ -8,7 +8,7 @@ The complete [list](http://python-future.org/futurize.html) of fixers applied in
 7. lib2to3.fixes.fix_itertools_imports - no files need to be modified
 8. lib2to3.fixes.fix_filter - https://github.com/dmwm/WMCore/pull/8043
 9. lib2to3.fixes.fix_long - https://github.com/dmwm/WMCore/pull/8042
-10. lib2to3.fixes.fix_map - ****not applied yet****
+10. lib2to3.fixes.fix_map - https://github.com/dmwm/WMCore/pull/8082
 11. lib2to3.fixes.fix_nonzero - no files need to be modified
 12. lib2to3.fixes.fix_operator - no files need to be modified
 13. lib2to3.fixes.fix_raw_input - https://github.com/dmwm/WMCore/pull/8047
