@@ -15,7 +15,7 @@ The complete [list](http://python-future.org/futurize.html) of fixers applied in
 14. lib2to3.fixes.fix_zip - no files need to be modified
 
 15. libfuturize.fixes.fix_cmp - https://github.com/dmwm/WMCore/pull/8063
-16. libfuturize.fixes.fix_division - ****not applied yet****
+16. libfuturize.fixes.fix_division_safe - https://github.com/dmwm/WMCore/pull/8084
 17. libfuturize.fixes.fix_execfile - https://github.com/dmwm/WMCore/pull/8064
 18. libfuturize.fixes.fix_future_builtins - https://github.com/dmwm/WMCore/pull/8065
 19. libfuturize.fixes.fix_future_standard_library - https://github.com/dmwm/WMCore/pull/8067
