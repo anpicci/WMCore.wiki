@@ -40,6 +40,9 @@ If everything goes well it will prompt to set up db password, type 'passwd'
 
    `$ source env_unittest.sh`
 
+PS.: In case the WMAgent deployment fails in the installation step (sw), you might need to manually install one RPM dependency:
+`sudo yum install mesa-libGLU`
+
 ### 1.1 Alternate using docker (If you use docker container, test can run in different OS)
 
 Prerequisite:
