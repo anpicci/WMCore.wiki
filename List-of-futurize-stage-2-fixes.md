@@ -25,3 +25,6 @@ The complete [list](http://python-future.org/futurize.html) of fixers applied in
 23. libfuturize.fixes.fix_object - https://github.com/dmwm/WMCore/pull/8071
 24. libfuturize.fixes.fix_unicode_keep_u - https://github.com/dmwm/WMCore/pull/8072 
 25. libfuturize.fixes.fix_xrange_with_import - https://github.com/dmwm/WMCore/pull/8073
+
+***
+6 fixes of 25 does not modify any files in WMCore
