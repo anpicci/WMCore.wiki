@@ -2,7 +2,7 @@ StoreResults requests are meant to elevate/migrate users datasets from the analy
 It is basically a merge request type, so it runs merge jobs on the input files in order to make them larger. This is more efficient for the data transfer system and allows them to be stored on tape.
 
 However, before an input dataset can be elevated via StoreResults, the input dataset must be migrated from the analysis DBS instance (physXX) to the production global one. Otherwise the final output will fail to be inserted into Global DBS because its parent is not on the same instance. This procedure can be done as following:
-`
+```
 source /data/admin/wmagent/env.sh
 source /data/srv/wmagent/current/apps/wmagent/etc/profile.d/init.sh
 python
@@ -14,7 +14,7 @@ migrateArgs = {'migration_url': DBSURL, 'migration_input': DSET}
 
 dbsApi = DbsApi(url = 'https://cmsweb.cern.ch/dbs/prod/global/DBSMigrate/')
 dbsApi.submitMigration(migrateArgs)
-`
+```
 
 # Requirements for StoreResults creation
 The end user has to provide a small set of information such that the P&R team can properly migrate the input dataset and create a StoreResults request. The required arguments are:
