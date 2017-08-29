@@ -1,5 +1,5 @@
-StoreResults requests are meant to elevate/migrate users datasets from analysis DBS instance to the global one, in addition to the injection into TMDB and further subscription possible managed by DDM.
-It is basically a merge request type, so it runs merge jobs on the input files in order to make them bigger and more efficient for the data transfer system.
+StoreResults requests are meant to elevate/migrate users datasets from the analysis DBS instance to the global one, in addition to the injection into TMDB and further subscription possible managed by PhEDEx and DDM.
+It is basically a merge request type, so it runs merge jobs on the input files in order to make them larger. This is more efficient for the data transfer system and allows them to be stored on tape.
 
 However, before an input dataset can be elevated via StoreResults, the input dataset must be migrated from the analysis DBS instance (physXX) to the production global one. Otherwise the final output will fail to be inserted into Global DBS because its parent is not on the same instance. This procedure can be done as following:
 `
@@ -18,11 +18,11 @@ dbsApi.submitMigration(migrateArgs)
 
 # Requirements for StoreResults creation
 The end user has to provide a small set of information such that the P&R team can properly migrate the input dataset and create a StoreResults request. The required arguments are:
-* **CMSSWVersion** which was used to produce the user dataset. If it's a deprecated release, then a new release has to be found and used.
+* **CMSSWVersion** which was used to produce the user dataset. If it's a deprecated release, then a compatible new release has to be found and used.
 * **ScramArch** corresponds to the production architecture for the CMSSW release.
-* **DbsUrl** url where the user dataset can be found and read from
+* **DbsUrl** url where the user dataset can be found and read from (phys03 except for Run1 datasets which are in phys01 and phys02)
 * **InputDataset** dataset to be elevated to TMDB and global DBS
-* **PhysicsGroup** physics group that's going to sign off this elevation and (sort of) own this data, though it'll probably be managed by DDB. Moreover, this physics group is also automatically added to the MergedLFNBase. More in the section below.
+* **PhysicsGroup** physics group that's going to sign off this elevation and (sort of) own this data, though it'll probably be managed by DDM. Moreover, this physics group is also automatically added to the MergedLFNBase. More in the section below.
 * **SiteWhitelist** where the data is located at (and where the StoreResults job will likely run).
 
 # Request creation
