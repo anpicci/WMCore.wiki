@@ -6,15 +6,15 @@ The complete [list](http://python-future.org/futurize.html) of fixers applied in
 5. lib2to3.fixes.fix_input - https://github.com/dmwm/WMCore/pull/8066
 6. lib2to3.fixes.fix_itertools - https://github.com/dmwm/WMCore/pull/8052
 7. lib2to3.fixes.fix_itertools_imports - no files need to be modified
-8. lib2to3.fixes.fix_filter - https://github.com/dmwm/WMCore/pull/8043
+8. lib2to3.fixes.fix_filter - https://github.com/dmwm/WMCore/pull/8043 - **merged**
 9. lib2to3.fixes.fix_long - https://github.com/dmwm/WMCore/pull/8042
 10. lib2to3.fixes.fix_map - https://github.com/dmwm/WMCore/pull/8082
 11. lib2to3.fixes.fix_nonzero - no files need to be modified
 12. lib2to3.fixes.fix_operator - no files need to be modified
-13. lib2to3.fixes.fix_raw_input - https://github.com/dmwm/WMCore/pull/8047
+13. lib2to3.fixes.fix_raw_input - https://github.com/dmwm/WMCore/pull/8047 - **merged**
 14. lib2to3.fixes.fix_zip - no files need to be modified
 
-15. libfuturize.fixes.fix_cmp - https://github.com/dmwm/WMCore/pull/8063
+15. libfuturize.fixes.fix_cmp - https://github.com/dmwm/WMCore/pull/8063 - **merged**
 16. libfuturize.fixes.fix_division_safe - https://github.com/dmwm/WMCore/pull/8084
 17. libfuturize.fixes.fix_execfile - https://github.com/dmwm/WMCore/pull/8064
 18. libfuturize.fixes.fix_future_builtins - https://github.com/dmwm/WMCore/pull/8065
