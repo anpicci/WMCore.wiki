@@ -7,7 +7,7 @@ The complete [list](http://python-future.org/futurize.html) of fixers applied in
 6. lib2to3.fixes.fix_itertools - https://github.com/dmwm/WMCore/pull/8052
 7. lib2to3.fixes.fix_itertools_imports - no files need to be modified
 8. lib2to3.fixes.fix_filter - https://github.com/dmwm/WMCore/pull/8043 - **merged**
-9. lib2to3.fixes.fix_long - https://github.com/dmwm/WMCore/pull/8042
+9. lib2to3.fixes.fix_long - https://github.com/dmwm/WMCore/pull/8042 - **cannot be applied now**
 10. lib2to3.fixes.fix_map - https://github.com/dmwm/WMCore/pull/8082
 11. lib2to3.fixes.fix_nonzero - no files need to be modified
 12. lib2to3.fixes.fix_operator - no files need to be modified
