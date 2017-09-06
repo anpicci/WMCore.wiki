@@ -16,7 +16,7 @@ The complete [list](http://python-future.org/futurize.html) of fixers applied in
 
 15. libfuturize.fixes.fix_cmp - https://github.com/dmwm/WMCore/pull/8063 - **merged**
 16. libfuturize.fixes.fix_division_safe - https://github.com/dmwm/WMCore/pull/8084
-17. libfuturize.fixes.fix_execfile - https://github.com/dmwm/WMCore/pull/8064
+17. libfuturize.fixes.fix_execfile - https://github.com/dmwm/WMCore/pull/8064 - **closed**
 18. libfuturize.fixes.fix_future_builtins - https://github.com/dmwm/WMCore/pull/8065
 19. libfuturize.fixes.fix_future_standard_library - https://github.com/dmwm/WMCore/pull/8067
 20. libfuturize.fixes.fix_future_standard_library_urllib - https://github.com/dmwm/WMCore/pull/8068
