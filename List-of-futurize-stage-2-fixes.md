@@ -15,7 +15,7 @@ The complete [list](http://python-future.org/futurize.html) of fixers applied in
 14. lib2to3.fixes.fix_zip - no files need to be modified
 
 15. libfuturize.fixes.fix_cmp - https://github.com/dmwm/WMCore/pull/8063 - **merged**
-16. libfuturize.fixes.fix_division_safe - https://github.com/dmwm/WMCore/pull/8084
+16. libfuturize.fixes.fix_division_safe - https://github.com/dmwm/WMCore/pull/8084 - **closed**
 17. libfuturize.fixes.fix_execfile - https://github.com/dmwm/WMCore/pull/8064 - **closed**
 18. libfuturize.fixes.fix_future_builtins - https://github.com/dmwm/WMCore/pull/8065
 19. libfuturize.fixes.fix_future_standard_library - https://github.com/dmwm/WMCore/pull/8067 - **postponed**
@@ -25,6 +25,8 @@ The complete [list](http://python-future.org/futurize.html) of fixers applied in
 23. libfuturize.fixes.fix_object - https://github.com/dmwm/WMCore/pull/8071 - **closed**
 24. libfuturize.fixes.fix_unicode_keep_u - https://github.com/dmwm/WMCore/pull/8072 
 25. libfuturize.fixes.fix_xrange_with_import - https://github.com/dmwm/WMCore/pull/8073
+
+division fix - https://github.com/dmwm/WMCore/pull/8125 
 
 ***
 6 fixes of 25 does not modify any files in WMCore
