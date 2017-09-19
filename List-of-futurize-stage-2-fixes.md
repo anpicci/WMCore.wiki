@@ -3,7 +3,7 @@ The complete [list](http://python-future.org/futurize.html) of fixers applied in
 2. lib2to3.fixes.fix_dict - https://github.com/dmwm/WMCore/pull/8081
 3. lib2to3.fixes.fix_exec - no files need to be modified
 4. lib2to3.fixes.fix_getcwdu - no files need to be modified
-5. lib2to3.fixes.fix_input - https://github.com/dmwm/WMCore/pull/8066
+5. lib2to3.fixes.fix_input - https://github.com/dmwm/WMCore/pull/8066 - **postponed**
 6. lib2to3.fixes.fix_itertools - https://github.com/dmwm/WMCore/pull/8052
 7. lib2to3.fixes.fix_itertools_imports - no files need to be modified
 8. lib2to3.fixes.fix_filter - https://github.com/dmwm/WMCore/pull/8043 - **merged**
