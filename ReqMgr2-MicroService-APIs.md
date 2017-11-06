@@ -1,6 +1,6 @@
 ## ReqMgr2 MicroService APIs
 The MicroService is a data-service which provides set of APIs to perform certain actions. Its general architecture is shown below:
-![MicroServiceArchitecture](https://github.com/dmwm/WMCore/Services/MicroService/MicroServiceUnifiedTransferor.png)
+![MicroServiceArchitecture](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/Services/MicroService/MicroServiceUnifiedTransferor.png)
 
 In particular the [WMCore MicroService](https://github.com/dmwm/WMCore/tree/master/src/python/WMCore/Services/MicroService) provides an interface to perform Unified actions, such as fetch requests from ReqMgr2 data-services, obtain necessary informations for data placement and place requests of assigned workflows into data placement system [PhEDEx](https://github.com/dmwm/PhEDEx).
 
