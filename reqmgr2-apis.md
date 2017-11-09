@@ -133,4 +133,53 @@ https://cmsweb.cern.ch/reqmgr2/data/request?name=pdmvserv_TSG-RunIISpring15MiniA
    "RequestName": "pdmvserv_TSG-RunIISpring15MiniAODv2-00006_00082_v0__151012_002749_6757", 
    ...}
 ]}
+
+## To update agent config in reqmgr_auxiliary db (data need to passed as request body part)
+
+1. update ([] here means user input not the list)
+
+```
+PUT /reqmgr2/data/wmagentconfig/[agent_host_name] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
+To update UserDrain status in vocms0999
+i.e PUT /reqmgr2/data/request/vocms0999.cern.ch
+
+in request body {'UserDrainMode':True}
+```
+
+## To retrieve the data
+
+```
+GET /reqmgr2/data/wmagentconfig/[agent_host_name] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
+i.e. GET /reqmgr2/data/request/vocms0999.cern.ch
+will return following format
+
+{"result": [
+ {
+  "AgentDrainMode": false, 
+  "DiskUseThreshold": 85, 
+  "UserDrainMode": true, 
+  "NoRetryExitCodes": [
+    70, 
+    73, 
+    8001, 
+    8006, 
+    8009, 
+    8023, 
+    8026, 
+    50660, 
+    50661, 
+    50664, 
+    71102
+  ], 
+  "IgnoreDisks": [
+    "/lustre/unmerged"
+  ]
+}]}
+
 ```
