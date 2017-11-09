@@ -134,6 +134,8 @@ https://cmsweb.cern.ch/reqmgr2/data/request?name=pdmvserv_TSG-RunIISpring15MiniA
    ...}
 ]}
 
+### reqmgr_auxliary db APIs
+
 ## To update agent config in reqmgr_auxiliary db (data need to passed as request body part)
 
 1. update ([] here means user input not the list)
@@ -149,7 +151,7 @@ i.e PUT /reqmgr2/data/request/vocms0999.cern.ch
 in request body {'UserDrainMode':True}
 ```
 
-## To retrieve the data
+## To retrieve the agent config data
 
 ```
 GET /reqmgr2/data/wmagentconfig/[agent_host_name] HTTP/1.1
