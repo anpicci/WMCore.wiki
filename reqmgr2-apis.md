@@ -135,7 +135,7 @@ https://cmsweb.cern.ch/reqmgr2/data/request?name=pdmvserv_TSG-RunIISpring15MiniA
 ]}
 ```
 
-### reqmgr_auxliary db APIs
+# reqmgr_auxliary db APIs
 
 ## To update agent config in reqmgr_auxiliary db (data need to passed as request body part)
 
