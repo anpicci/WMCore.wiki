@@ -26,10 +26,10 @@ There are several layers of queues in WMAgent system (ReqMgr2, GlobalQueue, Loca
 There are 2 places higher priority jobs can be stuck due to too many lower priority jobs, (GQ -> LQ, JobSubmitter Cache -> GlideIn). If we let the higher priority jobs bypass the conditions, there is possibility to overloads the system.
 
 1. Jobs will be pulled down regardless the threshold from GQ to LQ 
-   - However, no job will be pulled down if the schedd limit is reached. (MAX_JOBS_PER_OWNER * some factor)
+   - However, no jobs will be pulled down if the schedd limit is reached. (MAX_JOBS_PER_OWNER * some factor)
 
 2. JobSubmitter is only submitting the jobs for higher priority even though current jobs exceed the threshold.
-   - JobSubmitter will push higher priority jobs regardless site threshold limit - 20% (configurable) of the current threshold.
+   - JobSubmitter will push higher priority jobs regardless site threshold limit - 20% (configurable) of the current threshold. However, no jobs will be pulled down if the schedd limit is reached. (MAX_JOBS_PER_OWNER * some factor)
 
 Still to do:
   1. Remove the distinction between Production and Processing threshold.
