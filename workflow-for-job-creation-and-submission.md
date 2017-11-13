@@ -2,7 +2,7 @@
 
 This quick reference page describes how the request is propagated through Global Queue, Local Queue and WMAgent
 
-### Brief summary of job priority handling in WMAgent.
+### Brief summary of queueing system in WMAgent.
 
 There are several layers of queues in WMAgent system (ReqMgr2, GlobalQueue, LocalQueue, WMBSm, JobSubmitter Cache and GlideIn(Global pool)) There are certain conditions need to be met to full down the work (jobs) for each layers. 
 
