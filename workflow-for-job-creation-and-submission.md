@@ -2,6 +2,41 @@
 
 This quick reference page describes how the request is propagated through Global Queue, Local Queue and WMAgent
 
+### Brief summary of job priority handling in WMAgent.
+
+There are several layers of queues in WMAgent system (ReqMgr2, GlobalQueue, LocalQueue, WMBSm, JobSubmitter Cache and GlideIn(Global pool)) There are certain conditions need to be met to full down the work (jobs) for each layers. 
+
+1. ReqMgr2 to GlobalWorkqueue (GQ) transition:
+   - when request is assigned (Unified makes this transition when the data is transferred to desire sites),
+     requests is pulled down to the GQ - In the form of WorkQueue Elements(WQE) (block level unit - contains multiple potential jobs)
+
+2. GlobalQueue(GQ) to LocalQueue(LQ) transition:
+  - WQEs from GQ are pulled down depending on the priority of the requests, site thresholds and number of active agents. If the jobs allocated given site exceeded the threshold, LQ won't pull down the WQE from GQ. - details of those conditions are explained below. 
+
+3. LocalQueue(LQ) to WMBS transition:
+  - All the WQEs form LQ are divided to "Jobs" and stored in WMBS by WorkQueueManager and JobCreator. (No specific conditions are check except the sanity checks - input file location, etc)
+ 
+4. WMBS to JobSumbitter Cache transition:
+  - Cache the jobs in JobSumbitter Cache memory upto certain limit 30K jobs and periodically refresh the cache (~20 min). It is quite expensive to translate wmbs jobs to condor (or other types of) jobs, that is why we keep the in memory cache.
+
+5. JobSubmitter Cache to GlideIn transition:
+  - Submit the jobs from JobSubmitter cache to GlideIn global pool depending on current pending and running jobs with site threshold and priority of jobs. To control the different type of jobs (processing/production, merge, cleanup, log collect), threshold is maintained by job type within the WMAgents.
+
+### Handling the priority and system limit. 
+There are 2 places higher priority jobs can be stuck due to too many lower priority jobs, (GQ -> LQ, JobSubmitter Cache -> GlideIn). If we let the higher priority jobs bypass the conditions, there is possibility to overloads the system.
+
+1. Jobs will be pulled down regardless the threshold from GQ to LQ 
+   - However, no job will be pulled down if the schedd limit is reached. (MAX_JOBS_PER_OWNER * some factor)
+
+2. JobSubmitter is only submitting the jobs for higher priority even though current jobs exceed the threshold.
+   - JobSubmitter will push higher priority jobs regardless site threshold limit - 20% (configurable) of the current threshold.
+
+Still to do:
+  1. Remove the distinction between Production and Processing threshold.
+       
+  2. Find optimal site threshold for each agents which can balance the enough jobs in the system, but also balancing jobs between WMAgent in various scenarios. (WMAgent can be added and removed anytime)
+
+
 ### Base Information
 There are two status mentioned in document. (request status is different from WorkQueue element status)
 
