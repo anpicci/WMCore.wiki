@@ -43,6 +43,8 @@ If everything goes well it will prompt to set up db password, type 'passwd'
 PS.: In case the WMAgent deployment fails in the installation step (sw), you might need to manually install one RPM dependency:
 `sudo yum install mesa-libGLU`
 
+Just a FYI, the "unittestdeploy" directory will contain the RPM content while "wmcore_unittest" directory contains the content as checked out from git.
+
 ### 1.1 Alternate using docker (If you use docker container, test can run in different OS)
 
 Prerequisite:
