@@ -41,7 +41,7 @@ If everything goes well it will prompt to set up db password, type 'passwd'
    `$ source env_unittest.sh`
 
 PS.: In case the WMAgent deployment fails in the installation step (sw), you might need to manually install one RPM dependency:
-`sudo yum install mesa-libGLU`
+`sudo yum install mesa-libGLU libXcursor libXrandr libXi libXinerama`
 
 Just a FYI, the "unittestdeploy" directory will contain the RPM content while "wmcore_unittest" directory contains the content as checked out from git.
 
