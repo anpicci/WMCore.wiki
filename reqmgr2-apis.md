@@ -137,7 +137,7 @@ https://cmsweb.cern.ch/reqmgr2/data/request?name=pdmvserv_TSG-RunIISpring15MiniA
 
 # reqmgr_auxliary db APIs
 
-## To update agent config in reqmgr_auxiliary db (data need to passed as request body part)
+## To update agent config in reqmgr_auxiliary db (data need to be passed as request body part)
 
 1. update ([] here means user input not the list)
 
@@ -147,10 +147,13 @@ Accept: application/json
 Host: cmsweb.cern.ch
 
 To update UserDrain status in vocms0999
-i.e PUT /reqmgr2/data/request/vocms0999.cern.ch
+i.e PUT /reqmgr2/data/wmagentconfig/vocms0999.cern.ch
 
 in request body {'UserDrainMode':True}
 ```
+
+Example with the curl command line:
+`curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"UserDrainMode":true}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/vocms0999.cern.ch`
 
 ## To retrieve the agent config data
 
