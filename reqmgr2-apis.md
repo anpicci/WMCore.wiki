@@ -162,7 +162,7 @@ GET /reqmgr2/data/wmagentconfig/[agent_host_name] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-i.e. GET /reqmgr2/data/request/vocms0999.cern.ch
+i.e. GET /reqmgr2/data/wmagentconfig/vocms0999.cern.ch
 will return following format
 
 {"result": [
