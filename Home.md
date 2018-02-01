@@ -40,7 +40,7 @@ This section contains special pages which describe a particular phenomenon in th
 
 ### [[How to patch production machine | patching-production-machine]]
 
-### [[Injecting, assigning and validating test requests | Injecting and assigning test requests]]
+### [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
 
 ## Issue tracking and release procedure
 
