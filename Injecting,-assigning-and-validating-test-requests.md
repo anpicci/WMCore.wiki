@@ -9,8 +9,8 @@ Here is a simple example on how to quickly inject a test workflow
 ```
 If you use key and cert. (need to set the correct location not exact copy of following
 
-> export X509_USER_CERT=/data/srv/current/auth/reqmgr/dmwm-service-cert.pem
-> export X509_USER_KEY=/data/srv/current/auth/reqmgr/dmwm-service-key.pem
+> export X509_USER_CERT=/data/srv/current/auth/reqmgr2/dmwm-service-cert.pem
+> export X509_USER_KEY=/data/srv/current/auth/reqmgr2/dmwm-service-key.pem
 
 If you use proxy
 
