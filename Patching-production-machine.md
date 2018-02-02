@@ -8,9 +8,7 @@ The procedure goes I like this.
 
 2. Throughly test the patch and apply to production. 
 
-  `$ curl pathch-url-from-github > ~/patches/my.patch`
-
-  `$ patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.7/site-packages/ -p3 < ~/patches/my.patch`
+ `$ curl https://patch-diff.githubusercontent.com/raw/dmwm/WMCore/pull/[patch_number].patch | patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.7/site-packages/ -p3 < ~/patches/my.patch`
 
 2.1 adding couch patch. 
 
