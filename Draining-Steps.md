@@ -1,22 +1,19 @@
-1. Tell WorkQueueManager to not accept anymore work blocks:
+# How to drain an agent
+1. Mark the agent as in drain mode such that it doesn't pull any new work:
+
+This means the agent won't pull any workqueue elements from global workqueue. It will only process what's already
+in the LQ, maximize the site thresholds and try to finish those jobs as soon as possible.
+
+The draining configuration has been moved out of the agents's config.py file to the central couch db, reqmgr auxiliary database. Thus one only need to have the user proxy (or a service certificate) created and run the following curl command (replacing `vocms0999.cern.ch` by the actual host you want to put in drain mode):
 ```
-open config file at:
-    /data/srv/wmagent/current/config/wmagent/config.py
-
-Look for the workqueue params
-    config.WorkQueueManager.queueParams = {'ParentQueueCouchUrl': 'https://cmsweb.cern.ch/couchdb/workqueue'}
-
-Add the 'DrainMode': True to the params.
-    config.WorkQueueManager.queueParams = {'DrainMode': True, 'ParentQueueCouchUrl': 'https://cmsweb.cern.ch/couchdb/workqueue'}
-
-save the changes
-
-restart WorkQueueManager, AnalyticsDataCollector and AgentStatusWatcher. (We can change the code to automatically pick up the config change #7994)
-    $manage execute-agent wmcoreD --restart --components=WorkQueueManager,AnalyticsDataCollector,AgentStatusWatcher
-
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"UserDrainMode":true}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/vocms0999.cern.ch
 ```
 
-Undo these changes if you want to set the agent out of drain.
+In case you want to take the agent out of drain, you need to run the same command but instead of setting it to `true`, set it to `false`, e.g.:
+```
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"UserDrainMode":false}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/vocms0999.cern.ch
+```
+
 
 2. check all the stuck job condition (site is not available, etc) and apply proper procedure. (Alan, could you add what need to be done.
 
@@ -29,7 +26,9 @@ Undo these changes if you want to set the agent out of drain.
 
 4. report to WMStats (#7493)
 
-## Speedy draining - setting maxRetries to 0
+# Speedy draining
+
+## Setting maxRetries to 0
 Once an agent goes below 500 jobs in condor, I think the following settings can be applied such that the agent
 completes all those jobs as soon as possible.
 
@@ -46,7 +45,7 @@ Now restart ErrorHandler and RetryManager
 
 `    $manage execute-agent wmcoreD --restart --component ErrorHandler,RetryManager`
 
-## Speedy draining - enabling all sites
+## Enabling all sites
 This has to be applied only when there are very few jobs to run, let's less than 100 jobs in condor.
 
 In order to make these changes, we need to first disable the AgentStatusWatcher component, otherwise it will automatically set sites to their respective
