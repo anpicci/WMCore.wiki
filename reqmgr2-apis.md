@@ -20,8 +20,13 @@ Accept: application/json
 Host: cmsweb.cern.ch
 ```
 ```
-To update request status
-i.e PUT /reqmgr2/data/request/[request_name]?RequestStatus=assignment-approved
+To update request priority
+i.e PUT /reqmgr2/data/request/[request_name]
+Content-type: application/json
+Host: cmsweb.cern.ch
+Body: {"RequestPriority": 112000}
+ 
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H curl --cert $X509_USER_CERT --key $X509_USER_KEY -H "Content-type: application/json"  -d '{"RequestPriority": 112000}' https://cmsweb.cern.ch/reqmgr2/data/request/pdmvserv_task_PPD-RunIISpring18wmLHEGS-00001__v1_T_180220_111353_7996
 ```
 
 json format of data example: [ReReco example](https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/requests/DMWM/ReReco.json#L3)
