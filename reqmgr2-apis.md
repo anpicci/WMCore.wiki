@@ -12,7 +12,18 @@ Host: cmsweb.cern.ch
 json format of data example:
 [ReReco example](https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/requests/DMWM/ReReco_RunBlockWhite.json#L16)
 
-2. update ([] here means user input not the list)
+2. To clone the request - need POST request
+
+``` 
+POST /reqmgr2/data/request/clone/[request_name] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
+```
+i.e.
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H curl --cert $X509_USER_CERT --key $X509_USER_KEY -H "Content-type: application/json"  -d '{"RequestNumEvents": 4000}' https://cmsweb.cern.ch/reqmgr2/data/request/clone/pdmvserv_task_PPD-RunIISpring18wmLHEGS-00001__v1_T_180220_111353_7996
+```
+3. update ([] here means user input not the list)
 
 ```
 PUT /reqmgr2/data/request/[request_name] HTTP/1.1
