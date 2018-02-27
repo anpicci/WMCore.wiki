@@ -18,7 +18,7 @@ json format of data example:
 POST /reqmgr2/data/request/clone/[request_name] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
-
+```
 ```
 i.e.
 curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H curl --cert $X509_USER_CERT --key $X509_USER_KEY -H "Content-type: application/json"  -d '{"RequestNumEvents": 4000}' https://cmsweb.cern.ch/reqmgr2/data/request/clone/pdmvserv_task_PPD-RunIISpring18wmLHEGS-00001__v1_T_180220_111353_7996
