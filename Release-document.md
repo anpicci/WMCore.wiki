@@ -1,6 +1,8 @@
 ## release plan
 
-https://twiki.cern.ch/twiki/bin/viewauth/CMS/DMWMReleasePlanning
+https://twiki.cern.ch/twiki/bin/view/CMS/ProductionReleasePlanning
+
+https://twiki.cern.ch/twiki/bin/view/CMS/DMWMDatabaseReleasePlanning
 
 https://twiki.cern.ch/twiki/bin/view/CMS/DMWMReleaseNotes
 
