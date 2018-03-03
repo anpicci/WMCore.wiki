@@ -21,7 +21,7 @@ Host: cmsweb.cern.ch
 ```
 ```
 i.e.
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json"  -d '{"RequestNumEvents": 4000}' https://cmsweb.cern.ch/reqmgr2/data/request/clone/pdmvserv_task_PPD-RunIISpring18wmLHEGS-00001__v1_T_180220_111353_7996
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X POST -H "Content-type: application/json"  -H "Accept: application/json"  -d '{"Step1":{"RequestNumEvents": 4000}}' https://cmsweb.cern.ch/reqmgr2/data/request/clone/wmagent_dmason_NERSCTEST_171102_171002_8020
 ```
 3. update ([] here means user input not the list)
 
