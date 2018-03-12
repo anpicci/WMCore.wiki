@@ -44,7 +44,7 @@ json format of data example: [ReReco example](https://github.com/dmwm/WMCore/blo
 
 
 ```
-To assign request with other properties
+4. To assign request with other properties
 i.e PUT /reqmgr2/data/request/[request_name]
 Content-type: application/json
 Host: cmsweb.cern.ch
