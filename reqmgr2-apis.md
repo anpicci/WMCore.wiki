@@ -42,6 +42,18 @@ curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: applic
 
 json format of data example: [ReReco example](https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/requests/DMWM/ReReco_RunBlockWhite.json#L16)
 
+
+```
+To assign request with other properties
+i.e PUT /reqmgr2/data/request/[request_name]
+Content-type: application/json
+Host: cmsweb.cern.ch
+Body: {"RequestStatus": "assigned", "SiteWhitelist": ["T1_US_FNAL"], ...}}
+ 
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json"  -d "@assingment.json" https://cmsweb.cern.ch/reqmgr2/data/request/pdmvserv_task_PPD-RunIISpring18wmLHEGS-00001__v1_T_180220_111353_7996
+```
+
+
 ## To retrieve the data
 
 ```
