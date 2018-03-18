@@ -45,4 +45,6 @@ The heaviest JobSubmitter unit test is:
 nosetests JobSubmitter_t.py:JobSubmitterTest.testMemoryProfile
 ```
 
+A full example can be seen in this branch: [memory-profile-test](https://github.com/amaltaro/WMCore/commit/77f0ccdbc62704112306cb5b134cbf6f8c388828)
+
 NOTE: if your test crashes, those file descriptors will be left open until they are eventually closed :(
