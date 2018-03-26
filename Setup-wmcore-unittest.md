@@ -83,6 +83,10 @@ Carry on. You will find some useful scripts in `ContainerScripts/` including one
 
 See https://github.com/dmwm/WMCore/wiki/Docker-and-WMCore for a discussion on how these containers were created.
 
+PS.: If your docker container run out of space, you might have to run the following command in order to make
+some space by deleting old containers:
+`docker system prune -a -f`
+
 ### 2.1 Run a simple unittest
 This example test spec which doesn't use db.
 
