@@ -71,3 +71,21 @@ and execute the following update statements (it enables ALL sites and set thresh
     UPDATE wmbs_location SET running_slots=1000, pending_slots=1000;
     UPDATE rc_threshold SET max_slots=1000, pending_slots=1000;
 ```
+
+# Rolling a new WMAgent version to production
+This section contains a short description of how we push a new WMAgent release to production, which is different then simply upgrading an agent.
+
+First, some background information which is useful for a better understanding of this procedure.
+* A new WMAgent stable version is released every 2 months (sometimes 2.5 months);
+* new version for central services is released and deployed in CMSWEB every month;
+* a new WMAgent release candidate is made available right after the CMSWEB production upgrade (within 2 days);
+* then the validation process starts and it takes in average a week to validate and fix any issues, before we cut the final stable release;
+* from this point on, we have another branch to maintain and make sure that important fixes are backported to it (in addition to the master branch).
+
+Given the background information above, we can have two different WMAgent upgrade scenarios:
+1. there are (severe) breaking changes in the agents (usually related to reqmgr2 and/or workqueue, or related to the database schema) and we can't have a mix of agents pulling work from WorkQueue. Thus all the old agents have to be put into drain at the same time and new agent releases are moved to up&running.
+2. the most common scenario, where there are no breaking changes and both WMAgent versions can coexist and pull work from global workqueue
+
+No matter the scenario, the first goal is to have the old release replaced by the new one ASAP. Such that we don't need to maintain 3 different branches, investigating and backporting issues from different releases.
+
+In addition to that, we shouldn't have WMAgents falling (too) behind with new developments made in ReqMgr2 and WorkQueue, thus, ideally, we should have ALL old releases at least in drain mode until the next CMSWEB upgrade date, much better if they are off of the grid, of course. Expanding on it, there is a new CMSWEB release every ~4 weeks, validation/bugfix takes a week'ish, that gives us 3 weeks to get all agents rotated and 5 weeks left to run a pool of new WMAgent releases (until the next upgrade starts).
