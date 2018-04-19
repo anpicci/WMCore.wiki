@@ -1,3 +1,8 @@
+# What's the impact of an agent in drain mode
+When an agent is set to drain mode, this is what happens:
+* it will NOT pull any new work from central WorkQueue (but it will still acquire local WQE)
+* it maximizes the pending slots for all sites, as if there was a single agent connected to the same team (normally pending thresholds are distributed among the agents sharing the same team).
+
 # How to drain an agent
 1. Mark the agent as in drain mode such that it doesn't pull any new work:
 
@@ -73,6 +78,7 @@ and execute the following update statements (it enables ALL sites and set thresh
 ```
 
 # Rolling a new WMAgent version to production
+
 This section contains a short description of how we push a new WMAgent release to production, which is different then simply upgrading an agent.
 
 First, some background information which is useful for a better understanding of this procedure.
