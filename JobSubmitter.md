@@ -5,6 +5,7 @@ The algorithm is:
    * Retrieve the job objects from WMBS and load all the database information for it.
    * Retrieve the pickled filed on disk for the loaded jobs.
    * Cache this information in main memory in case that the jobs are not submitted in this cycle.
+     (Cache refresh condition is configurable. i.e. it went below the cache limit, if cache is not refreshed several cycle)
    * Retrieve the resource thresholds from the database and substract the current job counts for each site.
    * Submit jobs respecting request and subscription type priorities to the configured batch system until the resources are fully utilized or the available jobs are exhausted.
 
