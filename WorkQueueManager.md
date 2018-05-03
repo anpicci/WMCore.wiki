@@ -1,8 +1,8 @@
 The WorkQueueManager component performs the following tasks:
-
    1. Pull work from the [global WorkQueue](WorkQueue) into the local queue
-   2. Inject elements of work from the local queue into WMBS
-   3. Keep clean and updated the work elements in the local queue
+   2. Performs the workflow bootstrap inside the agent (sandbox and pileup list creation)
+   3. Inject elements of work from the local queue into WMBS (and DBSBuffer)
+   4. Keep clean and updated the work elements in the local queue
 
 These 3 tasks are executed by 4 worker threads in the component:
 
@@ -35,9 +35,12 @@ This worker thread reads from the local queue Available elements and injects the
 
 Injecting a work element into WMBS means the following:
 
-   * Storing all the file information from the input data in the WMBS tables, this can be all the files in a data block, an MC fake file which represents a set of production jobs or the files with limited run/lumis from an ACDC chunk.
+   * Storing the dataset, block and all its valid files (within the block being acquired).
+   * All the file information from the input data, such as number of events, number of lumis, runs, checksums and all their location (MC fake files are registered against all PNNs). ACDC work units are registered with a limited number of run/lumis/events, as injected into the ACDCServer.
+   * A run/lumi mapping of all valid input files that needs to be used by JobCreator/splitting algorithm.
    * Creating the workflow entries in WMBS, if not present already. Note that many work elements of the same workflow will be injected in a single agent and the workflow entries just have to be created once.
    * Creating the necessary subscriptions according to the workload so the injected files are processed by the WMAgent.
+   * In addition to WMBS, this worker also register some workflow information into DBSBuffer tables.
 
 Injecting work into WMBS is not done all at once but also regards job slots and priorities. First,the number of slots available in sites in Normal or Draining state is determined as follows (taken from the current version of [ListThresholdsForCreate](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/ResourceControl/MySQL/ListThresholdsForCreate.py):
 
