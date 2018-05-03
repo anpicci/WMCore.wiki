@@ -17,7 +17,7 @@ The WMAgent relies in two services for its operation:
 
 ### [WMBS (Workload Management Bookkeeping System)](WMBS)
 
-### [Document storage (CouchDB)](CouchDB)
+### [Document storage (CouchDB)](CouchDB-Diagram)
 
 ## The WMComponents
 
