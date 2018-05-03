@@ -31,9 +31,9 @@ The WMAgent is made up of threaded WMComponents which function independently and
 
 ### [JobStatusLite](JobStatusLite)
 
-### [JobUpdater](JobUpdater)
-
 ### [JobTracker](JobTracker)
+
+### [JobUpdater](JobUpdater)
 
 ### [ErrorHandler](ErrorHandler)
 
