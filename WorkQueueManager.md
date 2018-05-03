@@ -2,14 +2,15 @@ The WorkQueueManager component performs the following tasks:
    1. Pull work from the [global WorkQueue](WorkQueue) into the local queue
    2. Performs the workflow bootstrap inside the agent (sandbox and pileup list creation)
    3. Inject elements of work from the local queue into WMBS (and DBSBuffer)
-   4. Keep clean and updated the work elements in the local queue
+   4. Update input data locations (in case data location has changed after work is pulled.) 
+   5. Kill workflows if necessary and clean up the work elements in the local queue when workflow is finished.
 
 These 3 tasks are executed by 4 worker threads in the component:
 
    * WorkQueueManagerWorkPoller performs task #1
-   * WorkQueueManagerWMBSFileFeeder performs task #2
-   * WorkQueueManagerLocationPoller performs task #3
-   * WorkQueueManagerCleaner performs task #3
+   * WorkQueueManagerWMBSFileFeeder performs task #2 #3
+   * WorkQueueManagerLocationPoller performs task #4
+   * WorkQueueManagerCleaner performs task #5
 
 Before reading further on about this component, please make sure to read [what the WorkQueue is](WorkQueue).
 
