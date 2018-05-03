@@ -41,11 +41,13 @@ The WMAgent is made up of threaded WMComponents which function independently and
 
 ### [RetryManager](RetryManager)
 
+### [JobArchiver](JobArchiver)
+
+### [TaskArchiver](TaskArchiver)
+
 ### [DBS3Upload](DBS3Upload)
 
 ### [PhEDExInjector](PhEDExInjector)
-
-### [TaskArchiver](TaskArchiver)
 
 ### [AnalyticsDataCollector](AnalyticsDataCollector)
 
