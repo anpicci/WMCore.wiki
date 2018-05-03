@@ -2,11 +2,18 @@ The JobCreator function is to create jobs _(shocking!)_, the summary of the proc
 
    * Iterate over all the subscriptions with available files in the database, i.e. subscription with files in the **wmbs_sub_files_available** table.
    * For each subscription found, execute the appropriate job splitter as defined in the split_algo column in **wmbs_subscription**, the job splitter will create job objects in memory.
-   * These job objects are then stored in WMBS and disk.
+   * These job objects belong to a jobgroup, where each jobgroup has a different set of locations.
+   * They are finally stored in WMBS and disk (pickled objects).
+   * Input files are associated to jobs in WMBS, which will later be used for file parentage.
 
 ## JobSplitters
 
 The heart and brain of the JobCreator are the [splitting modules](https://github.com/dmwm/WMCore/tree/master/src/python/WMCore/JobSplitting), these define how jobs are created based on the splitting parameters from a spec and the files available for a subscription. Some of the modules defined in the code are not used at all, all the ones present here are actually used. Note that all the splitters separate jobs by location, these jobs are aggregated in jobgroups.
+
+JobSplitters used to create jobs as soon as files were made available in wmbs (for further job creation). It has been
+changed in the end of 2017 such that the production/processing splitting modules check whether:
+   * there is enough work (either number of events or lumis) that meet the task splitting parameters
+   * or, if the fileset has been closed already, which means there won't be any further files available.
 
 ### EventBased
 
@@ -35,7 +42,8 @@ The LumiBased fully supports ACDC and uses a lumi white/black list in these case
 The EventAwareLumiBased is a lumi based splitter configured in terms of number of events, it takes the following arguments:
 
    * events_per_job: Number of desired events per job.
-   * max_events_per_lumi: Maximum processable number of events in a single lumi file.
+   * max_events_per_lumi (being deprecated as of beginning of 2018): Maximum processable number of events in a single lumi file.
+   * job_time_limit: maximum amount of processing time we allow a job to have (default to 48h). If events in a job * TimePerEvent is bigger than this, then this job is marked as createfailed and the file/run/lumi is uploaded to the ACDCServer.
    * halt_job_on_file_boundaries: Indicates if a job can process more than one file.
    * splitOnRun: Indicates if a job can process more than one run.
 
