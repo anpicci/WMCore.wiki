@@ -35,11 +35,11 @@ The WMAgent is made up of threaded WMComponents which function independently and
 
 ### [JobUpdater](JobUpdater)
 
+### [JobAccountant](JobAccountant)
+
 ### [ErrorHandler](ErrorHandler)
 
 ### [RetryManager](RetryManager)
-
-### [JobAccountant](JobAccountant)
 
 ### [DBS3Upload](DBS3Upload)
 
