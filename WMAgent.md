@@ -49,12 +49,6 @@ The WMAgent is made up of threaded WMComponents which function independently and
 
 ### [AnalyticsDataCollector](AnalyticsDataCollector)
 
-### [WMBSService](WMBSService)
-
-### [AlertGenerator](AlertGenerator)
-
-### [AlertProcessor](AlertProcessor)
-
 ### [[Reference | https://svnweb.cern.ch/trac/CMSDMWM/wiki/WMCoreDocumentationMNorman]]
 
 ## Future developments
