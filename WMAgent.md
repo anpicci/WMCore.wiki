@@ -45,13 +45,15 @@ The WMAgent is made up of threaded WMComponents which function independently and
 
 ### [TaskArchiver](TaskArchiver)
 
-### [DBS3Upload](DBS3Upload)
-
-### [PhEDExInjector](PhEDExInjector)
-
 ### [AnalyticsDataCollector](AnalyticsDataCollector)
 
 ### [AgentStatusWatcher](AgentStatusWatcher)
+
+### [ArchiveDataReporter](ArchiveDataReporter)
+
+### [DBS3Upload](DBS3Upload)
+
+### [PhEDExInjector](PhEDExInjector)
 
 ### [[Reference | https://svnweb.cern.ch/trac/CMSDMWM/wiki/WMCoreDocumentationMNorman]]
 
