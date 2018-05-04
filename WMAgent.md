@@ -55,8 +55,8 @@ The WMAgent is made up of threaded WMComponents which function independently and
 
 ### [PhEDExInjector](PhEDExInjector)
 
-### [[Reference | https://svnweb.cern.ch/trac/CMSDMWM/wiki/WMCoreDocumentationMNorman]]
+
 
 ## Future developments
 
-### [WMAgentRefactor](WMAgent refactoring)
+### [WMAgentRefactor](WMAgent-refactoring-to-track-work-not-jobs)
