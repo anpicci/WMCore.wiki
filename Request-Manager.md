@@ -24,7 +24,7 @@
    List of APIs are here [ReqMgr2 APIs](reqmgr2-apis)
 1. It provides GUI for yours to create, updated and search some of the requests' information. (i.e Supports bulk assignment and reject)
    [CMS Production request manager](https://cmsweb.cern.ch/reqmgr2/)
-1. Provides threads which periodically runs in backgrouds
+1. Provides threads which periodically runs in background (Cherrypy Thread)
    * StateChangeTasks: collect the information from the GlobalWorkQueue and WMStats to determine each individual request status and advance them if the proper condition met
    * HeartbeatMonitor: Monitor backgrounds services and report them to WMStats
    * AuxCacheUpdateTasks: update reqmgr_auxiliary db parameters periodically - currently only updates CMSSW versions
