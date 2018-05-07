@@ -4,7 +4,7 @@ This page describes the different status for a job in WMAgent
 
 ![State diagram not displayed](https://raw.githubusercontent.com/dmwm/WMCore/master/doc/wmcore/JobStateTransition.png)
 
-### Precondition
+### Before a job is created
 
 WorkQueueManager pull down the files from DBS (in case that there is input files) or create the fake files and feed to WMBS. Files grouped as fileset and associate to subscription which organized by same task, location, splitting algorithm)
 
