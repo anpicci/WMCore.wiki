@@ -18,7 +18,7 @@ When JobCreator create jobs using selected splitting algorithm,  jobs are set to
 
 ### created
 
-JobCreator organize the jobs by group and set the states to created
+JobCreator organize the jobs by group and set the states to created. Also RetryManager can create a job which is previously failed.
 
 ### executing
 
@@ -38,3 +38,35 @@ Then it moves the jobs to success or jobfailed
 
 JobAccount move the complete job to jobfailed state to if the framework job report indicates failure.
 In specific condition described in complete section, Jobtracker also move the state to jobfailed.
+
+### createfailed
+
+JobCreator can failed the job (i.e. if there are errors found during the splitting). new -> created.
+
+### submitfailed
+
+JobSubmitter can failed the job in some cases (i.e no site available) created -> submitfailed.
+
+### jobcooloff, submitcooloff, createcooloff
+
+ErrorHandler collects all the failed jobs and move the status to cooloff status depending on the retry count settings.
+
+### retrydone
+
+ErrorHandler moves the failed jobs to retrydone when maximum retry is reached.
+
+### exhausted
+
+ErrorHandler moves the retrydone jobs to exhausted status after all failed files are uploaded to ACDC.
+
+### killed
+
+Jobs can be killed from any states except success, exhausted and cleanout states
+It is triggered manually by abort(ing) and force-complete (ing) request.
+
+### cleanout
+
+JobArchiver archives the logs and other job information (pickled job and report) for jobs in success, exhausted and killed states. Then move the jobs to cleanout state. 
+
+## TaskArchiver collects information by task then workflows, update the summary to workloadsummary db and propagate state to GlobalWorkQueue. Cleanup all the data in local DB (Oracle/Maria DB, CouchDB) as well as temporary files in disk.
+
