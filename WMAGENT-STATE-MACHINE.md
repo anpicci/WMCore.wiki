@@ -18,7 +18,7 @@ When JobCreator create jobs using selected splitting algorithm,  jobs are set to
 
 ### created
 
-JobCreator organize the jobs by group and set the states to created. Also RetryManager can create a job which is previously failed.
+JobCreator organize the jobs by group and set the states to created. Also RetryManager can create a job which is previously failed. (Actually just move the state to created not doing job splitting over again) 
 
 ### executing
 
