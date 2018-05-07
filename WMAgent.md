@@ -19,6 +19,10 @@ The WMAgent relies in two services for its operation:
 
 ### [Document storage (CouchDB)](CouchDB-Diagram)
 
+## The WMAgent as state transition system for jobs
+
+### [WMAgent State diagram](WMAGENTSTATEMACHINE)
+
 ## The WMComponents
 
 The WMAgent is made up of threaded WMComponents which function independently and use WMBS and CouchDB as their sources of information, some of them interact with external services such as PhEDEx, ReqMgr, DBS, WorkQueue, or SiteDB.
