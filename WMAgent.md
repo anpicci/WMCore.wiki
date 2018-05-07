@@ -21,7 +21,7 @@ The WMAgent relies in two services for its operation:
 
 ## The WMAgent as state transition system for jobs
 
-### [WMAgent State diagram](WMAGENTSTATEMACHINE)
+### [WMAgent State Transition Diagram](WMAGENTSTATEMACHINE)
 
 ## The WMComponents
 
