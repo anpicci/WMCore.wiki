@@ -65,7 +65,7 @@ ErrorHandler moves the retrydone jobs to exhausted status after all failed files
 ### killed
 
 Jobs can be killed from any states except success, exhausted and cleanout states
-It is triggered manually by abort(ing) and force-complete (ing) request.
+It is triggered manually by abort(ing) and force-complete (ing) request. Then it is picked up by WorkQueueManager and trigger the killing process
 
 ### cleanout
 
