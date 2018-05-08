@@ -41,7 +41,10 @@ In specific condition described in complete section, Jobtracker also move the st
 
 ### createfailed
 
-JobCreator can failed the job (i.e. if there are errors found during the splitting). new -> created.
+JobCreator can failed the job (i.e. if there are errors found during the splitting). 
+For this case jobs are still created but has parameter (failedOnCreation) marked as True.
+Failed framework job report is created for those failed jobs before state transition occurs.
+created -> createfailed.
 
 ### submitfailed
 
