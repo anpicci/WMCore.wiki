@@ -3,8 +3,10 @@ The JobCreator function is to create jobs _(shocking!)_, the summary of the proc
    * Iterate over all the subscriptions with available files in the database, i.e. subscription with files in the **wmbs_sub_files_available** table.
    * For each subscription found, execute the appropriate job splitter as defined in the split_algo column in **wmbs_subscription**, the job splitter will create job objects in memory.
    * These job objects belong to a jobgroup, where each jobgroup has a different set of locations.
-   * They are finally stored in WMBS and disk (pickled objects).
+   * They are finally stored in WMBS and disk (pickled objects). (as "new" state even if job creation fails - failed job is marked in the job parameter failedOnCreation = True)
    * Input files are associated to jobs in WMBS, which will later be used for file parentage.
+   * JobGroups are created with the same workflow, task, subscription and locations.
+   * Then jobs in the job group move to created state or createfailed state. When createfailed state transaction happens failed job report is created.
 
 ## JobSplitters
 
