@@ -9,7 +9,11 @@ REF : https://twiki.cern.ch/twiki/bin/view/CMS/WMCoreWorkQueue
 
 ## Global WorkQueue
 
-A global WorkQueue takes work from a ReqMgr and splits it in order to make it available for a local queue to acquire and posteriorly inject it into WMBS.
+1. A global WorkQueue takes work (requests) from a ReqMgr2 and 
+2. Splits them in small pieces WorkQueue Elements (block) in order to make it available for a local queue to acquire and posteriorly inject it into WMBS.
+3. Provide estimated jobs fore each WQE which used for matching the resources.
+4. Updates locations of the WorkQueue Elements periodically
+5. Delete the WQEs when request is completed  
 
 The process starts by querying the configured ReqMgr instance for all the requests in assigned state for each team configured in the ReqMgr. For each request, two documents are created. One is a minimal WorkQueueElement in the global inbox that contains the follow information:
 
