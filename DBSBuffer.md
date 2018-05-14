@@ -28,19 +28,15 @@ The current implementation uses the [DBS3Buffer](https://github.com/dmwm/WMCore/
    *  status: Upload status to DBS2, the possible states are:
      * Open: When the block is new and has not meet the criteria for closing.
      * Pending: When an open block has meet the criteria for closing and is waiting for the WMAgent to close it.
-     * Closed: A closed block has been completely uploaded to DBS and PhEDEx and is marked as closed in those catalogs.
-   * status3: Upload status to DBS3, the possible states are:
-     * Pending: The block has not been uploaded yet.
-     * InDBS: The block has been completely uploaded to DBS3, note that in DBS3 only closed blocks are uploaded.
-
+     * Closed: A closed block has been completely injected to PhEDEx and is marked as closed in those catalogs. (DBS upload status is not checked, File state contains that information.)
+   *
 * **dbsbuffer_file**: It contains the same file information as stored in **wmbs_file** with some additionals to keep track of the DBS/PhEDEx injection process:
    * dataset_algo: Reference to the dataset and algo that the file belongs to.
    * block_id: Id of the block in the **dbsbuffer_block** table.
    * status: Status of the file injection to DBS. The options are:
      * NOTUPLOADED: The file is new in the buffer.
-     * READY: The file has been assigned to a block.
-     * LOCAL: The file is registered in the local DBS but not migrated to global.
-     * GLOBAL: The file is registered in the global DBS.
+     * GLOBAL: The file is registered in DBS buffer (parent file status which should be already in DBS.)
+     * InDBS: The file is uploaded in dbs.
    * in_phedex: Indicates if the file is already registered in phedex or not.
    * workflow: Id of the workflow that produced this file in **dbsbuffer_workflow**.
 
