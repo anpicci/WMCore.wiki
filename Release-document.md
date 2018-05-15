@@ -1,5 +1,7 @@
 ## release plan
 
+https://twiki.cern.ch/twiki/bin/view/CMS/DMWMWorkflowManagement
+
 https://twiki.cern.ch/twiki/bin/view/CMS/ProductionReleasePlanning
 
 https://twiki.cern.ch/twiki/bin/view/CMS/DMWMDatabaseReleasePlanning
