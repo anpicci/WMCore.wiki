@@ -234,3 +234,17 @@ amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup deploy_unittest.sh.ori
 +#    echo "--- when prompted type 'passwd' (without ')"
 +#    mysql -u unittestagent -p --sock $INSTALL_DIR/current/install/mysql/logs/mysql.sock --exec "create database wmcore_unittest"
 ```
+
+## Troubleshooting
+If you get following error in Mac
+```
+[dmwm@486dbd7e0a4e ~]$ $manage start-services
+
+Starting Services...
+starting couch...
+/home/dmwm/unittestdeploy/wmagent/1.1.10.pre7/sw/slc7_amd64_gcc630/external/couchdb15/1.6.1-comp/bin/couchdb: line 131: cannot create temp file for here-document: No space left on device
+```
+Do following
+>rm  ~/Library/Containers/com.docker.docker/Data/com.docker.driver.amd64-linux/Docker.qcow2
+
+https://forums.docker.com/t/no-space-left-on-device-error/10894
