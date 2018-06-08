@@ -1,10 +1,16 @@
 I'm writing these notes here before they get lost and I have to gather all this information again.
 
-There are a few python libraries for memory profiling, however it seems `memory_profiler` has a
-wider functionality, allowing you to run your executable while you watch the memory usage, using
-decorators, profiling your code line-by-line, etc. It's a third party library, so it has to be
-manually installed. See more documentation on:
+There are only a few python libraries for memory profiling, however it seems `memory_profiler` has a wider functionality, allowing you to run your executable while you watch the memory usage, using decorators, profiling your code line-by-line, profiling a whole method/function, etc. 
+Another interesting library to fetch statistics (and also debug memory leaks) of which object types are taking up memory allocation is objgraph.
+Both are third-party libraries and they are still not in our CMS stack of software, so we have to manually install them. Or, we can use a docker container as a virtual environment and install these packages inside our container only:
+```
+easy_install memory_profiler
+easy_install objgraph
+``` 
+
+More documentation can be found in:
 [Memory Profiler](https://pypi.python.org/pypi/memory_profiler)
+[Objgraph](https://mg.pov.lt/objgraph/)
 
 I took the decorator approach such that we can see at which line the memory usage is blowing up.
 Unfortunately, we need to update the source code - by adding decorators - to make it work.
