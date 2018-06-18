@@ -4,8 +4,8 @@ There are only a few python libraries for memory profiling, however it seems `me
 Another interesting library to fetch statistics (and also debug memory leaks) of which object types are taking up memory allocation is objgraph.
 Both are third-party libraries and they are still not in our CMS stack of software, so we have to manually install them. Or, we can use a docker container as a virtual environment and install these packages inside our container only:
 ```
-easy_install memory_profiler
-easy_install objgraph
+pip install memory_profiler     # or ... easy_install memory_profiler
+pip install objgraph            # or ... easy_install objgraph
 ``` 
 
 More documentation can be found in:
