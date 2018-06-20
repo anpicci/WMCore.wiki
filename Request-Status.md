@@ -24,7 +24,7 @@ Acquired requests have been split by the global WorkQueue into work elements, bu
 
 ### running-open
 
-Running open requests have at least one work element injected into Local Workqueue and may be jobs are created running. It is running-open for historical reason when DBS allows open blocks and data still can be added but this definition is not valid anymore since DBS3 only allows closed blocked (ReqMgr2, via GlobalWQ elements' status checking)
+Running open requests have at least one work element injected into Local Workqueue and may be jobs are created running, so at least one of the WQE must be in Acquired or beyond. It is running-open for historical reason when DBS allows open blocks and data still can be added but this definition is not valid anymore since DBS3 only allows closed blocked (ReqMgr2, via GlobalWQ elements' status checking)
 
 ### running-closed
 
