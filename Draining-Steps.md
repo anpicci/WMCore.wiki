@@ -34,6 +34,12 @@ curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: applic
 # Speedy draining
 
 ## Setting maxRetries to 0
+Some components functionalities were moved to the reqmgr_auxiliary central DB, so the new way to set the maximum number of job retries to 0 is to update the specific agent document in the couchdb. Or you can run the following curl command to automatically update it to 0 (note to update the agent name):
+
+`curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"MaxRetries":0}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/vocms0XXX.cern.ch`
+
+
+## Setting maxRetries to 0 (legacy agents)
 Once an agent goes below 500 jobs in condor, I think the following settings can be applied such that the agent
 completes all those jobs as soon as possible.
 
