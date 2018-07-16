@@ -10,6 +10,8 @@ The procedure goes I like this.
 
  `$ curl https://patch-diff.githubusercontent.com/raw/dmwm/WMCore/pull/[patch_number].patch | patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.7/site-packages/ -p3`
 
+  Tier0Agent: need to change [] with current version of Tier0 and WMAgent respectfully in order below.
+ `$ curl https://patch-diff.githubusercontent.com/raw/dmwm/WMCore/pull/[patch_number].patch | patch -d /data/tier0/srv/wmagent/[2.1.2]/sw/slc7_amd64_gcc630/cms/wmagent/[1.1.12.patch2]/lib/python2.7/site-packages/ -p3`
 2.1 adding couch patch. 
 
   `$ curl https://patch-diff.githubusercontent.com/raw/dmwm/WMCore/pull/[patch_number].patch |
