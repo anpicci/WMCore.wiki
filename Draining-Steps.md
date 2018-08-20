@@ -35,8 +35,9 @@ curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: applic
 
 ## Setting maxRetries to 0
 Some components functionalities were moved to the reqmgr_auxiliary central DB, so the new way to set the maximum number of job retries to 0 is to update the specific agent document in the couchdb. Or you can run the following curl command to automatically update it to 0 (note to update the agent name):
-
-`curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"MaxRetries":0}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/`hostname -f``
+```
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"MaxRetries":0}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/`hostname -f`
+```
 
 there is no need to restart any components, they will pick up the new configuration in their next cycle.
 
