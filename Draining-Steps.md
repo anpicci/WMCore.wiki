@@ -11,12 +11,12 @@ in the LQ, maximize the site thresholds and try to finish those jobs as soon as 
 
 The draining configuration has been moved out of the agents's config.py file to the central couch db, reqmgr auxiliary database. Thus one only need to have the user proxy (or a service certificate) created and run the following curl command (replacing `vocms0999.cern.ch` by the actual host you want to put in drain mode):
 ```
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"UserDrainMode":true}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/vocms0999.cern.ch
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"UserDrainMode":true}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/`hostname -f`
 ```
 
 In case you want to take the agent out of drain, you need to run the same command but instead of setting it to `true`, set it to `false`, e.g.:
 ```
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"UserDrainMode":false}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/vocms0999.cern.ch
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"UserDrainMode":false}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/`hostname -f`
 ```
 
 
@@ -36,7 +36,7 @@ curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: applic
 ## Setting maxRetries to 0
 Some components functionalities were moved to the reqmgr_auxiliary central DB, so the new way to set the maximum number of job retries to 0 is to update the specific agent document in the couchdb. Or you can run the following curl command to automatically update it to 0 (note to update the agent name):
 
-`curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"MaxRetries":0}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/vocms0XXX.cern.ch`
+`curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"MaxRetries":0}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/`hostname -f``
 
 there is no need to restart any components, they will pick up the new configuration in their next cycle.
 
@@ -79,9 +79,9 @@ Now we can manually update a couple of tables in the SQL db. Open MariaDB/Oracle
 
 and execute the following update statements (it enables ALL sites and set thresholds to a reasonable number): 
 ```
-    UPDATE wmbs_location SET state=(SELECT id from wmbs_location_state where name='Normal') WHERE state!=(SELECT id from wmbs_location_state where name='Normal');
-    UPDATE wmbs_location SET running_slots=1000, pending_slots=1000;
-    UPDATE rc_threshold SET max_slots=1000, pending_slots=1000;
+UPDATE wmbs_location SET state=(SELECT id from wmbs_location_state where name='Normal') WHERE state!=(SELECT id from wmbs_location_state where name='Normal');
+UPDATE wmbs_location SET running_slots=1000, pending_slots=1000;
+UPDATE rc_threshold SET max_slots=1000, pending_slots=1000;
 ```
 
 # Rolling a new WMAgent version to production
