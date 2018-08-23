@@ -4,7 +4,9 @@
  1.  Create a plan for improvement
 
 ## Current WMAgent deployment procedure: There are 2 different types of updating the agent in current production system.
+  
   1. Patching WMAgents: When there is a bug found or new feature need to be added. We patches the agent and keeps the record on twiki page. [[How to patch production machine | patching-production-machine]], [Patching status of production WMAgents](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
+
   1. Redeploying the WMAgents: When there is storage problem (WMAgent using 85% of storage) or new upgrade requires DB schema change, we completely wipeout data from WMAgent (Draining procedure) and redeploy the new agent.
 
 ## Problem of current scheme
