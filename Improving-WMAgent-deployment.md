@@ -21,7 +21,8 @@
       * Created new deployment script which only updates codebases (WMCore code, config and other dependencies) without touching the database record from couchch/Oracle/MariaDB
       * Puppetize the procedure using implementations above.
    
-    1. Redeploying WMAgents: If we cannot remove totally for redeploying need, we need to do following,
+   1. Redeploying WMAgents: If we cannot remove totally for redeploying need, we need to do following:
+
       * Reduce the time of deployment. (Identify the bottle neck of draining procedure, remove the manual checking of draining status of WMAgent) 
          - currently the automatic draining and speed draining procedure is implemented but iterative work is need to improve the procedure.
       * Reduce the data size: Increase the redeployment period (~6 month)
