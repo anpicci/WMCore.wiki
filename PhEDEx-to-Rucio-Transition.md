@@ -4,9 +4,9 @@
 
 ### Read operation
 1. Translate lfn to pfn: lfn2pfn: https://cmsweb.cern.ch/phedex/datasvc/json/prod/lfn2pfn
-   Parameters: (node, lfn, protocol, custodial) (used in WMStats)
+   Parameters: (node, lfn, protocol, custodial) 
    
-   [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/lfn2pfn)
+   [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/lfn2pfn) (used in WMStats)
 
 2. Get block locations: blockreplicas: https://cmsweb.cern.ch/phedex/datasvc/json/prod/blockreplicas 
 
