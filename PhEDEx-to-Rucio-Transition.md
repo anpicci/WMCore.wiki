@@ -4,7 +4,7 @@
 
 ### Read operation (GET)
 1. Translate lfn to pfn: lfn2pfn: https://cmsweb.cern.ch/phedex/datasvc/json/prod/lfn2pfn
-   Parameters: (node, lfn, protocol, custodial) 
+   Parameters in use: (node, lfn, protocol='srmv2', custodial='n') 
    
    [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/lfn2pfn) (used in WMStats)
 
