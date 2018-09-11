@@ -2,7 +2,7 @@
    In WMAgent we are using PhEDEx REST apis. Most of the API is wrapped in 
    [PhEDEx python wrapper](https://github.com/dmwm/WMCore/tree/master/src/python/WMCore/Services/PhEDEx)
 
-### Read operation
+### Read operation (GET)
 1. Translate lfn to pfn: lfn2pfn: https://cmsweb.cern.ch/phedex/datasvc/json/prod/lfn2pfn
    Parameters: (node, lfn, protocol, custodial) 
    
