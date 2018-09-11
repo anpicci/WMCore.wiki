@@ -10,11 +10,11 @@
 
 2. Get block locations: blockreplicas: https://cmsweb.cern.ch/phedex/datasvc/json/prod/blockreplicas 
 
-   [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/blockreplicas
+   [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/blockreplicas)
 
-2. Get subscriptions for block and dataset: subscriptions: https://cmsweb.cern.ch/phedex/datasvc/json/prod/blockreplicas 
+2. Get subscriptions for block and dataset: subscriptions: https://cmsweb.cern.ch/phedex/datasvc/json/prod/subscriptions 
 
-   [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/subscriptions
+   [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/subscriptions)
 
 3. Get node mapping (find node type - butter, disk, etc): nodes: https://cmsweb.cern.ch/phedex/datasvc/json/prod/nodes 
 
