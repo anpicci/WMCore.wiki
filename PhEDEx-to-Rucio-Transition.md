@@ -4,7 +4,7 @@
 
 ### Read operation
 1. Translate lfn to pfn: lfn2pfn: https://cmsweb.cern.ch/phedex/datasvc/json/prod/lfn2pfn
-   Parameters: (node, lfn, protocol, custodial)
+   Parameters: (node, lfn, protocol, custodial) (used in WMStats)
    
    [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/lfn2pfn)
 
@@ -44,9 +44,9 @@
 
 3. delete data: delete: https://cmsweb.cern.ch/phedex/datasvc/json/prod/delete
 
-   [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/delete)
+   [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/delete) (used in Tier0)
 
-4. Use for auto approving delete request: updaterequest: https://cmsweb.cern.ch/phedex/datasvc/json/prod/updaterequest
+4. Use for auto approving delete request: updaterequest: https://cmsweb.cern.ch/phedex/datasvc/json/prod/updaterequest (used in Tier0)
 
    [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/updaterequest)
  
