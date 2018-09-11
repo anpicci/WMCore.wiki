@@ -33,7 +33,7 @@
    [API in detail](https://cmsweb.cern.ch/phedex/datasvc/doc/data/transferrequests)
 
 ### Write operation (POST)
-1. Inject blocks in TMDB (and close blocks): inject: https://cmsweb.cern.ch/phedex/datasvc/json/prod/lfn2pfn
+1. Inject blocks in TMDB (and close blocks): inject: https://cmsweb.cern.ch/phedex/datasvc/json/prod/inject
    Parameters: (node, data, strict)
 
    [API detail](https://cmsweb.cern.ch/phedex/datasvc/doc/inject)
