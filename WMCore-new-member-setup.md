@@ -1,0 +1,16 @@
+Here we list all groups, permissions, tools that a new WMCore member must subscribe and/or ask for.
+* Slack: chatting tool. Ask Eric V. and Brian B. to be added to the CMS DMWM project.
+* SiteDB: the ReqMgr/Data-manager role is required in order to create documents into central couchdb and inject requests. Ask Alan M. or Seangchan R.
+* cmst1 AFS user: shared account used to run WMAgent. Ask Alan M.
+* cmst1 puppet module: list of users that are allowed to sudo to cmst1 user. Ask the CMS VoC (with Alan M. in cc)
+* egroups: 
+  * subscribe to the cms-wmagent-access in order to have access to the {pre}-production WMAgent nodes. Ask Alan M.
+  * subscribe to the cms-oc-dmwm, which is used for general discussions about CMS DMWM projects. Please self subscribe.
+* Github: need to be added to one of those contributors teams. Ask Brian B. and Eric V.
+
+Our WMAgent chat meeting takes place every Monday at 4pm CEST/CERN. Vidyo room is called DMWM.
+
+Last but not least, there are several interesting wikis under:
+https://github.com/dmwm/WMCore/wiki
+
+especially those under the Projects section and the Development Tutorial sub-sections.
