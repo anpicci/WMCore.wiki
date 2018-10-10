@@ -31,6 +31,7 @@ This section contains special pages which describe a particular phenomenon in th
 ### [[BigCouch setup | BigCouch-Setup]]
 
 ## Development Tutorial
+### [[New WMCore member setup | WMCore-new-member-setup]]
 
 ### [[How to set up all-in-one test | all-in-one test]]
 
