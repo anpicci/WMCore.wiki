@@ -106,6 +106,7 @@ For more info about nose, see http://nose.readthedocs.org/en/latest/usage.html
 Like above, but say you just want to run the one test you are trying to fix:
 
    `$ cd $TEST_DIR/WMCore/test/python/WMCore_t/WMSpec_t/StdSpecs_t`
+
    `$ nosetests TaskChain_t.py:TaskChainTests.testMultithreadedTasksTaskChain`
 
 where before the : you have the file name, after the : the class and function names. 
