@@ -32,8 +32,8 @@ EOF
 
 Now we need to move this tmp file under the workqueue couchapps directory AND correct/update the ownership and permissions (owner might be different in CMSWEB):
 ```
-mv /tmp/filter.js /data/srv/current/apps/workqueue/data/couchapps/WorkQueue/filters/FilterDeletedDocs.js 
-sudo chown _sw:_sw /data/srv/current/apps/workqueue/data/couchapps/WorkQueue/filters/FilterDeletedDocs.js 
+mv /tmp/filter.js /data/srv/current/apps/workqueue/data/couchapps/WorkQueue/filters/filterDeletedDocs.js 
+sudo chown _sw:_sw /data/srv/current/apps/workqueue/data/couchapps/WorkQueue/filters/filterDeletedDocs.js 
 ```
 
 Make sure the correct (the one you want to replicate/cleanup) `workqueue.couch` database is in place and with the right permissions/ownership. File is:
@@ -41,7 +41,7 @@ Make sure the correct (the one you want to replicate/cleanup) `workqueue.couch` 
 /data/srv/state/couchdb/database/workqueue.couch
 ```
 
-Restart couch server such that it uploads the new filter function (in FilterDeletedDocs.js) to the WorkQueue design document:
+Restart couch server such that it uploads the new filter function (in filterDeletedDocs.js) to the WorkQueue design document:
 ```
 (A=/data/cfg/admin; cd /data; $A/InstallDev -s stop:couchdb)
 (A=/data/cfg/admin; cd /data; $A/InstallDev -s start:couchdb)
@@ -56,7 +56,7 @@ For CMSWEB nodes, we need to disable the cronjobs running couch databases and vi
 
 Then it's time to start the replication by creating a new document in the `_replicator` database. Run this command:
 ```
-curl -ks -X POST http://localhost:5984/_replicator -H 'Content-Type:application/json' -d '{"_id":"rep_wq", "source":"workqueue", "target":"newwq", "continuous": true, "create_target":true, "filter":"WorkQueue/FilterDeletedDocs", "user_ctx": {"name": "_admin", "roles": ["_admin"]}}'
+curl -ks -X POST http://localhost:5984/_replicator -H 'Content-Type:application/json' -d '{"_id":"rep_wq", "source":"workqueue", "target":"newwq", "continuous": true, "create_target":true, "filter":"WorkQueue/filterDeletedDocs", "user_ctx": {"name": "_admin", "roles": ["_admin"]}}'
 ``` 
 the description of those options are:
 * _id: we can define the doc id in couch 1.6.1, which helps to keep track of this document
