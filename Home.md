@@ -69,6 +69,7 @@ This section contains special pages which describe a particular phenomenon in th
 
 [[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
 
+[[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
 
 ## ReqMgr2 Transition
 ### [[ReqMgr2 requirements | reqmgr2-requirements]]
