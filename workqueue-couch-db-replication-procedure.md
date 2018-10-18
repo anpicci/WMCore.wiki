@@ -81,4 +81,15 @@ curl -ks -X GET 'http://localhost:5984/newwq'
 
 once `newwq` database has the same amount of `doc_count` as the source database (workqueue), replication would be up-to-date.
 
-In CMSWEB environment, we still need to create a workqueue outage of 15min or so to make sure workqueue won't have any new documents. Then checking newwq again, if they still have the same amount of valid documents, stop couch server, swap the files, and start couch.
+On the day of swapping the databases in the CMSWEB environment, we need to create a service outage to **make sure** that no new documents will be written to the old database but not to the new one. Among the steps required, are:
+* set access to couch workqueue to *nowhere* in the frontend map rules
+* watch the couch.log until the read/write activities stop (around 5min)
+* check again the amount of valid documents in `workqueue` and `newwq`, IF they are the same, you can stop Couch server. ELSE, wait a bit longer watching couch.log and run this test again.
+* given that the same databases have the same amount of valid documents (`doc_count`), move the workqueue.couch file somewhere else and rename newwq.couch to workqueue.couch
+* delete ALL the workqueue view files in `/data/srv/state/couchdb/database/.workqueue_design/`
+* at this point you should have the new database in place, and old views completely removed from the system, thus you can restart Couch server
+* trigger the views building with the following command:
+```
+curl -ks -X GET 'http://localhost:5984/workqueue/_design/WorkQueue/_view/elementsByStatus' | head
+```
+* restore the frontend maps and that's all!
