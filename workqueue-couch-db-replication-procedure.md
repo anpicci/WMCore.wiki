@@ -1,5 +1,5 @@
 # Introduction
-From time to time we need to cleanup the central couch databases because they accumulate too much deleted docs (90%), which causes:
+From time to time we need to cleanup the central couch databases because they accumulate too much deleted docs (>90%), which causes:
 * a slowdown in the system in general, including replication to the agents workqueue_inbox db
 * an increase in the views size (central workqueue views are now about 70GB!)
 
