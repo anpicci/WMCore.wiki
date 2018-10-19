@@ -14,8 +14,10 @@ It's also worth mentioning that Alan faced several couch weirdness (and sometime
 
 # Step-by-step to replicate workqueue couch db
 
-These instructions are supposed to be performed in one of the developers VM, after copying over the original workqueue.couch database file from the CMSWEB production node. When running these steps on CMSWEB, there might be minor changes like the `user_ctx` and/or making an outage before swapping the db files.
+These instructions are supposed to be performed in one of the developers VM, after copying over the original workqueue.couch database file from the CMSWEB production node. When running these steps on the CMSWEB, there might be minor changes to the commands and an announcement for a short outage.
 
+To start off, we need to temporarily disable all `compact` and `compactviews` cron jobs on the backend that will go through this procedure. After updating the crontab, check the couchdb status, if there are any compactions or indexer tasks, stop here and come back later. This is mainly to avoid overloading that backend node with so many couch tasks, in addition to all the standard requests that come through.
+ 
 Let us start by creating the replication filter function in javascript. This function is very simple, it does NOT replicate documents that are deleted (doc._deleted:true), all the other documents will get replicated.
 Run the following command in the terminal:
 ```
@@ -30,7 +32,7 @@ EOF
 
 ```
 
-Now we need to move this tmp file under the workqueue couchapps directory AND correct/update the ownership and permissions (owner might be different in CMSWEB):
+Now we need to move this tmp file under the workqueue couchapps directory AND correct/update the ownership and permissions if needed:
 ```
 mv /tmp/filter.js /data/srv/current/apps/workqueue/data/couchapps/WorkQueue/filters/filterDeletedDocs.js 
 sudo chown _sw:_sw /data/srv/current/apps/workqueue/data/couchapps/WorkQueue/filters/filterDeletedDocs.js 
@@ -38,10 +40,10 @@ sudo chown _sw:_sw /data/srv/current/apps/workqueue/data/couchapps/WorkQueue/fil
 
 Make sure the correct (the one you want to replicate/cleanup) `workqueue.couch` database is in place and with the right permissions/ownership. File is:
 ```
-/data/srv/state/couchdb/database/workqueue.couch
+ls -lh /data/srv/state/couchdb/database/workqueue.couch
 ```
 
-Restart couch server such that it uploads the new filter function (in filterDeletedDocs.js) to the WorkQueue design document:
+Before restarting couch server, make sure once again that there are no active tasks running (using the status command). Restart couch server such that it uploads the new filter function (in filterDeletedDocs.js) to the WorkQueue design document:
 ```
 (A=/data/cfg/admin; cd /data; $A/InstallDev -s stop:couchdb)
 (A=/data/cfg/admin; cd /data; $A/InstallDev -s start:couchdb)
@@ -51,8 +53,6 @@ OPTIONAL: we might have to fix the permissions of this file to avoid errors in t
 ```
 sudo chmod 770 /data/srv/current/auth/couchdb/hmackey.ini
 ```
-
-For CMSWEB nodes, we need to disable the cronjobs running couch databases and view compaction to avoid overloading the node. Check that out before proceeding to the next step.
 
 Then it's time to start the replication by creating a new document in the `_replicator` database. Run this command:
 ```
@@ -65,11 +65,15 @@ the description of those options are:
 * continuous: set to true to make sure any new documents written to the source will also get replicated to the target
 * create_target: creates the target database if it does not exist
 * filter: the filter function which every single source document has to pass before getting replicated
-* user_ctx: we need to provide a user and its role in order to write documents to the new database (CHECK: is it the same in CMSWEB?)
+* user_ctx: we need to provide a user and its role in order to write documents to the new database (also needed in the CMSWEB environment!)
 
 You get a revision number from the previous command, but you can also check the state of this replication by checking the replication document you posted before.
 ```
 curl -ks "http://localhost:5984/_replicator/rep_wq"
+```
+or checking the couch status command output (there should be a replication task active), couch.log is also your best friend:
+```
+(A=/data/cfg/admin; cd /data; $A/InstallDev -s stop:couchdb)
 ```
 
 In order to check the status of the replication, one can run the _active_tasks command or get a summary of each database:
@@ -79,17 +83,21 @@ curl -ks -X GET 'http://localhost:5984/workqueue'
 curl -ks -X GET 'http://localhost:5984/newwq'
 ```
 
-once `newwq` database has the same amount of `doc_count` as the source database (workqueue), replication would be up-to-date.
+once `newwq` database has the same amount of `doc_count` as the source database (workqueue) AND it shows `"progress":100`, replication should be up-to-date and you can now perform the second phase of this intervention.
 
 On the day of swapping the databases in the CMSWEB environment, we need to create a service outage to **make sure** that no new documents will be written to the old database but not to the new one. Among the steps required, are:
-* set access to couch workqueue to *nowhere* in the frontend map rules
+* set access to couch `workqueue` to *nowhere* in the frontend map rules, like vocms0731nowhere.cern.ch instead of vocms0731.cern.ch
 * watch the couch.log until the read/write activities stop (around 5min)
 * check again the amount of valid documents in `workqueue` and `newwq`, IF they are the same, you can stop Couch server. ELSE, wait a bit longer watching couch.log and run this test again.
+* fetch the data volume of the original couch database and its views
 * given that the same databases have the same amount of valid documents (`doc_count`), move the workqueue.couch file somewhere else and rename newwq.couch to workqueue.couch
 * delete ALL the workqueue view files in `/data/srv/state/couchdb/database/.workqueue_design/`
 * at this point you should have the new database in place, and old views completely removed from the system, thus you can restart Couch server
+* when couch gets restarted, your previous replication document gets removed as well, so at this point there is no more any replication on going.
 * trigger the views building with the following command:
 ```
 curl -ks -X GET 'http://localhost:5984/workqueue/_design/WorkQueue/_view/elementsByStatus' | head
 ```
 * restore the frontend maps and that's all!
+
+Keep an eye on the couch.log just to make sure it's health. Thanks!
