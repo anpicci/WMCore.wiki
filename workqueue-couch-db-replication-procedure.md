@@ -85,12 +85,20 @@ curl -ks -X GET 'http://localhost:5984/newwq'
 
 once `newwq` database has the same amount of `doc_count` as the source database (workqueue) AND it shows `"progress":100`, replication should be up-to-date and you can now perform the second phase of this intervention.
 
-On the day of swapping the databases in the CMSWEB environment, we need to create a service outage to **make sure** that no new documents will be written to the old database but not to the new one. Among the steps required, are:
+## Second part of the intervention
+On the day of swapping the databases in the CMSWEB environment, we need to create a service outage to **make sure** that no new documents will be written to the old database and not get replicated to the new database. Among the steps required, are:
 * set access to couch `workqueue` to *nowhere* in the frontend map rules, like vocms0731nowhere.cern.ch instead of vocms0731.cern.ch
-* watch the couch.log until the read/write activities stop (around 5min)
-* check again the amount of valid documents in `workqueue` and `newwq`, IF they are the same, you can stop Couch server. ELSE, wait a bit longer watching couch.log and run this test again.
+* watch the couch.log until the read/write activities stop (a few periodic GETs should still go in, likely from ServerMonitor)
+* check again the replication progress (it must be 100%). Also check the number of valid documents in `workqueue` and `newwq`.
+  * IF they are the same, you can stop Couch server.
+  * ELSE IF `workqueue` has mores documents than `newwq`, it means the replication isn't completed
+  * ELSE IF `workqueue` has less documents than `newwq`, then it means some documents were DELETED from the `workqueue` database while they are still valid in `newwq`, which is very very likely to happen. Given that we do not replicate deleted docs, those documents need to be "manually" deleted from the `newwq` with a command like (DOCID and REV needs to be updated):
+```
+curl -ks -X DELETE "http://localhost:5984/newwq/db62c4b699594b98db517c653ac063e2?rev=6-36d1c696a60ac9fb874a37c2ee2f6540"
+```
 * fetch the data volume of the original couch database and its views
-* given that the same databases have the same amount of valid documents (`doc_count`), move the workqueue.couch file somewhere else and rename newwq.couch to workqueue.couch
+* AGAIN, databases must have the same `doc_count` by now.
+* if the previous step has been well taken care of, it's time to swap the databases. Move the `newwq.couch` file to `workqueue.couch` (renaming the old database by the new one)
 * delete ALL the workqueue view files in `/data/srv/state/couchdb/database/.workqueue_design/`
 * at this point you should have the new database in place, and old views completely removed from the system, thus you can restart Couch server
 * when couch gets restarted, your previous replication document gets removed as well, so at this point there is no more any replication on going.
@@ -99,5 +107,16 @@ On the day of swapping the databases in the CMSWEB environment, we need to creat
 curl -ks -X GET 'http://localhost:5984/workqueue/_design/WorkQueue/_view/elementsByStatus' | head
 ```
 * restore the frontend maps and that's all!
+* email whoever saying the intervention is done.
 
 Keep an eye on the couch.log just to make sure it's health. Thanks!
+
+### Latest rotation numbers
+Last time we had to rotate the workqueue database (in 22/Oct/2018), numbers were:
+* database was taking 1.4GB, with 1.5k valid docs and 930k deleted documents
+* views were taking 70GB, with 3 or 4 different file views
+after the rotation happened, the new database numbers were:
+* time spent to replicate to the new database: < 1h
+* time spent to rebuild the workqueue views: < 1min
+* database became 20MB only
+* views took only 15MB
