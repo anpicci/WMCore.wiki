@@ -38,7 +38,10 @@ Or if you don't specify the version you will get the latest version in the repos
 
 If everything goes well it will prompt to set up db password, type 'passwd'
 
-   `$ source env_unittest.sh`
+```
+source env_unittest.sh 
+$manage start-services
+```
 
 PS.: In case the WMAgent deployment fails in the installation step (sw), you might need to manually install one RPM dependency:
 `bzip2 tk perl-ExtUtils-Embed compat-libstdc++-33 libXmu libXcursor libXrandr libXft mesa-libGLU libXi libXinerama libXft-devel libXpm perl-Test-Harness libX11-devel libXpm-devel libXext-devel mesa-libGLU-devel perl-Switch perl-Env perl-Thread-Queue`
