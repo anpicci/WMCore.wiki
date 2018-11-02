@@ -2,26 +2,36 @@ If you need to build a new python package spec file and you need to know exactly
 what are the package dependencies, you can proceed as follows.
 
 1. Install the virtualenv package, either via pip or anaconda:
+```
 # conda install virtualenv
 # pip install virtualenv
+```
 
 2. Create a virtual environment for your project. It creates a folder in the current directory which will contain the python executable files
+```
 # virtualenv test_pyopenssl
+```
 
 3. Check it got properly created
+```
 alannewmacpro:test_pyopenssl amaltaro$ ls
 test_pyopenssl
+```
 
 4. Now you need to enable this virtual environment, such that any package you install using pip will be placed in the test_pyopenssl folder, isolated from the global python installation (note the project name appears in the prompt):
+```
 alannewmacpro:test_pyopenssl amaltaro$ source test_pyopenssl/bin/activate
 (test_pyopenssl) alannewmacpro:test_pyopenssl amaltaro$ 
+```
 
 5. Now you install the package you want to check, specifying its version if needed:
+```
 # pip install pyOpenSSL==18.0.0
+```
 
 6. Now that we have pyOpenSSL installed, we can get a snapshot of the environment with (that would have the following output):
-# pip freeze
 ```
+# pip freeze
 asn1crypto==0.24.0
 cffi==1.11.5
 cryptography==2.3.1
@@ -34,11 +44,13 @@ six==1.11.0
 ```
 
 7. If you want to have a nice output and correctly see the tree of dependencies, you need to instal pipdeptree
+```
 # pip install pipdeptree
+```
 
 8. Run it to see a tree of dependencies:
-# pipdeptree
 ```
+# pipdeptree
 pipdeptree==0.13.1
   - pip [required: >=6.0.0, installed: 18.1]
 pyOpenSSL==18.0.0
