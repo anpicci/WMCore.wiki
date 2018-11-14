@@ -9,7 +9,7 @@ If you are a developer, this should help you get on track to start making change
 
 If you are a non-developer, this will give you basic overview on WMAgent System.
 
-## Workflow Management System 
+## Workflow Management System Overview
 
 The following pages contained detailed information about the different projects and how they work.
 
