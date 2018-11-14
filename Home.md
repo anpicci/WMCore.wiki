@@ -87,22 +87,33 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[DMWM build document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/dmwm-build.html]]
 * [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
 
+## Some Implementation details
+* [[Improving WMAgent deployment | Improving-WMAgent-deployment]]
+
 ## On going developments
+
+### DMWM deployment transition (packaging with PyPi and using docker)
+* [[Improving WMAgent deployment | Improving-WMAgent-deployment]] (temporary transitional plan)
+* [[DWWM packaging with PyPi | DMWM-Packaging-with-PyPi]]
+* [[WMCore with Docker | Docker-and-WMCore]]
 
 ### Python3 Transition
 * [[list of things need to be done manually | python3-transition]]
 
-### WMAgent Refactoring (dividing jobs in work units)
+### PhEDEx to Rucio Transition
+* [[PhEDEx to Rucio Transition | PhEDEx-to-Rucio-Transition]]
+* [[Rucio data management plan | https://github.com/dmwm/CMSRucio/wiki/Draft-Rucio-data-management-plan]]
 
-* [[Overview | WMAgent-refactoring]]
+### WMAgent Refactoring (dividing jobs in work units)
+* [[Overview | WMAgent-refactoring-to-track-work-not-jobs]]
 * [[Implementation | Implementation-WMAgent-Refactoring]]
 
-## Unified Porting
-
+### Unified Porting
 * [[Plan | Unified-Porting]]
 
-## WMCore dependencies for other project
-* [[library used by other application | Package-dependency-by-application]]
+## Miscellaneous
+* [[Building a new python spec file with dependency | Building-a-new-python-spec-file---virtualenv]]
+* [[WMCore dependencies on other projects | Package-dependency-by-application]] (need to be updated)
 
 ## Deprecated Documents (Just keeping them for the information and reference purposed or need to be updated and put in a proper category)
 
