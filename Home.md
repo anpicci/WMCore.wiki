@@ -88,7 +88,7 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
 
 ## Some Implementation details
-* [[WMBS (db backend for WMAgent)| WMBS]
+* [[WMBS (db backend for WMAgent)| WMBS]]
 * [[CouchDB Diagram | CouchDB-Diagram]]
 * [[Workqueue replication procedure | workqueue-couch-db-replication-procedure]]
 * [[JobSplitting Argorithms | JobSplitting-Argorithms]]
