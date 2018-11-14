@@ -1,6 +1,6 @@
 Welcome to the WMCore wiki, powered by GitHub.
 
-## Introduction
+# Introduction
 
 This wiki is meant to provide a description as complete as possible of the different applications of the Workflow Management system (ReqMgr2, WMStats, GlobalWorkQueue, WMAgent) on what they do and how they do it. (WMCore library is also used for other applications, [DBS](https://github.com/dmwm/DBS/),[CRABServer](https://github.com/dmwm/CRABServer) 
 [CRABClient](https://github.com/dmwm/CRABClient) and [WmAgentScript](https://github.com/CMSCompOps/WmAgentScripts)
@@ -9,7 +9,9 @@ If you are a developer, this should help you get on track to start making change
 
 If you are a non-developer, this will give you basic overview on WMAgent System.
 
-## Workflow Management System Overview
+# General information for both users (data operators) and developers
+
+## Workflow Management System Overview 
 
 The following pages contained detailed information about the different projects and how they work.
 
@@ -23,28 +25,56 @@ The following pages contained detailed information about the different projects 
 
 ### [[WMStats | WMStats]]
 
-## Quick Reference
+## Some important logics and concept on the system.
 
 This section contains special pages which describe a particular phenomenon in the system, usually the information here can be inferred after reading the project pages completely. 
 
+### [[How is a request divided to jobs and submitted? | workflow-for-job-creation-and-submission]]
 ### [[How is the location of data resolved? | Location-Flow]]
 ### [[Deterministic Pileup | Deterministic-Pileup]]
-### [[BigCouch setup | BigCouch-Setup]]
+### [[TimePerEvent convention | TimePerEvent-convention]]
+### [[Job priority handling in Agent system | Job-priority-handling-in-Agent-system]]
+
+## Installation (Deployment): Deploy agent (assume condor is already installed and connected to global pool. For Oracle backend, oracle account should already set up.
+
+### [[WMAgent deployment script | WMAgent-deployment]]
+### [[How to patch production machine | patching-production-machine]]
+### [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
+
+## Usage and APIs
+
+### [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
+### [[ReqMgr2 APIs | reqmgr2-apis]]
+### [[WMStats APIs | wmstatsserver-api]]
+### [[ReqMgr2 MicroService APIs | ReqMgr2-MicroService-APIs]] (not yet in production)
+
+## Operation related documents
+
+### [[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
+### [[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
+### [[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
+
+# Information for Developers
 
 ## Development Tutorial
+
 ### [[New WMCore member setup | WMCore-new-member-setup]]
 
-### [[How to set up all-in-one test | all-in-one test]]
+### [[Setting up WMCore developing environment | Developing-against-WMCore]]
 
-### [[How to set up reqmgr, workqueue, wmstats in cern vm | cern-vm-setup]]
+
+## Test setup
 
 ### [[How to set up unittest env (linux) | setup-wmcore-unittest]]
 
+### [[How to set up reqmgr, workqueue, wmstats in cern vm | cern-vm-setup]]
+
 ### [[All about Jenkins and our automated tests | Understanding-Jenkins]]
 
-### [[How to patch production machine | patching-production-machine]]
+### [[How to patch production/test machine (apply patches to WMAgent) | patching-production-machine]]
 
 ### [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
+
 
 ## Issue tracking and release procedure
 
@@ -54,23 +84,15 @@ This section contains special pages which describe a particular phenomenon in th
 
 ### [[release document | release document]]
 
-## Development Tools and Support
 
-[[DMWM tutorial | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/index.html]]
+## CMS Development Tools and Support
 
-[[DMWM build document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/dmwm-build.html]]
+### [[DMWM tutorial | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/index.html]]
 
-[[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
+### [[DMWM build document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/dmwm-build.html]]
 
-## Operation related documents
+### [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
 
-[[WMAgent deployment script | WMAgent-deployment]]
-
-[[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
-
-[[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
-
-[[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
 
 ## ReqMgr2 Transition
 ### [[ReqMgr2 requirements | reqmgr2-requirements]]
@@ -78,7 +100,6 @@ This section contains special pages which describe a particular phenomenon in th
 
 ## Python3 Transition
 ### [[list of things need to be done manually | python3-transition]]
-
 
 ## Trouble shooting
 ### [[WMAgent/ReqMgr/WorkQueue trouble shooting | trouble shooting]]
@@ -96,3 +117,10 @@ This section contains special pages which describe a particular phenomenon in th
 
 ## Unified Porting
 ### [[Plan | Unified-Porting]]
+
+## Deprecated Documents (Just keeping them for the information and reference purposed or need to be updated and put in a proper category)
+
+### [[Request creation requirement | reqmgr2-requirements]]
+### [[How to set up all-in-one test | all-in-one test]]
+### [[BigCouch setup | BigCouch-Setup]]
+
