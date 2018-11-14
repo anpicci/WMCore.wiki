@@ -29,6 +29,11 @@ The following pages contained detailed information about the different projects 
 
 This section contains special pages which describe a particular phenomenon in the system, usually the information here can be inferred after reading the project pages completely. 
 
+* [[Workflow creation and assignment definition | Workflow-creation-and-assignment-definition]]
+* [[Request Types and Arguments | Request-Types-Arguments]]
+* [[TaskChain vs StepChain | TaskChain-vs-StepChain]]
+* [[StepChain Parentage | StepChain-Parentage]]
+
 * [[How is a request divided to jobs and submitted? | workflow-for-job-creation-and-submission]]
 * [[How is the location of data resolved? | Location-Flow]]
 * [[Deterministic Pileup | Deterministic-Pileup]]
@@ -44,32 +49,28 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
 
 ## Usage and APIs
-
 * [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
+* [[Store result requests | StoreResults-requests]]
 * [[ReqMgr2 APIs | reqmgr2-apis]]
 * [[WMStats APIs | wmstatsserver-api]]
 * [[ReqMgr2 MicroService APIs | ReqMgr2-MicroService-APIs]] (not yet in production)
 
 ## Operation related documents
-
 * [[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
 * [[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
 * [[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
 
 ## Trouble shooting
-
 * [[WMAgent/ReqMgr/WorkQueue trouble shooting | trouble shooting]]
 
 # Information for Developers
 
 ## Development Tutorial
-
 * [[New WMCore member setup | WMCore-new-member-setup]]
 * [[Setting up WMCore developing environment using github | Developing-against-WMCore]]
 * [[Useful git commands | git-commands]]
 
 ## Test setup
-
 * [[How to set up unittest env (linux) | setup-wmcore-unittest]]
 * [[How to set up reqmgr, workqueue, wmstats in cern vm | cern-vm-setup]]
 * [[All about Jenkins and our automated tests | Understanding-Jenkins]]
@@ -77,7 +78,6 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
 
 ## Issue tracking and release procedure
-
 * [[Tagging and Releasing | TaggingAndReleasing]]
 * [[Creating issues | create-issues]]
 * [[release document | release document]]
@@ -88,7 +88,10 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
 
 ## Some Implementation details
-* [[Improving WMAgent deployment | Improving-WMAgent-deployment]]
+* [[WMBS (db backend for WMAgent)| WMBS]
+* [[CouchDB Diagram | CouchDB-Diagram]]
+* [[Workqueue replication procedure | workqueue-couch-db-replication-procedure]]
+* [[JobSplitting Argorithms | JobSplitting-Argorithms]]
 
 ## On going developments
 
@@ -99,6 +102,7 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 
 ### Python3 Transition
 * [[list of things need to be done manually | python3-transition]]
+* [[List of futurize stage2 fixes | List-of-futurize-stage-2-fixes]]
 
 ### PhEDEx to Rucio Transition
 * [[PhEDEx to Rucio Transition | PhEDEx-to-Rucio-Transition]]
@@ -111,13 +115,19 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 ### Unified Porting
 * [[Plan | Unified-Porting]]
 
+### Go transition
+* [[WorkQueue GO implementation | WorkQueue-GO-implementation]]
+
 ## Miscellaneous
 * [[Building a new python spec file with dependency | Building-a-new-python-spec-file---virtualenv]]
+* [[Profiling the memory usage of a function | Profiling-the-memory-usage-of-a-function]]
 * [[WMCore dependencies on other projects | Package-dependency-by-application]] (need to be updated)
 
-## Deprecated Documents (Just keeping them for the information and reference purposed or need to be updated and put in a proper category)
-
+## Deprecated Documents 
+(Just keeping them for the information and reference purposed or need to be updated and put in a proper category)
 * [[Request creation requirement | reqmgr2-requirements]]
 * [[How to set up all-in-one test | all-in-one test]]
 * [[BigCouch setup | BigCouch-Setup]]
+* [[Accessing the log files from cmsweb | Accessing-the-log-files-from-cmsweb]]
+* [[Draining Steps | Draining-Steps]]
 
