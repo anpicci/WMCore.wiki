@@ -30,7 +30,7 @@ The following pages contained detailed information about the different projects 
 This section contains special pages which describe a particular phenomenon in the system, usually the information here can be inferred after reading the project pages completely. 
 
 * [[How is a request divided to jobs and submitted? | workflow-for-job-creation-and-submission]]
-* [How is the location of data resolved? | Location-Flow]]
+* [[How is the location of data resolved? | Location-Flow]]
 * [[Deterministic Pileup | Deterministic-Pileup]]
 * [[TimePerEvent convention | TimePerEvent-convention]]
 * [[Job priority handling in Agent system | Job-priority-handling-in-Agent-system]]
@@ -56,13 +56,17 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
 * [[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
 
+## Trouble shooting
+
+* [[WMAgent/ReqMgr/WorkQueue trouble shooting | trouble shooting]]
+
 # Information for Developers
 
 ## Development Tutorial
 
 * [[New WMCore member setup | WMCore-new-member-setup]]
-* [[Setting up WMCore developing environment | Developing-against-WMCore]]
-
+* [[Setting up WMCore developing environment using github | Developing-against-WMCore]]
+* [[Useful git commands | git-commands]]
 
 ## Test setup
 
@@ -72,45 +76,35 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[How to patch production/test machine (apply patches to WMAgent) | patching-production-machine]]
 * [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
 
-
 ## Issue tracking and release procedure
 
 * [[Tagging and Releasing | TaggingAndReleasing]]
 * [[Creating issues | create-issues]]
 * [[release document | release document]]
 
-
 ## CMS Development Tools and Support
+* [[DMWM tutorial | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/index.html]]
+* [[DMWM build document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/dmwm-build.html]]
+* [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
 
-### [[DMWM tutorial | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/index.html]]
+## On going developments
 
-### [[DMWM build document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/dmwm-build.html]]
+### Python3 Transition
+* [[list of things need to be done manually | python3-transition]]
 
-### [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
-
-## Python3 Transition
-### [[list of things need to be done manually | python3-transition]]
-
-## Trouble shooting
-### [[WMAgent/ReqMgr/WorkQueue trouble shooting | trouble shooting]]
-
-## GitHub
-### [[Developing against WMCore | Developing-against-WMCore]]
-### [[Useful git commands | git-commands]]
-
-## WMAgent Refactoring
-### [[Overview | WMAgent-refactoring]]
-### [[Implementation | Implementation-WMAgent-Refactoring]]
-
-## WMCore dependencies for other project
-### [[library used by other application | Package-dependency-by-application]]
+### WMAgent Refactoring (dividing jobs in work units)
+* [[Overview | WMAgent-refactoring]]
+* [[Implementation | Implementation-WMAgent-Refactoring]]
 
 ## Unified Porting
-### [[Plan | Unified-Porting]]
+* [[Plan | Unified-Porting]]
+
+## WMCore dependencies for other project
+* [[library used by other application | Package-dependency-by-application]]
 
 ## Deprecated Documents (Just keeping them for the information and reference purposed or need to be updated and put in a proper category)
 
-### [[Request creation requirement | reqmgr2-requirements]]
-### [[How to set up all-in-one test | all-in-one test]]
-### [[BigCouch setup | BigCouch-Setup]]
+* [[Request creation requirement | reqmgr2-requirements]]
+* [[How to set up all-in-one test | all-in-one test]]
+* [[BigCouch setup | BigCouch-Setup]]
 
