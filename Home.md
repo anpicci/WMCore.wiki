@@ -2,14 +2,14 @@ Welcome to the WMCore wiki, powered by GitHub.
 
 ## Introduction
 
-This wiki is meant to provide a description as complete as possible of the different components of the WMAgent system (ReqMgr2, WMStats, GlobalWorkQueue, WMAgent) on what they do and how they do it. (WMCore library is also used for other applications, [DBS](https://github.com/dmwm/DBS/),[CRABServer](https://github.com/dmwm/CRABServer) 
-[CRABClient](https://github.com/dmwm/CRABClient) and [WmAgentScrip](https://github.com/CMSCompOps/WmAgentScripts)
+This wiki is meant to provide a description as complete as possible of the different applications of the Workflow Management system (ReqMgr2, WMStats, GlobalWorkQueue, WMAgent) on what they do and how they do it. (WMCore library is also used for other applications, [DBS](https://github.com/dmwm/DBS/),[CRABServer](https://github.com/dmwm/CRABServer) 
+[CRABClient](https://github.com/dmwm/CRABClient) and [WmAgentScript](https://github.com/CMSCompOps/WmAgentScripts)
 
 If you are a developer, this should help you get on track to start making changes to the code but you must also checkout the [developers tutorials for DMWM](https://cms-http-group.web.cern.ch/cms-http-group/tutorials/index.html). Finally, there is no better documentation than the code itself if you want to work with the project, you'll likely spend many hours just going through it even after reading this.
 
 If you are a non-developer, this will give you basic overview on WMAgent System.
 
-## Projects
+## Workflow Management System 
 
 The following pages contained detailed information about the different projects and how they work.
 
