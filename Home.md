@@ -29,60 +29,55 @@ The following pages contained detailed information about the different projects 
 
 This section contains special pages which describe a particular phenomenon in the system, usually the information here can be inferred after reading the project pages completely. 
 
-### [[How is a request divided to jobs and submitted? | workflow-for-job-creation-and-submission]]
-### [[How is the location of data resolved? | Location-Flow]]
-### [[Deterministic Pileup | Deterministic-Pileup]]
-### [[TimePerEvent convention | TimePerEvent-convention]]
-### [[Job priority handling in Agent system | Job-priority-handling-in-Agent-system]]
+* [[How is a request divided to jobs and submitted? | workflow-for-job-creation-and-submission]]
+* [How is the location of data resolved? | Location-Flow]]
+* [[Deterministic Pileup | Deterministic-Pileup]]
+* [[TimePerEvent convention | TimePerEvent-convention]]
+* [[Job priority handling in Agent system | Job-priority-handling-in-Agent-system]]
 
-## Installation (Deployment): Deploy agent (assume condor is already installed and connected to global pool. For Oracle backend, oracle account should already set up.
+## Installation (Deployment): 
 
-### [[WMAgent deployment script | WMAgent-deployment]]
-### [[How to patch production machine | patching-production-machine]]
-### [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
+Deploy agent (assume condor is already installed and connected to global pool. For Oracle backend, oracle account should already set up.
+
+* [[WMAgent deployment script | WMAgent-deployment]]
+* [[How to patch production machine | patching-production-machine]]
+* [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
 
 ## Usage and APIs
 
-### [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
-### [[ReqMgr2 APIs | reqmgr2-apis]]
-### [[WMStats APIs | wmstatsserver-api]]
-### [[ReqMgr2 MicroService APIs | ReqMgr2-MicroService-APIs]] (not yet in production)
+* [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
+* [[ReqMgr2 APIs | reqmgr2-apis]]
+* [[WMStats APIs | wmstatsserver-api]]
+* [[ReqMgr2 MicroService APIs | ReqMgr2-MicroService-APIs]] (not yet in production)
 
 ## Operation related documents
 
-### [[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
-### [[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
-### [[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
+* [[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
+* [[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
+* [[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
 
 # Information for Developers
 
 ## Development Tutorial
 
-### [[New WMCore member setup | WMCore-new-member-setup]]
-
-### [[Setting up WMCore developing environment | Developing-against-WMCore]]
+* [[New WMCore member setup | WMCore-new-member-setup]]
+* [[Setting up WMCore developing environment | Developing-against-WMCore]]
 
 
 ## Test setup
 
-### [[How to set up unittest env (linux) | setup-wmcore-unittest]]
-
-### [[How to set up reqmgr, workqueue, wmstats in cern vm | cern-vm-setup]]
-
-### [[All about Jenkins and our automated tests | Understanding-Jenkins]]
-
-### [[How to patch production/test machine (apply patches to WMAgent) | patching-production-machine]]
-
-### [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
+* [[How to set up unittest env (linux) | setup-wmcore-unittest]]
+* [[How to set up reqmgr, workqueue, wmstats in cern vm | cern-vm-setup]]
+* [[All about Jenkins and our automated tests | Understanding-Jenkins]]
+* [[How to patch production/test machine (apply patches to WMAgent) | patching-production-machine]]
+* [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
 
 
 ## Issue tracking and release procedure
 
-### [[Tagging and Releasing | TaggingAndReleasing]]
-
-### [[Creating issues | create-issues]]
-
-### [[release document | release document]]
+* [[Tagging and Releasing | TaggingAndReleasing]]
+* [[Creating issues | create-issues]]
+* [[release document | release document]]
 
 
 ## CMS Development Tools and Support
@@ -92,11 +87,6 @@ This section contains special pages which describe a particular phenomenon in th
 ### [[DMWM build document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/dmwm-build.html]]
 
 ### [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
-
-
-## ReqMgr2 Transition
-### [[ReqMgr2 requirements | reqmgr2-requirements]]
-### [[ReqMgr2 APIs | reqmgr2-apis]]
 
 ## Python3 Transition
 ### [[list of things need to be done manually | python3-transition]]
