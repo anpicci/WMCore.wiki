@@ -93,10 +93,12 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[list of things need to be done manually | python3-transition]]
 
 ### WMAgent Refactoring (dividing jobs in work units)
+
 * [[Overview | WMAgent-refactoring]]
 * [[Implementation | Implementation-WMAgent-Refactoring]]
 
 ## Unified Porting
+
 * [[Plan | Unified-Porting]]
 
 ## WMCore dependencies for other project
