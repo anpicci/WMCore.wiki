@@ -13,7 +13,7 @@ If you are a non-developer, this will give you basic overview on WMAgent System.
 
 ## Workflow Management System Overview 
 
-The following pages contained detailed information about the different projects and how they work.
+The following pages contain detailed information about the different projects and how they work.
 
 ### [[WM Overview | WMOverview]]
 
@@ -57,7 +57,7 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 
 ## Operation related documents
 * [[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
-* [[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
+* [[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]] Legacy twiki
 * [[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
 
 ## Trouble shooting
