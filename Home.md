@@ -57,7 +57,6 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 
 ## Operation related documents
 * [[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
-* [[deployment instruction | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]] Legacy twiki
 * [[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
 
 ## Trouble shooting
@@ -123,11 +122,12 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[Profiling the memory usage of a function | Profiling-the-memory-usage-of-a-function]]
 * [[WMCore dependencies on other projects | Package-dependency-by-application]] (need to be updated)
 
-## Deprecated Documents 
-(Just keeping them for the information and reference purposed or need to be updated and put in a proper category)
+## Deprecated and/or outdated documents 
+Just keeping them for the information and reference purposed or need to be updated and put in a proper category.
 * [[Request creation requirement | reqmgr2-requirements]]
 * [[How to set up all-in-one test | all-in-one test]]
 * [[BigCouch setup | BigCouch-Setup]]
 * [[Accessing the log files from cmsweb | Accessing-the-log-files-from-cmsweb]]
 * [[Draining Steps | Draining-Steps]]
+* [[Deployment legacy instructions | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
 
