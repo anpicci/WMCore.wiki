@@ -10,38 +10,67 @@ Test packages location: https://test.pypi.org/user/cms-oc-dmwm/
 
 Production packages location: https://www.pypi.org/user/cms-oc-dmwm/
 
-Python requirements: distutils and twine
+Create a virtualenv for building packages.  Need setuptools and twine.
+```
+$ virtualenv pypibuild
+$ source pypibuild/bin/activate
+(pypibuild) $ pip install twine
+```
 
-`$ pip install --user --upgrade twine`
+## Packaging and uploading WMAgent to pypi
 
-## Example steps for packaging, uploading and installing WMCore
-
+#### Clone the WMCore repo and fetch the set of tags
 ```
 $ git clone https://github.com/dmwm/WMCore.git
 $ cd WMCore
 $ git fetch && git fetch --tags
 ```
-Checkout what tag you want
+#### Checkout what tag you want
 ```
 $ git checkout <tag>
 ```
-Create a source tarball for distribution
+#### Create a source tarball for distribution
 ```
-$ python setup.py sdist
-```
-
-Upload to test pypi using twine, username and password required
-```
-$ ~/.local/bin/twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+(pypibuild) $ python setup.py sdist
 ```
 
-Download and install WMCore
+#### Upload to test pypi using twine (username and password required)
 ```
-$ pip install --user 'wmcore==1.1.15.pre4' -i https://testpypi.python.org/simple
+(pypibuild) $ twine upload --repository-url https://test.pypi.org/legacy/ dist/wmagent-<tag>.tar.gz
+```
 
-Collecting wmcore==1.1.15.pre4
-Installing collected packages: wmcore
-Successfully installed wmcore-1.1.15rc4
+#### Upload to production pypi using twine (username and password required)
+```
+(pypibuild) $ twine upload dist/wmagent-<tag>.tar.gz
+```
+
+## WMAgent Dependencies
+This is the list of dependencies that are required before one can install wmagent via pip.  Python dependencies are automatically pulled when the wmagent package is installed.
+* MariaDB
+* CouchDB
+* Oracle Client
+* Condor
+* libcurl-devel
+* jemalloc
+* libuuid
+* yui (might not be necessary)
+* pystack (might not be necessary)
+* gcc
+
+If any of these packages are installed in a non-standard location, you will need to set some environment variables as well.
+
+* Add mariadb bin and gcc bin directory to PATH
+* Add gcc lib directory to LD_LIBRARY_PATH
+* Set ORACLE_HOME to Oracle client location
+
+
+## Download and install WMAgent
+
+Create a wmagent virtualenv
+```
+$ virtualenv wmagent
+$ source wmagent/bin/activate
+(wmagent) $ pip install wmagent
 ```
 
 ### Minimalistic setup.py example for DBS client.
