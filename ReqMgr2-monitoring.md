@@ -21,7 +21,7 @@ This wiki will also show a sample of each of those documents posted to AMQ/Elast
  "timestamp": 12345}
 ```
 
-where _timestamp_ is set just before uploading the documents to AMQ. The actual monitoring data is always available under **data.payload.**, so an example ES query for a ReqMgr2 metric would be:
+where _timestamp_ is set just before uploading the documents to AMQ (note timestamp is placed under data.metadata by the AMQ client). The actual monitoring data is always available under **data.payload.**, so an example ES query for a ReqMgr2 metric would be:
 ```
 data.payload.agent_url:reqmgr2 AND data.payload.type:reqmgr2_status
 ```
