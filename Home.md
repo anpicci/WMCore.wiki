@@ -58,6 +58,9 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 ## Operation related documents
 * [[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
 * [[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
+* [[WMAgent monitoring documentation | WMAgent-monitoring]]
+* [[Global WorkQueue monitoring documentation | Global-WorkQueue-monitoring]]
+* [[ReqMgr2 monitoring documentation | ReqMgr2-monitoring]]
 
 ## Trouble shooting
 * [[WMAgent/ReqMgr/WorkQueue trouble shooting | trouble shooting]]
