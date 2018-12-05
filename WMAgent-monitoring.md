@@ -55,104 +55,109 @@ The monitoring metrics made available by the agent are:
 The monitoring information posted to the MonIT systems are actually coming from the same metrics that are posted to WMStats, so we'll reference those metric names here as well such that you can check their description above.
 This wiki will also show a sample of each of those documents posted to AMQ/Elastic Search such that it becomes easier to look them up in ES via Kibana/Graphana. Every single document posted to MonIT has the following key/value pairs in addition to the payload:
 ```
-{"agent_url": "global_workqueue",
+{"agent_url": "the FDQN of the agent pushing data to MonIT",
  "timestamp": 12345}
 ```
 
-where _timestamp_ is set just before uploading the documents to AMQ (note timestamp is placed under data.metadata by the AMQ client). The actual monitoring data is always available under **data.payload.**, so an example ES query for a Global WorkQueue metric would be:
+where _timestamp_ is set just before uploading this data to WMStats (note timestamp is placed under data.metadata by the AMQ client). The actual monitoring data is always available under **data.payload.**, so an example ES query for a Global WorkQueue metric would be:
 ```
-data.payload.agent_url:global_workqueue AND data.payload.type:work_info
+data.payload.agent_url:vocms0192.cern.ch AND data.payload.type:wma_prio_info
 ```
 
-* **workByStatus**: represented by _work_info_ document _type_. A single document per status is created every cycle, regardless whether there are any workflows within that status or not.
+* **sitePendCountByPrio**: represented by _wma_prio_info_ document _type_. A single document gets created for each site with jobs pending.
 ```
  "payload": {
-        "agent_url": "global_workqueue",
-        "type": "work_info",
-        "status": "Acquired",
-        "max_jobs_elem": 0,
-        "sum_jobs": 0,
-        "num_elem": 0
-      }
-```
-* **workByStatusAndPriority**: represented by _work_prio_status_ document _type_. Creates a document for each combination of status AND priority every cycle. Status without any workflows (Priority data) will be skipped.
-```
- "payload": {
-        "agent_url": "global_workqueue",
-        "type": "work_prio_status",
-        "status": "Available",
-        "max_jobs_elem": 125,
-        "sum_jobs": 135,
-        "num_elem": 2,
-        "priority": 316000
-      }
-```
-* **workByAgentAndStatus**: represented by _work_agent_status_ document _type_. Creates a document for each combination of status AND agent_name every cycle. If the system does not have any work on those 3 statuses, this metric is not pushed to MonIT.
-```
- "payload": {
-        "agent_url": "global_workqueue",
-        "type": "work_agent_status"
-        "status": "Available",
-        "agent_name": "AgentNotDefined",
-        "sum_jobs": 880,
-        "num_elem": 34,
-        "max_jobs_elem": 220
-      }
-```
-* **workByAgentAndPriority**: represented by _work_agent_prio_ document _type_. Creates a document for each combination of agent_name (defaults to AgentNotDefined) AND priority every cycle. If the system does not have any work on those 3 statuses, this metric is not pushed to MonIT.
-```
- "payload": {
-        "agent_url": "global_workqueue",
-        "type": "work_agent_prio",
-        "max_jobs_elem": 42,
-        "agent_name": "AgentNotDefined",
-        "sum_jobs": 75,
-        "num_elem": 3,
-        "priority": 170000
-      }
-```
-* **uniqueJobsPerSite**: represented by _work_site_unique_ document _type_. Creates a document for each combination of status AND site_name every cycle. If the system does not have any work on those 3 statuses, this metric is not pushed to MonIT.
-```
- "payload": {
-        "agent_url": "global_workqueue",
-        "type": "work_site_unique",
-        "status": "Available",
+        "agent_url": "vocms0192.cern.ch",
+        "type": "wma_prio_info"
+        "job_count": 17,
         "site_name": "T1_US_FNAL",
-        "sum_jobs": 419,
-        "num_elem": 13
+        "timestamp": 1544004046,
+        "priority": 123000
       }
 ```
-* **possibleJobsPerSite**: represented by _work_site_possible_ document _type_. Creates a document for each combination of status AND site_name every cycle. If the system does not have any work on those 3 statuses, this metric is not pushed to MonIT.
+* **thresholds, thresholdsGQ2LQ, possibleJobsPerSite and uniqueJobsPerSite**: ***UPDATE-ME*** represented by _wma_site_info_ document _type_. Creates a document for every single site aggregating data about the site thresholds, state, workqueue elements, possible and unique jobs assigned to it.
 ```
- "payload": {
-        "agent_url": "global_workqueue",
-        "type": "work_site_possible",
-        "status": "Available",
-        "site_name": "T2_CH_CERN",
-        "sum_jobs": 824,
-        "num_elem": 31
-      }
-```
-* **uniqueJobsPerSiteAAA**: represented by _work_site_uniqueAAA_ document _type_. Creates a document for each combination of status AND site_name every cycle. If the system does not have any work on those 3 statuses, this metric is not pushed to MonIT.
-```
- "payload": {
-        "agent_url": "global_workqueue",
-        "type": "work_site_uniqueAAA",
-        "status": "Available",
+  "payload": {
+        "agent_url": "vocms0192.cern.ch",
+        "type": "wma_site_info"
         "site_name": "T1_US_FNAL",
-        "sum_jobs": 437,
-        "num_elem": 31
+        "thresholdsGQ2LQ": 14228,
+        "thresholds": {
+          "running_slots": 18971,
+          "pending_slots": 14228
+        },
+        "state": "Normal",
+        "timestamp": 1544005271
       }
 ```
-* **possibleJobsPerSiteAAA**: represented by _work_site_possibleAAA_ document _type_. Creates a document for each combination of status AND site_name every cycle. If the system does not have any work on those 3 statuses, this metric is not pushed to MonIT.
+* **workByStatus**: represented by _wma_work_info_ document _type_. Creates a document for each LQE status, regardless whether it has any work on that status or not.
+```
+  "payload": {
+        "agent_url": "vocms0192.cern.ch",
+        "type": "wma_work_info",
+        "status": "Running",
+        "sum_jobs": 1455,
+        "timestamp": 1544005577,
+        "num_elem": 19
+      }
+```
+* **wmbsCreatedTypeCount and wmbsExecutingTypeCount**: represented by _wma_wmbs_info_ document _type_. It creates a document for every single job type in the system and shows the amount of created and executing jobs in each of those job types classification.
 ```
  "payload": {
-        "agent_url": "global_workqueue",
-        "type": "work_site_possibleAAA",
-        "status": "Available",
-        "site_name": "T3_US_NERSC",
-        "sum_jobs": 15,
-        "num_elem": 1
+        "agent_url": "vocms0192.cern.ch",
+        "type": "wma_work_info",
+        "timestamp": 1544005577,
+        "created_jobs": 0,
+        "job_type": "Production",
+        "executing_jobs": 232
       }
 ```
-* basic Global WorkQueue information (as described for WMStats) is not currently posted to MonIT.
+* **activeRunJobByStatus and completeRunJobByStatus**: represented by _wma_agent_info_ document _type_. It creates a document for every single BossAir job state (schedd_status) and shows the amount of active and completed jobs in that status.
+```
+  "payload": {
+        "agent_url": "vocms0192.cern.ch",
+        "type": "wma_agent_info",
+        "completed_jobs": 168,
+        "timestamp": 1544006189,
+        "schedd_status": "Running",
+        "active_jobs": 453
+      }
+```
+* **wmbsCountByState**: ***UPDATE-ME*** represented by _wma_wmbs_state_info_ document _type_. It creates a document for each wmbs job state and the count of jobs in it.
+```
+  "payload": {
+        "agent_url": "vocms0192.cern.ch",
+        "type": "wma_agent_info",
+        "timestamp": 1544006189,
+        "wmbs_status": "executing",
+        "num_jobs": 475
+      }
+```
+* **workers**: represented by _wma_health_info_ document _type_. Creates a document for every single worker thread, reporting its status and a few other metrics as described in the section above.
+```
+  "payload": {
+        "agent_url": "vocms0192.cern.ch",
+        "type": "wma_health_info",
+        "worker_last_hb": 1544006483,
+        "timestamp": 1544006495,
+        "worker_poll": 300,
+        "worker_cycle_time": 0.7498,
+        "worker_state": "Running",
+        "worker_name": "ArchiveDataPoller"
+      }
+```
+* and finally some very basic information of the agent, like team name, general status, etc. Information represented by _wma_summary_info_ document _type_. A single document per agent is created every cycle.
+```
+ "payload": {
+        "agent_version": "1.1.18.patch2",
+        "type": "wma_summary_info",
+        "agent_team": "testbed-vocms0192",
+        "down_components": [],
+        "timestamp": 1544006495,
+        "drain_mode": false,
+        "agent_status": "ok",
+        "agent_url": "vocms0192.cern.ch",
+        "wq_query_time": 0,
+        "wmbs_query_time": 0
+      }
+```
