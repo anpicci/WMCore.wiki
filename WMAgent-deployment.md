@@ -10,7 +10,7 @@
   * and update the service URLs in case you are using cmsweb-testbed or your own private virtual machine...
 * Copy the service certificate files (service{cert,key}.pem from vocms0230) over /data/certs/ directory. Notice their permission must be at least 600.
 * Copy the short-term proxy (myproxy.pem from vocms0230) over /data/certs directory.
-* Finally, this script will be used for the deployment: https://github.com/dmwm/WMCore/blob/master/bin/deploy-wmagent.sh
+* Finally, this script will be used for the deployment: https://github.com/dmwm/WMCore/blob/master/deploy/deploy-wmagent.sh
 
 # Deployment procedure
 
@@ -27,7 +27,7 @@ Download the deployment script:
 
 `$ cd /data/srv`
 
-`$ wget -nv https://raw.githubusercontent.com/dmwm/WMCore/[wmcore_tag]/bin/deploy-wmagent.sh`
+`$ wget -nv https://raw.githubusercontent.com/dmwm/WMCore/[wmcore_tag]/deploy/deploy-wmagent.sh`
 
 ## 2. Deploying the agent
 First, read the help/usage of the script by:
