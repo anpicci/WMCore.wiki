@@ -1,7 +1,7 @@
 # VM setup
 * [Request vm and set cmsweb env](https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/vm-setup.html)
 
-# Populating frontend users.db
+# Additional steps after VM setup
 ## Adding WMAgent DNs for authentication
 
 All Agents connected to this VM need to be added into the database. E.g.: for vocms0192.cern.ch, look into the DN via:
