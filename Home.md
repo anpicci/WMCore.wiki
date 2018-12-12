@@ -78,6 +78,7 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[All about Jenkins and our automated tests | Understanding-Jenkins]]
 * [[How to patch production/test machine (apply patches to WMAgent) | patching-production-machine]]
 * [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
+* [[Debugging, log locations | Deugging,-log-locations]]
 
 ## Issue tracking and release procedure
 * [[Tagging and Releasing | TaggingAndReleasing]]
