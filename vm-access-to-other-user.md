@@ -15,13 +15,13 @@ sqlite> insert into user_group values (2, 'dataops')
 
 # adding specific user to contact (here 'vocms0192'), but any other user information can be found in CRIC service (https://cms-cric.cern.ch/accounts/user/query/?json&preset=roles)
 
-sqlite> insert into contact values (2, 'Service', 'vocms0192', 'vocms0192', '/DC=ch/DC=cern/OU=computers/CN=wmagent/vocms0192.cern.ch');
+sqlite> insert into contact values (3, 'Service', 'vocms0192', 'vocms0192', '/DC=ch/DC=cern/OU=computers/CN=wmagent/vocms0192.cern.ch');
 
 # for creating the request
-sqlite> insert into group_responsibility values (55, 1, 1);
+sqlite> insert into group_responsibility values (3, 1, 1);
 
 # for accessing and viewing applications (wmstats, etc)
-sqlite> insert into group_responsibility values (55, 2, 2);
+sqlite> insert into group_responsibility values (3, 2, 2);
 
 It will task an effect ~10 min if you don't restart services or you can restart the services to update this right away.
 
