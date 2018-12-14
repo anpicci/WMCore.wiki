@@ -1,5 +1,6 @@
 ### Give access to view applications in your vm
 
+```
 > ssh [my-vm-name].cern.ch
 > sqlite3 /data/srv/current/auth/frontend/users.db
 
@@ -21,6 +22,7 @@ sqlite> insert into group_responsibility values (55, 1, 1);
 
 # for accessing and viewing applications (wmstats, etc)
 sqlite> insert into group_responsibility values (55, 2, 2);
+```
 
 ### Give access to other developers in your vm
 
