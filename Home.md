@@ -79,6 +79,7 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[How to patch production/test machine (apply patches to WMAgent) | patching-production-machine]]
 * [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
 * [[Debugging, log locations | Deugging,-log-locations]]
+* [[Give access to other users to your vm | vm-access-to-other-user]]
 
 ## Issue tracking and release procedure
 * [[Tagging and Releasing | TaggingAndReleasing]]
