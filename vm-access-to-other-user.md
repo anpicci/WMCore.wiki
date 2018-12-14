@@ -22,6 +22,13 @@ sqlite> insert into group_responsibility values (55, 1, 1);
 
 # for accessing and viewing applications (wmstats, etc)
 sqlite> insert into group_responsibility values (55, 2, 2);
+
+It will task an effect ~10 min if you don't restart services or you can restart the services to update this right away.
+
+in your vm from /data directory
+
+/data]$ /data/cfg/admin/InstallDev -s start
+
 ```
 Instead of doing this every time, it might be better save users.db file somewhere else and copy back every time you deploy the new applications (reqmgr2, etc)
 
