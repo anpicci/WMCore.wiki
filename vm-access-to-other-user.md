@@ -23,6 +23,7 @@ sqlite> insert into group_responsibility values (55, 1, 1);
 # for accessing and viewing applications (wmstats, etc)
 sqlite> insert into group_responsibility values (55, 2, 2);
 ```
+Instead of doing this every time, it might be better save users.db file somewhere else and copy back every time you deploy the new applications (reqmgr2, etc)
 
 ### Give access to other developers in your vm
 
