@@ -63,3 +63,18 @@ Copy your host cert and key as: `dmwm-service-cert.pem` and `dmwm-service-key.pe
 /data/srv/current/auth/couchdb/
 /data/srv/current/auth/reqmgr2ms/
 ```
+
+# Need config change to run the specific thread
+
+/data/srv/current/config/reqmon/config.py
+/data/srv/current/config/reqmgr2/config.py
+/data/srv/current/config/workqueue/config.py
+
+```
+add your vm name to any if blocks starts with
+
+if HOST.startswith( 
+
+->
+if HOST.startswith("[myvmhostName]"
+```
