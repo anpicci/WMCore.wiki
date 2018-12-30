@@ -12,6 +12,16 @@
 ## Design
 
 WMStats uses MVVM (Model view view-model) architectural pattern. 
+Codes connecting to DB (couchdb) and retrieving data is organized under [Models | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Models]. 
+Then those data is converted to the data structures used in wmstats [DataStruct | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/DataStruct]
+Codes for displaying retrieved data is resides in [Views | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Views]
+Connection between data retrieval between Model and View is through by creating the custom events ([WMStats.Globals.js | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/WMStats.Globals.js]) and EventListener. EventListener is not directly attached to [Views | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Views] but attached to [ViewModels | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/ViewModels].
+ViewModels is abstract layer of the Views.
+So when data is retrieved, it will fire custom events and change the ViewModels and which eventually display the necessary view.
+
+For the user interactions, [Controller | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Controller] connects between user interaction (typing, mouse click to ViewModel).
+
+The separation between Views and ViewModels is to support easier switch to different views with the same events. (i.e. same data and user interaction can trigger table view or graph (not yet implemented).
 
 ## Implementation
 WMStats collects the data from different sources (ReqMgr2, GlobalWorkQueue - pull, WMAgent -push) and provide the snapshot of job summary by requests) 
