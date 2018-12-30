@@ -32,3 +32,7 @@ WMStats GUI interfaces is created using JavaScript, JQuery. It is client heavy o
 WMStats contains duplicate code in minified version. Only Minified js files (which contains all the js files) are deployed but not the original versions.  This minified version is create by running the script [[combineMinifyWMStats.py | https://github.com/dmwm/WMCore/blob/master/bin/combineMinifyWMStats.py]]. (Don't manually change those [[miified files| https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/minified]])
 
 Eventually this script need to be applied in deployment script so it won't be necessary to run this script manually. 
+
+## Future development
+WMStats is designed to handle ~ 5000 active requests. The limitation comes from the data size retrieved to frontend all at once. WMStats has frontend heavy design which gives more flexibility to retrieve statistics without overhead of network communications. However, it will require more memories on client side (web browser). 
+This need to be changed if number of active requests are increased over the limit. To do that server need to send only necessary summary information and provide pagination for all other details.  
