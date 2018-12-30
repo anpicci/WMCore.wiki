@@ -19,4 +19,6 @@ All the active data (not archived status requests) is pulled down to the cache p
 WMStats GUI interfaces is created using JavaScript, JQuery. It is client heavy operation (pull down all the data at once). Then data is refreshed every 5 min in the background. (Currently there is memory leak on client side)
 
 ## Deployment
-WMStats contains duplicate code in minified version. Only Minified js files (which contains all the js files) are deployed but not the original versions.  This minified version is create by running the script [[combineMinifyWMStats.py | https://github.com/dmwm/WMCore/blob/master/bin/combineMinifyWMStats.py]]. (Don't manually change those [[files| https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/minified]]
+WMStats contains duplicate code in minified version. Only Minified js files (which contains all the js files) are deployed but not the original versions.  This minified version is create by running the script [[combineMinifyWMStats.py | https://github.com/dmwm/WMCore/blob/master/bin/combineMinifyWMStats.py]]. (Don't manually change those [[miified files| https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/minified]])
+
+Eventually this script need to be applied in deployment script so it won't be necessary to run this script manually. 
