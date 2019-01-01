@@ -38,4 +38,4 @@ WMStats is designed to handle ~ 5000 active requests. The limitation comes from 
 This need to be changed if number of active requests are increased over the limit. To do that server need to send only necessary summary information and provide pagination for all other details.
 
 ## WM Monitors in CMS
-![Various WM Monitors](https://github.com/dmwm/WMCore/blob/master/doc/wmcore/WMMonitor.pdf)
+[[Various WM Monitors | https://github.com/dmwm/WMCore/blob/master/doc/wmcore/WMMonitor.pdf]]
