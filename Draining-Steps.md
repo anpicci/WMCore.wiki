@@ -59,6 +59,7 @@ When any of those thresholds are hit, the agent starts setting them as enabled a
 In case someone wants to speed up the draining process without directly touching the speed draining configuration, one can apply one of the following steps.
 
 **Setting maxRetries to 0**
+
 Some components functionalities were moved to the reqmgr_auxiliary central DB, so the new way to set the maximum number of job retries to 0 is to update the specific agent document in central couchdb. In order to accomplish that, run the following command:
 ```
 curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"MaxRetries":0}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/`hostname -f`
@@ -67,6 +68,7 @@ curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: applic
 there is no need to restart any components, they will pick up the new configuration in their next cycle.
 
 **Setting maxRetries to 0 in legacy/T0 agents**
+
 Set maxRetries to 0 such that any failures will be terminal and ACDC documents will be created.
 In the agent configuration file config/wmagent/config.py, replace this line :
 
@@ -81,6 +83,7 @@ Now restart ErrorHandler and RetryManager
 `    $manage execute-agent wmcoreD --restart --component ErrorHandler,RetryManager`
 
 **Enabling all sites**
+
 In order to make these changes, we need to first disable the AgentStatusWatcher component, otherwise it will automatically set sites to their respective status in SSB (drain, normal, etc) and set the thresholds according. In the agent  configuration file config/wmagent/config.py, replace this line:
 
 `    config.AgentStatusWatcher.enabled = True`
