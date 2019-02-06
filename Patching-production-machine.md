@@ -8,7 +8,7 @@ The procedure goes I like this.
 
 2. Throughly test the patch and apply to production. 
 
- `$ curl https://github.com/dmwm/WMCore/pull/[PR_NUMBER].patch | patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.7/site-packages/ -p3`
+ `$ curl https://patch-diff.githubusercontent.com/raw/dmwm/WMCore/pull/[PR_NUMBER].patch | patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.7/site-packages/ -p3`
 
   Tier0Agent code location: need to change [] with current version of Tier0 and WMAgent respectfully in order below.
  `/data/tier0/srv/wmagent/[2.1.2]/sw/slc7_amd64_gcc630/cms/wmagent/[1.1.12.patch2]/lib/python2.7/site-packages/ `
@@ -25,7 +25,7 @@ patch -d /data/srv/wmagent/current/apps/wmagent/data -p2`
 
 3. restart component affected by patch and monitor
   
-   `$ $manage execute-agent wmcoreD --restart --component AnlayticsDataCollector`
+   `$ $manage execute-agent wmcoreD --restart --component AnalyticsDataCollector`
 
 4. update the patch list in the twiki [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
 
@@ -42,7 +42,7 @@ then the command **skeleton** is as follow (again, from lxplus as cmst1)
 ```
 for h in vocms0{250,251,252,253,254,255,256,257}; do echo ""; ssh cmst1@$h 'source /data/admin/wmagent/env.sh;
 echo -e "\n\n   ********** Patching `hostname` ************";
-curl https://github.com/dmwm/WMCore/pull/[PR_NUMBER].patch | patch -d apps/wmagent/lib/python2*/site-packages/ -p 3;
+curl https://patch-diff.githubusercontent.com/raw/dmwm/WMCore/pull/[PR_NUMBER].patch | patch -d apps/wmagent/lib/python2*/site-packages/ -p 3;
 $manage execute-agent wmcoreD --shutdown --components=DBS3Upload,JobCreator;
 echo -e "\nSleeping 3 seconds ..." && sleep 3;
 $manage execute-agent wmcoreD --restart --components=DBS3Upload,JobCreator'; done
@@ -63,7 +63,7 @@ then the command **skeleton** is as follow (again, from lxplus as cmst1)
 ```
 for h in cmsgwms-submit{3,4,5,6}; do echo ""; ssh cmsdataops@$h 'source /data/admin/wmagent/env.sh;
 echo -e "\n\n   ********** Patching `hostname` ************";
-curl https://github.com/dmwm/WMCore/pull/[PR_NUMBER].patch | patch -d apps/wmagent/lib/python2*/site-packages/ -p 3;
+curl https://patch-diff.githubusercontent.com/raw/dmwm/WMCore/pull/[PR_NUMBER].patch | patch -d apps/wmagent/lib/python2*/site-packages/ -p 3;
 $manage execute-agent wmcoreD --shutdown --components=DBS3Upload,JobCreator;
 echo -e "\nSleeping 3 seconds ..." && sleep 3;
 $manage execute-agent wmcoreD --restart --components=DBS3Upload,JobCreator'; done
