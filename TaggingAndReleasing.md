@@ -55,3 +55,13 @@ amaltaro@vocms055:/build/amaltaro/WMCore $ ./bin/buildrelease.sh -g 1.0.14_wmage
 which would tag the 1.0.14_wmagent branch with a tag 1.0.14.patch2, CHANGES file
 would be updated reflecting all changes made in this branch.
 
+# Tagging an older commit in github
+When the pre-release has been finally validated and pushed to production, we might want to create a final/production tag pointing to the same commit that the latest pre-release tag does. For that, you need to find the commit hash that you want to tag and run a command like
+<pre>
+git tag TAG_NAME COMMIT_HASH_ID
+</pre>
+
+then assuming `upstream` is the dmwm remote official repository, you can push this tag only with the following command:
+<pre>
+git push upstream master TAG_NAME
+</pre>
