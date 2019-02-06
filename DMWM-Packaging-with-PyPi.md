@@ -121,7 +121,16 @@ Check the details of the new build here: https://pypi.org/user/cms-oc-dmwm/
 
 
 ## Installing DBS client and Pycurl client via PyPI
+Make sure you have pip available in your system, otherwise you can install it with:
+```
+sudo yum install python-pip
+```
 
+you'll also need virtualenv in order to isolate this python environment, which can be installed with
+```
+sudo pip install virtualenv
+```
+ 
 Make a new virtual environment, activate it, and install the dbs-client package.
 ```
 $ virtualenv dbsclient
