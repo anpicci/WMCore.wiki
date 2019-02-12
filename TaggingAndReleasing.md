@@ -65,3 +65,18 @@ then assuming `upstream` is the dmwm remote official repository, you can push th
 <pre>
 git push upstream master TAG_NAME
 </pre>
+
+# Branching off an older commit
+In case we hit a critical bug in CMSWEB production, we need to branch off from the latest tag that got deployed to CMSWEB production (usually the last pre-release, which is also tagged as a final release). In order to accomplish that, we need to find the hash of the commit which contains our tag. With that in hands, run the following command to create your new branch at that specific commit:
+<pre>
+git branch BRANCH_NAME COMMIT_HASH_ID
+e.g.
+git branch 1.1.20_cmsweb 2ffe7d42a369c48ba89cfedded7c82f89008544c
+</pre>
+
+Check everything is correct with git log command and then push it, but push it to the upstream instead of origin, thus:
+<pre>
+git log -20 --pretty=oneline --decorate
+then
+git push upstream BRANCH_NAME
+</pre>
