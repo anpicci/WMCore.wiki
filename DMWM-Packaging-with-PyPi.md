@@ -120,46 +120,42 @@ Enter the cms-oc-dmwm account password when prompted.  This can also be set in t
 Check the details of the new build here: https://pypi.org/user/cms-oc-dmwm/
 
 
-## Installing DBS client and Pycurl client via PyPI
+## Installing DBS client and Pycurl client via PyPI on lxplus7
 
-Make sure you have pip available in your system - it also asks for libcurl development on a test CC7 box - otherwise you can install it with:
-```
-sudo yum install python-pip libcurl-devel
-```
+To use DBS client, one needs to install it via pip and then activate a CMSSW envrionment.  Using DBS client with user certificates and proxies requires a curl shared library built with special configuration options.  This curl library is pulled in when setting the CMSSW environment.  Using virtual python environments (virtualenv) in conjunction with the CMSSW environment gets messy real quick, so it is best to just install DBS client into your home directory with the `--user` option.
 
-you'll also need virtualenv in order to isolate this python environment, which can be installed with
 ```
-sudo pip install virtualenv
-```
- 
-Make a new virtual environment, activate it, and install the dbs-client package.
-```
-$ virtualenv dbsclient
-$ source dbsclient/bin/activate
-(dbsclient)$ pip install dbs-client
+[user@lxplusXXX ~]$ pip install --user dbs-client
 Collecting dbs-client
 <snip>
-Successfully installed dbs-client-3.7.X pycurl-7.19.0.3 pycurl-client-3.7.X python-cjson-1.2.1
+Successfully installed dbs-client-3.7.8 pycurl-7.19.0.3 pycurl-client-3.7.8 python-cjson-1.2.1
+```
+
+Source a CMSSW environment.  
+```
+[user@lxplusXXX ~]$ export SCRAM_ARCH=<arch>
+[user@lxplusXXX ~]$ cmsrel CMSSW_X_Y_Z
+[user@lxplusXXX ~]$ cd CMSSW_X_Y_Z/src
+[user@lxplusXXX src]$ cmsenv
+
 ```
 
 Create a proxy
 ```
-$ voms-proxy-init -rfc -voms cms
+[user@lxplusXXX ~]$ voms-proxy-init -rfc -voms cms
 ```
 
 Test access with a simple python script
 ```
-$ cat dbs-test.py
+[user@lxplusXXX ~]$ cat dbs-test.py
 from dbs.apis.dbsClient import DbsApi
 dbs = DbsApi('https://cmsweb.cern.ch/dbs/prod/global/DBSReader')
 ds = dbs.listDatasets(dataset = '/MinBias/Summer*/*')
 print(ds)
 ```
 
-If you receive error 35 from curl/pycurl you will need to set your shared library path to include openssl built by CMS. We will need to figure out how to overcome this in a more automated way.
 ```
-$ export LD_LIBRARY_PATH=/cvmfs/cms.cern.ch/slc6_amd64_gcc481/cms/cmssw/CMSSW_7_2_2/external/slc6_amd64_gcc481/lib
-$ python dbs-test.py 
+[user@lxplusXXX ~]$ python dbs-test.py 
 [{'dataset': '/MinBias/Summer09-MC_31X_V3-v1_HLT_AlCa1E31-v1/RAW'}, {'dataset': '/MinBias/Summer09-MC_31X_V3-v1_HLT_AlCa8E29-v1/RAW'}, {'dataset': '/MinBias/Summer09-MC_31X_V3_CS_DiJetAve15U-v1/USER'}, {'dataset': '/MinBias/Summer09-MC_31X_V3_7TeV_CS_DiJetAve15U-v1/USER'}, {'dataset': '/MinBias/Summer11-DESIGN42_V11_428_SLHC1-v1/GEN-SIM'}, {'dataset': '/MinBias/Summer11-DESIGN42_V11_428_SLHChcal-v1/GEN-SIM'}]
 ```
 
