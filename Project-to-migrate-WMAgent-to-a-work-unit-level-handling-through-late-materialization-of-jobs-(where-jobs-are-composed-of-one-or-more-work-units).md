@@ -19,18 +19,18 @@ At present (18 February, 2019), there is no documentation regarding late materia
 
 However, the HTCondor github repo has some perl and python-based examples of it. So, it looks like not only condor\_submit but also the python bindings support this feature.
 
-Using `condor_submit -factory`:
-
-
+* [Using condor_submit -factory](https://github.com/htcondor/htcondor/blob/5cdf42a43ecd0ce29c5c5b19f4a6c6038a702df1/src/condor_tests/cmd_submit-factory.run)
+* [Using late materialization with condor_dagman](https://github.com/htcondor/htcondor/blob/5cdf42a43ecd0ce29c5c5b19f4a6c6038a702df1/src/condor_tests/job_dagman_latemat-A.run)
+* [Python bindings example for late materialization](https://github.com/htcondor/htcondor/blob/5cdf42a43ecd0ce29c5c5b19f4a6c6038a702df1/src/condor_tests/job_late_materialize_py.run)
 
 #### Pool Configuration
 Schedulers need to include the following in the condor configuration:
 
-``
+```
 SCHEDD_ALLOW_LATE_MATERIALIZATION = True
 SCHEDD_MATERIALIZE_LOG = /path/to/file
 SUBMIT_FACTORY_JOBS_BY_DEFAULT = True
-``
+```
 
 #### Job submission examples
 ##### Using condor submit
