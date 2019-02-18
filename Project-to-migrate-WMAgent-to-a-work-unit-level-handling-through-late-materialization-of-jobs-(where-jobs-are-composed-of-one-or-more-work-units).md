@@ -43,10 +43,11 @@ queue 10
 ``` 
 
 and the submission is done via
-``` $ condor_submit <submit.jdl> -factory
+``` $ condor_submit <submit.jdl> -factory ```
 
 ##### Using python bindings
 Python bindings can be used in the regular way, including the new classad option. E.g.:
+
 ```
 import classad
 import htcondor
