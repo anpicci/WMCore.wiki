@@ -1,7 +1,7 @@
 # Overview
 The idea is for the Workflow Management and Submission system to be able to dynamically adjust the size of jobs as needed. For example, if we match on a resource with high number of CPUs per node but limited number of jobs  in the batch system (typical HPC case), we should be able to increase the length of many core jobs to use the CPUs as efficiently as possible. This requires being able to materialize the jobs only after the workflow has been matched/assigned to a set of resources, with the job length depending on some inputs defined by in the resource (e.g.: the job length in traditional resources vs HPC resources would be different).
 
-We would like to have the WMAgents think as much as they can at a work unit/package level without thinking in the job level layer. Migrating WMAgent to manage these work units, such that each job in the end can be composed of one or more work units. Also, partial job success needs to handled in the system, returning the non-processed work units back to the system to create other jobs(s).
+We would like to have the WMAgents think as much as they can at a work unit/package level without thinking in the job level layer. Migrating WMAgent to manage these work units, such that each job in the end can be composed of one or more work units. Also, partial job success needs to handled in the system, returning the non-processed work units back to the system to create other jobs(s). Additionally, we need to think about how taskChain (multiple cmsRuns per job) impacts this process.
 
 ## Regarding late materialization
 
