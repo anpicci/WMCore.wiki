@@ -77,4 +77,6 @@ with schedd.transaction() as txn:
 Note: There also seems to be a `max_idle` option that can replace `max_materialize`.
 
 ### Update regarding late materialization status
-As of March 03 of 2019, late materialization does not support x509 proxy certificates and other features the regular submission mode does (it only works for the simplest jobs, according to developers). There is no defined schedule to complete this work, but the hopes are for it to be completed by the end of the 8.9 series.  
+Multiple Submission Infrastructure test schedds have been upgraded to HTCondor 8.8.1 (including `vocms0263.cern.ch`), which include support for late materialization. After some tests, it looks like this feature doesn't seem to work with the Global Pool though. The reason is described below:
+
+As of March 03 of 2019, late materialization does not support x509 proxy certificates and other features the regular submission mode does (it only works for the simplest job structures, according to developers). There is no defined schedule to complete this work, but the hopes are for it to be completed by the end of the 8.9 series.  
