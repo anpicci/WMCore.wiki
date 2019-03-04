@@ -18,7 +18,7 @@ HTCondor has a new feature that allows the late materialization of jobs in the S
 This is becoming part of the new 8.8 stable release branch 
 
 ### Documentation
-At present (18 February, 2019), there is no documentation regarding late materialization, but there have been live demos of this functionality during HTCondor Weeks (8.8.0 was released in January, 2019, including this feature, but there is still no documentation of this).
+At present, there is no documentation regarding late materialization, but there have been live demos of this functionality during HTCondor Weeks (8.8.0 was released in January, 2019, including this feature, but there is still no documentation of this).
 
 However, the HTCondor github repo has some perl and python-based examples of it. So, it looks like not only condor\_submit but also the python bindings support this feature.
 
@@ -75,3 +75,6 @@ with schedd.transaction() as txn:
 	cluster = sub.queue(txn)
 ```
 Note: There also seems to be a `max_idle` option that can replace `max_materialize`.
+
+### Update regarding late materialization status
+As of March 03 of 2019, late materialization does not support x509 proxy certificates and other features the regular submission mode does (it only works for the simplest jobs, according to developers). There is no defined schedule to complete this work, but the hopes are for it to be completed by the end of the 8.9 series.  
