@@ -4,7 +4,7 @@ The idea is for the Workflow Management and Submission system to be able to dyna
 We would like to have the WMAgents think as much as they can at a work unit/package level without thinking in the job level layer. Migrating WMAgent to manage these work units, such that each job in the end can be composed of one or more work units would be a solution.
 
 Also, partial job success needs to handled in the system, returning the non-processed work units back to the system to create other jobs(s). Checkpointing within the CMSSW framework would need to be investigated and used here.
-Additionally, we need to think about how taskChain (multiple cmsRuns per job) impacts this process.
+Additionally, we need to think about how StepChain (multiple cmsRuns per job) impacts this process.
 
 ## Regarding late materialization
 
