@@ -14,3 +14,8 @@ For a better documentation on how to create these requests, which arguments are 
 In addition to that, one can find a few request examples in [DMWM](https://github.com/dmwm/WMCore/tree/master/test/data/ReqMgr/requests/DMWM) and [Integration](https://github.com/dmwm/WMCore/tree/master/test/data/ReqMgr/requests/Integration).
 
 Last but not least, there is a current limitation with StepChain requests that will not allow it to handle 100% of the possible use cases for it. An [issue](https://github.com/dmwm/WMCore/issues/6787) was created and it should be solved in the near future. In summary, one cannot save all the steps output when they have the same output module definition.
+
+# Use cases and reasons for NOT using StepChain
+According to the explanation and comparison above, there are clear use cases where we would prioritize TaskChain requests over StepChain, those are (not exhaustive list):
+* request with Steps using a different number of cores (Multicore). It is NOT a limitation of StepChain, per se, but actually it affects the overall job efficiency, given StepChain runs it all in the same job. On the other hand, if the single core steps represent a very small portion of the total job length, you might still consider using StepChain.
+* request with Steps using different OS version (e.g., mixed steps using SLC6 and CC7). StepChain supports different CMSSW and different ScramArch, but if the ScramArch references a different OS, it will likely hit problems during runtime.
