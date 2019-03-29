@@ -79,4 +79,8 @@ Note: There also seems to be a `max_idle` option that can replace `max_materiali
 ### Update regarding late materialization status
 Multiple Submission Infrastructure test schedds have been upgraded to HTCondor 8.8.1 (including `vocms0263.cern.ch`), which include support for late materialization. After some tests, it looks like this feature doesn't seem to work with the Global Pool though. The reason is described below:
 
-As of March 03 of 2019, late materialization does not support x509 proxy certificates and other features the regular submission mode does (it only works for the simplest job structures, according to developers). There is no defined schedule to complete this work, but the hopes are for it to be completed by the end of the 8.9 series.  
+As of March 03 of 2019, late materialization does not support x509 proxy certificates and other features the regular submission mode does (it only works for the simplest job structures, according to developers). There is no defined schedule to complete this work, but the hopes are for it to be completed by the end of the 8.9 series.
+
+At present, WMAgent uses the [Schedd.SubmitMany()](https://github.com/dmwm/WMCore/blob/ebc076e3a6aeb7b9f556d46bc4e6cc0c94343867/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L549-L551), which works with classads directly, so even though this should in principle bypass the x509 proxy issue, `Schedd.SubmitMany()` is not compatible with late materialization and we need `htcondor.Submit()` instead. In his words: "Late materialization is when you send the submit file to the schedd *instead* of the job classads – because creating job classads from a submit description *IS* materialization.".
+
+We have a [ticket](https://github.com/dmwm/WMCore/issues/9064) to migrate to `htcondor.Submit()` in the agent for other reasons, so it sounds like we need this fixed in this method, in order to use late materialization with CMS jobs.
