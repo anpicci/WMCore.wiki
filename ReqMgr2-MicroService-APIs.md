@@ -14,6 +14,8 @@ In particular the [WMCore MicroService](https://github.com/dmwm/WMCore/tree/mast
 ```
 - **/microservice/data/status** provides detailed information about requests in MicroService. It returns the following information:
 ```
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET -H "Content-type: application/json" https://cmsweb-testbed.cern.ch/microservice/data/status
+
 {"result": [
  {"microservice": "UnifiedTransferorManager", "request": {}, "results": {"status": {}}}
 ]}
@@ -28,5 +30,5 @@ curl -X POST -H "Content-type: application/json" -d '{"request":{"process":"assi
 
 obtain results about specific workflow
 ```
-curl -X POST -H "Content-type: application/json" -d '{"request":{"task":"sryu_TaskChain_MCRecyc_reqmgr2_170902_033703_5339"}}' http://localhost:8822/microservice/data
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X POST -H "Content-type: application/json" -d '{"request":{"task":"amaltaro_StepChain_DupOutMod_Mar2019_Validation_190322_105219_7255"}}' https://cmsweb-testbed.cern.ch/microservice/data
 ```
