@@ -31,4 +31,8 @@ curl -X POST -H "Content-type: application/json" -d '{"request":{"process":"assi
 obtain results about specific workflow
 ```
 curl --cert $X509_USER_CERT --key $X509_USER_KEY -X POST -H "Content-type: application/json" -d '{"request":{"task":"amaltaro_StepChain_DupOutMod_Mar2019_Validation_190322_105219_7255"}}' https://cmsweb-testbed.cern.ch/microservice/data
+
+{"result": [
+ {"amaltaro_StepChain_DupOutMod_Mar2019_Validation_190322_105219_7255": {"completed": 100}}
+]}
 ```
