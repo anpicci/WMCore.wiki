@@ -1,4 +1,4 @@
-# Initial node creation and setup
+## Initial node creation and setup
 First you need to create a VM under your personal Openstack project. To accomplish that, please follow the steps 1 and 2 from the HTTP documentation:
 https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/vm-setup.html
 
@@ -23,7 +23,7 @@ chmod u=rwx,g=rx,o-rwx $(find /data/auth -type d)
 Last but not least, install some required seeds for the CC7 bootstrap:
 `sudo yum install libXcursor libXrandr libXi libXinerama`
 
-# Deploying WMCore CMSWEB-services into your own VM
+## Deploying WMCore CMSWEB-services into your own VM
 All the procedure described in this section follows the same guidelines recommended by CMSWEB
 package deployment.
 
@@ -93,7 +93,7 @@ And start or stop services as you like (if you want to apply it to only one serv
 (A=/data/cfg/admin; cd /data; $A/InstallDev -s start)
 ```
 
-# Cleaning up your VM
+## Cleaning up your VM
 Once you don't want these services in your VM anymore, or you want to install a new version of them, you need to properly cleanup the deployment area. Run a command like (replacing alancc7-cloud1.cern.ch by your FQDN):
 ```
 ([ "$(hostname -f)" = "alancc7-cloud1.cern.ch" ] || exit;
