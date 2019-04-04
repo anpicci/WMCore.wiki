@@ -47,6 +47,7 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[WMAgent deployment script | WMAgent-deployment]]
 * [[How to patch production machine | patching-production-machine]]
 * [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
+* [[Central services deployment instructions | Deploy-central-services-in-a-VM]]
 
 ## Usage and APIs
 * [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
