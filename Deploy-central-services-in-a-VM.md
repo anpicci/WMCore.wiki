@@ -33,7 +33,7 @@ cd /data
 (cd /data; git clone git://github.com/dmwm/deployment.git cfg && cd cfg && git reset --hard HG1904a)
 ```
 
-Some services don't have specific cherrypy threads enabled by default, so we need to white list our hostname in the config files, e.g. (replace alancc7-cloud by your short hostname):
+By default, not all CherryPy threads are enabled, so you also need to to white list your hostname in the config files, e.g. (replace `alancc7-cloud` by your short hostname in the line below):
 ```
 sed -i 's/or HOST.startswith("vocms0127"):/or HOST.startswith("vocms0127") or HOST.startswith("alancc7-cloud"):/g' cfg/{reqmgr2,reqmon,workqueue}/config.py
 ```
@@ -104,3 +104,13 @@ Once you don't want these services in your VM anymore, or you want to install a 
  killall python;
  sudo rm -fr [^aceu]* .??* current enabled)
 ```
+
+## Permissions to create requests and create CouchDB documents
+In order to be able to create documents in CouchDB, which means:
+* inject new ConfigCache documents (PSet) before actually creating a request; and
+* create new WorkQueue Elements from the global workqueue cycle
+you need to have one of these permissions:
+https://github.com/dmwm/WMCore/blob/master/src/couchapps/WorkQueue/validate_doc_update.js#L16-L18
+
+the same applies to ReqMgr2, which has a slightly wider list though:
+https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/ReqMgr/DataStructs/DefaultConfig/PERMISSION_BY_REQUEST_TYPE.py#L9
