@@ -1,3 +1,6 @@
+NOTE: most of this content has been adapted and migrated to https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-Transferor , reflecting the latest discussions as of 2019. So we will probably deprecated this wiki in the near future.
+
+
 ## Transferer.py porting
 1. Provide API for the information which can determine datasets to transfer:
     * Create "Hold" states before "Available" state for Global Workqueue elements. (don't replicate to local workqueue when it is "Hold" state
