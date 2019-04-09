@@ -23,6 +23,7 @@ The process above has to be executed for every single workflow. By design, the a
 In case a PhEDEx subscription fails, the GQE will remain in the `New` status, and so should the request still be in the `acquired` status as well.
 
 **Open questions**
+
 Do we want to keep track of the subscriptions (persisting data somewhere?)?
 
 Do we want to monitor the subscriptions and act upon issues and/or stuck transfers? Or we just assume transfers will eventually succeed? Alerts have to be created for bad input placement (bad transfers) as well.
