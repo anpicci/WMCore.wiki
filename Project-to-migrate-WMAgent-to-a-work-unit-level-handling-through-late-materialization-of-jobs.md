@@ -81,6 +81,53 @@ Multiple Submission Infrastructure test schedds have been upgraded to HTCondor 8
 
 As of March 03 of 2019, late materialization does not support x509 proxy certificates and other features the regular submission mode does (it only works for the simplest job structures, according to developers). There is no defined schedule to complete this work, but the hopes are for it to be completed by the end of the 8.9 series.
 
-At present, WMAgent uses the [Schedd.SubmitMany()](https://github.com/dmwm/WMCore/blob/ebc076e3a6aeb7b9f556d46bc4e6cc0c94343867/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L549-L551), which works with classads directly, so even though this should in principle bypass the x509 proxy issue, `Schedd.SubmitMany()` is not compatible with late materialization and we need `htcondor.Submit()` instead. In his words: "Late materialization is when you send the submit file to the schedd *instead* of the job classads – because creating job classads from a submit description *IS* materialization.".
+- At present, WMAgent uses the [Schedd.SubmitMany()](https://github.com/dmwm/WMCore/blob/ebc076e3a6aeb7b9f556d46bc4e6cc0c94343867/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L549-L551), which works with classads directly, so even though this should in principle bypass the x509 proxy issue, `Schedd.SubmitMany()` is not compatible with late materialization and we need `htcondor.Submit()` instead. In his words: "Late materialization is when you send the submit file to the schedd *instead* of the job classads – because creating job classads from a submit description *IS* materialization.".
 
-We have a [ticket](https://github.com/dmwm/WMCore/issues/9064) to migrate to `htcondor.Submit()` in the agent for other reasons, so it sounds like we need this fixed in this method, in order to use late materialization with CMS jobs.
+
+Update: A fix has been added on github, this will likely be included on 8.9.1 or 8.9.2
+A workaround for older versions requires modifying the schedd configuration as followed:
+
+Edit e.g.: /etc/condor/config.d/99_local_tweaks.config, add:
+
+```
+use_x509userproxy = False
+SYSTEM_SECURE_JOB_ATTRS =
+```
+Then, x509 classads can be added, e.g:
+
+``` 
+# submit.jdl
+import classad
+import htcondor
+sub = htcondor.Submit("""
+	universe = vanilla
+	executable = test.sh
+	arguments = 3
+	notification = never
+	max_materialize = 4
+        +UserLogUseXML = True
+        +x509userproxy = "/tmp/x509up_u77409"
+        +x509UserProxyEmail = "kenyi.paolo.hurtado.anampa@cern.ch"
+        +x509UserProxyExpiration = 1554577789
+        +x509UserProxyFirstFQAN = "/cms/Role=NULL/Capability=NULL"
+        +x509UserProxyFQAN = "/DC=ch/DC=cern/OU=Organic Units/OU=Users/CN=khurtado/CN=764581/CN=Kenyi Paolo Hurtado Anampa,/cms/Role=NULL/Capability=NULL,/cms/uscms/Role=NULL/Capability=NULL"
+        +x509userproxysubject = "/DC=ch/DC=cern/OU=Organic Units/OU=Users/CN=khurtado/CN=764581/CN=Kenyi Paolo Hurtado Anampa"
+        +x509UserProxyVOName = "cms"
+        +DESIRED_Sites = "T2_US_Nebraska,T2_US_UCSD,T1_US_FNAL,T2_US_Wisconsin,T1_ES_PIC,T2_IT_LegnaroTest,T2_CH_CERN"
+        Queue 10
+	""")
+
+logfile = "log/logfile-$(Cluster).log"
+sub['log'] = logfile
+
+schedd = htcondor.Schedd()
+with schedd.transaction() as txn:
+	cluster = sub.queue(txn)
+        print(cluster)
+```
+Note `x509userproxy` needs to prepend `+`, so the Schedd doesn't attempt to read its content, but treat it as a common classad insteadn.
+
+We have a [ticket](https://github.com/dmwm/WMCore/issues/9064) to migrate to `htcondor.Submit()` in the agent.
+- Migration from SubmitMany() to Submit() has been added (tests pending).
+https://github.com/dmwm/WMCore/pull/9133
+
