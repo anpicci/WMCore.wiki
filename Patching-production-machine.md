@@ -38,7 +38,7 @@ long command... wait, before running this command, make sure to:
 * update the pull request number (replace *PR_NUMBER* by the correct number)
 * update the *--shutdown* and *--restart* commands to properly reflect the component that needs to be restarted
 
-then the command **skeleton** is as follow (again, from lxplus as cmst1)
+then the **skeleton** command is as follow (again, from lxplus as cmst1)
 ```
 for h in vocms0{250,251,252,253,254,255,256,257}; do echo ""; ssh cmst1@$h 'source /data/admin/wmagent/env.sh;
 echo -e "\n\n   ********** Patching `hostname` ************";
@@ -59,7 +59,7 @@ long command... wait, before running this command, make sure to:
 * update the pull request number (replace *PR_NUMBER* by the correct number)
 * update the *--shutdown* and *--restart* commands to properly reflect the component that needs to be restarted
 
-then the command **skeleton** is as follow (again, from lxplus as cmst1)
+then the **skeleton** command is as follow (this time from one of the FNAL schedd nodes)
 ```
 for h in cmsgwms-submit{3,4,5,6}; do echo ""; ssh cmsdataops@$h 'source /data/admin/wmagent/env.sh;
 echo -e "\n\n   ********** Patching `hostname` ************";
