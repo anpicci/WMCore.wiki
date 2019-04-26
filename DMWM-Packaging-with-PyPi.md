@@ -122,15 +122,6 @@ Check the details of the new build here: https://pypi.org/user/cms-oc-dmwm/
 
 ## Installing DBS client and Pycurl client via PyPI on lxplus7
 
-To use DBS client, one needs to install it via pip and then activate a CMSSW envrionment.  Using DBS client with user certificates and proxies requires a curl shared library built with special configuration options.  This curl library is pulled in when setting the CMSSW environment.  Using virtual python environments (virtualenv) in conjunction with the CMSSW environment gets messy real quick, so it is best to just install DBS client into your home directory with the `--user` option.
-
-```
-[user@lxplusXXX ~]$ pip install --user dbs-client
-Collecting dbs-client
-<snip>
-Successfully installed dbs-client-3.7.8 pycurl-7.19.0.3 pycurl-client-3.7.8 python-cjson-1.2.1
-```
-
 Source a CMSSW environment.  
 ```
 [user@lxplusXXX ~]$ export SCRAM_ARCH=<arch>
@@ -138,6 +129,15 @@ Source a CMSSW environment.
 [user@lxplusXXX ~]$ cd CMSSW_X_Y_Z/src
 [user@lxplusXXX src]$ cmsenv
 
+```
+
+To use DBS client, one needs to install it via pip and then activate a CMSSW envrionment.  Using DBS client with user certificates and proxies requires a curl shared library built with special configuration options.  This curl library is pulled in when setting the CMSSW environment.  Using virtual python environments (virtualenv) in conjunction with the CMSSW environment gets messy real quick, so it is best to just install DBS client into your home directory with the `--user` option.
+
+```
+[user@lxplusXXX ~]$ pip install --user dbs-client
+Collecting dbs-client
+<snip>
+Successfully installed dbs-client-3.7.8 pycurl-7.19.0.3 pycurl-client-3.7.8 python-cjson-1.2.1
 ```
 
 Create a proxy
