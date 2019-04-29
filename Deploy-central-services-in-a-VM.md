@@ -96,6 +96,8 @@ And start or stop services as you like (if you want to apply it to only one serv
 ## Cleaning up your VM
 Once you don't want these services in your VM anymore, or you want to install a new version of them, you need to properly cleanup the deployment area. Run a command like (replacing alancc7-cloud1.cern.ch by your FQDN):
 ```
+cd /data
+
 ([ "$(hostname -f)" = "alancc7-cloud1.cern.ch" ] || exit;
  echo "Deleting...";
  cd /data;
