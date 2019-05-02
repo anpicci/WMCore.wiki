@@ -163,7 +163,7 @@ https://cmsweb.cern.ch/reqmgr2/data/request?name=pdmvserv_TSG-RunIISpring15MiniA
 ]}
 ```
 
-# reqmgr_auxliary db APIs
+# REST APIs related to the reqmgr_auxiliary db
 
 ## To update agent config in reqmgr_auxiliary db (data need to be passed as request body part)
 
@@ -218,4 +218,24 @@ will return following format
   ]
 }]}
 
+```
+
+## Create a new Campaign configuration document in CouchDB
+```   
+POST /reqmgr2/data/campaignconfig/[CAMPAIGN_NAME] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
+e.g.:
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X POST -H "Content-type: application/json" -H "Accept: application/json" -d '{"CampaignName1": {"Key1": "Value1", "Key2": "Value2"}}' https://cmsweb-testbed.cern.ch/reqmgr2/data/campaignconfig/CampaignName1
+```
+
+## Fetch data for a given Campaign in CouchDB
+```   
+GET /reqmgr2/data/campaignconfig/[CAMPAIGN_NAME] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
+e.g.:
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET -H "Accept: application/json" https://cmsweb-testbed.cern.ch/reqmgr2/data/campaignconfig/CampaignName1
 ```
