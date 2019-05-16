@@ -116,6 +116,10 @@ then triggering all these other tests: DMWM-PR-unittests, DMWM-WMCore-PR-27, DMW
 
 and finally aggregating all those results/artifacts and reporting back to the PR using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestReport.py
 
+**DMWM-PR-unittests**
+It installs WMAgent and rebase it to the PR branch, then it executes the unit tests wit this script:
+https://github.com/cms-sw/cms-bot/blob/master/DMWM/test-wmcore.sh
+
 **DMWM-WMCore-PR-27**
 Check pull requests for inadvertent reintroduction of pre-python 2.7 idioms using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pyfutureTest.sh
 Which basically checks all python files changed in the PR against futurize, e.g.:
