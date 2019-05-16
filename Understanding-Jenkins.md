@@ -68,3 +68,81 @@ RefactoringTool: There was 1 error:
 RefactoringTool: Can't parse src/python/CRABInterface/HTCondorDataWorkflow.py: ParseError: bad input: type=8, value=u')', context=('', (643, 107))
 ```
 This means that line 643 of the proposed version of HTCondorDataWorkflow.py had a syntax error. 
+
+## Tasks executed by the CI Jenkins setup
+This is a short summary and break down of every single job/project executed in the DMWM Jenkins setup. I also try to highlight jobs using a docker container and checks for python3 compatibility.
+
+### HEAD/master tasks
+**DMWM-WMCore-TagBaseline**
+This one is simply creating and pushing a tag to the repository (and deleting old tags), such that we know what the baseline is (which is compared against each PR results), this is done via *docker* container. This also triggers the "DMWM-WMAgent-TestAll" task.
+
+**DMWM-WMAgent-TestAll**
+It installs WMAgent and test the master branch using this script: https://github.com/cms-sw/cms-bot/blob/master/DMWM/test-wmcore.sh . It also triggers the "DMWM-WMCore-TagBaseline" task.
+It's also supposed to run a coverage check, which is apparently disabled at the moment. Comand line is
+```
+# coverage xml -i --include=$PWD/install* || true
+```
+
+**DMWM-WMCore-UnitTests**
+It aggregates the results of "DMWM-WMAgent-TestAll" and archive the results for posterior comparison with PR tests.
+
+**DMWM-WMCore-pylint**
+Run pylint checks on the master branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_tests/TestScripts/pylintWMCore.sh . It keeps a history of the WMCore pylint/pep8 analysis.
+Besides the pylint check, it also runs a pep8 scan like:
+```
+# Fix pep8 which has the wrong python executable
+echo "#! /usr/bin/env python" > ../pep8
+cat `which pep8` >> ../pep8
+chmod +x ../pep8
+# Run PEP-8 checker but not in pylint format
+../pep8 --format=default --exclude=test/data,.svn,CVS,.bzr,.hg,.git,__pycache__,.tox.
+```
+
+**DMWM-WMCore-pylint3**
+Analyze code base for python3 issues reported by pylint using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_tests/TestScripts/pylint3WMCore.sh
+Which basically runs this check against the master/HEAD branch:
+```
+pylint --py3k -f parseable -d W1618 src/python/* test/python/*
+```
+
+**DMWM-WMCore-TestOracle**
+This project is disabled at the moment, but it's meant to have the same executing flow as "DMWM-WMAgent-TestAll", however, executing tests in a single worker node and using Oracle as a database backend.
+
+### Pull request triggered checks
+**DMWM-WMCore-PR-test**
+Responsible for testing Pull requests; including mark the PR as `pending` status using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestTestBegin.py
+
+then triggering all these other tests: DMWM-PR-unittests, DMWM-WMCore-PR-27, DMWM-WMCore-PR-pylint
+
+and finally aggregating all those results/artifacts and reporting back to the PR using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestReport.py
+
+**DMWM-WMCore-PR-27**
+Check pull requests for inadvertent reintroduction of pre-python 2.7 idioms using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pyfutureTest.sh
+Which basically checks all python files changed in the PR against futurize, e.g.:
+```
+  futurize -1 $name >> test.patch
+  futurize -f execfile -f filter -f raw_input $name >> test.patch || true
+  futurize -f idioms $name  >> idioms.patch || true
+```
+
+In addition to that, it also checks whether new python files have `from __future__ import division`, from this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/AnalyzePyFuture.py
+
+**DMWM-WMCore-PR-pylint**
+Compares pylint report between master and the feature branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pylintTest.sh
+thus a test like the following is executed:
+```
+  pylint --evaluation='10.0 - ((float(5 * error + warning) / statement) * 10)'  --rcfile standards/.pylintrc --msg-template='{path}:{line}: [{msg_id}({symbol}), {obj}] {msg}'  $name > pylint.out || true
+ ${HOME}/ContainerScripts/AggregatePylint.py base
+```
+
+In addition to that, it also creates a PEP8 report for all python files that were changed in the PR, e.g.:
+```
+./pep8 NOTHING `< changedFiles.txt` > pep8.txt
+```
+
+
+
+
+
+
+
