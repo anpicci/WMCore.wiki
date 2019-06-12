@@ -163,79 +163,108 @@ https://cmsweb.cern.ch/reqmgr2/data/request?name=pdmvserv_TSG-RunIISpring15MiniA
 ]}
 ```
 
-# REST APIs related to the reqmgr_auxiliary db
+# REST APIs for ReqMgr2 Auxiliary
 
-## To update agent config in reqmgr_auxiliary db (data need to be passed as request body part)
+## retrieve an agent configuration document from central CouchDB
+```
+GET /reqmgr2/data/wmagentconfig/[agent_host_name] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+An example of a curl command to read the agent configuration is:
+```
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://alancc7-cloud1.cern.ch/reqmgr2/data/wmagentconfig/vocms0261.cern.ch
+```
 
-1. update ([] here means user input not the list)
+## create a new agent configuration document in central CouchDB
+The complete content needs to be provided in the request body
+```
+POST /reqmgr2/data/wmagentconfig/[agent_host_name] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
 
+in request body, something like {'UserDrainMode':True, 'key2': 'value2', ...}
+```
+
+If the document already exists, the call will return a 'Document conflict' error and no changes will be made.
+
+Example creating a new agent configuration:
+```
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X POST -H "Content-type: application/json" -d '{"ALAN":true, "MALTA":[1,2,3]}' https://alancc7-cloud1.cern.ch/reqmgr2/data/wmagentconfig/vocms0222.cern.ch
+```
+
+## update an agent configuration document in central CouchDB
+Following the good practices of REST implementation, the whole content needs to be provided in the request body. This PUT request replaces the old document by a new one with the new content.
 ```
 PUT /reqmgr2/data/wmagentconfig/[agent_host_name] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-To update UserDrain status in vocms0999
-i.e PUT /reqmgr2/data/wmagentconfig/vocms0999.cern.ch
+in request body, something like {'UserDrainMode':True, 'key2': 'value2', ...}
+```
+For these auxiliary specific APIs, if the resource does not exist yet, a new document gets created.
 
-in request body {'UserDrainMode':True}
+Example for an agent document update:
+```
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"UserDrainMode":true, "ALAN":"test"}' https://alancc7-cloud1.cern.ch/reqmgr2/data/wmagentconfig/vocms0222.cern.ch
 ```
 
-Example with the curl command line:
+## retrieve a campaign configuration document
 ```
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"UserDrainMode":true}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/vocms0999.cern.ch
-```
-
-## To retrieve the agent config data
-
-```
-GET /reqmgr2/data/wmagentconfig/[agent_host_name] HTTP/1.1
+GET /reqmgr2/data/campaignconfig/[CAMPAIGN_NAME] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
-
-i.e. GET /reqmgr2/data/wmagentconfig/vocms0999.cern.ch
-will return following format
-
-{"result": [
- {
-  "AgentDrainMode": false, 
-  "DiskUseThreshold": 85, 
-  "UserDrainMode": true, 
-  "NoRetryExitCodes": [
-    70, 
-    73, 
-    8001, 
-    8006, 
-    8009, 
-    8023, 
-    8026, 
-    50660, 
-    50661, 
-    50664, 
-    71102
-  ], 
-  "IgnoreDisks": [
-    "/lustre/unmerged"
-  ]
-}]}
-
 ```
 
-## Create a new Campaign configuration document in CouchDB
-```   
+## create a new campaign configuration document
+The complete content needs to be provided in the request body
+```
 POST /reqmgr2/data/campaignconfig/[CAMPAIGN_NAME] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-e.g.:
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X POST -H "Content-type: application/json" -H "Accept: application/json" -d '{"CampaignName1": {"Key1": "Value1", "Key2": "Value2"}}' https://cmsweb-testbed.cern.ch/reqmgr2/data/campaignconfig/CampaignName1
+in request body, something like {'CampaignName':'test', 'datasets': ['blah'], ...}
 ```
 
-## Fetch data for a given Campaign in CouchDB
-```   
-GET /reqmgr2/data/campaignconfig/[CAMPAIGN_NAME] HTTP/1.1
+If the document already exists, the call will return a 'Document conflict' error and no changes will be made.
+
+## update a campaign configuration document in central CouchDB
+Note that the whole content needs to be provided in the request body. The PUT request replaces the old document by a new one with the new content.
+```
+PUT /reqmgr2/data/campaignconfig/[CAMPAIGN_NAME] HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 
-e.g.:
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET -H "Accept: application/json" https://cmsweb-testbed.cern.ch/reqmgr2/data/campaignconfig/CampaignName1
+in request body, something like {'UserDrainMode':True, 'key2': 'value2', ...}
 ```
+For these auxiliary specific APIs, if the resource does not exist yet, a new document gets created.
+
+
+## retrieve the unified configuration document
+```
+GET /reqmgr2/data/unifiedconfig/[UNIFIED_NAME] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+
+## create a unified configuration document
+The complete content needs to be provided in the request body
+```
+POST /reqmgr2/data/unifiedconfig/[UNIFIED_NAME] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
+in request body, something like {'goodsites':'test', 'key1': 'value1', ...}
+```
+If the document already exists, the call will return a 'Document conflict' error and no changes will be made.
+
+## update a unified configuration document
+Note that the whole content needs to be provided in the request body. The PUT request replaces the old document by a new one with the new content.
+```
+PUT /reqmgr2/data/unifiedconfig/[UNIFIED_NAME] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
+in request body, something like {'UserDrainMode':True, 'key2': 'value2', ...}
+```
+For these auxiliary specific APIs, if the resource does not exist yet, a new document gets created.
