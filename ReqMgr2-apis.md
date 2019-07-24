@@ -268,3 +268,34 @@ Host: cmsweb.cern.ch
 in request body, something like {'UserDrainMode':True, 'key2': 'value2', ...}
 ```
 For these auxiliary specific APIs, if the resource does not exist yet, a new document gets created.
+
+
+
+## retrieve a workflow transfer document
+```
+GET /reqmgr2/data/transferinfo/[TRANSFER_DOC_NAME] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+
+## create a workflow transfer document
+The complete content needs to be provided in the request body
+```
+POST /reqmgr2/data/transferinfo/[TRANSFER_DOC_NAME] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
+in request body, something like {'workflowName':'test', ...}
+```
+If the document already exists, the call will return a 'Document conflict' error and no changes will be made.
+
+## update a workflow transfer document
+Note that the whole content needs to be provided in the request body. The PUT request replaces the old document by a new one with the new content.
+```
+PUT /reqmgr2/data/transferinfo/[TRANSFER_DOC_NAME] HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+
+in request body, something like {'workflowName':'test', 'key2': 'value2', ...}
+```
+For these auxiliary specific APIs, if the resource does not exist yet, a new document gets created.
