@@ -278,6 +278,11 @@ Accept: application/json
 Host: cmsweb.cern.ch
 ```
 
+If one wants to fetch all transfer documents in one single call, then the document name has to be `ALL_DOCS`, e.g.:
+```
+GET /reqmgr2/data/transferinfo/ALL_DOCS HTTP/1.1
+```
+
 ## create a workflow transfer document
 The complete content needs to be provided in the request body
 ```
