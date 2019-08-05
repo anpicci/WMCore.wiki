@@ -13,3 +13,7 @@ Now talking about tasks and steps that this Monitor MS has to take, we can order
  * IF there are no transfers under the workflow transfer doc - thus no input data at all - then move the workflow to `staged`
 
 This algorithm is supposed to run every 15min or so. We might also want to limit the amount of workflows considered in every cycle.
+
+**Open questions**
+
+Do we want to monitor the subscriptions and act upon issues and/or stuck transfers? Or we just assume transfers will eventually succeed? Alerts have to be created for bad input placement (bad transfers) as well.
