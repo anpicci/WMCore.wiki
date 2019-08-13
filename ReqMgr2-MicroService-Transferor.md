@@ -66,3 +66,27 @@ curl --cert $X509_USER_CERT --key $X509_USER_KEY -X POST -H "Content-type: appli
  {"amaltaro_StepChain_DupOutMod_Mar2019_Validation_190322_105219_7255": {"completed": 100}}
 ]}
 ```
+
+## Data placement model
+This section is meant to describe how the Workload Management works with data, what type of workflows and their input data type are handled in the WM and how to take the most advantage from a smart data placement.
+
+The WMCore Workload Management system has two work granularities:
+* First it starts with chunks of work, which gets created by Global WorkQueue, and each input block corresponds to a chunk of workflow that can get acquired by any WMAgent belonging to the same target team name. 
+  *Exception for a Monte Carlo from scratch, where there is no input data and the chunk of work corresponds to a specific amount of jobs
+* the second granularity level is the grid job itself, which is associated to a higher level workqueue element (or input block), where each workqueue element can spawn 1 to many grid jobs.
+
+### Input data classification
+A workflow can have multiple different input data types, or none of them at all. The possibilities are:
+1. **no input data at all**: which means the workflow starts from the event generation step;
+2. **primary input data**: it's the signal to be processed in the workflow and it's described through the `InputDataset` parameter in the workflow (which can be either at the top level workflow description or in the first task/step description); each workflow can have 0 or 1 primary input dataset.
+3. **secondary input data**: it corresponds to the pileup dataset to be used in the workflow and it's described normally through the `MCPileup parameter, even though it can also be set via `DataPileup` (these parameters can be either at the top level workflow description, or inside any task/step dictionary); each workflow can have from 0 to a few pileup datasets (likely not beyond 2 pileups).
+4. **parent input data**: on top of the signal to be processed - which means the workflow has an input primary dataset - the workflow will process events from the parent dataset (the dataset which originated the input dataset). Such workflows are defined through the `IncludeParents = true` parameter (following the same InputDataset convention). There **can't** be a parent dataset if an input primary dataset is not defined. Each workflow has either 0 or 1 parent dataset.
+
+### Basic rules for data placement
+Provided what's been described above, we should chase a block level data placement whenever possible, such that disk space is wisely used and more data can be staged (thus more workflows can get into running). Given that data distribution will follow a block model, we also need to know the total block size (in bytes) such that we can evenly distribute data among different disk resources (block sizes can vary from MB to TB, so we cannot blindly just count the number of blocks in each subscription).
+
+Unified has an extensive logic and monitoring (using data management monitoring sources) of the CMS disk storage and, one should read the Unified code to see the whole logic that got implemented. However, there are some basic rules that we can already describe here, such as:
+* **premix pileup** is a lightweight secondary input data that usually gets staged in full at the same location (actually it's made 2 copies of it, one in US and the other in Europe), then jobs are set to read data remotely and the workflow can run in many different sites. In short, we make a `dataset` level subscription for such data.
+* **classical pileup** is a very heavy secondary dataset to be processed and workflows are usually sent where data is available. We can very well place a single block of this pileup at every site that will receive jobs to process it, but then many events would get reused and the statistical distribution would be affected. Check Unified source code to see exactly how to handle those, but it's likely to follow a `block` level data placement with a representative amount of the whole dataset.
+* **primary data** is the main input dataset to be processed and whether jobs read them locally or remotely varies. Its data placement is made at `block` level because there are usually many sites processing the same workflow, such that data and jobs get evenly distributed between sites (well, maybe normalised according to their resources).
+* **parent data** is rarely used, but there are workflows that require both input primary data and its parent. In such cases, we need to make sure that a given input block (and ALL its parent blocks) are placed at the same storage, otherwise work acquisition gets stuck and no jobs get created for it.
