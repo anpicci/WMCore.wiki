@@ -4,13 +4,14 @@ This module is - at the moment - set as a thread of the Unified/Transferor Micro
 
 Now talking about tasks and steps that this Monitor MS has to take, we can order them as (still not a very exhaustive and detailed description!!!):
 1. fetch all the workflows in the `staging` status in ReqMgr2
-2. provided those requests, fetch all the workflow transfer documents from ReqMgr AuxDB
- * filter those transfer documents according to the last time they were looked at (so looking at the `timestamp`/`lastupdate` value). If the lastupdate was shorter than X hours (let's call it 4h for now), then we skip it this cycle. Otherwise, proceed with this request.
-3. find out the campaign names within a request and fetch its configuration from ReqMgr AuxDB
-4. using the transfer ids available in the transfer document, make calls to PhEDEx/Rucio in order to get the status of those transfers; then calculate the transfer status completion. There are a possible cases here:
- * if ALL transfers type (primary, secondary, etc) are above the minimum completion thresholds -as defined in the campaign - then a) update the transfer doc and b) update the request status to `staged`
- * if NOT ALL transfers are above the minimum completion thresholds, then update the transfer doc with the new completion value and proceed to the next workflow
- * IF there are no transfers under the workflow transfer doc - thus no input data at all - then move the workflow to `staged`
+2. fetch all the workflow transfer documents (in bulk) from ReqMgr AuxDB
+  * filter transfer documents according to the list of workflows in the `staging` status
+  * and filter them (the ones already filtered out) once again according to the last time they were looked at (so looking at the `timestamp`/`lastUpdate` value). If the lastUpdate was smaller than X hours (let's call it 6h for now), then we skip that transfer document, otherwise we add it to the list of transfers to be updated.
+3. fetch all the campaign documents (in bulk) from ReqMgr AuxDB
+4. using the transfer ids available in the transfer document (under the `transfers` key), make calls to PhEDEx/Rucio in order to get the status of those transfers; then calculate the transfer status completion. There are a few possible cases here:
+ * IF there are no transfers under the workflow transfer doc - thus no input data at all - move the workflow to `staged`
+ * IF ALL transfers type (primary, secondary, etc) are above the minimum completion thresholds - as defined in the campaign - then a) update the transfer doc and b) update the request status to `staged`
+ * IF NOT ALL transfers are above the minimum completion thresholds, then update the transfer doc with the new completion value and the `lastUpdate` value; then proceed to the next workflow.
 
 This algorithm is supposed to run every 15min or so. We might also want to limit the amount of workflows considered in every cycle.
 
