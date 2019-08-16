@@ -90,3 +90,14 @@ Unified has an extensive logic and monitoring (using data management monitoring 
 * **classical pileup** is a very heavy secondary dataset to be processed and workflows are usually sent where data is available. We can very well place a single block of this pileup at every site that will receive jobs to process it, but then many events would get reused and the statistical distribution would be affected. Check Unified source code to see exactly how to handle those, but it's likely to follow a `block` level data placement with a representative amount of the whole dataset.
 * **primary data** is the main input dataset to be processed and whether jobs read them locally or remotely varies. Its data placement is made at `block` level because there are usually many sites processing the same workflow, such that data and jobs get evenly distributed between sites (well, maybe normalised according to their resources).
 * **parent data** is rarely used, but there are workflows that require both input primary data and its parent. In such cases, we need to make sure that a given input block (and ALL its parent blocks) are placed at the same storage, otherwise work acquisition gets stuck and no jobs get created for it.
+
+## Ideas for translation to Rucio
+
+Premix pileup: Rucio can easily be made to have the concept of countries or regions. We'd need two rules to place premixed pileup: One rule to place a full copy at FNAL and one rule to place a copy in "Europe && Tier1". By specifying the grouping as "dataset" (CMS block), the Europe copy would be distributed over the European Tier1s. If certain Tier2s wanted to be hosts as well, you can easily add a bit of metadata to the sites like "Reliable sites"
+
+Classic pileup: Lots of options. For instance, placing 5 copies among 10 "reliable sites" would give each site about 1/2 of the pileup dataset and give you 10 sites where you could run workflows reading it. This can be done with a single rule. If you need to surge production using this dataset, make a rule requiring 8 copies. Then when you are done running, delete the 2nd rule and it will go back down to 5 copies.
+
+Primary data: This is a direct translation. A Rucio container distributed at the dataset (block) granularity among the relevant sites or group of sites.
+
+Parent data: This is tricky to get the right parents at the right sites. You could micromanage this on a block by block level with a rule per block. Or you just make sure the parent and child datasets are both present at the same site. You could even make a higher level container which contained the parent and the child and require that that be put completely at a site. That way Rucio could pick the site and by deleting one rule, you clean up.
+
