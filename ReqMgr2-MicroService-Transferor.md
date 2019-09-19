@@ -101,3 +101,33 @@ Primary data: This is a direct translation. A Rucio container distributed at the
 
 Parent data: This is tricky to get the right parents at the right sites. You could micromanage this on a block by block level with a rule per block. Or you just make sure the parent and child datasets are both present at the same site. You could even make a higher level container which contained the parent and the child and require that that be put completely at a site. That way Rucio could pick the site and by deleting one rule, you clean up.
 
+## Injecting Unified campaigns into central CouchDB (plus test campaigns)
+In order to properly test MSTransferor and MSMonitor services, we need to inject the test campaigns (and
+the real campaigns available in the Unified database/MongoDB). Here is what we can do at this very moment,
+until we have a way to keep unified campaigns in synchronized in central CouchDB.
+
+1. Log in to vocms0274 as yourself and
+```
+cd /data/admin  # or another directory that you like
+```
+
+2. Download the parse script from WMCore github
+```
+curl https://github.com/dmwm/WMCore/blob/master/bin/adhoc-scripts/parseUnifiedCampaigns.py > parseUnifiedCampaigns.py
+```
+
+3. Now get all the campaigns from local MongoDB, parse and make them use the WMCore schema.
+`fout` specifies an output file to dump the campaign information in a json format. Run the script as follows:
+```
+python parseUnifiedCampaigns.py --dburi=mongodb://localhost:27017 --dbname=unified --dbcoll=campaignsConfiguration --verbose=10 --fout=output.json
+```
+
+4. Now you need to move the output file (in this example `output.json`) to a node with the WMCore environment, to be more precise, with the ReqMgrAux library.
+Once there and with the file in pwd, you can source the WMCore environment and inject all the campaigns plus those hardcoded as test:
+```
+source apps/wmagent/etc/profile.d/init.sh 
+python parseUnifiedCampaigns.py --fin=output.json --url=https://alancc7-cloud2.cern.ch/reqmgr2 --verbose=10 --testcamp
+```
+
+Note that you need to specify the instance you want to inject these campaigns, in my case it was `alancc7-cloud2`.
+In addition to that, you might need to add extra test campaigns to the source code (refer to `insertTestCampaigns` method).
