@@ -1,6 +1,8 @@
 Here we list all groups, permissions, tools that a new WMCore member must subscribe and/or ask for.
-* Slack: chatting tool. Ask Eric V. and Brian B. to be added to the CMS DMWM project.
-* SiteDB: the ReqMgr/Data-manager role is required in order to create documents into central couchdb and inject requests. Ask Alan M. or Seangchan R.
+* Slack: chatting tool. Ask Alan M. to add you to:
+  * the CMS DMWM project (general, python-migration, random, support, wmagent-dev and wmarchive channels)
+  * the P&R project (wmcore-support channel, where Ops issues are discussed)
+* CRIC: resource and personnel catalog. Ask Alan M. to grant you the ReqMgr/Data-manager (or Admin, if needed) role; such that you can create documents into central couchdb and inject requests.
 * cmst1 AFS user: shared account used to run WMAgent. Ask Alan M.
 * cmst1 puppet module: list of users that are allowed to sudo to cmst1 user. Ask the CMS VoC (with Alan M. in cc)
 * egroups: 
