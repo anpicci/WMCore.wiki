@@ -9,6 +9,7 @@ Here we list all groups, permissions, tools that a new WMCore member must subscr
   * subscribe to the cms-wmagent-access in order to have access to the {pre}-production WMAgent nodes. Ask Alan M.
   * subscribe to the cms-oc-dmwm, which is used for general discussions about CMS DMWM projects. Please self subscribe.
 * Github: need to be added to one of those contributors teams. Ask Brian B. and Eric V.
+* If needed, request access to the FNAL schedds and the cmsdataops account.
 
 Our WMAgent chat meeting takes place every Monday at 4pm CEST/CERN. Vidyo room is called DMWM.
 
