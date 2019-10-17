@@ -10,6 +10,11 @@ Here we list all groups, permissions, tools that a new WMCore member must subscr
   * subscribe to the cms-oc-dmwm, which is used for general discussions about CMS DMWM projects. Please self subscribe.
 * Github: need to be added to one of those contributors teams. Ask Brian B. and Eric V.
 * If needed, request access to the FNAL schedds and the cmsdataops account.
+* Some important HN forums to subscribe to:
+  * Computing Project Announcements
+  * Computing Operations
+  * CERN Computing Announcements
+  * Workflow Management Development
 
 Our WMAgent chat meeting takes place every Monday at 4pm CEST/CERN. Vidyo room is called DMWM.
 
