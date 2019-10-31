@@ -10,12 +10,13 @@ All Agents connected to this VM need to be added into the database. E.g.: for vo
 [vocms0192]$ openssl x509 -in /data/certs/servicecert.pem -noout -subject
 subject= /DC=ch/DC=cern/OU=computers/CN=wmagent/vocms0192.cern.ch
 ```
-Now, in your VM:
+
+Edit the frontend sqlite database on your VM.
 ```
-$ sqlite3 /data/srv/[deployment-tag]/auth/frontend/users.db
-# where [deployment-tag] can be, e.g.: HG1811a
+$ sudo -H -u _sw sqlite3 /data/srv/[deployment-tag]/auth/frontend/users.db
+# where [deployment-tag] can be "current" or an explicit tag, e.g.: HG1811a
 sqlite> insert into contact values (2, 'Service', 'vocms0192', 'vocms0192', '/DC=ch/DC=cern/OU=computers/CN=wmagent/vocms0192.cern.ch');
-sqlite>  insert into group_responsibility values (2, 1, 1);
+sqlite> insert into group_responsibility values (2, 1, 1);
 sqlite> insert into group_responsibility values (2, 1, 2);
 ```
 
