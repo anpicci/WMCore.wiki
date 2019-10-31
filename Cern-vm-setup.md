@@ -28,10 +28,10 @@ sqlite> select * from user_group;
 1|foo
 sqlite> delete from role where id = 1;
 sqlite> delete from user_group where id = 1;
-sqlite> insert into user_group values (1,'dataops’);
-sqlite> insert into user_group values (2,'reqmgr’);
-sqlite> insert into role values (1,'production-operator’);
-sqlite> insert into role values (2,'admin’);
+sqlite> insert into user_group values (1,'dataops');
+sqlite> insert into user_group values (2,'reqmgr');
+sqlite> insert into role values (1,'production-operator');
+sqlite> insert into role values (2,'admin');
 ```
 
 Changes will be picked up after 10 minutes automatically.
