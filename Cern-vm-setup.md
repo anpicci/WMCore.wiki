@@ -76,7 +76,7 @@ Changes will be picked up after 10 minutes automatically.
 
 ## Certificate authentication
 
-If you see SSL authorization issues between your Agent and your VM (as shown below), you need to follow this step in order to add an unencrypted version of your host certificate to all your VM services. You can follow [this link](https://github.com/dmwm/WMCore/wiki/setup-wmcore-unittest#6-in-case-your-unittests-need-to-access-central-services) for instructions on how to create such service certificates.
+If you see SSL authorization issues between your Agent and your VM (as shown below), you need to follow this step in order to add an unencrypted version of your host certificate to all your VM services. You can follow [this link](https://github.com/dmwm/WMCore/wiki/setup-wmcore-unittest#6-in-case-your-unittests-need-to-access-central-services) for instructions on how to create such service certificates. It is probably better (and safer) to just create a proxy and copy it to the location.
 
 ```
 WARNING:root:Http request failed, retrying once again..
@@ -102,7 +102,7 @@ Copy your host cert and key as: `dmwm-service-cert.pem` and `dmwm-service-key.pe
 /data/srv/current/auth/reqmgr2ms/
 ```
 
-One can use a simple script to copy these required certificates.
+One can use a simple script to copy a valid proxy to these required certificate locations.
 ```
 $ cat ~/cert_copy.sh 
 export X509_USER_PROXY=/data/user/myproxy.pem
