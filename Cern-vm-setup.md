@@ -19,6 +19,10 @@ The following section includes the required commands to run from the link above.
 INFO: installation completed sucessfully
 [user@your-dev-vm ~]$ cd && rm -rf /tmp/foo
 ```
+This step adds several users and groups and also will add your user to several groups. 
+
+**Make sure to log out and log back in before proceeding!**
+
 ### Set up wmcore auth area
 ```
 [user@your-dev-vm ~]$ mkdir -p /data/auth/wmcore
