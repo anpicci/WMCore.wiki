@@ -1,5 +1,38 @@
-# VM setup
+# Central Services VM Deployment
 * [Request vm and set cmsweb env](https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/vm-setup.html)
+
+## Deployment of cmsweb services needed for WMAgent
+The following section includes the required commands to run from the link above. Click the link for more detailed information and troubleshooting tips.
+
+### Install dependencies
+```
+[user@your-dev-vm ~]$ sudo yum install git unzip
+# Not having these packages caused the cmsrep bootstrap to fail during deployment, so add them now
+[user@your-dev-vm ~]$ sudo yum install perl-ExtUtils-Embed perl-Test-Harness
+```
+### Perform basic cmsweb development vm install
+```
+[user@your-dev-vm ~]$ mkdir /tmp/foo && cd /tmp/foo
+[user@your-dev-vm foo]$ git clone git://github.com/dmwm/deployment.git cfg
+[user@your-dev-vm foo]$ cfg/Deploy -t dummy -s post $PWD system/devvm
+<snip>
+INFO: installation completed sucessfully
+[user@your-dev-vm ~]$ cd && rm -rf /tmp/foo
+```
+### Set up wmcore auth area
+```
+[user@your-dev-vm ~]$ mkdir -p /data/auth/wmcore
+```
+### Clone the deployment repo
+```
+[user@your-dev-vm data]$ (cd /data; git clone git://github.com/dmwm/deployment.git cfg && cd cfg && git reset --hard <cmsweb tag>)
+```
+### Install cmsweb services
+This step will install the central services need to test WMAgent: admin, frontend, couchdb, reqmgr2, workqueue 
+reqmon and acdcserver. Others might be needed based on your use case.
+```
+[user@your-dev-vm data]$ (VER=<cmsweb tag> REPO="-r comp=comp" A=/data/cfg/admin; ARCH=slc7_amd64_gcc630;  cd /data;  $A/InstallDev -R comp@$VER -A $ARCH -s image -v $VER -a $PWD/auth $REPO -p "admin frontend couchdb reqmgr2 workqueue reqmon acdcserver")
+```
 
 # Additional steps after VM setup
 ## Adding WMAgent DNs for authentication
@@ -65,17 +98,44 @@ Copy your host cert and key as: `dmwm-service-cert.pem` and `dmwm-service-key.pe
 /data/srv/current/auth/reqmgr2ms/
 ```
 
-## Need config change to run the specific thread
+One can use a simple script to copy these required certificates.
+```
+$ cat ~/cert_copy.sh 
+export X509_USER_PROXY=/data/user/myproxy.pem
+voms-proxy-init -voms cms -hours 96
+sudo chmod 660 /data/srv/current/auth/{reqmgr2,workqueue,acdcserver,reqmon}/dmwm-service-{cert,key}.pem
+sudo cp /data/user/myproxy.pem /data/srv/current/auth/reqmgr2/dmwm-service-cert.pem 
+sudo cp /data/user/myproxy.pem /data/srv/current/auth/reqmgr2/dmwm-service-key.pem
+sudo cp /data/user/myproxy.pem /data/srv/current/auth/workqueue/dmwm-service-cert.pem 
+sudo cp /data/user/myproxy.pem /data/srv/current/auth/workqueue/dmwm-service-key.pem
+sudo cp /data/user/myproxy.pem /data/srv/current/auth/acdcserver/dmwm-service-cert.pem 
+sudo cp /data/user/myproxy.pem /data/srv/current/auth/acdcserver/dmwm-service-key.pem
+sudo cp /data/user/myproxy.pem /data/srv/current/auth/reqmon/dmwm-service-cert.pem 
+sudo cp /data/user/myproxy.pem /data/srv/current/auth/reqmon/dmwm-service-key.pem
+sudo chmod 440 /data/srv/current/auth/{reqmgr2,workqueue,acdcserver,reqmon}/dmwm-service-{cert,key}.pem
+```
 
+## Configuration changes needed to run reqmgr2, wmstats and workqueue threads.
+If you don't change this, only your agent will show up under the "agent info" tab in wmstats. You should see "global_workqueue", "reqmgr2", "wmstats" and any test agents you have deployed under that tab.
+
+```
+# For each of these config files:
 /data/srv/current/config/reqmon/config.py
 /data/srv/current/config/reqmgr2/config.py
 /data/srv/current/config/workqueue/config.py
 
-```
-add your vm name to any if blocks starts with
-
+# Add your vm name to any if blocks starts with
 if HOST.startswith( 
 
 ->
-if HOST.startswith("[myvmhostName]"
+if HOST.startswith("your-dev-vm")
+
 ```
+# Remove central services from VM
+```
+(A=/data/cfg/admin; cd /data; $A/InstallDev -s stop)
+crontab -r
+sudo rm -rf /data/srv
+sudo rm -rf /data/cfg
+```
+Make sure no stale processes are leftover! Kill any services that are still running.
