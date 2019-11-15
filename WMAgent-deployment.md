@@ -61,4 +61,6 @@ If you want restart only specific components, type:
 `$ $manage execute-agent wmcoreD --restart --components=DBS3Upload`
 
 # Deployment of a new agent in production
-## 
+## CERN agents
+### 1. Ask for a new machine configured by puppet from the VOC
+### 2. On 
