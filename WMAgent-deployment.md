@@ -62,5 +62,8 @@ If you want restart only specific components, type:
 
 # Deployment of a new agent in production
 ## CERN agents
-### 1. Ask for a new machine configured by puppet from the VOC
-### 2. On 
+
+### 1. New machine 
+Ask for a new machine configured by puppet from the VOC. The machine needs to be registered as a proper schedd in the the CERN HTCondor global pool. Then follow the procedure explained bellow.
+
+### 2. Upgrading an existing agent 
