@@ -77,15 +77,16 @@ Ask for a new machine configured by puppet from the VOC. The machine needs to be
 
 #### Check for all the version of the agent and if it is drained for sure. {{!bxt|!!! DO NOT START !!!}} any further actions if the agent is not completely drained.
 
-`$ condor_q 
+`$ condor_q` 
 
-
+You should see and empty queue:
+```
 -- Schedd: vocms0283.cern.ch : <137.138.153.30:4080?... @ 11/15/19 16:21:15
  ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD
 
 Total for query: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended 
 Total for all users: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended
-`
+```
 
 `$ runningagent 
 cmst1    1376194  0.0  0.0 112712   948 pts/1    S+   16:22   0:00 grep -E couch|wmcore|mysql|beam
