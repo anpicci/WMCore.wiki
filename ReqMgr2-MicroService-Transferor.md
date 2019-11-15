@@ -113,7 +113,7 @@ cd /data/admin  # or another directory that you like
 
 2. Download the parse script from WMCore github
 ```
-curl https://github.com/dmwm/WMCore/blob/master/bin/adhoc-scripts/parseUnifiedCampaigns.py > parseUnifiedCampaigns.py
+curl https://raw.githubusercontent.com/dmwm/WMCore/master/bin/adhoc-scripts/parseUnifiedCampaigns.py > parseUnifiedCampaigns.py
 ```
 
 3. Now get all the campaigns from local MongoDB, parse and make them use the WMCore schema.
