@@ -144,7 +144,7 @@ Once the machine is up again login and run puppet manually. Even though the mach
 $ sudo -s 
 $ puppet agent -tv
 `
-### Delete any loftovers from previous deployments
+### Delete any leftovers from previous deployments
 ` 
 $ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc
 $ cd /data/srv
