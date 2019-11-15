@@ -81,22 +81,28 @@ Ask for a new machine configured by puppet from the VOC. The machine needs to be
 `$ condor_q` 
 
 You should see and empty queue:
+
 ```
 -- Schedd: vocms0283.cern.ch : <137.138.153.30:4080?... @ 11/15/19 16:21:15
  ID      OWNER            SUBMITTED     RUN_TIME ST PRI SIZE CMD
 
 Total for query: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended 
 Total for all users: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 0 suspended
+
 ```
 
 `$ runningagent`
+
 ``` 
 cmst1    1376194  0.0  0.0 112712   948 pts/1    S+   16:22   0:00 grep -E couch|wmcore|mysql|beam
 ```
- Check the status of the agent:
+
+Check the status of the agent:
+
 `$ $manage status`
 
- And in case there is something still running:
+And in case there is something still running:
+
 `$ $manage stop-agent`
 `$ $manage stop-services`
 
@@ -127,16 +133,21 @@ and Real Application Testing options
 Done!
 
 ```
+
 ### Remove the old agent
+
 `$ rm -fr  /data/srv/wmagent/v1.2.4.patch2/`
 
 ### Restart the whole node
+
 Logout from cmst1 account and reboot
+
 `
 $ exit
 $ sudo reboot`
 
 ### Run puppet manually
+
 Once the machine is up again login and run puppet manually. Even though the machines are running puppet on startup sometimes it is needed more than a single run to apply a new change:
 
 `
@@ -144,7 +155,9 @@ Once the machine is up again login and run puppet manually. Even though the mach
 $ sudo -s 
 $ puppet agent -tv
 `
+
 ### Delete any leftovers from previous deployments
+
 ` 
 $ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc
 $ cd /data/srv
@@ -152,25 +165,33 @@ $ rm -rf deploy*
 `
 
 ### Check WMAgent.seecrets file:
+
 `$ vi /data/admin/wmagent/WMAgent.secrets`
+
 Watch for 'ORACLE_TNS' and 'RUCIO_ACCOUNT'
 
 ### Download the wmagent deploy script from master this time.
+
 `$  wget -nv https://raw.githubusercontent.com/dmwm/WMCore/master/deploy/deploy-wmagent.sh`
 
 ### Run the wmagent deployment script
-Before executing the command check for he correct versions of:
+
+Before executing the command check for the correct versions of:
+
 * agent tag: example "1.2.8"
 * deployment script tag: "HG1911c" 
 * team name: "production"
 * agent number: "13"
+
 Take those from the previous wmagent config file, and run:
+
 `$  sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -n 13`
 
 Watch out for errors. Need to go through every step in the installation and confirm that  it finished with no errors. Especially the parts related to CouchDB
 
 ### Check status 
 Check the status of the agent in its local couchdb by visiting the following (change the machine name):
+
 [[https://cmsweb.cern.ch/couchdb/_utils/document.html?reqmgr_auxiliary/WMAGENT_CONFIG_vocms0283.cern.ch]]
 
 
@@ -182,5 +203,4 @@ $ manage start-agent
 
 ### Change status in trello 
 
-Move the relevant card in trello from 'Drained' to 'Ready to start'
-[[https://trello.com]]
+Move the relevant card in trello from 'Drained' to 'Ready to start' [[https://trello.com]].
