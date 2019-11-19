@@ -76,7 +76,7 @@ Ask for a new machine configured by puppet from the VOC. The machine needs to be
 `$ agentenv`
 
 #### Check for the version of the agent currently installed and if it is drained for sure. 
-** !!! DO NOT START !!! ** any further actions if the agent is not completely drained.
+**!!! DO NOT START !!!** any further actions if the agent is not completely drained.
 
 `$ condor_q` 
 
