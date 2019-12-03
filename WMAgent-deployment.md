@@ -104,6 +104,7 @@ Check the status of the agent:
 And in case there is something still running:
 
 `$ $manage stop-agent`
+
 `$ $manage stop-services`
 
 
