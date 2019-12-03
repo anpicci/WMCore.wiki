@@ -142,27 +142,28 @@ Done!
 
 Logout from cmst1 account and reboot
 
-`
+```
 $ exit
-$ sudo reboot`
+$ sudo reboot
+```
 
 ### Run puppet manually
 
 Once the machine is up again login and run puppet manually. Even though the machines are running puppet on startup sometimes it is needed more than a single run to apply a new change:
 
-`
+```
 [lxplus** ]$ ssh vocms**.cern.ch
 $ sudo -s 
 $ puppet agent -tv
-`
+```
 
 ### Delete any leftovers from previous deployments
 
-` 
+``` 
 $ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc
 $ cd /data/srv
 $ rm -rf deploy*
-`
+```
 
 ### Check WMAgent.seecrets file:
 
@@ -196,10 +197,10 @@ Check the status of the agent in its local couchdb by visiting the following (ch
 
 
 ### Run the agent
-`
+```
 $ agentenv
 $ manage start-agent
-`
+```
 
 ### Change status in trello 
 
