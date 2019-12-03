@@ -134,6 +134,9 @@ Done!
 
 ```
 
+### Copy the old config:
+`$ cp /data/srv/wmagent/current/config/wmagent/config.py /data/srv/config.py.$(date -I)`
+
 ### Remove the old agent
 
 `$ rm -fr  /data/srv/wmagent/v1.2.4.patch2/`
@@ -186,7 +189,15 @@ Before executing the command check for the correct versions of:
 
 Take those from the previous wmagent config file, and run:
 
-`$  sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -n 13`
+```
+$  sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -c cmsweb.cern.ch -n 13 |tee -a /data/srv/deployment.log.$(date -I) 
+```
+
+Or in case we need a patched deployment:
+
+```
+$  sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -c cmsweb.cern.ch -n 13 -p "9439" |tee -a /data/srv/deployment.log.$(date -I) 
+```
 
 Watch out for errors. Need to go through every step in the installation and confirm that  it finished with no errors. Especially the parts related to CouchDB
 
@@ -202,6 +213,12 @@ $ agentenv
 $ manage start-agent
 ```
 
+### Once the agent is validated you do not need deployment output and the olf config, clean:
+```
+$ rm /data/srv/*$(date -I)
+``` 
+
 ### Change status in trello 
 
 Move the relevant card in trello from 'Drained' to 'Ready to start' [[https://trello.com]].
+
