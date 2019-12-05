@@ -1,4 +1,4 @@
-0. Create the working dir:
+## 0. Create the working dir:
 ```
    $ mkdir validation_HG1912
    $ cd validation_HG1912
@@ -37,8 +37,11 @@
    $ cat validation_HG1912_tivanov_dmwm.val
    $ cat validation_HG1912_tivanov_int.val
 ```
+
    \# hint: Watch the comments - they clearly tells
+
    \# hint: Keep an eye on what to look for from the validation twiki:
+
    - important - workflow state transitions.
 
 4. Create ACDC for at least one:
