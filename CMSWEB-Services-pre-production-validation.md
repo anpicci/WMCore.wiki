@@ -1,4 +1,4 @@
-## 0. Create the working dir:
+### 0. Create the working dir:
 ```
    $ mkdir validation_HG1912
    $ cd validation_HG1912
