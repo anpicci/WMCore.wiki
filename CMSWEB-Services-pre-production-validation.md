@@ -1,1 +1,51 @@
-blah
+0. Create the working dir:
+```
+   $ mkdir validation_HG1912
+   $ cd validation_HG1912
+```
+1. Inject DMWM + Integration
+   - create a proxy:
+```
+   $ voms-proxy-init
+```
+   - create and execute the following script:
+```
+   $ cat validation_HG1912_tivanov.sh
+   python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m DMWM -c HG1912_Val -r HG1912_Val -t testbed-vocms0193 -a DMWM_Test -p HG1912_Val_Todor_v11 |tee -a  validation_HG1912_tivanov_dmwm.log
+   python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m Integration -c HG1912_Val -r HG1912_Val -t testbed-vocms0193 -a DMWM_Test -p HG1912_Val_Todor_v11 |tee -a  validation_HG1912_tivanov_int.log
+```
+
+2. Once completed run the validation script:
+
+```
+   $ grep -i 'Create request' validation_HG1912_tivanov_dmwm.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_HG1912_tivanov_dmwm.list
+   $ grep -i 'Create request' validation_HG1912_tivanov_int.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_HG1912_tivanov_int.list
+```
+```
+   $ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/validate-test-wfs.py > validate-test-wfs.py
+   $ python validate-test-wfs.py -i validation_HG1912_tivanov_dmwm.list -v |tee -a validation_HG1912_tivanov_dmwm.val
+   $ python validate-test-wfs.py -i validation_HG1912_tivanov_int.list -v |tee -a validation_HG1912_tivanov_int.val
+```
+3. Fill in the twikies:
+   - [[Release][https://twiki.cern.ch/twiki/bin/view/CMS/DMWMReleaseNotesReqMgrHG1912]]
+   - [[Agent Version/Status][https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents]] in case there was a patch/deployment of an agent (redeployment
+   must happen if there have been a patch applied in the production agents, so we test
+   under the same condition here, or in case there is a new tag cut in the agent branch)
+   - [[Validation][https://twiki.cern.ch/twiki/bin/view/CMS/WMAgentEndtoEndValidationHG1912]]
+
+```
+   $ cat validation_HG1912_tivanov_dmwm.val
+   $ cat validation_HG1912_tivanov_int.val
+```
+   \# hint: Watch the comments - they clearly tells
+   \# hint: Keep an eye on what to look for from the validation twiki:
+   - important - workflow state transitions.
+
+4. Create ACDC for at least one:
+   - TaskChain (TC)
+   - StepChain (SC)
+   - MergeJob for both SC && TC
+   - ReReco
+   - NOT for Harvesting
+
+5. Repeat (3.) if needed.
