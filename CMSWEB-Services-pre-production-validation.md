@@ -1,9 +1,9 @@
-### 0. Create the working dir:
+### 0. Create your working dir:
 ```
    $ mkdir validation_HG1912
    $ cd validation_HG1912
 ```
-1. Inject DMWM + Integration
+### 1. Inject DMWM + Integration
    - create a proxy:
 ```
    $ voms-proxy-init
@@ -15,7 +15,7 @@
    python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m Integration -c HG1912_Val -r HG1912_Val -t testbed-vocms0193 -a DMWM_Test -p HG1912_Val_Todor_v11 |tee -a  validation_HG1912_tivanov_int.log
 ```
 
-2. Once completed run the validation script:
+### 2. Once completed run the validation script:
 
 ```
    $ grep -i 'Create request' validation_HG1912_tivanov_dmwm.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_HG1912_tivanov_dmwm.list
@@ -26,7 +26,7 @@
    $ python validate-test-wfs.py -i validation_HG1912_tivanov_dmwm.list -v |tee -a validation_HG1912_tivanov_dmwm.val
    $ python validate-test-wfs.py -i validation_HG1912_tivanov_int.list -v |tee -a validation_HG1912_tivanov_int.val
 ```
-3. Fill in the twikies:
+### 3. Fill in the twikies:
    - [[Release][https://twiki.cern.ch/twiki/bin/view/CMS/DMWMReleaseNotesReqMgrHG1912]]
    - [[Agent Version/Status][https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents]] in case there was a patch/deployment of an agent (redeployment
    must happen if there have been a patch applied in the production agents, so we test
@@ -44,11 +44,11 @@
 
    - important - workflow state transitions.
 
-4. Create ACDC for at least one:
+### 4. Create ACDC for at least one:
    - TaskChain (TC)
    - StepChain (SC)
    - MergeJob for both SC && TC
    - ReReco
    - NOT for Harvesting
 
-5. Repeat (3.) if needed.
+### 5. Repeat (3.) if needed.
