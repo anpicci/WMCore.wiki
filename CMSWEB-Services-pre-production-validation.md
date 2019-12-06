@@ -27,11 +27,11 @@
    $ python validate-test-wfs.py -i validation_HG1912_tivanov_int.list -v |tee -a validation_HG1912_tivanov_int.val
 ```
 ### 3. Fill in the twikies:
-   - [[Release][https://twiki.cern.ch/twiki/bin/view/CMS/DMWMReleaseNotesReqMgrHG1912]]
-   - [[Agent Version/Status][https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents]] in case there was a patch/deployment of an agent (redeployment
+   - [https://twiki.cern.ch/twiki/bin/view/CMS/DMWMReleaseNotesReqMgrHG1912 Release]
+   - [https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents Agent Version/Status] in case there was a patch/deployment of an agent (redeployment
    must happen if there have been a patch applied in the production agents, so we test
    under the same condition here, or in case there is a new tag cut in the agent branch)
-   - [[Validation][https://twiki.cern.ch/twiki/bin/view/CMS/WMAgentEndtoEndValidationHG1912]]
+   - [https://twiki.cern.ch/twiki/bin/view/CMS/WMAgentEndtoEndValidationHG1912 Validation]
 
 ```
    $ cat validation_HG1912_tivanov_dmwm.val
