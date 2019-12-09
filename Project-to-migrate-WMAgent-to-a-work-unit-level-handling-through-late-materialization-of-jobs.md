@@ -161,7 +161,7 @@ This is because submit all jobs parameters collected in a cycle at once, without
 https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L162-L164
 
 E.g.:
-
+```
 $ condor_history cmst1 -constraint 'ClusterId == 465' -af:h clusterid procid Arguments
 clusterid procid Arguments
 465       30     wmagent_ReReco_badBlocks_khurtado_condorp883_ReReco_badBlocks_190829_171758_8086-Sandbox.tar.bz2 3800 0
@@ -172,6 +172,7 @@ clusterid procid Arguments
 465       31     wmagent_ReReco_badBlocks_khurtado_condorp883_ReReco_badBlocks_190829_171758_8086-Sandbox.tar.bz2 3801 0
 465       1      wmagent_TaskChain_RelVal_Multicore_khurtado_condorp883_TaskChain_RelVal_Multicore_190829_172425_678-Sandbox.tar.bz2 3788 0
 465       3      wmagent_TaskChain_RelVal_Multicore_khurtado_condorp883_TaskChain_RelVal_Multicore_190829_172425_678-Sandbox.tar.bz2 3792 0
+```
 
 3. If late materialization is enabled, with e.g.: max_materialize = 4, that means CONDOR_Q or the Schedd.xquery() method will only see 4 jobs in the queue at the beginning.
  
@@ -202,4 +203,4 @@ We could in principle use this information in the track logic
 
 https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L230-L238
 
-so that we can recognize if a job has been materialized already or not.
+so that we can recognize if a job has been materialized already or not, but is this enough?
