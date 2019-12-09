@@ -131,3 +131,75 @@ We have a [ticket](https://github.com/dmwm/WMCore/issues/9064) to migrate to `ht
 - Migration from SubmitMany() to Submit() has been added (tests pending).
 https://github.com/dmwm/WMCore/pull/9133
 
+#### Submitting jobs with late materialization enabled
+- Injected jobs with 
+```
+max_materialize = 4 # Maximum number of materialized jobs in the queue
+```
+
+Results:  Only 4 jobs per clusterId are materialized.  WMAgent then fails with:
+```
+error code: 99303 (Could not find jobReport)
+```
+
+WMAgent injects multiple jobs within the same clusterId. With "max_materialize = 4", Jobs with ProcId 0 to 3 are m aterialized. The other jobs are not even seen in the queue because they haven't materialized yet, so JobStatusLite fails on ProcId 4 and forward: 
+
+2019-09-18 15:07:03,740:139940742534912:INFO:BossAirAPI:About to complete 387 jobs
+2019-09-18 15:07:03,933:139940742534912:ERROR:SimpleCondorPlugin:No job report for job with id 34 and gridid 2557.4
+2019-09-18 15:07:03,935:139940742534912:ERROR:SimpleCondorPlugin:No job report for job with id 35 and gridid 2557.5
+2019-09-18 15:07:03,939:139940742534912:ERROR:SimpleCondorPlugin:No job report for job with id 36 and gridid 2557.6
+2019-09-18 15:07:03,940:139940742534912:ERROR:SimpleCondorPlugin:No job report for job with id 37 and gridid 2557.7
+2019-09-18 15:07:03,941:139940742534912:ERROR:SimpleCondorPlugin:No job report for job with id 38 and 
+
+##### Investigation on the issue above
+
+1. X different workflows are injected into WMAgent
+2. At some point, WMAgent will submit N jobs, coming from those X workflows, all within the same condor ClusterId
+
+This is because submit all jobs parameters collected in a cycle at once, without splitting per taskName:
+
+https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L162-L164
+
+E.g.:
+
+$ condor_history cmst1 -constraint 'ClusterId == 465' -af:h clusterid procid Arguments
+clusterid procid Arguments
+465       30     wmagent_ReReco_badBlocks_khurtado_condorp883_ReReco_badBlocks_190829_171758_8086-Sandbox.tar.bz2 3800 0
+465       4      wmagent_TaskChain_RelVal_Multicore_khurtado_condorp883_TaskChain_RelVal_Multicore_190829_172425_678-Sandbox.tar.bz2 3793 0
+465       27     wmagent_ReReco_badBlocks_khurtado_condorp883_ReReco_badBlocks_190829_171758_8086-Sandbox.tar.bz2 3797 0
+465       2      wmagent_TaskChain_RelVal_Multicore_khurtado_condorp883_TaskChain_RelVal_Multicore_190829_172425_678-Sandbox.tar.bz2 3789 0
+465       8      wmagent_TC_PreMix_khurtado_condorp883_TC_PreMix_190829_171917_9684-Sandbox.tar.bz2 3795 0
+465       31     wmagent_ReReco_badBlocks_khurtado_condorp883_ReReco_badBlocks_190829_171758_8086-Sandbox.tar.bz2 3801 0
+465       1      wmagent_TaskChain_RelVal_Multicore_khurtado_condorp883_TaskChain_RelVal_Multicore_190829_172425_678-Sandbox.tar.bz2 3788 0
+465       3      wmagent_TaskChain_RelVal_Multicore_khurtado_condorp883_TaskChain_RelVal_Multicore_190829_172425_678-Sandbox.tar.bz2 3792 0
+
+3. If late materialization is enabled, with e.g.: max_materialize = 4, that means CONDOR_Q or the Schedd.xquery() method will only see 4 jobs in the queue at the beginning.
+ 
+4. Then, BossAirAPI will track the jobs:
+https://github.com/dmwm/WMCore/blob/8eee0ae655752aedf06f905294c1f55ccd505641/src/python/WMCore/BossAir/BossAirAPI.py#L473
+
+Which will call the track method in SimpleCondorPlugin. So now, we can have jobs that are not materialized in the queue, and they will be flagged as completed here:
+
+https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L232-L237
+
+5.The job report for each job will be searched, and there will be no PKL file for the jobs not materialized yet, so the complete() method will fail here:
+https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L292
+
+ 
+
+##### HTCondor Classads when Late Materialization is enabled
+
+The following classads are created on all of the jobs within the same ClusterId, when late materialization is enabled:
+
+```
+JobMaterializeDigestFile = "/data/srv/glidecondor/condor_local/spool/2557/condor_submit.2557.digest"
+JobMaterializeItemsFile = "/data/srv/glidecondor/condor_local/spool/2557/condor_submit.2557.items"
+JobMaterializeLimit = 4
+JobMaterializeNextProcId = 4
+JobMaterializeNextRow = 4
+```
+We could in principle use this information in the track logic
+
+https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L230-L238
+
+so that we can recognize if a job has been materialized already or not.
