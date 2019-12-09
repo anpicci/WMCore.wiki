@@ -131,13 +131,14 @@ We have a [ticket](https://github.com/dmwm/WMCore/issues/9064) to migrate to `ht
 - Migration from SubmitMany() to Submit() has been added (tests pending).
 https://github.com/dmwm/WMCore/pull/9133
 
-#### Submitting jobs with late materialization enabled
-- Injected jobs with 
-```
-max_materialize = 4 # Maximum number of materialized jobs in the queue
-```
+## Submitting jobs with late materialization enabled
+Status: This is working by adding, e.g.:
 
-Results:  Only 4 jobs per clusterId are materialized.  WMAgent then fails with:
+max_materialize = 4
+```
+here: https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L618-L632
+
+Results: HTCondor does the materialization part properly. I.e.: Only 4 jobs per clusterId are materialized. WMAgent then fails with:
 ```
 error code: 99303 (Could not find jobReport)
 ```
