@@ -217,7 +217,7 @@ $ agentenv
 $ manage start-agent
 ```
 
-### Once the agent is validated you do not need deployment output and the olf config, clean:
+### Eventually Once the agent is validated you do not need deployment output and the olf config, clean:
 ```
 $ rm /data/srv/*$(date -I)
 ``` 
@@ -226,3 +226,4 @@ $ rm /data/srv/*$(date -I)
 
 Move the relevant card in trello from 'Drained' to 'Ready to start' [[https://trello.com]].
 
+### Update twikies:
