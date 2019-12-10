@@ -51,7 +51,7 @@
    - ReReco
    - NOT for Harvesting
 
-   \# note: The following flags are not inherited from the parent workflow and they default to 'false' (looking into the json document in [ReqMgr](https://cmsweb-testbed.cern.ch/reqmgr2/fetch?rid=tivanov_ACDC_SC_Straight_HG1912_Val_191210_161656_5073)):
+   \# note: The following flags are not inherited from the parent workflow and they default to 'false' (looking into the json document for that workflow in [ReqMgr](https://cmsweb-testbed.cern.ch/reqmgr2/fetch?rid=tivanov_ACDC_SC_Straight_HG1912_Val_191210_161656_5073)):
 
 ```
 "TrustPUSitelists": false
