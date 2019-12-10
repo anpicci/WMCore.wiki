@@ -57,7 +57,7 @@
 "TrustPUSitelists": false
 "TrustSitelists": false
 ```
-   \# note: The name of the parent workflow can be found under the following key in the same json document as above [ReqMgr](https://cmsweb-testbed.cern.ch/reqmgr2/fetch?rid=tivanov_ACDC_SC_Straight_HG1912_Val_191210_161656_5073):
+   \# note: The name of the parent workflow can be found under the following key in the same json document as above ([ReqMgr](https://cmsweb-testbed.cern.ch/reqmgr2/fetch?rid=tivanov_ACDC_SC_Straight_HG1912_Val_191210_161656_5073)):
 
 ```
 "InitialTaskPath": "/tivanov_SC_Straight_HG1912_Val_191204_034219_8992/L1T_PhaseIITDRSpring19GS_00017_0"
