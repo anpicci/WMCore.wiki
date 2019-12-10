@@ -64,5 +64,6 @@
 ```
 "InitialTaskPath": "/tivanov_SC_Straight_HG1912_Val_191204_034219_8992/L1T_PhaseIITDRSpring19GS_00017_0"
 ```
+   **\# note:** Once the ACDC completes, the validation script should be run again not on the ACDC workflows but on the parent workflow. 
 
 ### 5. Repeat (3.) if needed.
