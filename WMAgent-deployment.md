@@ -161,7 +161,7 @@ Once the machine is up again login and run puppet manually. Even though the mach
 ```
 [lxplus** ]$ ssh vocms**.cern.ch
 $ sudo -s 
-$ puppet agent -tv
+$ sudo /opt/puppetlabs/bin/puppet agent -tv
 ```
 
 ### Delete any leftovers from previous deployments
