@@ -217,10 +217,15 @@ $ agentenv
 $ manage start-agent
 ```
 
-### Eventually Once the agent is validated you do not need deployment output and the olf config, clean:
+### Eventually Once the agent is validated you do not need deployment output and the old config, clean:
 ```
 $ rm /data/srv/*$(date -I)
 ``` 
+
+### Edit the relevant twiki:
+
+https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases
+
 
 ### Change status in trello 
 
