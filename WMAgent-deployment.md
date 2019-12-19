@@ -109,7 +109,7 @@ And in case there is something still running:
 
 Unregister the agent from WMStat - Clean the document from the WMStat database:
  
-`$manage execute-agent wmagent-unregister-wmstats `hostname -f``
+`$manage execute-agent wmagent-unregister-wmstats `hostname -f`
 
  #### Clean the database
 
