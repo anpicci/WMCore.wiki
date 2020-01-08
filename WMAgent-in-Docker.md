@@ -33,7 +33,7 @@ Clone the CMSKubernetes repo
 ```
 ### Build the WMAgent Docker image
 
-Default build options are defined in `install.sh`. The image only contains things common to all agents. Set these to the tag numbers you want to build.
+These images have not been uploaded to any central Docker repo so you will have to build them yourself. Default build options are defined in `install.sh`. The image only contains things common to all agents. Set these to the tag numbers you want to build.
 ```
 WMA_TAG=1.2.8
 DEPLOY_TAG=HG1909e
@@ -50,17 +50,17 @@ AG_NUM=0
 FLAVOR=mysql
 PATCHES="9453"
 ```
-You have to edit both install.sh and run.sh before you build the image. `WMA_TAG` and `DEPLOY_TAG` must match what is in install.sh
+**You have to edit both `install.sh` and `run.sh` before you build the image. `WMA_TAG` and `DEPLOY_TAG` in run.sh must match what is in install.sh**
 
 Building the image
 
 ```
 docker build --network=host .
 ```
+This will spit out an image ID which can be used to run the container. You can optionally specify an image tag in the build command.
 
-Running a WMAgent container
-
-For now when you start a container it simply drops you to a login shell, allowing you to run `run.sh` manually. You must bind mount several directories and update the selinux lables with the Z option (on vocmsXXXX hosts).
+### Running a WMAgent container
+You must bind mount several directories and update the selinux lables with the Z option.
 * /data/certs
 * /etc/condor (schedd runs on the host, not the container)
 * /tmp
@@ -70,7 +70,7 @@ For now when you start a container it simply drops you to a login shell, allowin
 You also need to bind mount the secrets file.
 * /data/admin/wmagent/WMAgent.secrets
 
-The install and config dirs will be initialized the first time you execute run.sh and a .dockerinit file will be placed to keep track of the initialization. Subsequent container restarts won't touch these directories.
+The Dockerfile is set to simply drop you to a login shell (instead of running `run.sh` automatically). This  allows you to look around in the container and run `run.sh` manually when you want to initialize the agent. The install and config dirs will be initialized the first time you execute run.sh and a .dockerinit file will be placed to keep track of the initialization. Subsequent container restarts won't touch these directories.
 
 Run command:
 ```
@@ -83,3 +83,4 @@ docker run --network=host --rm -h `hostname -f` -it \
 -v /data/admin/wmagent/WMAgent.secrets:/data/admin/wmagent/WMAgent.secrets:Z \
 <image>
 ```
+Use the image id or tag you defined from when you built the container for <image> in the run command.
