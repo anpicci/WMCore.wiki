@@ -84,3 +84,7 @@ docker run --network=host --rm -h `hostname -f` -it \
 <image>
 ```
 Use the image id or tag you defined from when you built the container for <image> in the run command.
+
+### Running the Agent
+
+At this point things should be very familiar. The `run.sh` script will have initialized MariaDB and CouchDB. Source the agent environment and `$manage start-agent` and your Docker agent should be up and running.
