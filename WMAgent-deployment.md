@@ -139,7 +139,7 @@ Done!
 ```
 
 ### Copy the old config:
-`$ cp /data/srv/wmagent/current/config/wmagent/config.py /data/srv/config.py.$(date -I)`
+`$ cp -av /data/srv/wmagent/current/config/wmagent/config.py /data/srv/config.py.$(date -I)`
 
 ### Remove the old agent
 
