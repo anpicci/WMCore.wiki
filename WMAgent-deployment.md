@@ -205,6 +205,14 @@ $  sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -c cmsweb.cern.ch -n 1
 
 Watch out for errors. Need to go through every step in the installation and confirm that  it finished with no errors. Especially the parts related to CouchDB
 
+
+Check that the newly generated config file differs from the previous one only by the agent version (or reflects changes that you made intentionally):
+
+```
+$ diff -u  config/wmagent/config.py /data/srv/config.py.$(date -I)  |less
+```
+
+
 ### Check status 
 Check the status of the agent in its local couchdb by visiting the following (change the machine name):
 
