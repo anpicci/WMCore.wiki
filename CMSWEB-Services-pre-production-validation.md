@@ -16,8 +16,8 @@
    - create and execute the following script:
 ```
    $ cat validation_HG1912_tivanov.sh
-   python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m DMWM -c HG1912_Val -r HG1912_Val -t testbed-vocms0193 -a DMWM_Test -p HG1912_Val_Todor_v11 |tee -a  validation_HG1912_tivanov_dmwm.log
-   python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m Integration -c HG1912_Val -r HG1912_Val -t testbed-vocms0193 -a DMWM_Test -p HG1912_Val_Todor_v11 |tee -a  validation_HG1912_tivanov_int.log
+   python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m DMWM -c HG1912_Val -r HG1912_Val -t testbed-vocms0193 -a DMWM_Test -p HG1912_Val_Todor_v1 |tee -a  validation_HG1912_tivanov_dmwm.log
+   python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m Integration -c HG1912_Val -r HG1912_Val -t testbed-vocms0193 -a DMWM_Test -p HG1912_Val_Todor_v1 |tee -a  validation_HG1912_tivanov_int.log
 ```
 
 ### 2. Once completed run the validation script:
