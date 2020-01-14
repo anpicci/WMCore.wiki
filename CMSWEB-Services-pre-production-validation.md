@@ -2,6 +2,8 @@
 ```
    $ mkdir validation_HG1912
    $ cd validation_HG1912
+   $ wget https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/inject-test-wfs.py
+
 ```
 ### 1. Inject DMWM + Integration
    - create a proxy:
