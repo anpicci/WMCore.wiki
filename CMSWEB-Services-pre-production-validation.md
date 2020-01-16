@@ -43,7 +43,7 @@
    $ cat validation_HG1912_tivanov_int.val
 ```
 
-   **\#hint:** Use the CHANGES file from the latest tag to create the new changes lists
+   **\# hint:** Use the [CHANGES](https://raw.githubusercontent.com/dmwm/WMCore/1.3.0.pre3/CHANGES) file from the latest tag to create the new changes lists   
 
    **\# hint:** Watch the comments - they clearly tells
 
