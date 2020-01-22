@@ -36,31 +36,31 @@ In particular the [WMCore MicroService](https://github.com/dmwm/WMCore/tree/mast
 
 ### Available APIs
 #### GET APIs
-- **/microservice/data** provides basic information about MicroService. It returns the following information:
+- **/ms-transferor/data/status** provides basic information about MicroService. It returns the following information:
 ```
 {"result": [
- {"microservice": "UnifiedTransferorManager", "request": {}, "results": {"status": {}}}
+ {"microservice_version": "1.3.0.pre3", "microservice": "MSManager", "wmcore_version": "1.3.0.pre3", "status": "OK"}
 ]}
 ```
-- **/microservice/data/status** provides detailed information about requests in MicroService. It returns the following information:
+- **/ms-transferor/data/status?detail=True** provides detailed information about requests in MicroService. It returns the following information:
 ```
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET -H "Content-type: application/json" https://cmsweb-testbed.cern.ch/microservice/data/status
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET -H "Content-type: application/json" https://cmsweb-testbed.cern.ch/ms-transferor/data/status?detail=True
 
 {"result": [
- {"microservice": "UnifiedTransferorManager", "request": {}, "results": {"status": {}}}
+ {"microservice_version": "1.3.0.pre3", "status": "OK", "execution_time": 46.331639, "failed_request_transition": 1, "start_time": "Wed, 22 Jan 2020 12:12:42 UTC", "num_datasets_subscribed": 0, "wmcore_version": "1.3.0.pre3", "nodes_out_of_space": ["T2_GR_Ioannina", "T2_CH_CERNBOX", "T2_UK_SGrid_Bristol", "T2_BR_SPRACE", "T2_CH_CERN", "T2_KR_KNU", "T2_DE_DESY", "T2_RU_SINP", "T2_TH_CUNSTDA", "T2_US_Caltech", "T1_IT_CNAF_Disk", "T2_RU_ITEP", "T2_RU_PNPI", "T2_US_Purdue", "T2_US_Wisconsin", "T2_US_UCSD", "T2_US_MIT", "T2_MY_UPM_BIRUNI", "T1_UK_RAL_Disk", "T1_US_FNAL_Disk"], "success_request_transition": 0, "error": "", "microservice": "MSManager", "total_num_requests": 1, "total_num_campaigns": 139, "num_blocks_subscribed": 0, "end_time": "Wed, 22 Jan 2020 12:13:28 UTC"}
 ]}
 ```
-#### POST APIs
-- **/microservice/data** allows to send specific request to MicroService
+#### POST APIs (NEEDS REVIEW!!!)
+- **/ms-transferor/data** allows to send specific request to MicroService
 
 post request to process some state
 ```
-curl -X POST -H "Content-type: application/json" -d '{"request":{"process":"assignment-approved"}}' http://localhost:8822/microservice/data
+curl -X POST -H "Content-type: application/json" -d '{"request":{"process":"assignment-approved"}}' http://localhost:8822/ms-transferor/data
 ```
 
 obtain results about specific workflow
 ```
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X POST -H "Content-type: application/json" -d '{"request":{"task":"amaltaro_StepChain_DupOutMod_Mar2019_Validation_190322_105219_7255"}}' https://cmsweb-testbed.cern.ch/microservice/data
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X POST -H "Content-type: application/json" -d '{"request":{"task":"amaltaro_StepChain_DupOutMod_Mar2019_Validation_190322_105219_7255"}}' https://cmsweb-testbed.cern.ch/ms-transferor/data
 
 {"result": [
  {"amaltaro_StepChain_DupOutMod_Mar2019_Validation_190322_105219_7255": {"completed": 100}}
