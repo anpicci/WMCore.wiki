@@ -1,7 +1,8 @@
 ### 0. Create your working dir:
 ```
-   $ mkdir validation_HG1912
-   $ cd validation_HG1912
+   $ vcamp='HG1912'
+   $ mkdir validation_$vcamp
+   $ cd validation_$vcamp
    $ wget https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/inject-test-wfs.py
 
 ```
@@ -15,21 +16,24 @@
 ```
    - create and execute the following script:
 ```
-   $ cat validation_HG1912_tivanov.sh
-   python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m DMWM -c HG1912_Val -r HG1912_Val -t testbed-vocms0193 -a DMWM_Test -p HG1912_Val_Todor_v1 |tee -a  validation_HG1912_tivanov_dmwm.log
-   python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m Integration -c HG1912_Val -r HG1912_Val -t testbed-vocms0193 -a DMWM_Test -p HG1912_Val_Todor_v1 |tee -a  validation_HG1912_tivanov_int.log
+   $ cat > validation_${vcamp}_tivanov.sh << EOF
+python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m DMWM -c ${vcamp} _Val -r ${vcamp}_Val -t testbed-vocms0193 -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_dmwm.log
+python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m Integration -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-vocms0193 -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_int.log
+EOF
+
+   $ . ./validation_${vcamp}_tivanov.sh
 ```
 
 ### 2. Once completed run the validation script:
 
 ```
-   $ grep -i 'Create request' validation_HG1912_tivanov_dmwm.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_HG1912_tivanov_dmwm.list
-   $ grep -i 'Create request' validation_HG1912_tivanov_int.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_HG1912_tivanov_int.list
+   $ grep -i 'Create request' validation_${vcamp}_tivanov_dmwm.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_${vcamp}_tivanov_dmwm.list
+   $ grep -i 'Create request' validation_${vcamp}_tivanov_int.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_${vcamp}_tivanov_int.list
 ```
 ```
    $ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/validate-test-wfs.py > validate-test-wfs.py
-   $ python validate-test-wfs.py -i validation_HG1912_tivanov_dmwm.list -v |tee -a validation_HG1912_tivanov_dmwm.val
-   $ python validate-test-wfs.py -i validation_HG1912_tivanov_int.list -v |tee -a validation_HG1912_tivanov_int.val
+   $ python validate-test-wfs.py -i validation_${vcamp}_tivanov_dmwm.list -v |tee -a validation_${vcamp}_tivanov_dmwm.val
+   $ python validate-test-wfs.py -i validation_${vcamp}_tivanov_int.list -v |tee -a validation_${vcamp}_tivanov_int.val
 ```
 ### 3. Fill in the twikies:
    - [Release](https://twiki.cern.ch/twiki/bin/view/CMS/DMWMReleaseNotesReqMgrHG1912)
@@ -39,8 +43,8 @@
    - [Validation](https://twiki.cern.ch/twiki/bin/view/CMS/WMAgentEndtoEndValidationHG1912)
 
 ```
-   $ cat validation_HG1912_tivanov_dmwm.val
-   $ cat validation_HG1912_tivanov_int.val
+   $ cat validation_${vcamp}_tivanov_dmwm.val
+   $ cat validation_${vcamp}_tivanov_int.val
 ```
 
    **\# hint:** Use the [CHANGES](https://raw.githubusercontent.com/dmwm/WMCore/1.3.0.pre3/CHANGES) file from the latest tag to create the new changes lists   
