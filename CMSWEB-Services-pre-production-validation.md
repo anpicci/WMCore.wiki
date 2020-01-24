@@ -9,7 +9,7 @@
 ### 1. Inject DMWM + Integration
    - create a proxy:
 ```
-   $ voms-proxy-init
+   $ voms-proxy-init --voms cms
    $ cp /tmp/x509up_u***** .
    $ export X509_USER_PROXY=`pwd`/x509up_u*****
    $ ls -la $X509_USER_PROXY 
