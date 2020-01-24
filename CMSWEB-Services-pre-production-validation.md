@@ -11,7 +11,7 @@
 ```
    $ voms-proxy-init --voms cms
    $ cp /tmp/x509up_u$UID .
-   $ export X509_USER_PROXY=`pwd`/tmp/x509up_u$UID
+   $ export X509_USER_PROXY=`pwd`/x509up_u$UID
    $ ls -la $X509_USER_PROXY 
 ```
    - create and execute the following script:
