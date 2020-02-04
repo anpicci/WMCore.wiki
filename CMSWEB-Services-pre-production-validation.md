@@ -38,11 +38,12 @@ EOF
 ### 3. Fill in the twikies:
    - [Release](https://twiki.cern.ch/twiki/bin/view/CMS/DMWMReleaseNotesReqMgrHG1912)
    - Agent Version/Status:
-      - [Testbed](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents)  
-      - [production](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
-   in case there was a patch/deployment of an agent (redeployment
-   must happen if there have been a patch applied in the production agents, so we test
-   under the same condition here, or in case there is a new tag cut in the agent branch)
+      - [Testbed (cmsweb-testbed)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents)  
+      - [Production (cmsweb)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
+
+      In case there was a patch/deployment of an agent (redeployment
+      must happen if there have been a patch applied in the production agents, so we test
+      under the same condition here, or in case there is a new tag cut in the agent branch)
    - Validation: 
       - [WMCore](https://twiki.cern.ch/twiki/bin/view/CMS/WMAgentEndtoEndValidationHG1912)
       - [WMAgent](https://twiki.cern.ch/twiki/bin/view/CMS/WMAgent128Validation)
