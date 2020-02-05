@@ -56,3 +56,32 @@ will return something like this
 }]}
 
 ```
+
+###  Retrieving a list of protected LFNs
+This API is meant to provide a list of *unmerged* LFNs that are undergoing in the workload management system (by retrieving the workflow property: `OutputModulesLFNBases`).
+It includes transient output LFNs as well as the final unmerged LFNs.
+
+Workflows in one of the following statuses are considered as active in the system:
+```
+['assigned', 'staging', 'staged', 'acquired',
+'running-open', 'running-closed', 'force-complete',
+'completed', 'closed-out']
+```
+
+The REST API is `protectedlfns`
+```
+GET /wmstatsserver/data/protectedlfns HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+
+###  Retrieving a final list of protected LFNs
+This API behaves very similar to `protectedlfns`, the only difference is that `protectedlfns_final` does **not** yield transient output LFNs (those defined by KeepOutput=True, and/or TransientOutputModules).
+It relies on the workflow property: `OutputDatasets`, then it builds the unmerged LFNs based on the output dataset names.
+
+The REST API is `protectedlfns_final`
+```
+GET /wmstatsserver/data/protectedlfns_final HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
