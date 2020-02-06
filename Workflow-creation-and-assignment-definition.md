@@ -13,10 +13,10 @@ This flowchart should make these dependencies clear:
 
 ![Dependency of requests](https://github.com/dmwm/WMCore/blob/master/doc/wmcore/RequestSpecDependency.png)
 
-So, for instance, if one wants to create a MonteCarloFromGEN request, you need to:
+So, for instance, if one wants to create a ReReco request, you need to:
 1. get the StdBase create args
 2. update them with the DataProcessing create args
-3. and finally update those with the MonteCarloFromGEN create args.
+3. and finally update those with the ReReco create args.
 this gives you the final list of arguments allowed, their default values, their expected data type, their validate function and so so.
 
 # Arguments dictionary specification
@@ -32,15 +32,6 @@ For clarity purposes, we've kept only the most important attributes for each arg
 * **optional**: if optional is set to True, then it means the requestor doesn't need to provide it. Otherwise (False), it's mandatory and request creation will fail if requestor don't send it in the dictionary.
 * **type**: the data type expected for the value of that argument. WMCore defines a few additional data types, example "strToBool" which maps either a boolean/string to boolean; "makeNonEmptyList" which maps a string or list to a list object; etc.
 Most of these arguments have a validation function to make sure their value complies with some basic rules.
-
-## Creating a MonteCarlo request
-MonteCarlo requests depend solely on StdBase + MonteCarlo create args. The final dictionary of supported arguments can be found here: [MonteCarlo_createSpec.json](https://github.com/dmwm/WMCore/blob/master/doc/createSpecs/MonteCarlo_createSpec.json)
-
-## Creating a MonteCarloFromGEN request
-MonteCarloFromGEN requests are considered data processing (processing input data), so it relies on StdBase + DataProcessing + MonteCarloFromGEN create args. The final dictionary of supported arguments can be found here: [MonteCarloFromGEN_createSpec.json](https://github.com/dmwm/WMCore/blob/master/doc/createSpecs/MonteCarloFromGEN_createSpec.json)
-
-## Creating a ReDigi request
-ReDigi requests are considered data processing (processing input data), so it relies on StdBase + DataProcessing + ReDigi create args. The final dictionary of supported arguments can be found here: [ReDigi_createSpec.json](https://github.com/dmwm/WMCore/blob/master/doc/createSpecs/ReDigi_createSpec.json)
 
 ## Creating a ReReco request
 ReReco requests are also data processing (processing input data), so it relies on StdBase + DataProcessing + ReReco create args. The final dictionary of supported arguments can be found here: [ReReco_createSpec.json](https://github.com/dmwm/WMCore/blob/master/doc/createSpecs/ReReco_createSpec.json)
