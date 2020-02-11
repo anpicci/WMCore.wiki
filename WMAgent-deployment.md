@@ -187,7 +187,7 @@ Watch for 'ORACLE_TNS' and 'RUCIO_ACCOUNT'
 Before executing the command check for the correct versions of:
 
 * agent tag: example "1.2.8"
-* deployment script tag: "HG1911c" 
+* deployment script tag: "HG1911c" (check for the correct tag in the comments (here)[https://github.com/dmwm/WMCore/blob/master/deploy/deploy-wmagent.sh#L28] 
 * team name: "production"
 * agent number: "13"
 
