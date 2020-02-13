@@ -194,13 +194,15 @@ Before executing the command check for the correct versions of:
 Take those from the previous wmagent config file, and run:
 
 ```
-$  sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -c cmsweb.cern.ch -n 13 |tee -a /data/srv/deployment.log.$(date -I) 
+$ agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
+$ sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -c cmsweb.cern.ch -n $agentNumber |tee -a /data/srv/deployment.log.$(date -I) 
 ```
 
 Or in case we need a patched deployment:
 
 ```
-$  sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -c cmsweb.cern.ch -n 13 -p "9439" |tee -a /data/srv/deployment.log.$(date -I) 
+$ agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
+$ sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -c cmsweb.cern.ch -n $agentNumber -p "9439" |tee -a /data/srv/deployment.log.$(date -I) 
 ```
 
 Watch out for errors. Need to go through every step in the installation and confirm that  it finished with no errors. Especially the parts related to CouchDB
