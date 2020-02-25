@@ -196,7 +196,7 @@ Take those from the previous wmagent config file, and run:
 ```
 depTag='HG2002h'
 agentTag='1.3.0'
-teamName=$(grep -i teamName config.py.$(date -I)|awk '{print $3}')
+teamName=$(grep -i teamName config.py.$(date -I)|awk '{print $3}') && teamName=${teamName#\'} && teamName=${teamName%\'}
 agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
 centServ=$(grep -i ReqMgr2ServiceURL config.py.$(date -I)|awk '{print $3}'); centServ=${centServ##*//} ;centServ=${centServ%%/*}
 
@@ -208,7 +208,7 @@ Or in case we need a patched deployment:
 ```
 depTag='HG2002h'
 agentTag='1.3.0'
-teamName=$(grep -i teamName config.py.$(date -I)|awk '{print $3}')
+teamName=$(grep -i teamName config.py.$(date -I)|awk '{print $3}') && teamName=${teamName#\'} && teamName=${teamName%\'}
 agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
 centServ=$(grep -i ReqMgr2ServiceURL config.py.$(date -I)|awk '{print $3}'); centServ=${centServ##*//} ;centServ=${centServ%%/*}
 patchNum="9439"
