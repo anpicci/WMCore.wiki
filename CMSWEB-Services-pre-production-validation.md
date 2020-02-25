@@ -17,7 +17,7 @@
    - create and execute the following script:
 ```
    $ cat > validation_${vcamp}_tivanov.sh << EOF
-python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m DMWM -c ${vcamp} _Val -r ${vcamp}_Val -t testbed-vocms0193 -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_dmwm.log
+python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m DMWM -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-vocms0193 -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_dmwm.log
 python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m Integration -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-vocms0193 -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_int.log
 EOF
 
