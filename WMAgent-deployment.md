@@ -194,15 +194,26 @@ Before executing the command check for the correct versions of:
 Take those from the previous wmagent config file, and run:
 
 ```
-$ agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
-$ sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -c cmsweb.cern.ch -n $agentNumber |tee -a /data/srv/deployment.log.$(date -I) 
+depTag='HG2002h'
+agentTag='1.3.0'
+teamName=$(grep -i teamName config.py.$(date -I)|awk '{print $3}')
+agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
+centServ=$(grep -i ReqMgr2ServiceURL config.py.$(date -I)|awk '{print $3}'); centServ=${centServ##*//} ;centServ=${centServ%%/*}
+
+sh deploy-wmagent.sh -w $agentTag -d $depTag -t $teamName -c $centServ -n $agentNumber |tee -a /data/srv/deployment.log.$(date -I) 
 ```
 
 Or in case we need a patched deployment:
 
 ```
-$ agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
-$ sh deploy-wmagent.sh -w 1.2.8 -d HG1911c -t production -c cmsweb.cern.ch -n $agentNumber -p "9439" |tee -a /data/srv/deployment.log.$(date -I) 
+depTag='HG2002h'
+agentTag='1.3.0'
+teamName=$(grep -i teamName config.py.$(date -I)|awk '{print $3}')
+agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
+centServ=$(grep -i ReqMgr2ServiceURL config.py.$(date -I)|awk '{print $3}'); centServ=${centServ##*//} ;centServ=${centServ%%/*}
+patchNum="9439"
+
+sh deploy-wmagent.sh -w $agentTag -d $depTag -t $teamName -c $centServ -n $agentNumber -p "$patchNum" |tee -a /data/srv/deployment.log.$(date -I) 
 ```
 
 Watch out for errors. Need to go through every step in the installation and confirm that  it finished with no errors. Especially the parts related to CouchDB
