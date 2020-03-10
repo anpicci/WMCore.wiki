@@ -244,9 +244,8 @@ $ rm /data/srv/*$(date -I)
 ``` 
 
 ### Edit the relevant twiki:
-
-      - [Testbed (cmsweb-testbed)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents)  
-      - [Production (cmsweb)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
+   - [Testbed (cmsweb-testbed)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamTestbedWmAgents)  
+   - [Production (cmsweb)](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases)
 
 ### Change status in trello 
 
