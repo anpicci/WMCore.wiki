@@ -75,6 +75,8 @@ Accept: application/json
 Host: cmsweb.cern.ch
 ```
 
+`protectedlfns` will return a 503 error in a case where the WMStats data cache is empty.
+
 ###  Retrieving a final list of protected LFNs
 This API behaves very similar to `protectedlfns`, the only difference is that `protectedlfns_final` does **not** yield transient output LFNs (those defined by KeepOutput=True, and/or TransientOutputModules).
 It relies on the workflow property: `OutputDatasets`, then it builds the unmerged LFNs based on the output dataset names.
@@ -85,3 +87,53 @@ GET /wmstatsserver/data/protectedlfns_final HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 ```
+
+###  Retrieving a list of locked datasets
+This API returns a list of datasets that are in use by workflows with the following statuses:
+```
+['assignment-approved', 'assigned', 'staging', 'staged', 'acquired',
+ 'running-open', 'running-closed', 'force-complete', 'completed']
+```
+
+The REST API is `globallocks`
+```
+GET /wmstatsserver/data/globallocks HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+
+Example Output
+```
+{"result": [
+ "/Cosmics/Commissioning2015-PromptReco-v1/RECO","/Cosmics/CMSSW_7_3_2-CosmicSP-DQMHLTonRAWAOD_2017_TaskChain_InclParents_reqmgr2-v11/RAW-RECO"]}
+```
+
+`globallocks` will return a 503 error in a case where the WMStats data cache is empty.
+
+### Retrieving a list of locked parent datasets
+This API returns a list of parent datasets that are in use by workflows with `"IncludeParents": True` and the following statuses:
+```
+['assignment-approved', 'assigned', 'staging', 'staged', 'acquired',
+ 'running-open', 'running-closed', 'force-complete', 'completed']
+```
+
+A list of InputDatasets for these workflows is filtered from the WMStats data cache and DBS is queried via DBSReader.listDatasetParents() to create the list of parent datasets.
+
+The REST API is `parentlocks`
+```
+GET /wmstatsserver/data/parentlocks HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+
+Example output
+```
+{"result": [
+ "/Cosmics/Commissioning2015-v1/RAW"]}
+```
+
+`parentlocks` will return a 503 error in a case where the WMStats data cache is empty.
+
+### API Usage by Dynamo for Data Locking
+After the retirement of Unified, Dynamic Data Managment (DDM) will use a combination of the `globallocks`, `parentlocks` and `protectedlfns` APIs to determine the set of global datasets and unmerged files that are in use and should not be removed.
+
