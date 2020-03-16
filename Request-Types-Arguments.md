@@ -5,12 +5,9 @@ These are all accessible for the users to specify when creating a request. The r
 ## Navigating this page
 
 0. [[Common Arguments|Request-Types-Arguments#common-arguments-top]]
-   0. [[MonteCarlo|Request-Types-Arguments#montecarlo-top]]
-   0. [[DataProcessing|Request-Types-Arguments#dataprocessing-top]]
-     0. [[MonteCarloFromGEN|Request-Types-Arguments#montecarlofromgen-top]]
-     0. [[ReReco|Request-Types-Arguments#rereco-top]]
-     0. [[ReDigi|Request-Types-Arguments#redigi-top]]
-   0. [[TaskChain|Request-Types-Arguments#taskchain-top]]
+  0. [[DataProcessing|Request-Types-Arguments#dataprocessing-top]]
+    0. [[ReReco|Request-Types-Arguments#rereco-top]]
+  0. [[TaskChain|Request-Types-Arguments#taskchain-top]]
 0. [[Resubmission|Request-Types-Arguments#resubmission-top]]
 
 ## Common arguments [[(Top)|Request-Types-Arguments]]
@@ -64,33 +61,6 @@ These arguments affect all request types, unless otherwise specified in the spec
 | Multicore | String | "auto" or number of cores | Indicates if multicore CMSSW should be used and with how many cores | - |
 ***
 
-## MonteCarlo [[(Top)|Request-Types-Arguments]]
-
-### Required arguments
-
-| Argument | Type | Restrictions | Description |
-|:--------:|:----:|:------------:|:-----------:|
-| PrimaryDataset | String | Letters, numbers and underscores | Primary dataset for the output |
-| ConfigCacheID | String | ID of a valid CouchDB document | Configuration to be used in the production jobs |
-| GlobalTag | String | - | Global tag for the production jobs |
-| RequestNumEvents | Integer | Positive | Number of requested events 
-
-### Optional arguments 
-
-| Argument | Type | Restrictions | Description | Default |
-|:--------:|:----:|:------------:|:-----------:|:-------:|
-| Seeding | String | AutomaticSeeding or ReproducibleSeeding | Seeding to the be used in the production jobs | AutomaticSeeding |
-| ConfigCacheUrl | String | Couch URL format | URL to the CouchDB where the configuration documents are stored | Defaults to the CouchDB instance configured in the ReqMgr |
-| FilterEfficiency | Number | Positive | Efficiency for the production jobs (i.e. outputevents/inputevents) | 1.0 |
-| FirstEvent | Integer | Positive | Number for the first event to be produced | 1 |
-| FirstLumi | Integer | Positive | Number for the first lumi to be produced | 1 | 
-| MCPileup | String | Dataset format | Dataset to be used in the MixingModule in the jobs | - |
-| DataPileup | String | Dataset format | Dataset to be used in the DataMixingModule in the jobs | - |
-| EventsPerJob | Integer | Positive | Suggested number of events per job | Adjusted to produce 8h jobs based on the specified time per event |
-| EventsPerLumi | Integer | Positive | Number of events per lumi to be produced | Equal to the number of events per job |
-| LheInputFiles | String | "True" or "False" | Indicates if the request includes .lhe input files in the configuration | False |
-***
-
 ## DataProcessing [[(Top)|Request-Types-Arguments]]
 
 The following arguments are shared by MonteCarloFromGEN, ReReco and ReDigi requests.
@@ -116,21 +86,6 @@ The following arguments are shared by MonteCarloFromGEN, ReReco and ReDigi reque
 | EventsPerJob | Integer | Positive | Desired events per job if EventAwareLumiBased or EventBased are chosen as the splitting algorithm | Adjusted to produce 8h jobs based on the specified time per event |
 | LumisPerJob | Integer | Positive | Desired lumis per job if LumiBased is chosen as the splitting algorithm | 8 |
 | FilesPerJob | Integer | Positive | Desired files per job if FileBased is chosen as the splitting algorithm | 1 |
-***
-
-## MonteCarloFromGEN [[(Top)|Request-Types-Arguments]]
-
-### Required arguments
-
-| Argument | Type | Restrictions | Description |
-|:--------:|:----:|:------------:|:-----------:|
-| ConfigCacheID | String | ID of a valid CouchDB document | Configuration to be used in the processing jobs |
-
-### Optional arguments
-
-| Argument | Type | Restrictions | Description | Default |
-|:--------:|:----:|:------------:|:-----------:|:-------:|
-| PrimaryDataset | String | Letters, numbers and underscores | Primary dataset for the output, if different from the input | - |
 ***
 
 ## ReReco [[(Top)|Request-Types-Arguments]]
@@ -163,34 +118,6 @@ ReReco has the option of multiple skim tasks specified through the following arg
 | SkimEventsPerJob#N | Integer | Positive | Desired events per job if EventAwareLumiBased or EventBased are chosen as the splitting algorithm for the Nth skim | Adjusted to produce 8h jobs based on the specified time per event |
 | SkimLumisPerJob#N | Integer | Positive | Desired lumis per job if LumiBased is chosen as the splitting algorithm for the Nth skim | 8 |
 | SkimFilesPerJob#N | Integer | Positive | Desired files per job if FileBased is chosen as the splitting algorithm for the Nth skim | 1 |
-
-## ReDigi [[(Top)|Request-Types-Arguments]]
-
-### Required arguments
-
-| Argument | Type | Restrictions | Description |
-|:--------:|:----:|:------------:|:-----------:|
-| StepOneConfigCacheID | String | ID for a valid CouchDB document | Configuration to be used in the jobs of the first processing step |
-
-### Optional arguments
-
-| Argument | Type | Restrictions | Description | Default |
-|:--------:|:----:|:------------:|:-----------:|:-------:|
-| StepTwoConfigCacheID | String | ID for a valid CouchDB document | Configuration to be used in the jobs of the second processing step | - |
-| StepThreeConfigCacheID | String | ID for a valid CouchDB document | Configuration to be used in the jobs of the third processing step | - |
-| KeepStepOneOutput | String | "True" or "False" | Indicates if the output of the step one should be staged out of the worker node or not | True |
-| KeepStepTwoOutput | String | "True" or "False" | Indicates if the output of the step two should be staged out of the worker node or not | True |
-| StepOneOutputModuleName | String | - | Name of the output module from the step one to be processed in the step two | - |
-| StepTwoOutputModuleName | String | - | Name of the output module from the step two to be processed in the step three | - | 
-| StepTwoTimePerEvent | Number | Positive | Average time expected to process a single event in the step two, in seconds | The time per event of the step one |
-| StepTwoMemory | Number | Positive | Average RSS usage expected by a cmsRun process in the step two | The memory of the step one |
-| StepTwoSizePerEvent | Number | Positive | Average size contribution to the output for every event in the input for the step two, in KBytes | The size per event of the step one |
-| StepThreeTimePerEvent | Number | Positive | Average time expected to process a single event in the step three, in seconds | The time per event of the step one |
-| StepThreeMemory | Number | Positive | Average RSS usage expected by a cmsRun process in the step three | The memory of the step one |
-| StepThreeSizePerEvent | Number | Positive | Average size contribution to the output for every event in the input for the step three, in KBytes | The size per event of the step one |
-| MCPileup | String | Dataset format | Dataset to be used in the MixingModule in the jobs of the step one | - |
-| DataPileup | String | Dataset format | Dataset to be used in the DataMixingModule in the jobs of the step one | - |
-| DeterministicPileup | String | "True" or "False" | Indicates if the so-called deterministic pileup splitting should be used in the step one | False |
 
 ### Notes
 
