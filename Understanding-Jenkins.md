@@ -4,8 +4,6 @@ The homepage for our Jenkins tests is https://cmssdt.cern.ch/dmwm-jenkins/ which
 
 There are two tests that ultimately decide what Jenkins thinks about your pull request: DMWM-WMCore-PR-test and DMWM-WMAgent-TestAll. Each of these tests or "builds" starts other builds that test specific aspects.
 
-DMWM-WMCore-PR-test starts DMWM-PR-unittests, DMWM-WMCore-PR-pylint, and DMWM-WMCore-PR-27. DMWM-PR-unittests actually starts 12 jobs, each of which tests a "slice" of the unit tests since running them all in one process would take too long. Each of these slices feeds up when done to DMWM-PR-unittests. DMWM-PR-unittests, DMWM-WMCore-PR-pylint, and DMWM-WMCore-PR-27 all feed their information up to DMWM-WMCore-PR-test which does a final analysis of the results and decides if your PR passes or fails.
-
 ## How to interpret Jenkins's comments on your pull request
 
 Jenkins will post a summary message of how our tests and checks went into the GitHub conversation. It also produces a detailed report which is linked. The summary and report are broken down into three different sections:
@@ -71,6 +69,11 @@ This means that line 643 of the proposed version of HTCondorDataWorkflow.py had 
 
 ## Tasks executed by the CI Jenkins setup
 This is a short summary and break down of every single job/project executed in the DMWM Jenkins setup. I also try to highlight jobs using a docker container and checks for python3 compatibility.
+
+However, in short:
+* DMWM-WMCore-PR-test starts DMWM-PR-unittests, DMWM-WMCore-PR-pylint and DMWM-WMCore-PR-27.
+* DMWM-PR-unittests actually starts 12 jobs, where each of them corresponds to an "slice" of the unit. Each of those slices reports back to the DMWM-PR-unittests job, which aggregates the results of each slice.
+* DMWM-PR-unittests, DMWM-WMCore-PR-pylint and DMWM-WMCore-PR-27 all feed their results back to DMWM-WMCore-PR-test, which does a final analysis of the results and decides if your pull request passes or fails.
 
 ### HEAD/master tasks
 **DMWM-WMCore-TagBaseline**
