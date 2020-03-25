@@ -37,15 +37,16 @@ NOTE: The following content is about to be removed soon. These are some findings
 
 ```
 
-** General description: **
+**General description:**
+
 Checks for dataset distributions per site and makes replica requests.
 
-** Information sources: **
+**Information sources:**
    * ReqMgr2 - workflow list
    * Phedex - blocks per site
    * Oracle - ??
 
-** Code flow: **
+**Code flow:**
    - Gets all the Workflows in the previously mentioned status from reqmgr2 
    - Iterates through the workflows list and 
       - Checks for all output datasets in the workflow (for all the tasks)
