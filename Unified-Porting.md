@@ -102,7 +102,7 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
 
 ```
 
-   * Makes replica request to Phedex with the following parameters:
+      * Makes replica request to Phedex with the following parameters:
 
 ```
 priority='normal', approve=True, group='RelVal'
