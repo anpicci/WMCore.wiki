@@ -101,13 +101,13 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
  if "MinimumBias" in dsn and "SiStripCalMinBias" in process_string and tier != "ALCARECO": T2_CH_CERN
 
 ```
-...
+.
 
-* Makes replica request to Phedex with the following parameters: `priority='normal', approve=True, group='RelVal'`
+      * Makes replica request to Phedex with the following parameters: `priority='normal', approve=True, group='RelVal'`
 
     * Non-RelVal;
-    * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is: `priority, group, number of copies, destination`
-    * Makes subscriptions to DDM
+      * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is: `priority, group, number of copies, destination`
+      * Makes subscriptions to DDM
  
 
     
