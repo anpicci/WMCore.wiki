@@ -304,3 +304,31 @@ Host: cmsweb.cern.ch
 in request body, something like {'workflowName':'test', 'key2': 'value2', ...}
 ```
 For these auxiliary specific APIs, if the resource does not exist yet, a new document gets created.
+
+### Retrieving a list of locked parent datasets
+This API returns a list of parent datasets that are in use by workflows with `"IncludeParents": True` and the following statuses:
+```
+['assignment-approved', 'assigned', 'staging', 'staged', 'acquired',
+ 'running-open', 'running-closed', 'force-complete', 'completed']
+```
+
+A list of InputDatasets for these workflows is obtained via a CouchDB view and DBS is queried via DBSReader.listDatasetParents() to create the list of parent datasets.
+
+The REST API is `parentlocks`
+```
+GET /reqmgr2/data/parentlocks HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+
+Example output
+```
+{"result": [
+ {
+  "ConfigType": "PARENT_LOCKS", 
+  "parentlocks": [
+    "/Cosmics/Commissioning2015-v1/RAW", 
+    "/HLTPhysics/Run2017B-v1/RAW"
+  ]
+}]}
+```
