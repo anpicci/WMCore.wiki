@@ -91,7 +91,7 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
     * RelVal: 
         * Assigns different destinations in a per data tier basis. Uses the following mapping:
 
-        ```
+```
  ALCARECO:         T2_CH_CERN
  GEN-SIM:          T1_US_FNAL_Disk
  GEN-SIM-DIGI-RAW: T1_US_FNAL_Disk
@@ -100,6 +100,7 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
  if "MinimumBias" in dsn and "SiStripCalMinBias" in process_string and tier != "ALCARECO": T2_CH_CERN
 ```
 
+...
         * Makes replica request to Phedex with the following parameters: `priority='normal', approve=True, group='RelVal'`
 
 
