@@ -85,6 +85,30 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
 <https://dmytro.web.cern.ch/dmytro/cmsprodmon/workflows.php?campaign=%>
 
 **Code flow:**
-  
-    
+   - Builds Workflow lists from sql/Oracle database:
+   - For every workflow tries to create the proper dataset transfer subscription during the final status transition - complete/closed-out/announced and then update workflow status in both Oracle database and Reqmgr.
+   - Treats RelVal and non-RelVal workflows differently:
+      - RelVal: 
+         -  Assigns different destinations in a per data tier basis. Uses the following mapping:
+```
+ ALCARECO:         T2_CH_CERN
+ GEN-SIM:          T1_US_FNAL_Disk
+ GEN-SIM-DIGI-RAW: T1_US_FNAL_Disk
+ GEN-SIM-RECO:     T1_US_FNAL_Disk
+ if "RelValTTBar" in dsn and "TkAlMinBias" in process_string and tier != "ALCARECO":       T2_CH_CERN
+ if "MinimumBias" in dsn and "SiStripCalMinBias" in process_string and tier != "ALCARECO": T2_CH_CERN
+```
+         - makes replica request to Phedex with the following parameters:
+```
+priority='normal', approve=True, group='RelVal'
+```
+
+      - Non-RelVal;
+         - Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is:
+```
+priority, group, number of copies, destination
+         - Makes subscriptions to DDM
+```
+ 
+
     
