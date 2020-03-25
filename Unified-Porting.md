@@ -50,9 +50,9 @@ Checks for dataset distributions per site and makes replica requests.
    - Gets all the Workflows in the previously mentioned status from reqmgr2 
    - Iterates through the workflows list and 
       - Checks for all output datasets in the workflow (for all the tasks)
-      - Gets dataset blocks and all the sites where each block has replicas from phedex url: [1] and returns them organised per site. (ignores sites with 'Buffer', 'Export' or 'MSS' in nodename.)
+      - Gets dataset blocks and all the sites where each block has replicas from phedex url: `[1]` and returns them organised per site. (ignores sites with 'Buffer', 'Export' or 'MSS' in nodename.)
 
-        [1]: https://cmsweb.cern.ch/phedex/datasvc/json/prod/blockreplicas?dataset=/SingleMuon/Run2018A-12Nov2019_UL2018-v2/AOD
+        `[1]`: <https://cmsweb.cern.ch/phedex/datasvc/json/prod/blockreplicas?dataset=/SingleMuon/Run2018A-12Nov2019_UL2018-v2/AOD>
 
       - Checks for ongoing deletions
       - Accumulates all results (from all the workflows) in a common dictionary - again blocks per site (looses the information regarding the workflow)
