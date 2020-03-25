@@ -63,9 +63,8 @@ It includes transient output LFNs as well as the final unmerged LFNs.
 
 Workflows in one of the following statuses are considered as active in the system:
 ```
-['assigned', 'staging', 'staged', 'acquired',
-'running-open', 'running-closed', 'force-complete',
-'completed', 'closed-out']
+['assignment-approved', 'assigned', 'staging', 'staged', 'acquired', 'failed',
+ 'running-open', 'running-closed', 'force-complete', 'completed', 'closed-out']
 ```
 
 The REST API is `protectedlfns`
@@ -91,8 +90,8 @@ Host: cmsweb.cern.ch
 ###  Retrieving a list of locked datasets
 This API returns a list of datasets that are in use by workflows with the following statuses:
 ```
-['assignment-approved', 'assigned', 'staging', 'staged', 'acquired',
- 'running-open', 'running-closed', 'force-complete', 'completed']
+['assignment-approved', 'assigned', 'staging', 'staged', 'acquired', 'failed',
+ 'running-open', 'running-closed', 'force-complete', 'completed', 'closed-out']
 ```
 
 The REST API is `globallocks`
