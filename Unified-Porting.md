@@ -98,22 +98,10 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
  GEN-SIM-RECO:     T1_US_FNAL_Disk
  if "RelValTTBar" in dsn and "TkAlMinBias" in process_string and tier != "ALCARECO":       T2_CH_CERN
  if "MinimumBias" in dsn and "SiStripCalMinBias" in process_string and tier != "ALCARECO": T2_CH_CERN
-
 ```
 
-         * makes replica request to Phedex with the following parameters:
+      * Makes replica request to Phedex with the following parameters:
 
-```
-priority='normal', approve=True, group='RelVal'
-```
-
-      * Non-RelVal;
-         * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is:
-
-```
-priority, group, number of copies, destination
-```
-         * Makes subscriptions to DDM
 
  
 
