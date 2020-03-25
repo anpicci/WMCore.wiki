@@ -110,30 +110,6 @@ Example Output
 
 `globallocks` will return a 503 error in a case where the WMStats data cache is empty.
 
-### Retrieving a list of locked parent datasets
-This API returns a list of parent datasets that are in use by workflows with `"IncludeParents": True` and the following statuses:
-```
-['assignment-approved', 'assigned', 'staging', 'staged', 'acquired',
- 'running-open', 'running-closed', 'force-complete', 'completed']
-```
-
-A list of InputDatasets for these workflows is filtered from the WMStats data cache and DBS is queried via DBSReader.listDatasetParents() to create the list of parent datasets.
-
-The REST API is `parentlocks`
-```
-GET /wmstatsserver/data/parentlocks HTTP/1.1
-Accept: application/json
-Host: cmsweb.cern.ch
-```
-
-Example output
-```
-{"result": [
- "/Cosmics/Commissioning2015-v1/RAW"]}
-```
-
-`parentlocks` will return a 503 error in a case where the WMStats data cache is empty.
-
 ### API Usage by Dynamo for Data Locking
-After the retirement of Unified, Dynamic Data Managment (DDM) will use a combination of the `globallocks`, `parentlocks` and `protectedlfns` APIs to determine the set of global datasets and unmerged files that are in use and should not be removed.
+After the retirement of Unified, Dynamic Data Managment (DDM) will use a combination of the `globallocks` the ReqMgr2 API `parentlocks` and `protectedlfns` APIs to determine the set of global datasets and unmerged files that are in use and should not be removed.
 
