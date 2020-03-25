@@ -88,8 +88,8 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
    - Builds Workflow lists from sql/Oracle database:
    - For every workflow tries to create the proper dataset transfer subscription during the final status transition - complete/closed-out/announced and then update workflow status in both Oracle database and Reqmgr.
    - Treats RelVal and non-RelVal workflows differently:
-      - RelVal: 
-         -  Assigns different destinations in a per data tier basis. Uses the following mapping:
+      * RelVal: 
+         *  Assigns different destinations in a per data tier basis. Uses the following mapping:
 
 ```
  ALCARECO:         T2_CH_CERN
@@ -101,19 +101,19 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
 
 ```
 
-         - makes replica request to Phedex with the following parameters:
+         * makes replica request to Phedex with the following parameters:
 
 ```
 priority='normal', approve=True, group='RelVal'
 ```
 
-      - Non-RelVal;
-         - Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is:
+      * Non-RelVal;
+         * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is:
 
 ```
 priority, group, number of copies, destination
 ```
-         - Makes subscriptions to DDM
+         * Makes subscriptions to DDM
 
  
 
