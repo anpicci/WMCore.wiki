@@ -34,6 +34,7 @@ Block level subscriptions:
 |              | 'running-closed', 'force-complete',    | vocms0268       |
 |              | 'completed', 'closed-out'              | single threaded |
 +--------------+----------------------------------------+-----------------+
+
 ```
 
 ** General description: **
