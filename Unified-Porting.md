@@ -72,6 +72,8 @@ Checks for dataset distributions per site and makes replica requests.
 |              |                                        | announce & close|	
 +--------------+----------------------------------------+-----------------+
 
+```
+
 **General description:**
 
 Checks for workflows to be closed and moves their status in both ReqMgr and Oracle Database (oracle reflects the workflow status regarding the unified state machinery). Makes Output Datasets subscriptions && Dataset announcements. 
