@@ -23,3 +23,16 @@ This wiki is meant to list debugging use cases, either to solve/debug Operations
 **Solution:** there are many possible reasons for having a subscription stuck, so there is no common solution. Among the checks we can perform are: correlate the subscription to its fileset and workflow task; check whether they have files either in the available or acquired tables.
 
 **Details:** further details can be extracted from this github issue: https://github.com/dmwm/WMCore/issues/9568
+
+### [Dev/Ops] Find all the output blocks for a given workflow name
+**Problem:** There might be a situation where we need to invalidate (in PhEDEx and DBS) blocks produced by a given workflow. Among the reasons, it could be that there were two workflows writing to the same output (like a duplicate ACDC). 
+
+**Solution:** we need to find out which agents were processing that given workflow. With that information in hands, we can then query their local SQL database and list all the output blocks (from all the tasks). What to do then with the output blocks, is out of the scope of this debugging.
+
+**Details:** a SQL query like the following can yield all the output blocks (starting from files associated to blocks) for a given workflow
+```
+SELECT dbsbuffer_block.id AS blockid, dbsbuffer_block.blockname AS blockname FROM dbsbuffer_block
+  INNER JOIN dbsbuffer_file ON dbsbuffer_block.id = dbsbuffer_file.block_id
+  INNER JOIN dbsbuffer_workflow ON dbsbuffer_file.workflow = dbsbuffer_workflow.id
+  WHERE dbsbuffer_workflow.name='cmsunified_ACDC0_Run2016B-v2-ZeroBias2-21Feb2020_UL2016_HIPM_1068p1_200313_133114_5167';
+```
