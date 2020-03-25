@@ -1,4 +1,4 @@
-NOTE: most of this content has been adapted and migrated to https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-Transferor , reflecting the latest discussions as of 2019. So we will probably deprecated this wiki in the near future.
+*NOTE:* most of this content has been adapted and migrated to https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-Transferor , reflecting the latest discussions as of 2019. So we will probably deprecated this wiki in the near future.
 
 
 ## Transferer.py porting
@@ -21,7 +21,7 @@ NOTE: most of this content has been adapted and migrated to https://github.com/d
     
 ## Output data placement from Unified Perspective:
      
-NOTE: The following content is about to be removed soon. These are some findings about how output data placement is implemented in Unified so far. We are keeping it here until we have a solid design plans for the implementation in MicroServices. 
+*NOTE:* The following content is about to be removed soon. These are some findings about how output data placement is implemented in Unified so far. We are keeping it here until we have a solid design plans for the implementation in MicroServices. 
 
 
 ### Block level subscriptions:
@@ -58,6 +58,37 @@ Checks for dataset distributions per site and makes replica requests.
       - Accumulates all results (from all the workflows) in a common dictionary - again blocks per site (looses the information regarding the workflow)
    - Iterates through the list of all blocks per site and makes replica requests for all of them. No check is done on previous replica status. (auto approves them)
 
-     
+
+### Dataset level subscriptions:
+
+```
++--------------+----------------------------------------+-----------------+
+| Script       | workflow/request status                | comments        | 
++--------------+----------------------------------------+-----------------+
+| closor.py    | 'close', 'announce', 'closed-out'      | running on:     |
+|              |                                        | vocms0272       |
+|              |                                        | multithreaded   |
+|	       |                                        | 2 run modes:    |
+|              |                                        | announce & close|	
++--------------+----------------------------------------+-----------------+
+
+**General description:**
+
+Checks for workflows to be closed and moves their status in both ReqMgr and Oracle Database (oracle reflects the workflow status regarding the unified state machinery). Makes Output Datasets subscriptions && Dataset announcements. 
+
+**Information sources:**
+   - MongoDB - closeoutInfo, campaignInfo
+   - ReqMgr2 - worflowInfo, workflow status in general, builds a list of all workflows in status ‘closed-out’,    reads expected lumis
+   - Oracle - wf lists (it may also use direct sql queries to DBS - not sure)
+   - unifiedConfiguration.json
+   - DDM (Dynamo Data Management system) - transfer subscriptions
+   - DBS3 - dataset lumis, blocks list per dataset and sites
+   - Phedex - checks block replica distribution per site
+   - Checks the status of the following components/external services at startup: Mcm, wtc, jira (uses direct queries to the service)
+   - There are a few hard coded references to Dima’s page like: 
+<https://dmytro.web.cern.ch/dmytro/cmsprodmon/workflows.php?campaign=%>
+
+**Code flow:**
+  
     
     
