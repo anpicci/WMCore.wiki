@@ -308,8 +308,8 @@ For these auxiliary specific APIs, if the resource does not exist yet, a new doc
 ### Retrieving a list of locked parent datasets
 This API returns a list of parent datasets that are in use by workflows with `"IncludeParents": True` and the following statuses:
 ```
-['assignment-approved', 'assigned', 'staging', 'staged', 'acquired',
- 'running-open', 'running-closed', 'force-complete', 'completed']
+['assignment-approved', 'assigned', 'staging', 'staged', 'acquired', 'failed',
+ 'running-open', 'running-closed', 'force-complete', 'completed', 'closed-out']
 ```
 
 A list of InputDatasets for these workflows is obtained via a CouchDB view and DBS is queried via DBSReader.listDatasetParents() to create the list of parent datasets.
