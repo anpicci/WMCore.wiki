@@ -110,5 +110,5 @@ Example Output
 `globallocks` will return a 503 error in a case where the WMStats data cache is empty.
 
 ### API Usage by Dynamo for Data Locking
-After the retirement of Unified, Dynamic Data Managment (DDM) will use a combination of the `globallocks` the ReqMgr2 API `parentlocks` and `protectedlfns` APIs to determine the set of global datasets and unmerged files that are in use and should not be removed.
+After the retirement of Unified, Dynamic Data Managment (DDM) will use a combination of the WMStats `globallocks` and `protectedlfns` APIs plus the ReqMgr2 API `parentlocks` API to determine the set of global datasets and unmerged files that are in use and should not be removed.
 
