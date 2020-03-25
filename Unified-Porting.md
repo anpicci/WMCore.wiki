@@ -17,8 +17,45 @@ NOTE: most of this content has been adapted and migrated to https://github.com/d
 3. Dataset deletion
     * DDM service will query to reqmgr to check whether given dataset is ready to be deleted.
     * DDM will handle internal locks from other sources as well as reqmgr query result to handle the deletion 
-     
+
     
+## Output data placement from Unified Perspective:
+     
+NOTE: The following content is about to be removed soon. These are some findings about how output data placement is implemented in Unified so far. We are keeping it here until we have a solid design plans for the implementation in MicroServices. 
+
+
+Block level subscriptions:
+
+````
++--------------+----------------------------------------+-----------------+
+| Script       | workflow/request status                | comments        | 
++--------------+----------------------------------------+-----------------+
+| subsribor.py | 'assigned', 'acquired', 'running-open',| running on:     |
+|              | 'running-closed', 'force-complete',    | vocms0268       |
+|              | 'completed', 'closed-out'              | single threaded |
++--------------+----------------------------------------+-----------------+
+```
+
+** General description: **
+Checks for dataset distributions per site and makes replica requests.
+
+** Information sources: **
+   * ReqMgr2 - workflow list
+   * Phedex - blocks per site
+   * Oracle - ??
+
+** Code flow: **
+   - Gets all the Workflows in the previously mentioned status from reqmgr2 
+   - Iterates through the workflows list and 
+      - Checks for all output datasets in the workflow (for all the tasks)
+      - Gets dataset blocks and all the sites where each block has replicas from phedex url: [1] and returns them organised per site. (ignores sites with 'Buffer', 'Export' or 'MSS' in nodename.)
+
+        [1]: https://cmsweb.cern.ch/phedex/datasvc/json/prod/blockreplicas?dataset=/SingleMuon/Run2018A-12Nov2019_UL2018-v2/AOD
+
+      - Checks for ongoing deletions
+      - Accumulates all results (from all the workflows) in a common dictionary - again blocks per site (looses the information regarding the workflow)
+   - Iterates through the list of all blocks per site and makes replica requests for all of them. No check is done on previous replica status. (auto approves them)
+
      
     
     
