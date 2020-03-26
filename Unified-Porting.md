@@ -107,7 +107,8 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
 ...
 
 * Non-RelVal;
-        * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is: `priority, group, number of copies, destination`
+        * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is: `priority, group, number of copies, destination`.
+
         * Makes subscriptions to DDM
  
 
