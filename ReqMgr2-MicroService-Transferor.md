@@ -101,7 +101,29 @@ Primary data: This is a direct translation. A Rucio container distributed at the
 
 Parent data: This is tricky to get the right parents at the right sites. You could micromanage this on a block by block level with a rule per block. Or you just make sure the parent and child datasets are both present at the same site. You could even make a higher level container which contained the parent and the child and require that that be put completely at a site. That way Rucio could pick the site and by deleting one rule, you clean up.
 
+### About the RSE quota report
+
+During every cycle of the MSTransferor, we collect storage information such as:
+* quota for a given group/account
+* data storage committed and used
+and that summary reported is recorded in the logs, e.g.:
+```
+2020-03-26 23:07:33,647:INFO:RSEQuotas: Summary of the current quotas (in TB - Terabytes):
+2020-03-26 23:07:33,647:DEBUG:RSEQuotas:   T1_DE_KIT_Disk:		bytes_limit: 2676.00, bytes_used: 3167.57, bytes_remaining: -491.57, quota: 2676.00, quota_avail: -491.57
+2020-03-26 23:07:33,648:DEBUG:RSEQuotas:   T1_ES_PIC_Disk:		bytes_limit: 882.00, bytes_used: 2161.76, bytes_remaining: -1279.76, quota: 882.00, quota_avail: -1279.76
+...
+```
+
+where:
+* `bytes_limit` and `quota` represent the quota for a given group/account, i.e., it's the maximum amount of data that can be placed under that group/account at a specific site.
+* `bytes_used` represents how much data has already been subscribed and approved for a given group/account (thus, not necessarily all transferred over)
+* `bytes_remaining` represents how many bytes are free, taken from: `quota - bytes_used`, that's why it's sometimes negative.
+* `quota_avail` represents a fraction of the total group/account quota. This is a configurable parameter and it's currently set to 80%.
+
+In short, `quota_avail` is the metric used to evaluate whether MSTransferor can or cannot put data in a given site.
+
 ## Injecting Unified campaigns into central CouchDB (plus test campaigns)
+
 In order to properly test MSTransferor and MSMonitor services, we need to inject the test campaigns (and
 the real campaigns available in the Unified database/MongoDB). Here is what we can do at this very moment,
 until we have a way to keep unified campaigns in synchronized in central CouchDB.
