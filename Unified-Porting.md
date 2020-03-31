@@ -110,7 +110,13 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
 
                 ddm_instructions = CI.campaigns[campaign]['DDMcopies']
 
-          The list of parameters is: `priority, group, number of copies, destination`. The key 'DDMcopies' does not exist in the camapign configuration.json file [1]. It seems it is added into MongoDB from some other source
+          The list of parameters is: `priority, group, number of copies, destination`. The key `['DDMcopies']` does not exist in the camapaign configuration file `capaigns.json`[1]. It seems the information is added into MongoDB from some other source. For those workflows that Unified really cannot find any information on how  to configure the request to ddm it just submits with `None` like this:
+
+                status = pass_to_dynamo( [out], N = n_copies, sites=destinations if destinations else None, group = group_spec if group_spec else None)
+          when sites are missing it assumes:
+
+                if sites == None or sites == []:
+                    sites = ['T2_*','T1_*_Disk']
 
           [1] https://github.com/CMSCompOps/WmAgentScripts/blob/master/campaigns.json#L273
 
