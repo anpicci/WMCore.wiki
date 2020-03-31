@@ -50,7 +50,7 @@ Checks for dataset distributions per site and makes replica requests.
    - Gets the Workflows list from reqmgr2 
    - Iterates through the workflows list and collects the information about all the blocks produced 
    - From Phedex gets the information about block distribution per site (looses the information regarding the workflow)
-   - Iterates through the list of all blocks per site and makes replica requests for all of them. No check is done on previous replica status. (auto approves them)
+   - Iterates through the list of all blocks per site and makes replica requests for all of them, `group="DataOps"` . No check is done on previous replica status. (auto approves them)
 
 
 ### Dataset level subscriptions:
