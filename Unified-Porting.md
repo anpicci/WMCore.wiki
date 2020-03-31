@@ -101,13 +101,13 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
 ```
 
 
-* Makes replica request to Phedex with the following parameters: `priority='normal', approve=True, group='RelVal'`
+* Makes replica request to Phedex with the following parameters: `priority='normal', approve=True, group='RelVal'` . For RelVal workflows we have well defined policy for output data location - that's why it uses Phedex. 
 
 
-* Non-RelVal:
-* Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is: `priority, group, number of copies, destination`.
+    * Non-RelVal:
+        * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is: `priority, group, number of copies, destination`. For non-RelVal workflows the policy of output data placement is not defined. The only requirement is to have N number of copies. That's why DDM can be used and led data transfer machinery to decide the final destination for the datasets.
 
-* Makes subscriptions to DDM
+        * Makes subscriptions to DDM
  
 
     
