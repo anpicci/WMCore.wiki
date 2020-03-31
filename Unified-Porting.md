@@ -107,6 +107,7 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
 
     * Non-RelVal:
         * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. 
+
                 ddm_instructions = CI.campaigns[campaign]['DDMcopies']
 
           The list of parameters is: `priority, group, number of copies, destination`. The key 'DDMcopies' does not exist in the camapign configuration.json file [1]. It seems it is added into MongoDB from some other source
