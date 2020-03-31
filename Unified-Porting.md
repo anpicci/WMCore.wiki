@@ -99,7 +99,8 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
  if "RelValTTBar" in dsn and "TkAlMinBias" in process_string and tier != "ALCARECO":       T2_CH_CERN
  if "MinimumBias" in dsn and "SiStripCalMinBias" in process_string and tier != "ALCARECO": T2_CH_CERN
 ```
-For RelVal datatiers not matching any of the above rules, No action is taken.
+
+* For RelVal datatiers not matching any of the above rules, No action is taken.
 
         * Makes replica request to Phedex with the following parameters: `priority='normal', approve=True, group='RelVal'` . For RelVal workflows we have well defined policy for output data location - that's why it uses Phedex. 
 
