@@ -106,9 +106,15 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
 
 
     * Non-RelVal:
-        * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. The list of parameters is: `priority, group, number of copies, destination`. For non-RelVal workflows the policy of output data placement is not defined. The only requirement is to have N number of copies. That's why DDM can be used and led data transfer machinery to decide the final destination for the datasets.
+        * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. 
+                ddm_instructions = CI.campaigns[campaign]['DDMcopies']
 
-        * Makes subscriptions to DDM
+          The list of parameters is: `priority, group, number of copies, destination`. The key 'DDMcopies' does not exist in the camapign configuration.json file [1]. It seems it is added into MongoDB from some other source
+
+          [1] https://github.com/CMSCompOps/WmAgentScripts/blob/master/campaigns.json#L273
+
+        * Makes subscriptions to DDM. For non-RelVal workflows the policy of output data placement is not defined. The only requirement is to have N number of copies. That's why DDM can be used and led data transfer machinery to decide the final destination for the datasets.
+
  
 
     
