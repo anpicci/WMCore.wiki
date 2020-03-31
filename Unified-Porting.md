@@ -92,12 +92,12 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
         * Assigns different destinations in a per data tier basis. Uses the following mapping:
 
             
-            ALCARECO:         T2_CH_CERN
-            GEN-SIM:          T1_US_FNAL_Disk
-            GEN-SIM-DIGI-RAW: T1_US_FNAL_Disk
-            GEN-SIM-RECO:     T1_US_FNAL_Disk
-            if "RelValTTBar" in dsn and "TkAlMinBias" in process_string and tier != "ALCARECO":       T2_CH_CERN
-            if "MinimumBias" in dsn and "SiStripCalMinBias" in process_string and tier != "ALCARECO": T2_CH_CERN
+                ALCARECO:         T2_CH_CERN
+                GEN-SIM:          T1_US_FNAL_Disk
+                GEN-SIM-DIGI-RAW: T1_US_FNAL_Disk
+                GEN-SIM-RECO:     T1_US_FNAL_Disk
+                if "RelValTTBar" in dsn and "TkAlMinBias" in process_string and tier != "ALCARECO":       T2_CH_CERN
+                if "MinimumBias" in dsn and "SiStripCalMinBias" in process_string and tier != "ALCARECO": T2_CH_CERN
             
 
             For RelVal datatiers not matching any of the above rules, No action is taken.
