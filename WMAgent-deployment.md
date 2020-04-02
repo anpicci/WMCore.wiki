@@ -18,47 +18,47 @@
 At this point, you should have gone through the pre-requisites, especially the changes required to WMAgent.secrets (if not, go back there!)
 From lxplus or aiadm, access the node with your own account and then switch to cmst1.
 
-`$ ssh vocmsXXX`
+`ssh vocmsXXX`
 
-`$ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc`
+`sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc`
 
 
 Download the deployment script:
 
-`$ cd /data/srv`
+`cd /data/srv`
 
-`$ wget -nv https://raw.githubusercontent.com/dmwm/WMCore/[wmcore_tag]/deploy/deploy-wmagent.sh`
+`wget -nv https://raw.githubusercontent.com/dmwm/WMCore/[wmcore_tag]/deploy/deploy-wmagent.sh`
 
 ## 2. Deploying the agent
 First, read the help/usage of the script by:
 
-`$ sh deploy-wmagent.sh`
+`sh deploy-wmagent.sh`
 
 There are several things you need to provide in the command line, again, read the script help from the above command. Otherwise, this would be an example of WMAgent deployment:
 
-`$ sh deploy-wmagent.sh -w 1.1.18.patch2 -c HG1811b -t testbed-dev -p "6986" -r comp=comp`
+`sh deploy-wmagent.sh -w 1.1.18.patch2 -c HG1811b -t testbed-dev -p "6986" -r comp=comp`
 
 The command above would deploy WMAgent version 1.0.7.pre10, using HG1506c dmwm/deployment tag, setting the agent name to alan-devvm, applying the 5932 and 5949 official pull requests from WMCore repo and, finally, retrieving the wmagent RPM from Alan's private repository (comp.pre.amaltaro).
 
 ## 3. Final check and starting services
 Once you finish the deployment of the agent, it's worth it to check whether the config.py contains the correct configuration (according to arguments from the command line and the secrets file). Run:
 
-`$ source /data/admin/wmagent/env.sh`
-`$ less config/wmagent/config.py`
+`source /data/admin/wmagent/env.sh`
+`less config/wmagent/config.py`
 
 IF everything is Ok, you just need to start the components, since the services (couchdb and mysql) are started during the deployment procedure. To start all the components (the agent itself), run:
 
-`$ $manage start-agent`
+`$manage start-agent`
 
 ## 4. Additional commands
 If you made some changes to the code and want to restart the agent (all components), type:
 
-`$ $manage stop-agent`
-`$ $manage start-agent`
+`$manage stop-agent`
+`$manage start-agent`
 
 If you want restart only specific components, type:
 
-`$ $manage execute-agent wmcoreD --restart --components=DBS3Upload`
+`$manage execute-agent wmcoreD --restart --components=DBS3Upload`
 
 # Deployment of a new agent in production
 ## CERN agents
@@ -69,16 +69,16 @@ Ask for a new machine configured by puppet from the VOC. The machine needs to be
 ### 2. Upgrading an existing agent 
 
 #### Login to the machine and setup the environment:
-`$ ssh vocmsXXX`
+`ssh vocmsXXX`
 
-`$ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc`
+`sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc`
 
-`$ agentenv`
+`agentenv`
 
 #### Check for the version of the agent currently installed and if it is drained for sure. 
 **!!! DO NOT START !!!** any further actions if the agent is not completely drained.
 
-`$ condor_q` 
+`condor_q` 
 
 You should see and empty queue:
 
@@ -91,7 +91,7 @@ Total for all users: 0 jobs; 0 completed, 0 removed, 0 idle, 0 running, 0 held, 
 
 ```
 
-`$ runningagent`
+`runningagent`
 
 ``` 
 cmst1    1376194  0.0  0.0 112712   948 pts/1    S+   16:22   0:00 grep -E couch|wmcore|mysql|beam
@@ -99,21 +99,21 @@ cmst1    1376194  0.0  0.0 112712   948 pts/1    S+   16:22   0:00 grep -E couch
 
 Check the status of the agent:
 
-`$ $manage status`
+`$manage status`
 
 And in case there is something still running:
 
-`$ $manage stop-agent`
+`$manage stop-agent`
 
-`$ $manage stop-services`
+`$manage stop-services`
 
 Unregister the agent from WMStat - Clean the document from the WMStat database:
  
-```$ $manage execute-agent wmagent-unregister-wmstats `hostname -f` ```
+```$manage execute-agent wmagent-unregister-wmstats `hostname -f` ```
 
  #### Clean the database
 
-`$ $manage execute-agent clean-oracle`
+`$manage execute-agent clean-oracle`
 
 ```
 Executing clean-oracle  ...
@@ -139,19 +139,19 @@ Done!
 ```
 
 ### Copy the old config:
-`$ cp -av /data/srv/wmagent/current/config/wmagent/config.py /data/srv/config.py.$(date -I)`
+`cp -av /data/srv/wmagent/current/config/wmagent/config.py /data/srv/config.py.$(date -I)`
 
 ### Remove the old agent
 
-`$ rm -fr  /data/srv/wmagent/v1.2.4.patch2/`
+`rm -fr  /data/srv/wmagent/v1.2.4.patch2/`
 
 ### Restart the whole node
 
 Logout from cmst1 account and reboot
 
 ```
-$ exit
-$ sudo reboot
+exit
+sudo reboot
 ```
 
 ### Run puppet manually
@@ -160,27 +160,27 @@ Once the machine is up again login and run puppet manually. Even though the mach
 
 ```
 [lxplus** ]$ ssh vocms**.cern.ch
-$ sudo -s 
-$ sudo /opt/puppetlabs/bin/puppet agent -tv
+sudo -s 
+sudo /opt/puppetlabs/bin/puppet agent -tv
 ```
 
 ### Delete any leftovers from previous deployments
 
 ``` 
-$ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc
-$ cd /data/srv
-$ rm -rf deploy*
+sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc
+cd /data/srv
+rm -rf deploy*
 ```
 
 ### Check WMAgent.seecrets file:
 
-`$ vi /data/admin/wmagent/WMAgent.secrets`
+`vi /data/admin/wmagent/WMAgent.secrets`
 
 Watch for 'ORACLE_TNS' and 'RUCIO_ACCOUNT'
 
 ### Download the wmagent deploy script from master this time.
 
-`$  wget -nv https://raw.githubusercontent.com/dmwm/WMCore/master/deploy/deploy-wmagent.sh`
+`wget -nv https://raw.githubusercontent.com/dmwm/WMCore/master/deploy/deploy-wmagent.sh`
 
 ### Run the wmagent deployment script
 
@@ -222,7 +222,7 @@ Watch out for errors. Need to go through every step in the installation and conf
 Check that the newly generated config file differs from the previous one only by the agent version (or reflects changes that you made intentionally):
 
 ```
-$ diff -u  config/wmagent/config.py /data/srv/config.py.$(date -I)  |less
+diff -u  config/wmagent/config.py /data/srv/config.py.$(date -I)  |less
 ```
 
 
@@ -234,13 +234,13 @@ Check the status of the agent in its local couchdb by visiting the following (ch
 
 ### Run the agent
 ```
-$ agentenv
-$ manage start-agent
+agentenv
+$manage start-agent
 ```
 
 ### Eventually Once the agent is validated you do not need deployment output and the old config, clean:
 ```
-$ rm /data/srv/*$(date -I)
+rm /data/srv/*$(date -I)
 ``` 
 
 ### Edit the relevant twiki:
