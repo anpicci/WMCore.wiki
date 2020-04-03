@@ -24,6 +24,16 @@ This wiki is meant to list debugging use cases, either to solve/debug Operations
 
 **Details:** further details can be extracted from this github issue: https://github.com/dmwm/WMCore/issues/9568
 
+###[Dev/Ops] Debug where (in which component in the system) the Workflow has stuck 
+**Problem:** While traversing the whole chain from ReqMgr to the final Worker node for calculation and back a workflow can get stuck in any state (from 'new' to 'announced' [1]). For any each of those states there is its respective components in the system which holds the workflow at the moment. 
+
+[1] https://github.com/dmwm/WMCore/blob/master/doc/wmcore/RequestStateTransition.png
+
+**Solution:** As an example the WF may stay in 'Aquired' or 'Running Open' in the agent, but Condor may have not generated jobs for it. So the corresponding action in this case should be to try to find the WF in the local Work queue and eventually the jobs (if there are any) in the condor queue and compare the results. One way of querying the local Work queue should be to tunnel do the agent, then one can access the couch futon interface. Alternative to that approach is to parse WorkQueueManager logs. For the condor queue a simple condor_q with the proper constrains will do. 
+
+**Details:** This was just one of the possible status transitions discussed above. We need to add similar  details for the rest. 
+
+
 ### [Dev/Ops] Find all the output blocks for a given workflow name
 **Problem:** There might be a situation where we need to invalidate (in PhEDEx and DBS) blocks produced by a given workflow. Among the reasons, it could be that there were two workflows writing to the same output (like a duplicate ACDC). 
 
