@@ -24,7 +24,7 @@ This wiki is meant to list debugging use cases, either to solve/debug Operations
 
 **Details:** further details can be extracted from this github issue: https://github.com/dmwm/WMCore/issues/9568
 
-###[Dev/Ops] Debug where (in which component in the system) the Workflow has stuck 
+### [Dev/Ops] Debug where (in which component of the system) a Workflow has stuck 
 **Problem:** While traversing the whole chain from ReqMgr to the final Worker node for calculation and back a workflow can get stuck in any state (from 'new' to 'announced' [1]). For any each of those states there is its respective components in the system which holds the workflow at the moment. 
 
 [1] https://github.com/dmwm/WMCore/blob/master/doc/wmcore/RequestStateTransition.png
