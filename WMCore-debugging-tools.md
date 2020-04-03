@@ -31,8 +31,9 @@ This wiki is meant to list debugging use cases, either to solve/debug Operations
 
 **Solution:** As an example the WF may stay in 'Aquired' or 'Running Open' in the agent, but Condor may have not generated jobs for it. So the corresponding action in this case should be to try to find the WF in the local Work queue and eventually the jobs (if there are any) in the condor queue and compare the results. One way of querying the local Work queue should be to tunnel do the agent, then one can access the couch futon interface. Alternative to that approach is to parse WorkQueueManager logs. For the condor queue a simple condor_q with the proper constrains will do. 
 
-**Details:** This was just one of the possible status transitions discussed above. We need to add similar  details for the rest. 
+**Details:** This was just one of the possible status transitions discussed above. We need to add similar  details for all the rest of the status transitions [2]. 
 
+[2] https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/ReqMgr/DataStructs/RequestStatus.py
 
 ### [Dev/Ops] Find all the output blocks for a given workflow name
 **Problem:** There might be a situation where we need to invalidate (in PhEDEx and DBS) blocks produced by a given workflow. Among the reasons, it could be that there were two workflows writing to the same output (like a duplicate ACDC). 
