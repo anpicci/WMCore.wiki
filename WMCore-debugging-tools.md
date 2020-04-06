@@ -29,7 +29,10 @@ This wiki is meant to list debugging use cases, either to solve/debug Operations
 
 [1] https://github.com/dmwm/WMCore/blob/master/doc/wmcore/RequestStateTransition.png
 
-**Solution:** As an example the WF may stay in 'Aquired' or 'Running Open' in the agent, but Condor may have not generated jobs for it. So the corresponding action in this case should be to try to find the WF in the local Work queue and eventually the jobs (if there are any) in the condor queue and compare the results. One way of querying the local Work queue should be to tunnel do the agent, then one can access the couch futon interface. Alternative to that approach is to parse WorkQueueManager logs. For the condor queue a simple condor_q with the proper constrains will do. 
+**Solution:** As an example the WF may stay in 'Aquired' or 'Running Open' in the agent, but Condor may have not generated jobs for it. So the corresponding action in this case should be to try to find the WF in the local Work queue and eventually the jobs (if there are any) in the condor queue and compare the results. One way of querying the local Work queue should be to tunnel do the agent, then one can access the couch futon interface. Alternative to that approach is to parse WorkQueueManager logs. For the condor queue a simple condor_q with the proper constrains will do. Or to use dedicated scripts to access the Workqueue [3].
+
+[3]
+https://github.com/amaltaro/ProductionTools/blob/master/getWQStatusByWorkflow.py
 
 **Details:** This was just one of the possible status transitions discussed above. We need to add similar  details for all the rest of the status transitions [2]. 
 
