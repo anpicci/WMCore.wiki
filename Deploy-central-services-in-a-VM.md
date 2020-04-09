@@ -92,6 +92,17 @@ And start or stop services as you like (if you want to apply it to only one serv
 ```
 (A=/data/cfg/admin; cd /data; $A/InstallDev -s start)
 ```
+*NOTE* (this note is put here temporarily) 
+
+For MicroServices you will need to upload the unified camapign configuration to your machine. The relevant command is as follows (replace the --url with your machine):
+
+```
+ssh vocms0192
+source /data/srv/wmagent/current/apps/wmagent/etc/profile.d/init.sh
+python parseUnifiedCampaigns.py --fin=output.json --url=https://cmsweb-k8s-testbed.cern.ch/reqmgr2 --verbose=10 --testcamp
+```   
+
+
 
 ## Cleaning up your VM
 Once you don't want these services in your VM anymore, or you want to install a new version of them, you need to properly cleanup the deployment area. Run a command like (replacing alancc7-cloud1.cern.ch by your FQDN):
