@@ -58,6 +58,7 @@ Checks for workflows to be closed and moves their status in both ReqMgr and Orac
    - ReqMgr2 - worflowInfo, workflow status in general, builds a list of all workflows in status ‘closed-out’,    reads expected lumis
    - Oracle - wf lists (it may also use direct sql queries to DBS - not sure)
    - unifiedConfiguration.json
+      - *Note:* Just mentioning here, simply not to forget about this piece, which we should already have in msconfig: https://github.com/CMSCompOps/WmAgentScripts/blob/master/unifiedConfiguration.json#L78-L80
    - DDM (Dynamo Data Management system) - transfer subscriptions
    - DBS3 - dataset lumis, blocks list per dataset and sites
    - Phedex - checks block replica distribution per site
