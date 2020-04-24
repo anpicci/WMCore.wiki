@@ -24,6 +24,14 @@ This wiki is meant to list debugging use cases, either to solve/debug Operations
 
 **Details:** further details can be extracted from this github issue: https://github.com/dmwm/WMCore/issues/9568
 
+### [Dev/Ops] Why a workflow is stuck in running-open with no jobs created
+**Problem:** This is specially common on ACDC workflows, even though it can also happen to the other workflow types. The problem here is that the GQE is pulled down by the agent (thus it passes all the data constraints), but as we know, those elements can live in the local workqueue for a while until data is inserted in WMBS and jobs created. Meanwhile, the input/secondary data location may change, causing this LQE to no longer pass the data constraints, thus getting stuck once in the agent database.
+
+**Solution:** the real solution I'd like to seek out is, if an agent pull work down, it does not update data location; and it creates jobs right away. 
+However, for now we could provide a tool to the Operations team, such that they can identify where the GQE is stuck, fetch that element from the LQE and run the check on the possible list of sites (this would give them the reason why the LQE is stuck).
+
+**Details:** requires access to the agents.
+
 ### [Dev/Ops] Debug where (in which component of the system) a Workflow has stuck 
 **Problem:** While traversing the whole chain from ReqMgr to the final Worker node for calculation and back a workflow can get stuck in any state (from 'new' to 'announced' [1]). For any each of those states there is its respective components in the system which holds the workflow at the moment. 
 
