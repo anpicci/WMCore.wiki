@@ -27,10 +27,15 @@ EOF
 
 ### 2. Once completed run the validation script:
 
+Create the list of validation workflows:
+
 ```
    grep -i 'Create request' validation_${vcamp}_tivanov_dmwm.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_${vcamp}_tivanov_dmwm.list
    grep -i 'Create request' validation_${vcamp}_tivanov_int.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_${vcamp}_tivanov_int.list
 ```
+
+Run the Validation script:
+
 ```
    curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/validate-test-wfs.py > validate-test-wfs.py
    python validate-test-wfs.py -i validation_${vcamp}_tivanov_dmwm.list -v |tee -a validation_${vcamp}_tivanov_dmwm.val
