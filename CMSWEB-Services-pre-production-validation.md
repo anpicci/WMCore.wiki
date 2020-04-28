@@ -17,13 +17,15 @@
 ```
    - create and execute the following script:
 ```
+   agent=vocms0193
    cat > validation_${vcamp}_tivanov.sh << EOF
-python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m DMWM -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-vocms0193 -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_dmwm.log
-python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m Integration -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-vocms0193 -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_int.log
+python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m DMWM -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-${agent} -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_dmwm.log
+python inject-test-wfs.py -u https://cmsweb-testbed.cern.ch -m Integration -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-${agent} -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_int.log
 EOF
 
    . ./validation_${vcamp}_tivanov.sh
 ```
+**NOTE:** Mind the agent where you are about to run them and the tag/patch installed there. In case there have been a recent Agent deployment campaign make sure that the one where you are submitting to is up to date!
 
 ### 2. Once completed run the validation script:
 
