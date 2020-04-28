@@ -8,8 +8,8 @@ This link https://docs.python.org/3/howto/pyporting.html has a lot of good stuff
 
 #### Py2 to Py3 transition work for WMCore
 Work of Summer student on py2 to py3 transition is summarized
-* [wiki page](https://github.com/vilnius-dev/WMCore/wiki) describing all performed steps
-* [twiki page](https://twiki.cern.ch/twiki/bin/view/CMS/DMWMTutModernPython) summarizing futurize steps for different use-cases
+* [wiki page](https://github.com/vilnius-dev/WMCore/wiki) describing all performed steps (likely **deprecated**)
+* [twiki page](https://twiki.cern.ch/twiki/bin/view/CMS/DMWMTutModernPython) summarizing futurize steps for different use-cases (either **deprecated** or to be **reviewed**)
 
 ##### Individual notes
 ```
