@@ -6,7 +6,7 @@
    $ wget https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/inject-test-wfs.py
 
 ```
-*NOTE:* Take the latest release deployed in CMSWeb TestBed from here: [HG20** Validation Results] (https://gitlab.cern.ch/cms-http-group/doc/issues?scope=all&utf8=%E2%9C%93&state=opened&search=validation)
+*NOTE:* Take the latest release deployed in CMSWeb TestBed from here: [HG20** Validation Results](https://gitlab.cern.ch/cms-http-group/doc/issues?scope=all&utf8=%E2%9C%93&state=opened&search=validation)
 
 ### 1. Inject DMWM + Integration
    - create a proxy:
