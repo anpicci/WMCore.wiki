@@ -83,11 +83,16 @@ EOF
 "TrustPUSitelists": false
 "TrustSitelists": false
 ```
-   **\# note:** The name of the parent workflow can be found under the following key in the same json document as above ([ReqMgr](https://cmsweb-testbed.cern.ch/reqmgr2/fetch?rid=tivanov_ACDC_SC_Straight_HG1912_Val_191210_161656_5073)):
+   **\# NOTE:** The name of the parent workflow can be found under the following key in the same json document as above ([ReqMgr](https://cmsweb-testbed.cern.ch/reqmgr2/fetch?rid=tivanov_ACDC_SC_Straight_HG1912_Val_191210_161656_5073)):
 
 ```
 "InitialTaskPath": "/tivanov_SC_Straight_HG1912_Val_191204_034219_8992/L1T_PhaseIITDRSpring19GS_00017_0"
 ```
-   **\# note:** Once the ACDC completes, the validation script should be run again not on the ACDC workflows but on the parent workflow. 
+   **\# NOTE:** Once the ACDC completes, the validation script should be run again not on the ACDC workflows but on the parent workflow. 
+
+   ***\# NOTE:*** Here is one useful condor_q command: 
+```
+condor_history -const 'WMAgent_RequestName == "tivanov_TC_PreMix_HG2005_Val_200428_195602_2263"' -af:h clusterid WMAgent_SubTaskName RequestCpus RequestMemory DESIRED_CMSPileups |less
+``` 
 
 ### 5. Repeat (3.) if needed.
