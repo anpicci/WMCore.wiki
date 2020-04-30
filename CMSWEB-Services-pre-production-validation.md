@@ -92,7 +92,7 @@ EOF
 
    **\# NOTE:** Here is one useful condor_q command: 
 ```
-condor_history -const 'WMAgent_RequestName == "tivanov_ReReco_Parents_HG2005_Val_200428_195622_6876"' -af:h clusterid RequestCpus RequestMemory RemoteWallClockTime DESIRED_CMSPileups WMAgent_SubTaskName  |less -S -I
+condor_history -since "JobStartDate <= $(($(date +%s) - 5*24*60*60))" -const 'WMAgent_RequestName == "tivanov_ReReco_Parents_HG2005_Val_200428_195622_6876"' -af:h clusterid RequestCpus RequestMemory RemoteWallClockTime DESIRED_CMSPileups WMAgent_SubTaskName  |less -S -I
 ``` 
 
 ### 5. Repeat (3.) if needed.
