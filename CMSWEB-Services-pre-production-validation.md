@@ -90,9 +90,9 @@ EOF
 ```
    **\# NOTE:** Once the ACDC completes, the validation script should be run again not on the ACDC workflows but on the parent workflow. 
 
-   ***\# NOTE:*** Here is one useful condor_q command: 
+   **\# NOTE:** Here is one useful condor_q command: 
 ```
-condor_history -const 'WMAgent_RequestName == "tivanov_TC_PreMix_HG2005_Val_200428_195602_2263"' -af:h clusterid WMAgent_SubTaskName RequestCpus RequestMemory DESIRED_CMSPileups |less
+condor_history -const 'WMAgent_RequestName == "tivanov_ReReco_Parents_HG2005_Val_200428_195622_6876"' -af:h clusterid RequestCpus RequestMemory RemoteWallClockTime DESIRED_CMSPileups WMAgent_SubTaskName  |less -S -I
 ``` 
 
 ### 5. Repeat (3.) if needed.
