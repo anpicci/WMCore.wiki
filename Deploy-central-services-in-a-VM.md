@@ -98,6 +98,8 @@ For MicroServices you will need to upload the unified camapign configuration to 
 
 ```
 ssh vocms0192
+voms-proxy-init --voms cms
+cd /data/srv/wmagent/current
 source /data/srv/wmagent/current/apps/wmagent/etc/profile.d/init.sh
 python parseUnifiedCampaigns.py --fin=output.json --url=https://cmsweb-k8s-testbed.cern.ch/reqmgr2 --verbose=10 --testcamp
 ```   
