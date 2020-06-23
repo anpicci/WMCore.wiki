@@ -10,6 +10,8 @@ Test packages location: https://test.pypi.org/user/cms-oc-dmwm/
 
 Production packages location: https://www.pypi.org/user/cms-oc-dmwm/
 
+## Packaging and uploading WMCore/WMAgent to PyPI
+
 Create a virtualenv for building packages.  Need setuptools and twine.
 ```
 $ virtualenv pypibuild
@@ -28,8 +30,6 @@ repository: https://upload.pypi.org/legacy/
 username: cms-oc-dmwm
 password: <password>
 ```
-
-## Packaging and uploading WMCore/WMAgent to PyPI
 
 #### Clone the WMCore repo and fetch the set of tags
 ```
