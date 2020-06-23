@@ -16,7 +16,8 @@ $ virtualenv pypibuild
 $ source pypibuild/bin/activate
 (pypibuild) $ pip install twine
 ```
-Make a ~/.pypirc file with required contents for uploading to PyPI
+Make a ~/.pypirc file with required contents for uploading to PyPI. In previous testing, it would prompt for a password. **Now it seems it is required to put the password in this file, which is a bad idea.** Need to look into alternatives to uploading.
+
 ```
 [distutils]
 index-servers =
@@ -28,7 +29,7 @@ username: cms-oc-dmwm
 password: <password>
 ```
 
-## Packaging and uploading WMAgent to pypi
+## Packaging and uploading WMCore/WMAgent to PyPI
 
 #### Clone the WMCore repo and fetch the set of tags
 ```
@@ -40,14 +41,14 @@ $ git fetch && git fetch --tags
 ```
 $ git checkout <tag>
 ```
-#### Run the PyPI build script to build and upload the package you want
+#### Run the PyPI build script to build and upload the version you checked out
 
 ```
 $ sh tools/build_pypi_packages.sh <wmagent|wmcore|all>
 
-(pypibuild) [egough@lxplus789 WMCore]$ sh tools/build_pypi_packages.sh wmcore
+(pypibuild) [username@lxplus789 WMCore]$ sh tools/build_pypi_packages.sh wmcore
 Building wmcore package
-/afs/cern.ch/user/e/egough/pypibuild/lib/python2.7/site-packages/setuptools/dist.py:476: UserWarning: Normalizing '1.3.6.pre3' to '1.3.6rc3'
+/afs/cern.ch/user/u/username/pypibuild/lib/python2.7/site-packages/setuptools/dist.py:476: UserWarning: Normalizing '1.3.6.pre3' to '1.3.6rc3'
   normalized_version,
 running sdist
 <snip>
@@ -59,22 +60,9 @@ Submitting dist/wmcore-1.3.6rc3.tar.gz to https://upload.pypi.org/legacy/
 Server response (200): OK
 ```
 
-#### Create a source tarball for distribution
-```
-(pypibuild) $ python setup.py sdist
-```
+Check the cms-oc-dmwm PyPI page to find the new uploaded version: https://pypi.org/project/wmcore/#history
 
-#### Upload to test pypi using twine (username and password required)
-```
-(pypibuild) $ twine upload --repository-url https://test.pypi.org/legacy/ dist/wmagent-<tag>.tar.gz
-```
-
-#### Upload to production pypi using twine (username and password required)
-```
-(pypibuild) $ twine upload dist/wmagent-<tag>.tar.gz
-```
-
-## WMAgent Dependencies
+## Dependencies (non-python) needed for WMAgent
 This is the list of dependencies that are required before one can install wmagent via pip.  Python dependencies are automatically pulled when the wmagent package is installed.
 * MariaDB
 * CouchDB
