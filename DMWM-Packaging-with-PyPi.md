@@ -16,6 +16,17 @@ $ virtualenv pypibuild
 $ source pypibuild/bin/activate
 (pypibuild) $ pip install twine
 ```
+Make a ~/.pypirc file with required contents for uploading to PyPI
+```
+[distutils]
+index-servers =
+  pypi
+
+[pypi]
+repository: https://upload.pypi.org/legacy/
+username: cms-oc-dmwm
+password: <password>
+```
 
 ## Packaging and uploading WMAgent to pypi
 
@@ -29,6 +40,25 @@ $ git fetch && git fetch --tags
 ```
 $ git checkout <tag>
 ```
+#### Run the PyPI build script to build and upload the package you want
+
+```
+$ sh tools/build_pypi_packages.sh <wmagent|wmcore|all>
+
+(pypibuild) [egough@lxplus789 WMCore]$ sh tools/build_pypi_packages.sh wmcore
+Building wmcore package
+/afs/cern.ch/user/e/egough/pypibuild/lib/python2.7/site-packages/setuptools/dist.py:476: UserWarning: Normalizing '1.3.6.pre3' to '1.3.6rc3'
+  normalized_version,
+running sdist
+<snip>
+Writing wmcore-1.3.6rc3/setup.cfg
+Creating tar archive
+removing 'wmcore-1.3.6rc3' (and everything under it)
+running upload
+Submitting dist/wmcore-1.3.6rc3.tar.gz to https://upload.pypi.org/legacy/
+Server response (200): OK
+```
+
 #### Create a source tarball for distribution
 ```
 (pypibuild) $ python setup.py sdist
