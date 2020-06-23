@@ -62,6 +62,23 @@ Server response (200): OK
 
 Check the cms-oc-dmwm PyPI page to find the new uploaded version: https://pypi.org/project/wmcore/#history
 
+## Install WMCore via PyPI
+
+```
+[username@lxplus789 WMCore]$ virtualenv wmcore-pypi
+New python executable in /afs/cern.ch/user/u/username/WMCore/wmcore-pypi/bin/python
+Please make sure you remove any previous custom paths from your /afs/cern.ch/user/u/username/.pydistutils.cfg file.
+Installing setuptools, pip, wheel...done.
+[username@lxplus789 WMCore]$ source wmcore-pypi/bin/activate
+(wmcore-pypi) [username@lxplus789 WMCore]$ pip install wmcore
+DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. pip 21.0 will drop support for Python 2.7 in January 2021. More details about Python 2 support in pip, can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support
+Collecting wmcore
+  Downloading wmcore-1.3.5.tar.gz (2.2 MB)
+<snip>
+Successfully built wmcore
+Installing collected packages: wmcore
+Successfully installed wmcore-1.3.5
+```
 ## Dependencies (non-python) needed for WMAgent
 This is the list of dependencies that are required before one can install wmagent via pip.  Python dependencies are automatically pulled when the wmagent package is installed.
 * MariaDB
