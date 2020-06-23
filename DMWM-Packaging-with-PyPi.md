@@ -69,6 +69,7 @@ Check the cms-oc-dmwm PyPI page to find the new uploaded version: https://pypi.o
 New python executable in /afs/cern.ch/user/u/username/WMCore/wmcore-pypi/bin/python
 Please make sure you remove any previous custom paths from your /afs/cern.ch/user/u/username/.pydistutils.cfg file.
 Installing setuptools, pip, wheel...done.
+
 [username@lxplus789 WMCore]$ source wmcore-pypi/bin/activate
 (wmcore-pypi) [username@lxplus789 WMCore]$ pip install wmcore
 DEPRECATION: Python 2.7 reached the end of its life on January 1st, 2020. Please upgrade your Python as Python 2.7 is no longer maintained. pip 21.0 will drop support for Python 2.7 in January 2021. More details about Python 2 support in pip, can be found at https://pip.pypa.io/en/latest/development/release-process/#python-2-support
