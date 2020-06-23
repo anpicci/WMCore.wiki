@@ -12,6 +12,8 @@ Production packages location: https://www.pypi.org/user/cms-oc-dmwm/
 
 ## Packaging and uploading WMCore/WMAgent to PyPI
 
+This was all documented using lxplus. Instructions might vary depending on your OS and python version.
+
 Create a virtualenv for building packages.  Need setuptools and twine.
 ```
 $ virtualenv pypibuild
