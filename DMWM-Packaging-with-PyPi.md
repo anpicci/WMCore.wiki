@@ -79,6 +79,12 @@ Successfully built wmcore
 Installing collected packages: wmcore
 Successfully installed wmcore-1.3.5
 ```
+
+If you want a specific version:
+```
+pip install wmcore==1.3.6.pre3
+```
+
 ## Dependencies (non-python) needed for WMAgent
 This is the list of dependencies that are required before one can install wmagent via pip.  Python dependencies are automatically pulled when the wmagent package is installed.
 * MariaDB
