@@ -2,7 +2,7 @@ This week is meant to keep track of WMCore-related problems affecting the centra
 
 ## Jobs executing where there is no pileup (exit code: 8029 - NoSecondaryFiles)
 
-**Problem:** as reported in this GH issue [#9658](https://github.com/dmwm/WMCore/issues/9658), with the HG2004 CMSWEB production deployment in April, we have fully enabled the MSTransferor and MSMonitor; and that automatic input data placement has been disabled on the Unified side. Meaning that workflows no longer get assigned to (SiteWhitelist) only where data is available, including the secondary data.
+**Problem:** as reported in this GH issue [#9658](https://github.com/dmwm/WMCore/issues/9658), with the HG2004 CMSWEB production deployment in April, we have fully enabled the MSTransferor and MSMonitor; at the same time, automatic input data placement has been disabled on the Unified side. This means that workflows no longer get assigned to (SiteWhitelist) only where the data is available. So, it's quite common to have a large SiteWhitelist, while only a couple of sites host the pileup dataset. In addition to that, we have also noticed that MSTransferor does NOT enforce primary block data placement in the same sites hosting the pileup dataset (eventually causing jobs to have an empty list of secondary files).
 
 **Solution:** this PR [#9659](https://github.com/dmwm/WMCore/pull/9659) makes an intersection of the MCFakeFile location against the secondary locations. Thus, jobs without input dataset but with a secondary at a later stage would only get executed at sites that also host part of the secondary data. This fix is only available starting in WMAgent 1.3.3 releases.
 
