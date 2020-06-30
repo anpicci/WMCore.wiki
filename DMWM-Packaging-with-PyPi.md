@@ -20,7 +20,7 @@ $ virtualenv pypibuild
 $ source pypibuild/bin/activate
 (pypibuild) $ pip install twine
 ```
-Make a ~/.pypirc file with required contents for uploading to PyPI. In previous testing, it would prompt for a password. **Now it seems it is required to put the password in this file, which is a bad idea.** Need to look into alternatives to uploading.
+Make a ~/.pypirc file with required contents for uploading to PyPI.
 
 ```
 [distutils]
@@ -30,7 +30,6 @@ index-servers =
 [pypi]
 repository: https://upload.pypi.org/legacy/
 username: cms-oc-dmwm
-password: <password>
 ```
 
 #### Clone the WMCore repo and fetch the set of tags
@@ -43,23 +42,25 @@ $ git fetch && git fetch --tags
 ```
 $ git checkout <tag>
 ```
-#### Run the PyPI build script to build and upload the version you checked out
+#### Run the PyPI build script to build and upload the version you checked out. Enter the cms-oc-dmwm PyPI user password when prompted.
 
 ```
 $ sh tools/build_pypi_packages.sh <wmagent|wmcore|all>
 
 (pypibuild) [username@lxplus789 WMCore]$ sh tools/build_pypi_packages.sh wmcore
 Building wmcore package
-/afs/cern.ch/user/u/username/pypibuild/lib/python2.7/site-packages/setuptools/dist.py:476: UserWarning: Normalizing '1.3.6.pre3' to '1.3.6rc3'
+/afs/cern.ch/user/u/username/pypibuild/lib/python2.7/site-packages/setuptools/dist.py:476: UserWarning: Normalizing '1.3.3.pre2' to '1.3.3rc2'
   normalized_version,
 running sdist
 <snip>
-Writing wmcore-1.3.6rc3/setup.cfg
+Writing wmagent-1.3.3rc2/setup.cfg
 Creating tar archive
-removing 'wmcore-1.3.6rc3' (and everything under it)
-running upload
-Submitting dist/wmcore-1.3.6rc3.tar.gz to https://upload.pypi.org/legacy/
-Server response (200): OK
+removing 'wmagent-1.3.3rc2' (and everything under it)
+Enter your password: 
+Uploading distributions to https://upload.pypi.org/legacy/
+Uploading wmagent-1.3.3rc2.tar.gz
+View at:
+https://pypi.org/project/wmagent/1.3.3rc1/
 ```
 
 Check the cms-oc-dmwm PyPI page to find the new uploaded version: https://pypi.org/project/wmcore/#history
