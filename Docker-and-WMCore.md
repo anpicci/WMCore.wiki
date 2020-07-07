@@ -19,7 +19,7 @@ docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_test
 docker run gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_test
 ```
 
-# Install python package via `pip`
+# Install python packages via `pip`
 In case we want to test new python packages from the WMAgent docker container under:
 ```
 gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
