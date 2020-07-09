@@ -1,4 +1,4 @@
-Concurrency tests consists of sending many requests concurrently and evaluating the throughput of your web service. To be performed in scenarios like (not limited to though):
+Concurrent tests consists of sending many requests concurrently and evaluating the throughput of your web service. To be performed in scenarios like (not limited to though):
 * update of the web framework
 * non-minor changes to the REST model
 * change of web framework, etc
