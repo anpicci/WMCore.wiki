@@ -79,6 +79,7 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 
 ## Development Tutorial
 * [[New WMCore member setup | WMCore-new-member-setup]]
+* [[WMCore developer responsibilities | WMCore-developer-responsibilities]]
 * [[Setting up WMCore developing environment using github | Developing-against-WMCore]]
 * [[Useful git commands | git-commands]]
 
