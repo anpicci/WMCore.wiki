@@ -31,3 +31,67 @@ https://github.com/dmwm/WMCore/blob/master/etc/submit.sh
 5. For a CMSSW executor, prescripts are added [here](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L86) and looked [here](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/ExecuteMaster.py#L128), being [SetupCMSSWPset](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py) the only one added by this method.
 This is where the Pset tweaking is called.
 
+## SetupCMSSWPset prescript
+
+- Each CMSSW step (cmsRun1, cmsRun2, etc) will call [SetupCMSSWPset once](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py)
+The command looks like this (note SetupCMSSWPset is called via ScriptInvoke)
+
+```
+2020-07-15 00:03:37,065:INFO:Scram:    Invoking command: /cvmfs/cms.cern.ch/slc6_amd64_gcc491/cms/cmssw/CMSSW_7_4_0/external/slc6_amd64_gcc491/bin/python2.7 -m WMCore.WMRuntime.ScriptInvoke WMTaskSpace.cmsRun1 SetupCMSSWPset
+
+```
+   - Note the command above calls SetupCMSSWPset via ScriptInvoke, which will [load the job step object](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/ScriptInvoke.py#L49-L71). This what we would need to change in WMCore
+
+
+The WMTweak.applyTweak needs the following input parameters:
+* Self.process, which is the stepSection  object
+* A PSetTweak object
+* A fixupDict dictionary, to make sure Psets and configuration values exist.
+
+Where the pset tweaks are defined at 4 different stages:
+
+1. [Task](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L775-L776) pset tweaks
+Input: StepSection of FwjReport object
+   - [Parameters modified](https://github.com/dmwm/WMCore/blob/master/src/python/PSetTweaks/WMTweak.py#L385-L393):
+      ```
+      - process.GlobalTag.globaltag
+      - process.GlobalTag.DBParameters.transactionId
+      ```
+2. [Job](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L785-L786) Pset tweaks
+   - Input: WMBS Job object
+   - [Parameters modified:](https://github.com/dmwm/WMCore/blob/master/src/python/PSetTweaks/WMTweak.py#L398-L501)
+      ```
+      process.source.firstLuminosityBlock
+      process.source.fileNames
+      process.source.secondaryFileNames
+      process.source.firstEvent
+      process.maxEvents.input
+      process.source.skipEvents
+      process.source.lumisToProcess
+      ```
+
+3. [Output module](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L797-L798) Pset tweaks
+   - Input parameters: 
+      - Module output, gotten from here
+      - WMBS Job object
+   - Parameters modified:
+   ```
+   process.<outMod>.fileName
+   process.<outMod>.logicalFileName
+   ```
+      - Where outMod is the output module, e.g.:
+         `.input.outputModule = 'AODSIMoutput'`
+
+4. Random generator tweak
+   - Input parameters: None (but uses getBaggage() method from WMBS job object)
+   - Parameters modified:
+   ```
+   process.RandomNumberGeneratorService.<randService>.initialSeed
+   ```
+      - Where randService comes from: `RandomNumberGeneratorService.x_internal_name`
+
+## Generation of Pset tweaks
+
+Refer to the following presentation for details about the generation of these tweaks and how they are fetched in WMConfigCache:
+
+https://indico.cern.ch/event/946436/contributions/3977022/attachments/2087948/3507926/Upload%20to%20ReqMgr2%202020%2008%2014.pdf
