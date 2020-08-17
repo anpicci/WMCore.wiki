@@ -222,6 +222,7 @@ Watch out for errors. Need to go through every step in the installation and conf
 Check that the newly generated config file differs from the previous one only by the agent version (or reflects changes that you made intentionally):
 
 ```
+agentenv
 diff -u  config/wmagent/config.py /data/srv/config.py.$(date -I)  |less
 ```
 
