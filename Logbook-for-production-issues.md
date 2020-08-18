@@ -17,3 +17,13 @@ MSTransferor fix is still to be implemented!
 **Solution:** here is the second PR [#9660](https://github.com/dmwm/WMCore/pull/9660) where an explicit check for the source type has been added. With this, we do not expect any more Configuration problems involving this parameter. This feature/fix is only available starting in WMAgent 1.3.3 releases.
 
 **Impacted dates:** It affects any workflows that had their sandboxes created between 22/april/2020 and 24/april/2020. So, if an agent keeps pulling WQE down for the same workflow, during a long time, it will likely keep hitting the same problem (sandboxes have not been patched).
+
+## CMSWEB central services running in the VM-based and in Kubernetes in parallel (workqueue duplication)
+
+**Problem:** during the commissioning of the Kubernetes infrastructure for CMSWEB services, single instance services like Global Workqueue, ReqMgr2MS and some cherrypy threads (ReqMgr2/WMStats) got deployed and enabled in the k8s production infrastructure, pointing to the production CouchDB database. 
+That means that, many workflows could potentially have been acquired by 2 instances of the Global Workqueue, which can result in duplicate workqueue elements causing higher statistics/events/lumis in the output datasets. We have also seen a higher value for the estimated number of lumis and events (from the ReqMgr2 document)..
+
+**Solution:** at this stage, there is nothing that can be done but to deal with those problematic workflows as we find them.
+
+**Impacted dates:** Those services were running in the k8s-prod infrastructure between July 14-17, and from July 28 to Aug 1st, 2020.
+Here is a list of 1830 unique workflows that could have **possibly** been affected: [workflows-dup-k8s-prod](/afs/cern.ch/work/a/amaltaro/www/forWMCore/workflows-dup-k8s-prod)
