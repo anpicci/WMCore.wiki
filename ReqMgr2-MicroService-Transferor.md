@@ -92,6 +92,30 @@ Unified has an extensive logic and monitoring (using data management monitoring 
 * **primary data** is the main input dataset to be processed and jobs can either read them locally or remotely. Its data placement is made at `block` level because there are usually many sites processing the same workflow (exception might go to relvals), such that data and jobs get evenly distributed between sites (well, maybe normalised according to their cpus/storage).
 * **parent data** is rarely used, but there are workflows that require both input primary data and its parent. In such cases, we need to make sure that a given input block (and ALL its parent blocks) are placed at the same storage, otherwise work acquisition gets stuck and no jobs get created for it. In short, it follows the same `block` level subscription as the primary input.
 
+### Input data placement logic with Rucio
+1. Using DBS, perform the data discovery (which rucio dataset have to be processed by the workflow);
+2.a. if possible, retrieve all the rules created for the rucio container and dataset in a single query
+2.b. otherwise, retrieve all the rules created for each rucio dataset (one call per rucio dataset)
+  i. skip rucio datasets that are not needed by the workflow
+  ii. check if the rucio rule belongs to the account "wmcore_transferor" and if the RSE expression matches our SiteWhitelist (how to evaluate the RSE expr?)
+  iii. if there is a rule, reuse it and persist this rule for that given workflow (thus, will be evaluated by MSMonitor)
+  iv. if there is NO rule, then keep this rucio dataset in the queue to have a rule created
+  v. do we make a rule for every rucio dataset? or could we distribute many rucio datasets - against the same RSE - in the same rule? 
+
+NOTE: pileup samples are placed as a whole at the same location. Said that, proceed as
+3. retrieve all the rules for a rucio container
+  i. check if the rucio rule belongs to the account "wmcore_transferor" and if the RSE expression matches our SiteWhitelist (how to evaluate the RSE expr?)
+  ii. if there is a rule, reuse it and persist this rule for that given workflow (thus, will be evaluated by MSMonitor)
+  iii. if there is NO rule, then keep this rucio container in the queue to have a rule created
+
+4. if the workflow requires input and pileup dataset, those need to target the same RSE (thus no wildcard allowed)
+5.a. if the workflow requires only input dataset - AND the whole dataset - then we could have a single rule with grouping=DATASET and an RSE expression covering all sites in the SiteWhitelist (how to do that?)
+5.b. if the workflow requires only input dataset - AND only some blocks of it - we could either:
+  i. make a single rule for a list of rucio datasets, provide all the RSEs matching the SiteWhitelist
+  ii. make multiple rules - one rule for each rucio dataset - if possible providing all the RSEs matching the SiteWhitelist
+6. if the workflow requires only pileup dataset, we can make a single rule for the rucio container providing all the RSEs matching the SiteWhitelist
+
+
 ## Ideas for translation to Rucio
 
 Premix pileup: Rucio can easily be made to have the concept of countries or regions. We'd need two rules to place premixed pileup: One rule to place a full copy at FNAL and one rule to place a copy in "Europe && Tier1". By specifying the grouping as "dataset" (CMS block), the Europe copy would be distributed over the European Tier1s. If certain Tier2s wanted to be hosts as well, you can easily add a bit of metadata to the sites like "Reliable sites"
