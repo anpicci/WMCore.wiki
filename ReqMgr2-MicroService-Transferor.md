@@ -93,24 +93,25 @@ Unified has an extensive logic and monitoring (using data management monitoring 
 * **parent data** is rarely used, but there are workflows that require both input primary data and its parent. In such cases, we need to make sure that a given input block (and ALL its parent blocks) are placed at the same storage, otherwise work acquisition gets stuck and no jobs get created for it. In short, it follows the same `block` level subscription as the primary input.
 
 ### Input data placement logic with Rucio
+This model assumes that workflows will only use data that belongs to the same Rucio account used by MSTransferor, thus data available under any other rucio account will not be considered during the input data placement. The logic is something like:
 
-1. Using DBS, perform the data discovery (which rucio dataset have to be processed by the workflow);
-2. **OPTION-A)** if possible, retrieve all the rules created for the rucio container and dataset in a single query; **OPTION-B)** otherwise, retrieve all the rules created for each rucio dataset (one call per rucio dataset)
-   1. skip rucio datasets that are not needed by the workflow
-   2. check if the rucio rule belongs to the account "wmcore_transferor" and if the RSE expression matches our SiteWhitelist (how to evaluate the RSE expr?)
-   3. if there is a rule, reuse it and persist this rule for that given workflow (thus, will be evaluated by MSMonitor)
-   4. if there is NO rule, then keep this rucio dataset in the queue to have a rule created
-   5. do we make a rule for every rucio dataset? or could we distribute many rucio datasets - against the same RSE - in the same rule? 
+1. Using DBS, perform the data discovery (which blocks have to be processed by the workflow);
+2. **OPTION-A)** if possible, retrieve all the rules created for the container and all its blocks in a single query; **OPTION-B)** otherwise, retrieve all the rules created for each block (one call per block)
+   1. skip blocks that are not needed by the workflow
+   2. check if the rucio rule belongs to the account `wmcore_transferor` and if the RSE expression matches our SiteWhitelist (isn't there an API to evaluate an RSE expression?)
+   3. if there is a rule, reuse it and persist this rule for that given workflow (thus, will be evaluated by MSMonitor in the near future)
+   4. if there is NO rule, keep this block in the queue to have a rule created for it
+   5. do we make a rule for every block? or could we distribute many blocks - against the same RSE - in the same rule? 
 
-NOTE: pileup samples are placed as a whole at the same location. Said that, proceed as
+NOTE: pileup samples are placed as a whole at the same location, for now at least. Said that, proceed as
 1. retrieve all the rules for a rucio container
-   1. check if the rucio rule belongs to the account "wmcore_transferor" and if the RSE expression matches our SiteWhitelist (how to evaluate the RSE expr?)
-   2. if there is a rule, reuse it and persist this rule for that given workflow (thus, will be evaluated by MSMonitor)
-   3. if there is NO rule, then keep this rucio container in the queue to have a rule created
-2. if the workflow requires input and pileup dataset, those need to target the same RSE (thus no wildcard allowed)
-3. **OPTION-A)** if the workflow requires only input dataset - AND the whole dataset - then we could have a single rule with grouping=DATASET and an RSE expression covering all sites in the SiteWhitelist (how to do that?); **OPTION-B)** if the workflow requires only input dataset - AND only some blocks of it - we could either:
-   1. make a single rule for a list of rucio datasets, provide all the RSEs matching the SiteWhitelist
-   2. make multiple rules - one rule for each rucio dataset - if possible providing all the RSEs matching the SiteWhitelist
+   1. check if the rucio rule belongs to the account `wmcore_transferor` and if the RSE expression matches our SiteWhitelist
+   2. if there is a rule, reuse it and persist this rule for that given workflow (thus, will be evaluated by MSMonitor in the near future)
+   3. if there is NO rule, keep this container in the queue such that a rule gets created
+2. if the workflow requires input and pileup containers, those need to target the same RSE (thus no RSE wildcard allowed)
+3. **OPTION-A)** if the workflow requires only input container - AND it's meant to process the whole container - then we could have a single rule with grouping=DATASET and an RSE expression covering all sites in the SiteWhitelist (can we make an OR of every single site in the SiteWhitelist?); **OPTION-B)** if the workflow requires only input container - AND it's meant to process a subset of its blocks - we could either:
+   1. make a single rule for a list of blocks and provide all the RSEs matching the SiteWhitelist
+   2. make multiple rules - one rule for each block - if possible providing all the RSEs matching the SiteWhitelist
 4. if the workflow requires only pileup dataset, we can make a single rule for the rucio container providing all the RSEs matching the SiteWhitelist
 
 
