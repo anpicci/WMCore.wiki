@@ -114,4 +114,4 @@ It also provides the output files as gotten by the current Pset tweaks methods. 
 
 This allows the user to run a production job, generate and apply the Pset tweaks interactively. It can be used to modify [SetupCMSSWPset](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py) with a different [applyTweak](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L291) method, for example.
 
-Please, read the [README file](https://gitlab.cern.ch/khurtado/psettweakmigration/-/edit/master/README.md) for more details on how to use these files.
+Please, read the [README file](https://gitlab.cern.ch/khurtado/psettweakmigration/-/blob/master/README.md) for more details on how to use these files.
