@@ -115,3 +115,27 @@ It also provides the output files as gotten by the current Pset tweaks methods. 
 This allows the user to run a production job, generate and apply the Pset tweaks interactively. It can be used to modify [SetupCMSSWPset](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py) with a different [applyTweak](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L291) method, for example.
 
 Please, read the [README file](https://gitlab.cern.ch/khurtado/psettweakmigration/-/blob/master/README.md) for more details on how to use these files.
+
+## Parameters modified outside PSet tweaks
+
+- [Add `CondorStatusService` section](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L639)
+- [Number of cores and event streams](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L750-L768)
+- [Handle Repack, Merge/alcaharvesting and CERN special settings](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L722-L729)
+
+When `chainedProcessing` is enabled, [a chain processing modification](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L781-L782) is performed rather than the job level tweaking. 
+
+- [Chained processes input/output mapping](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L342-L374), only if `chainedProcessing` is enabled
+
+After that, pileup is checked:
+
+- [PileUp](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L376-L407)
+
+The following parameters are also modified directly in the Step object (`self.process`) without creating/applying a PSet Tweak object and are applied [after the Output module and Random seeding stages](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L804-L820)
+
+- [Performance settings](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L324-L340)
+- [Event numbers in the producers](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L517-L530)
+- [fixup the dqmFileSaver](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L532-L562)
+- [tweak for jobs reading LHE articles from CERN](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L564-L576)
+- tweak jobs for [enforceGUIDInFileName](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L644-L684)
+
+Finally, there is some [logic](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L822-L841) that modifes some other parameters in the configuration (skipBadFiles, eventsPerLumi, maxSecondsUntilRampdown, overrideCatalog).
