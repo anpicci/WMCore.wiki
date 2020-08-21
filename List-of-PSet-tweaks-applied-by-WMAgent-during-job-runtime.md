@@ -95,3 +95,23 @@ Input: StepSection of FwjReport object
 Refer to the following presentation for details about the generation of these tweaks and how they are fetched in WMConfigCache:
 
 https://indico.cern.ch/event/946436/contributions/3977022/attachments/2087948/3507926/Upload%20to%20ReqMgr2%202020%2008%2014.pdf
+
+## PSet tweak examples and job environment to reproduce the whole pset tweak stages procedure 
+
+The following repository:
+
+https://gitlab.cern.ch/khurtado/psettweakmigration/
+
+provides the following:
+
+1. A set of PSet tweaks and input files (inside the `test` directory) for the following stages:
+
+- Task level, Job level, Output module level
+
+It also provides the output files as gotten by the current Pset tweaks methods. They can be used with a standalone script replacement, as long as python includes the CMSSW release modules (details in the README file in the repository)
+
+2. A job sandbox environment
+
+This allows the user to run a production job, generate and apply the Pset tweaks interactively. It can be used to modify [SetupCMSSWPset](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py) with a different [applyTweak](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L291) method, for example.
+
+Please, read the [README file](https://gitlab.cern.ch/khurtado/psettweakmigration/-/edit/master/README.md) for more details on how to use these files.
