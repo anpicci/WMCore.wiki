@@ -143,7 +143,7 @@ The following parameters are also modified directly in the Step object (`self.pr
 Finally, there is some [logic](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L822-L841) that modifes some other parameters in the configuration (skipBadFiles, eventsPerLumi, maxSecondsUntilRampdown, overrideCatalog).
 
 ## Notes on the code
-It seems [psetTweak](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Fetchers/CMSSWFetcher.py#L52) is always `None` in the configuration. It's never set. However, with the way [CMSSWFetcher](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Fetchers/CMSSWFetcher.py#L52-L60) writes the configuration into the sandbox, the a "None" filename is used. E.g.:
+It seems [psetTweak](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Fetchers/CMSSWFetcher.py#L52) is always `None` in the configuration. It's never set. However, with the way [CMSSWFetcher](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Fetchers/CMSSWFetcher.py#L52-L60) writes the configuration into the sandbox, a "None" filename is used to write the configuration. E.g.:
 
 https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Fetchers/CMSSWFetcher.py#L60
 `./WMSandbox/TOP-RunIISummer19UL16wmLHEGEN-00075_0/cmsRun1/None`
