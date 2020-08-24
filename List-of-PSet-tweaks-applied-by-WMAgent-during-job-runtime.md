@@ -157,3 +157,5 @@ In summary, I'm not sure what this lines of code are for:
 https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L770-L772
 
 but it's probably legacy and can be taken out. The tweaks seem to be created not from the config gotten from `CacheConfig` directly, but rather from the WMWorkload  WMBS Job objects. To investigate further.
+
+Issue: https://github.com/dmwm/WMCore/issues/9878
