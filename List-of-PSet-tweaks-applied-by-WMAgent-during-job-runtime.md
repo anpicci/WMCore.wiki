@@ -141,3 +141,19 @@ The following parameters are also modified directly in the Step object (`self.pr
 - tweak jobs for [enforceGUIDInFileName](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L644-L684)
 
 Finally, there is some [logic](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L822-L841) that modifes some other parameters in the configuration (skipBadFiles, eventsPerLumi, maxSecondsUntilRampdown, overrideCatalog).
+
+## Notes on the code
+It seems [psetTweak](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Fetchers/CMSSWFetcher.py#L52) is always `None` in the configuration. It's never set. However, with the way [CMSSWFetcher](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Fetchers/CMSSWFetcher.py#L52-L60) writes the configuration into the sandbox, the a "None" filename is used. E.g.:
+
+https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Fetchers/CMSSWFetcher.py#L60
+`./WMSandbox/TOP-RunIISummer19UL16wmLHEGEN-00075_0/cmsRun1/None`
+
+Nonetheless, the following code in [SetupCMSSWStep](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L770-L772):
+
+evaluates PsetTweak to `None` properly, so the method `applyPSetTweak` is never applied. With that said, if PSetTweak was not `None`, we don't have the `applyPSetTweak` method defined anywehere, so this would fail. 
+
+In summary, I'm not sure what this lines of code are for:
+
+https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L770-L772
+
+but it's probably legacy and can be taken out. The tweaks seem to be created not from the config gotten from `CacheConfig` directly, but rather from the WMWorkload  WMBS Job objects.
