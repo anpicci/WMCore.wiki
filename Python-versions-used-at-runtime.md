@@ -11,7 +11,7 @@ This SCRAM architecture is used to [find the latest python version](https://gith
 ) in the COMP repository inside CVMFS. Since this is currently fixed, we always get the following version at present:
 
 ```
-/cvmfs/cms.cern.ch/COMP/slc6_amd64_gcc493/external/python/2.7.6/bin/python
+/cvmfs/cms.cern.ch/COMP/slc6_amd64_gcc493/external/python/2.7.13/bin/python
 ```
 
 Note we use `slc6`, but WMAgent supports RHEL6 and RHEL7 workflows.
@@ -19,7 +19,7 @@ This python version somehow works with CC7 containers too, which is RHEL7 workfl
 
 ```
 [khurtado@earth ~]$ cmssw-cc7
-Singularity> /cvmfs/cms.cern.ch/COMP/slc6_amd64_gcc493/external/python/2.7.6/bin/python
+Singularity> /cvmfs/cms.cern.ch/COMP/slc6_amd64_gcc493/external/python/2.7.13/bin/python
 Python 2.7.5 (default, Apr  2 2020, 13:16:51)
 [GCC 4.8.5 20150623 (Red Hat 4.8.5-39)] on linux2
 Type "help", "copyright", "credits" or "license" for more information.
@@ -37,7 +37,7 @@ In this script, the job object is [unpacked](https://github.com/dmwm/WMCore/blob
   - This creates job directory, unpacks the sandbox and setups environment so job can be [called](https://github.com/dmwm/WMCore/blob/master/etc/submit.sh#L170) using the [Startup](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Startup.py) runtime script, which will also use the same python version. E.g.:
 
 ```
-/cvmfs/cms.cern.ch/COMP/slc6_amd64_gcc493/external/python/2.7.6/bin/python Startup.py
+/cvmfs/cms.cern.ch/COMP/slc6_amd64_gcc493/external/python/2.7.13/bin/python Startup.py
 ```
 
 ## The CMSSW executor prescripts
