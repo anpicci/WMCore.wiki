@@ -7,7 +7,6 @@ This week is meant to keep track of WMCore-related problems affecting the centra
 UPDATE (24/Jun/2020):In addition to that, we have also noticed that MSTransferor does NOT enforce primary block data placement in the same sites hosting the pileup dataset (eventually causing jobs to have an empty list of secondary files).
 
 **Solution:** this PR [#9659](https://github.com/dmwm/WMCore/pull/9659) makes an intersection of the MCFakeFile location against the secondary locations. Thus, jobs without input dataset but with a secondary at a later stage would only get executed at sites that also host part of the secondary data. This fix is only available starting in WMAgent 1.3.3 releases.
-MSTransferor fix is still to be implemented!
 
 **Impacted dates:** Unified was disabled on 8/april/2020, so any WQE acquired between that date and 24/april/2020 could have been affected.
 
