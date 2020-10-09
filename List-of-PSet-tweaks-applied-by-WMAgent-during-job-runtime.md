@@ -159,3 +159,29 @@ https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/S
 but it's probably legacy and can be taken out. The tweaks seem to be created not from the config gotten from `CacheConfig` directly, but rather from the WMWorkload  WMBS Job objects. To investigate further.
 
 Issue: https://github.com/dmwm/WMCore/issues/9878
+
+## Methods in SetupCMSSW that require SCRAM
+
+- [createProcess](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L192-L237)
+For certain [scenarios](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L708-L720), e.g.: repack, merge steps; we need to create the PSet itself, using `Configuration.DataProcessing` in FWCore.  
+
+- [handleSeeding](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L302-L322)
+Requires `IOMC.RandomEngine.RandomServiceHelper`
+- [handleEnforceGUIDInFileName](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L644-L684)
+This feature depends on the CMSSW release to use, which makes more sense to handle in the CMSSW script itself.
+
+-  [handlePileup](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L376-L493)
+This pileup settings. It uses private methods that depend on using the keys and values of the [PSet.producers and PSet.filters](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L486-L488). The values depend on `cms.EDProducer`.
+
+Optional?
+The following methods don't really need to be moved out of the WMCore SetupCMSSWPset script, but doing so would allow to avoid keeping track of specific CMSSW version releases for support of X or Y functionality. We would need to implement a way to pass some parameters from e.g.: the jobBag object though.
+
+- [handleDQMFileSaver ](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L532-L562)
+We would need to send in some information from the jobBag object somehow though, e.g.: runlimits, multirun, etc (so it's probably easier to keep it in WMCore and just put this in the tweak).
+- [handleSpecialCERNMergeSettings](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L613-L629)
+- [handleCondorStatusService ](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L631-L642)
+- [handleEnforceGUIDInFileName](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L644-L684)
+This one would also need [this logic](https://github.com/dmwm/WMCore/blob/2b83d1262ae2f447486f97f0f6b6e2afd02677a1/src/python/WMCore/WMRuntime/Tools/Scram.py#L106-L141) to determine if `EnforceGUIDInFileName` is supported.
+
+
+
