@@ -11,7 +11,7 @@ The currently discussed strategy was to have the General NonCustodial (disk) rul
 
 Here is how we envision it to work:
   * Start a separate MS thread and let it be managed by MSManager as for the rest of the Micro Services
-   * Start querying Reqmgr for all the workflows in the given statuses `['announced', 'aborted', 'rejected']` and create 2 different paths for those:
+   * Start querying Reqmgr for all the workflows in the given statuses `['announced', 'aborted-completed', 'rejected']` and create 2 different paths for those:
       * The ones that are about to be `archived` from status `announced`, they have already been processed by MSOutput and we have records about the container level rules in the MSOutput database. So for them we may decide either to query MongoDB directly (in case the MSOutput and MSRuleCleanup services live in the same VM or container instance - because MongoDB is still local but not centralized), or to use the MSOutput Rest Info interface, and parse the output. 
       * The ones that are about to be `archived` from status `aborted` or `rejected`, we  must query Rucio with the regexp Alan is talking about, so we can fetch the list of exiting block level rules related to a given DID.
    * Once we have a properly created list of block level rules delete those from Rucio
