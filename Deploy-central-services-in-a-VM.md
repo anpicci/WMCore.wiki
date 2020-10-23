@@ -129,3 +129,27 @@ https://github.com/dmwm/WMCore/blob/master/src/couchapps/WorkQueue/validate_doc_
 
 the same applies to ReqMgr2, which has a slightly wider list though:
 https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/ReqMgr/DataStructs/DefaultConfig/PERMISSION_BY_REQUEST_TYPE.py#L9
+
+## Deployment Automation ##
+In order to automate the above process one can use the script suggested in this PR: https://github.com/dmwm/WMCore/pull/10014
+It basically repeats all the steps explained in this document, and is having the ability to have the set of patches to be aplied (both WMcore and Deployment patches) provided at the very begging of the execution. One of the positive sides of using this script is the fact that it is a unified tool and all of us would follow the same set of steps in the deplpoyment process which would guarantee problem reproducibility when it comes to issues originating in the deployment process (even during a docker image creation). Here follows the help function to the script with 3 examples of it's usage:
+
+```
+[tivanov@lxplus793 deploy]$ ./deploy-centralvm.sh -h 
+
+Usage: deploy-centralvm.sh -h
+Usage:               -d  <deployment_tag>   CMSWEB deployment tag used for the WMAgent deployment
+Usage:               -b  <deployment_patch> List of PR numbers to be applied to the deployment scripts in double quotes and space separated (e.g., "5906 5934 5922")
+Usage:               -r  <repository>   Comp repository to look for the RPMs (defaults to comp=comp) !!! TO BE DONE !!!
+Usage:               -p  <patches>      List of PR numbers in double quotes and space separated (e.g., "5906 5934 5922")
+Usage:               -s  <service_names> List of service names to be patched in double quotes and space separated (e.g., "rqmgr2 reqmgr2ms")
+Usage:               -c  <central_services> Url to central services hosting central couchdb (e.g. tivanov-unit01.cern.ch)
+Usage:               -l  <component_list>  List of components to be deployed in double quotes and space separated (e.g., "admin frontend couchdb reqmgr2 reqmgr2ms workqueue reqmon t0_reqmon acdcserver")
+Usage:
+Usage: deploy-centralvm.sh -w <wma_version> -d <deployment_tag> -t <team_name> [-s <scram_arch>] [-r <repository>] [-n <agent_number>] [-c <central_services_url>]
+Usage: Example: ./deploy-centralvm.sh -d HG2011a -c tivanov-unit01.cern.ch
+Usage: Example: ./deploy-centralvm.sh -d HG2011a -b "967" -p "10003" -s reqmgr2ms -r comp.tivanov -c tivanov-unit01.cern.ch
+Usage: Example: yes | ./deploy-centralvm.sh -d HG2011a -dp "967" -p "10003" -r comp=comp.tivanov -c tivanov-unit01.cern.ch
+Usage:
+```
+
