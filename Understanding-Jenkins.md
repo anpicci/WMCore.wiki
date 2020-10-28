@@ -14,7 +14,7 @@ Jenkins runs every unit test we have in the code base (currently about 1300) and
 
 If you do have a failure and want to see the unit test output
 * The detailed report will tell you which tests failed, but not the details of how
-* If you click on "details" under Unit Tests in the merge status box 
+* If you click on "Details" under the `default` status box/row 
 * then click on *Test Result*
 * and finally find the failing test you are interested in and click on it. This will give you all the info that nose captured while it was running your test.
 
