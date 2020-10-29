@@ -19,12 +19,12 @@
 ```
    agent='vocms0193'
    centServ='cmsweb-testbed.cern.ch'
-   cat > validation_${vcamp}_tivanov.sh << EOF
-python inject-test-wfs.py -u https://$centServ -m DMWM -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-${agent} -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_dmwm.log
-python inject-test-wfs.py -u https://$centServ -m Integration -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-${agent} -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  validation_${vcamp}_tivanov_int.log
+   cat > injection_${vcamp}_tivanov.sh << EOF
+python inject-test-wfs.py -u https://$centServ -m DMWM -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-${agent} -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  injection_${vcamp}_tivanov_dmwm.log
+python inject-test-wfs.py -u https://$centServ -m Integration -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-${agent} -a DMWM_Test -p ${vcamp}_Val_Todor_v1 |tee -a  injection_${vcamp}_tivanov_int.log
 EOF
 
-   . ./validation_${vcamp}_tivanov.sh
+   . ./injection_${vcamp}_tivanov.sh
 ```
 **NOTE:** Mind the agent where you are about to run them and the tag/patch installed there. In case there have been a recent Agent deployment campaign make sure that the one where you are submitting to is up to date!
 
