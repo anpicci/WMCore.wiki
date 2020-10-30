@@ -184,4 +184,34 @@ We would need to send in some information from the jobBag object somehow though,
 This one would also need [this logic](https://github.com/dmwm/WMCore/blob/2b83d1262ae2f447486f97f0f6b6e2afd02677a1/src/python/WMCore/WMRuntime/Tools/Scram.py#L106-L141) to determine if `EnforceGUIDInFileName` is supported.
 
 
+## Methods in SetupCMSSW that require reading from the Pset (besides the one above)
 
+
+- [handleProducersNumberOfEvents](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L517-L530)
+Requires reading the key names from process.producers
+- [fixUpProcess](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L259-L289)
+Reads keys from process.outputModules
+
+Initialize some fields with default values. Reads Pset to see if fields exist and add values to subfields.
+
+- [fixupGlobalTag]
+(https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L27-L39)
+- [fixupFirstRun](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L59-L68)
+- [fixupGlobalTagTransaction](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L42-L56)
+- [fixupLastRun](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L71-L80)
+- [fixupLumisToProcess](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L83-L92)
+- [fixupSkipEvents](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L95-L104)
+- [fixupFirstEvent](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L107-L116)
+- [fixupMaxEvents](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L119-L130)
+- [moreFixupNames](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L133-L165)
+
+Although, maybe we could make the dictionary anyway, and have some option that if the field/subfield exists with some value, then do not touch.
+
+All the optionals from above too:
+
+- [handleDQMFileSaver ](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L532-L562)
+We would need to send in some information from the jobBag object somehow though, e.g.: runlimits, multirun, etc (so it's probably easier to keep it in WMCore and just put this in the tweak).
+- [handleSpecialCERNMergeSettings](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L613-L629)
+- [handleCondorStatusService ](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L631-L642)
+- [handleEnforceGUIDInFileName](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L644-L684)
+This one would also need [this logic](https://github.com/dmwm/WMCore/blob/2b83d1262ae2f447486f97f0f6b6e2afd02677a1/src/python/WMCore/WMRuntime/Tools/Scram.py#L106-L141) to determine if `EnforceGUIDInFileName` is supported.
