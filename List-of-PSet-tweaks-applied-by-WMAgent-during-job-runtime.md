@@ -215,3 +215,9 @@ We would need to send in some information from the jobBag object somehow though,
 - [handleCondorStatusService ](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L631-L642)
 - [handleEnforceGUIDInFileName](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L644-L684)
 This one would also need [this logic](https://github.com/dmwm/WMCore/blob/2b83d1262ae2f447486f97f0f6b6e2afd02677a1/src/python/WMCore/WMRuntime/Tools/Scram.py#L106-L141) to determine if `EnforceGUIDInFileName` is supported.
+
+# Update (11-13-20)
+- Need to test createProcess, handleCERNMergeSettings
+- Will update interactive suite with more example use-cases (e.g.: chainSteps)
+- TODO: Replace TweakMaker with tweak_maker_lite and make sure they pass through the WM testbed properly.
+- TODO: After changes are committed, test python 3
