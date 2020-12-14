@@ -1,6 +1,6 @@
 ## Introduction
 
-MSOutput is a microservice which is responsible for output data placement in central production of CMS. Currently, MSOutput solely runs with Rucio data management software. It processes requests whose states are **closed-out **and **announced** in RegMgr2. 
+MSOutput is a microservice which is responsible for output data placement in central production of CMS. Currently, MSOutput solely runs with Rucio data management software. It processes requests whose states are `closed-out` and `announced` in RegMgr2. 
 
 MSOutput performs disk and tape placements in dataset level with CMS terminology, in container level with Rucio terminology. In other words, there is no block or file level distribution of the data across the grid.
 
