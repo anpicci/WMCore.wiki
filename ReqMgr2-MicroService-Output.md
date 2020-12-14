@@ -1,107 +1,143 @@
-This wiki describes the current use cases for output data placement and how it's going to be addressed in WMCore.
+## Introduction
 
-## Output data placement from Unified Perspective:
-     
-*NOTE:* The following content is about to be removed soon. These are some findings about how output data placement is implemented in Unified so far. We are keeping it here until we have a solid design plans for the implementation in MicroServices. 
+MSOutput is a microservice which is responsible for output data placement in central production of CMS. Currently, MSOutput solely runs with Rucio data management software. It processes requests whose states are **closed-out **and **announced** in RegMgr2. 
 
+MSOutput performs disk and tape placements in dataset level with CMS terminology, in container level with Rucio terminology. In other words, there is no block or file level distribution of the data across the grid.
 
-### Block level subscriptions:
-
-```
-+--------------+----------------------------------------+-----------------+
-| Script       | workflow/request status                | comments        | 
-+--------------+----------------------------------------+-----------------+
-| subsribor.py | 'assigned', 'acquired', 'running-open',| running on:     |
-|              | 'running-closed', 'force-complete',    | vocms0268       |
-|              | 'completed', 'closed-out'              | single threaded |
-+--------------+----------------------------------------+-----------------+
-
-```
-
-**General description:**
-
-Checks for dataset distributions per site and makes replica requests.
-
-**Information sources:**
-   * ReqMgr2 - workflow list
-   * Phedex - blocks per site
-   * Oracle - ??
-
-**Code flow:**
-   - Gets the Workflows list from reqmgr2 
-   - Iterates through the workflows list and collects the information about all the blocks produced 
-   - From Phedex gets the information about block distribution per site (looses the information regarding the workflow)
-   - Iterates through the list of all blocks per site and makes replica requests for all of them, `group="DataOps"` . No check is done on previous replica status. (auto approves them)
+Here is an important note about the usage of Unified configuration and campaign configuration in WMCore, which will be useful in reading this document:
 
 
-### Dataset level subscriptions:
 
-```
-+--------------+----------------------------------------+-----------------+
-| Script       | workflow/request status                | comments        | 
-+--------------+----------------------------------------+-----------------+
-| closor.py    | 'close', 'announce', 'closed-out'      | running on:     |
-|              |                                        | vocms0272       |
-|              |                                        | multithreaded   |
-|	       |                                        | 2 run modes:    |
-|              |                                        | announce & close|	
-+--------------+----------------------------------------+-----------------+
+1. P&R is in charge of setting [Unified configuration](https://github.com/CMSCompOps/WmAgentScripts/blob/master/unifiedConfiguration.json) and [campaign configurations](https://github.com/CMSCompOps/WmAgentScripts/blob/master/campaigns.json).
+2. Currently WMCore fetches a copy of the Unified configuration (every hour), and that’s how the Unified is used within the MicroServices. However, in the future, it is planned to have all these configurations available within WMCore.
+3. WMCore does not use Unified campaigns. However, whenever there is a change in the Unified campaigns, Unified also pushes the same changes to the WMCore maintained campaign configuration. So, any decisions based on campaign configuration are taken from the WMCore-based campaigns.
 
-```
+## Disk Placements:
 
-**General description:**
+For each produced output dataset, MSOutput determines whether it is going to be placed into disk as well as the parameters required for these placements such as the destination, lifetime, number of copies etc.
 
-Checks for workflows to be closed and moves their status in both ReqMgr and Oracle Database (oracle reflects the workflow status regarding the unified state machinery). Makes Output Datasets subscriptions && Dataset announcements. 
+### Determining whether to send a dataset to disk or not:
 
-**Information sources:**
-   - MongoDB - closeoutInfo, campaignInfo
-   - ReqMgr2 - worflowInfo, workflow status in general, builds a list of all workflows in status ‘closed-out’,    reads expected lumis
-   - Oracle - wf lists (it may also use direct sql queries to DBS - not sure)
-   - unifiedConfiguration.json
-      - *Note:* Just mentioning here, simply not to forget about this piece, which we should already have in msconfig: https://github.com/CMSCompOps/WmAgentScripts/blob/master/unifiedConfiguration.json#L78-L80
-   - DDM (Dynamo Data Management system) - transfer subscriptions
-   - DBS3 - dataset lumis, blocks list per dataset and sites
-   - Phedex - checks block replica distribution per site
-   - Checks the status of the following components/external services at startup: Mcm, wtc, jira (uses direct queries to the service)
-   - There are a few hard coded references to Dima’s page like: 
-<https://dmytro.web.cern.ch/dmytro/cmsprodmon/workflows.php?campaign=%>
-
-**Code flow:**
-* Builds Workflow lists from sql/Oracle database:
-* For every workflow tries to create the proper dataset transfer subscription during the final status transition - complete/closed-out/announced and then update workflow status in both Oracle database and Reqmgr.
-* Treats RelVal and non-RelVal workflows differently:
-    * RelVal: 
-        * Assigns different destinations in a per data tier basis. Uses the following mapping:
-
-            
-                ALCARECO:         T2_CH_CERN
-                GEN-SIM:          T1_US_FNAL_Disk
-                GEN-SIM-DIGI-RAW: T1_US_FNAL_Disk
-                GEN-SIM-RECO:     T1_US_FNAL_Disk
-                if "RelValTTBar" in dsn and "TkAlMinBias" in process_string and tier != "ALCARECO":       T2_CH_CERN
-                if "MinimumBias" in dsn and "SiStripCalMinBias" in process_string and tier != "ALCARECO": T2_CH_CERN
-            
-
-            For RelVal datatiers not matching any of the above rules, No action is taken.
-
-        * Makes replica request to Phedex with the following parameters: `priority='normal', approve=True, group='RelVal'` . For RelVal workflows we have well defined policy for output data location - that's why it uses Phedex. 
+MSOutput decides if a dataset is going to be sent to disk or not according 3 configurations:
 
 
-    * Non-RelVal:
-        * Takes all the information about the transfer parameters from the campaign configuration from MongoDB. 
 
-                ddm_instructions = CI.campaigns[campaign]['DDMcopies']
+1. **MSOutput Configuration:**
+    1. If the data tier of the dataset is blacklisted in the MSOutput configuration file, then that dataset is not placed into disk. `excludeDataTier` parameter specifies the blacklisted data tiers. Currently, MSOutput does not apply any restriction for any data tiers: 
+2. **Campaign Configuration:**
+    2. If the data tier is whitelisted in the campaign configuration, then it is placed into disk. `toDDM` parameter in Unified campaign configuration (`TiersToDM` in WMCore) specifies the whitelisted data tiers. Currently only `GEN` tiers of some campaigns are whitelisted. 
+3. **Unified Configuration:**
+    3. If the data tier is whitelisted in Unified configuration, then it is placed into disk. `tiers_to_DDM` parameter in Unified configuration specifies these data tiers
+    4. If the data tier is blacklisted in Unified configuration, then it is not placed into disk. `tiers_no_DDM` parameter in Unified configuration specifies these data tiers: 
+    5. Note that `tiers_to_DDM` has a precedence over `tiers_no_DDM`.
 
-          The list of parameters is: `priority, group, number of copies, destination`. The key `['DDMcopies']` does not exist in the camapaign configuration file `capaigns.json`[1]. It seems the information is added into MongoDB from some other source. For those workflows for which Unified cannot find any information on how  to configure the request to ddm it just submits with `None` like this:
+It is important to note that MSOutput does these checks in the aforementioned order and once a data tier falls into a category, later checks become redundant. For instance, if the `GEN` tier is whitelisted in campaign configuration, then it goes to disk even if it is blacklisted in Unified configuration.
 
-                status = pass_to_dynamo( [out], N = n_copies, sites=destinations if destinations else None, group = group_spec if group_spec else None)
-          When `sites` is `None`, it assumes:
+### Determining Rule Attributes:
 
-                if sites == None or sites == []:
-                    sites = ['T2_*','T1_*_Disk']
 
-          When `group` is `None`, then it simply ignores it in the request.
 
-          [1] https://github.com/CMSCompOps/WmAgentScripts/blob/master/campaigns.json#L273
+1. **Destination:**
+    1. **RelVal:**
+        1. Currently MSOutput uses the old logic which was applied by Unified in the past, that is, distributing the outputs to CERN and FNAL according to their data tiers, primary dataset and processing string.
+        2. This logic has many flaws and it is planned to be updated: [https://github.com/dmwm/WMCore/issues/10106](https://github.com/dmwm/WMCore/issues/10106)
+    2. **Non-RelVal:**
+        3. MSOutput gives an RSE expression to Rucio which specifies that this dataset can be placed to any T1 and T2 disk and Rucio handles the rest. This is the RSE expression: `(tier=2|tier=1)&cms_type=real&rse_type=DISK`
 
-        * Makes subscriptions to DDM. For non-RelVal workflows the policy of output data placement is not defined. The only requirement is to have N number of copies. That's why DDM can be used and led data transfer machinery to decide the final destination for the datasets.
+2. **Lifetime:**
+    3. **RelVal:**
+        4. Determined by `rulesLifetimeRelVal` parameter of MSOutput configuration.
+        5. It is configured as `12 months` currently.
+    4. **Non-RelVal:**
+        6. Determined by `rulesLifetime` parameter of MSOutput configuration.
+        7. It is configured as `1 month` currently.
+
+3. **Number of Copies:**
+    5. **Resubmission workflows:**
+        8. The number of copies is set as 0. In other words, MSOutput does not make an output data placement for ACDC workflows to avoid duplicate placements. Original workflow handles it.
+    6. **Original workflows:**
+        9. The number of copies is set to the value determined by the `maxcopies` parameter of the campaign configuration (`MaxCopies` in WMCore). If there is no such parameter defined, then it is set to 1. Note that currently, all campaigns except one are configured with 1 maxcopies. The exception: [https://github.com/CMSCompOps/WmAgentScripts/blob/master/campaigns.json#L928](https://github.com/CMSCompOps/WmAgentScripts/blob/master/campaigns.json#L928)
+
+4. **Weight:**
+    7. This attribute specifies the disk quota for CMS. It is set as `ddm_quota`
+    8. With the attribute, Rucio makes sure that we do not overload a given RSE and properly use the space.
+
+5. **Grouping:**
+    9. It is set to `ALL`
+
+6. **Activity:**
+    10. It is set to `Production Output`
+
+7. **Account:**
+    11. This is the Rucio account name which will be used while creating rules in Rucio.
+    12. It is set to `wmcore_output` currently.
+    13. It is configurable by the `rucioAccount` parameter in MSOutput configuration file.
+
+8. **Comment:**
+    14. It is set to `WMCore MSOutput output data placement`
+
+## Tape Placements:
+
+### Determining whether to send a dataset to tape or not:
+
+
+1. **RelVal Check:**
+    1. `enableRelValCustodial` parameter of the MSOutput configuration determines whether to make tape placements for RelVal outputs or not. Note that, currently, this parameter is set to False, i.e. RelVal outputs do not go to tape.
+2. **Resubmission Check:**
+    2. MSOutput does not make tape placements for “Resubmission” workflows. Original workflows handle it.
+3. **MSOutput Configuration:**
+    3. If the data tier of the dataset is blacklisted in the MSOutput configuration file, then that dataset is not placed to disk. `excludeDataTier` parameter specifies the blacklisted data tiers. Currently, MSOutput does not apply any restriction for any data tiers: 
+4. **Unified Configuration:**
+    4. If the data tier of the dataset is blacklisted for tape in Unified configuration, then no tape placement is done for this dataset. `tiers_with_no_custodial` parameter specifies this decision
+
+### Determining Rule Attributes:
+
+
+
+1. **Number of Copies:**
+    1. Number of copies is always 1.
+
+2. **Destination:**
+    2. Firstly, note that all allowed outputs of a workflow goes to the same destination. MSOutput sums up all output dataset sizes of a workflow and the total amount is used while choosing the tape destination.
+    3. MSOutput gives the following RSE Expression to Rucio and fetches a list of RSEs: 
+        2. `rse_type=TAPE\cms_type=test\\rse=T0_CH_CERN_Tape`
+    4. Then, MSOutput fetches _ddm_quota _for each RSE and eliminates the RSEs whose quota is less than the size of the output dataset.
+    5. Then, MSOutput makes a weighted random selection from the list of RSEs whose quota is sufficient, where the weight is defined as the quota of the RSE. In other words, it is more likely to choose a tape as a destination if its available space is more than that of others.
+
+3. **Lifetime:**
+    7. Note that, MSOutput does not specify a `lifetime` parameter for tape placements, which is different from disk placements. So, tape placements are done with the intention that the data will be there forever unless someone wants to delete it on purpose.
+
+4. **Ask for approval**
+    8. Each RSE has an attribute which specifies whether it is required to get an approval for the placement or not.
+    9. Note that, if the tape placements are not approved, then CMS might lose data. So, tape placements are done with the assumption that every tape placement will be approved.
+    10. This is a necessity, since some sites need to create the tape libraries before they can receive data.
+
+5. **Grouping:**
+
+6. **Activity:**
+    11. It is set to `Production Output`
+
+7. **Account:**
+    12. This is the Rucio account name which will be used while creating rules in Rucio.
+    13. It is set to `wmcore_output` currently.
+    14. It is configurable by the `rucioAccount` parameter in MSOutput configuration file.
+
+8. **Comment:**
+    15. It is set to `WMCore MSOutput output data placement`
+
+## Weak points and possible improvements:
+
+
+
+1. RelVal disk placement:
+    1. [https://github.com/dmwm/WMCore/issues/10106](https://github.com/dmwm/WMCore/issues/10106) 
+2. Data-tier selection for disk placement:
+    2. As discussed above, whether a data-tier is going to be placed to disk or not is determined by Unified configuration (`tiers_to_DDM`and `tiers_no_DDM`) and it seems like this configuration does not have a strong justification behind and it should be re-visited.
+3. Lifetimes of relVal and non-RelVal outputs:
+    3. Lifetimes are set as 12 months and 1 month respectively and this does not have a strong justification. This information should be discussed with PPD.
+4. Data-tier selection for tape placement:
+    4. As discussed above, whether a data-tier is banned for tape placements or not is determined by Unified configuration (`tiers_with_no_custodial`) and it seems like this configuration does not have a strong justification behind and it should be re-visited.
+5. Asking for approval for tape selections:
+    5. If a tape placement is not approved, then CMS might lose that data. I guess, all tape requests are approved, but it would be good to think about the case where they are not for some reason.
+6. Considering remaining space:
+    6. Disk and tape selections are performed according to the `weight=ddm_quota` parameter which specifies the CMS quota for each RSE. If I am not wrong, this parameter is static and it does not take the remaining space information into account. This might be an obstacle for distributing the outputs in a balanced manner and it should be re-visited### 
