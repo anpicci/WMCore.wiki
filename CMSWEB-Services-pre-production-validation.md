@@ -33,8 +33,8 @@ EOF
    - Create the list of validation workflows:
 
 ```
-   grep -i 'Create request' injection_${vcamp}_tivanov_dmwm.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_${vcamp}_tivanov_dmwm.list
-   grep -i 'Create request' injection_${vcamp}_tivanov_int.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_${vcamp}_tivanov_int.list
+   grep 'Create request' injection_${vcamp}_tivanov_dmwm.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_${vcamp}_tivanov_dmwm.list
+   grep 'Create request' injection_${vcamp}_tivanov_int.log |awk  '{print$5}' | sed "s/'//g" | sort | tee validation_${vcamp}_tivanov_int.list
 ```
 
    - Run the Validation script:
