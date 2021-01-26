@@ -227,6 +227,8 @@ amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup env_unittest.sh.ori en
 +export DIALECT=Oracle
 ```
 
+Achtung! In `DATABASE`, replace `ORACLE_*` with the same values as in `WMAgent_unittest.secrets`. The `DATABASE` variable is not automatically changed!
+
 3. deploy_unittest.sh: two things to change here. 1) comment out the mysql database creation line and 2) make sure init.sh, env_unittest.sh and WMAgent_unittest.secrets files are not going to get overwritten. Diff would be something like:
 ```
 amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup deploy_unittest.sh.ori deploy_unittest.sh | colordiff
