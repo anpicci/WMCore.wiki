@@ -12,7 +12,7 @@ wget https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/injec
    - create a proxy:
 ```
 export X509_USER_PROXY=`pwd`/x509up_u$UID
-voms-proxy-init --voms cms
+voms-proxy-init --voms cms -rfc -valid 192:00
 ls -la $X509_USER_PROXY 
 ```
    - create and execute the following script:
