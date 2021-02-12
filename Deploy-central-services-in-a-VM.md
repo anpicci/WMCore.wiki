@@ -1,4 +1,4 @@
-**[DEPRECATED: please refer to [https://github.com/dmwm/WMCore/wiki/Cern-vm-setup](https://github.com/dmwm/WMCore/wiki/Cern-vm-setup) for an up-to-date documentation]**
+**[DEPRECATED: please refer to [WMCore central services deployment](https://github.com/dmwm/WMCore/wiki/WMCore-central-services-deployment) for an up-to-date documentation]**
 
 ## Initial node creation and setup
 First you need to create a VM under your personal Openstack project. To accomplish that, please follow the steps 1 and 2 from the HTTP documentation:
