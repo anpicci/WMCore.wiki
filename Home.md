@@ -85,7 +85,7 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 
 ## Test setup
 * [[How to set up unittest env (linux) | setup-wmcore-unittest]]
-* [[How to set up reqmgr, workqueue, wmstats in cern vm | cern-vm-setup]]
+* [[How to set up WMCore central services in a CERN VM | Deploy-central-services-in-a-VM]]
 * [[All about Jenkins and our automated tests | Understanding-Jenkins]]
 * [[How to patch production/test machine (apply patches to WMAgent) | patching-production-machine]]
 * [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
