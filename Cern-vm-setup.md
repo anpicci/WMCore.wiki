@@ -5,11 +5,15 @@
 The following section includes the required commands to run from the link above. Click the link for more detailed information and troubleshooting tips.
 
 ### Install dependencies
+System based packages required to run some of our central services:
 ```
-[user@your-dev-vm ~]$ sudo yum install git unzip
-# Not having these packages caused the cmsrep bootstrap to fail during deployment, so add them now
-[user@your-dev-vm ~]$ sudo yum install perl-ExtUtils-Embed perl-Test-Harness
+[user@your-dev-vm ~]$ sudo yum install libXcursor libXrandr libXi libXinerama
 ```
+and given that we no longer ship a specific OpenSSL library with our services, we need to also ensure openssl packages are available in our VM. So install these if not yet available:
+```
+[user@your-dev-vm ~]$ openssl openssl-devel openssl-libs
+```
+
 ### Perform basic cmsweb development vm install
 ```
 [user@your-dev-vm ~]$ mkdir /tmp/foo && cd /tmp/foo
@@ -27,6 +31,16 @@ This step adds several users and groups and also will add your user to several g
 ```
 [user@your-dev-vm ~]$ mkdir -p /data/auth/wmcore
 ```
+
+You might have to copy your proxy (or a pair of cert/key service certificate) under /data/auth, e.g.:
+```
+[user@your-dev-vm ~]$ mv servicecert.pem dmwm-service-cert.pem
+[user@your-dev-vm ~]$ mv servicekey.pem dmwm-service-key.pem
+[user@your-dev-vm ~]$ chgrp -R _sw /data/auth
+[user@your-dev-vm ~]$ chmod ug=r,o-rwx $(find /data/auth -type f)
+[user@your-dev-vm ~]$ chmod u=rwx,g=rx,o-rwx $(find /data/auth -type d) 
+```
+
 ### Clone the deployment repo
 ```
 [user@your-dev-vm data]$ (cd /data; git clone git://github.com/dmwm/deployment.git cfg && cd cfg && git reset --hard <cmsweb tag>)
@@ -35,44 +49,16 @@ This step adds several users and groups and also will add your user to several g
 This step will install the central services need to test WMAgent: admin, frontend, couchdb, reqmgr2, workqueue 
 reqmon and acdcserver. Others might be needed based on your use case.
 ```
-[user@your-dev-vm data]$ (VER=<cmsweb tag> REPO="-r comp=comp" A=/data/cfg/admin; ARCH=slc7_amd64_gcc630;  cd /data;  $A/InstallDev -R comp@$VER -A $ARCH -s image -v $VER -a $PWD/auth $REPO -p "admin frontend couchdb reqmgr2 workqueue reqmon acdcserver")
+[user@your-dev-vm data]$ (VER=<cmsweb tag> REPO="-r comp=comp" A=/data/cfg/admin; ARCH=slc7_amd64_gcc630;  cd /data;  $A/InstallDev -R comp@$VER -A $ARCH -s image -v $VER -a $PWD/auth $REPO -p "admin frontend couchdb reqmgr2 reqmgr2ms workqueue reqmon acdcserver")
 ```
 
 # Additional steps after VM setup
 ## Adding WMAgent DNs for authentication
-
-All Agents connected to this VM need to be added into the database. E.g.: for vocms0192.cern.ch, look into the DN via:
-
+This is automatically done by CRIC now, but if you want to limit who can access central services deployed on your VM, you need to edit this file:
 ```
-[vocms0192]$ openssl x509 -in /data/certs/servicecert.pem -noout -subject
-subject= /DC=ch/DC=cern/OU=computers/CN=wmagent/vocms0192.cern.ch
+/data/srv/state/frontend/etc/authmap.json
 ```
-
-Edit the frontend sqlite database on your VM.
-```
-$ sudo -H -u _sw sqlite3 /data/srv/[deployment-tag]/auth/frontend/users.db
-# where [deployment-tag] can be "current" or an explicit tag, e.g.: HG1811a
-sqlite> insert into contact values (2, 'Service', 'vocms0192', 'vocms0192', '/DC=ch/DC=cern/OU=computers/CN=wmagent/vocms0192.cern.ch');
-sqlite> insert into group_responsibility values (2, 1, 1);
-sqlite> insert into group_responsibility values (2, 1, 2);
-```
-
-You will also need to add 'dataops', 'reqmgr' into the `user_group` values, as well as `production-operatior`, `admin` into `role` (See [validation details](https://github.com/dmwm/WMCore/blob/1.1.19.pre5/src/couchapps/ReqMgr/validate_doc_update.js#L41-L44)).
-
-```
-sqlite> select * from role;
-1|bar
-sqlite> select * from user_group;
-1|foo
-sqlite> delete from role where id = 1;
-sqlite> delete from user_group where id = 1;
-sqlite> insert into user_group values (1,'dataops');
-sqlite> insert into user_group values (2,'reqmgr');
-sqlite> insert into role values (1,'production-operator');
-sqlite> insert into role values (2,'admin');
-```
-
-Changes will be picked up after 10 minutes automatically.
+and leave only the DN entries that you want to be allowed to send HTTP requests to your services. Note that there must be one and only one DN entry per line.
 
 ## Certificate authentication
 
@@ -97,7 +83,6 @@ Copy your host cert and key as: `dmwm-service-cert.pem` and `dmwm-service-key.pe
 /data/srv/current/auth/workqueue/
 /data/srv/current/auth/reqmgr2/
 /data/srv/current/auth/reqmon/
-/data/srv/current/auth/t0_reqmon/
 /data/srv/current/auth/couchdb/
 /data/srv/current/auth/reqmgr2ms/
 ```
@@ -107,16 +92,21 @@ One can use a simple script to copy a valid proxy to these required certificate 
 $ cat ~/cert_copy.sh 
 export X509_USER_PROXY=/data/user/myproxy.pem
 voms-proxy-init -voms cms -hours 96
-sudo chmod 660 /data/srv/current/auth/{reqmgr2,workqueue,acdcserver,reqmon}/dmwm-service-{cert,key}.pem
-sudo cp /data/user/myproxy.pem /data/srv/current/auth/reqmgr2/dmwm-service-cert.pem 
-sudo cp /data/user/myproxy.pem /data/srv/current/auth/reqmgr2/dmwm-service-key.pem
-sudo cp /data/user/myproxy.pem /data/srv/current/auth/workqueue/dmwm-service-cert.pem 
-sudo cp /data/user/myproxy.pem /data/srv/current/auth/workqueue/dmwm-service-key.pem
-sudo cp /data/user/myproxy.pem /data/srv/current/auth/acdcserver/dmwm-service-cert.pem 
-sudo cp /data/user/myproxy.pem /data/srv/current/auth/acdcserver/dmwm-service-key.pem
-sudo cp /data/user/myproxy.pem /data/srv/current/auth/reqmon/dmwm-service-cert.pem 
-sudo cp /data/user/myproxy.pem /data/srv/current/auth/reqmon/dmwm-service-key.pem
-sudo chmod 440 /data/srv/current/auth/{reqmgr2,workqueue,acdcserver,reqmon}/dmwm-service-{cert,key}.pem
+sudo chmod 660 /data/srv/current/auth/{reqmgr2,workqueue,acdcserver,reqmon,reqmgr2ms}/dmwm-service-{cert,key}.pem
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/reqmgr2/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/workqueue/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/acdcserver/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/reqmon/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/reqmgr2ms/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/reqmgr2/dmwm-service-key.pem
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/workqueue/dmwm-service-key.pem
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/acdcserver/dmwm-service-key.pem
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/reqmon/dmwm-service-key.pem
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/reqmgr2ms/dmwm-service-key.pem
+sudo chmod 440 /data/srv/current/auth/{reqmgr2,workqueue,acdcserver,reqmon,reqmgr2ms}/dmwm-service-{cert,key}.pem
+sudo chmod 400 /data/srv/current/auth/{workqueue,reqmgr2ms}/dmwm-service-key.pem
+sudo chown _reqmgr2ms:_config /data/srv/current/auth/reqmgr2ms/dmwm-service-key.pem
+sudo chown _workqueue:_config /data/srv/current/auth/workqueue/dmwm-service-key.pem
 ```
 
 ## Configuration changes needed to run reqmgr2, wmstats and workqueue threads.
@@ -135,11 +125,31 @@ if HOST.startswith(
 if HOST.startswith("your-dev-vm")
 
 ```
-# Remove central services from VM
+
+# Manage your services via manage script
+Here are a few commands that you can use to manage your central services:
 ```
+(A=/data/cfg/admin; cd /data; $A/InstallDev -s status)
+(A=/data/cfg/admin; cd /data; $A/InstallDev -s start)
 (A=/data/cfg/admin; cd /data; $A/InstallDev -s stop)
-crontab -r
-sudo rm -rf /data/srv
-sudo rm -rf /data/cfg
 ```
-Make sure no stale processes are leftover! Kill any services that are still running.
+or if you want to perform an action on only one of them, you can execute something like (change reqmgr2 by the service you want to act on):
+```
+(A=/data/cfg/admin; cd /data; $A/InstallDev -s stop:reqmgr2)
+```
+
+# Remove central services from VM
+This step stops all CMS services running on your VM, kills any python application that is left, and remove all CMSWEB related data (make sure to update your dev vm node name in the first line):
+```
+([ "$(hostname -f)" = "your-dev-vm.cern.ch" ] || exit;
+ echo "Deleting...";
+ cd /data/;
+ $PWD/cfg/admin/InstallDev -s stop;
+ crontab -r;
+ killall python;
+ cd srv;
+ sudo rm -fr current state auth logs HG* enabled .??*)
+
+and this to make sure ServerMonitor is completely shutdown as well:
+ps auxww | grep ServerMonitor | awk '{print $2}' | xargs sudo kill -9
+```
