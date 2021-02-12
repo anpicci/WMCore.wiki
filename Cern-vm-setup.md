@@ -1,11 +1,11 @@
 # Central Services VM Deployment
 * [Request vm and set cmsweb env](https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/vm-setup.html)
 
-## Deployment of cmsweb services needed for WMAgent
+# Deployment of cmsweb services needed for WMAgent
 The following section includes the required commands to run from the link above. Click the link for more detailed information and troubleshooting tips.
 
-### Install dependencies
-System based packages required to run some of our central services:
+## VM node creation and initial setup
+Once your CC7 VM has been created (usually through your personal Openstack project), you need to instal some extra RPMs required to run some of our central services:
 ```
 [user@your-dev-vm ~]$ sudo yum install libXcursor libXrandr libXi libXinerama
 ```
@@ -41,29 +41,106 @@ You might have to copy your proxy (or a pair of cert/key service certificate) un
 [user@your-dev-vm ~]$ chmod u=rwx,g=rx,o-rwx $(find /data/auth -type d) 
 ```
 
-### Clone the deployment repo
+## Automated deployment of WMCore CMSWEB-services into your own VM
+In order to automate the above process one can use the script suggested in this PR: https://github.com/dmwm/WMCore/pull/10014
+It basically repeats all the steps explained in this document, and is having the ability to have the set of patches to be applied (both WMCore and deployment patches) provided at the very begging of the execution. One of the positive sides of using this script is the fact that it is a unified tool and all of us would follow the same set of steps in the deployment process which would guarantee problem reproducibility when it comes to issues originating in the deployment process (even during a docker image creation). Here follows the help function to the script with 3 examples of it's usage:
 ```
-[user@your-dev-vm data]$ (cd /data; git clone git://github.com/dmwm/deployment.git cfg && cd cfg && git reset --hard <cmsweb tag>)
-```
-### Install cmsweb services
-This step will install the central services need to test WMAgent: admin, frontend, couchdb, reqmgr2, workqueue 
-reqmon and acdcserver. Others might be needed based on your use case.
-```
-[user@your-dev-vm data]$ (VER=<cmsweb tag> REPO="-r comp=comp" A=/data/cfg/admin; ARCH=slc7_amd64_gcc630;  cd /data;  $A/InstallDev -R comp@$VER -A $ARCH -s image -v $VER -a $PWD/auth $REPO -p "admin frontend couchdb reqmgr2 reqmgr2ms workqueue reqmon acdcserver")
+[user@your-dev-vm ~]$ deploy/deploy-centralvm.sh -h 
+
+ Usage: deploy-centralvm.sh -d <deployment_tag> -c <central_services_url> [-s reqmgr2ms -r comp.tivanov] [-r  <repository>] [-p  <patches>] [-s  <service_names>] [-l  <component_list>]
+
+   -d  <deployment_tag>   CMSWEB deployment tag used for this deployment
+   -b  <deployment_patch> List of PR numbers to be applied to the deployment scripts
+                          (in double quotes and space separated e.g. "967 968")
+   -r  <repository>       Comp repository to look for the RPMs (defaults to -r comp)
+   -p  <patches>          List of PR numbers
+                          (in double quotes and space separated e.g. "5906 5934 5922")
+   -s  <service_names>    List of service names to be patched
+                          (in double quotes and space separated (e.g. "rqmgr2 reqmgr2ms")
+   -c  <central_services> Url to central services (e.g. tivanov-unit01.cern.ch)
+   -l  <component_list>   List of components to be deployed
+                          (in double quotes and space separated e.g. "frontend couchdb reqmgr2")
+   -h <help>              Provides help to the current script
+
+ Example: ./deploy-centralvm.sh -d HG2011a -c tivanov-unit01.cern.ch
+ Example: ./deploy-centralvm.sh -d HG2011a -b "967" -p "10003" -s reqmgr2ms -r comp.tivanov -c tivanov-unit01.cern.ch
+ Example: yes | ./deploy-centralvm.sh -d HG2011a -b "967" -p "10003" -s reqmgr2ms -r comp.tivanov -c tivanov-unit01.cern.ch
 ```
 
-# Additional steps after VM setup
-## Adding WMAgent DNs for authentication
-This is automatically done by CRIC now, but if you want to limit who can access central services deployed on your VM, you need to edit this file:
-```
-/data/srv/state/frontend/etc/authmap.json
-```
-and leave only the DN entries that you want to be allowed to send HTTP requests to your services. Note that there must be one and only one DN entry per line.
+## Manual deployment of WMCore CMSWEB-services into your own VM
+All the procedure described in this section follows the same guidelines recommended by CMSWEB
+package deployment.
 
-## Certificate authentication
+To get started, we need to know which deployment tag to be used and download it (replace HG1904a by whatever you need):
+```
+cd /data
+(cd /data; git clone git://github.com/dmwm/deployment.git cfg && cd cfg && git reset --hard HG2103a)
+```
 
+NOTE: by default, not all CherryPy threads are enabled, so you also need to enable your hostname in the config files, e.g. (replace `alancc7-cloud` by your short hostname in the line below):
+```
+sed -i 's/HOST.startswith("vocms0117"):/HOST.startswith("vocms0117") or HOST.startswith("alancc7-cloud"):/g' cfg/{reqmgr2,reqmon,workqueue}/config.py
+```
+
+And in case you need to patch the deployment configurations, this is how you can proceed (replace 740 by your patch number):
+```
+curl https://patch-diff.githubusercontent.com/raw/dmwm/deployment/pull/972.patch | patch -d cfg/ -p 1
+```
+
+Deploy the most common WMCore services with the line below (you might want to remove t0_reqmon ...):
+```
+(VER=HG2103a REPO="-r comp=comp" A=/data/cfg/admin; ARCH=slc7_amd64_gcc630;
+ cd /data;
+ $A/InstallDev -R comp@$VER -A $ARCH -s image -v $VER -a $PWD/auth $REPO -p "admin frontend couchdb reqmgr2 reqmgr2ms workqueue reqmon t0_reqmon acdcserver")
+```
+
+note that, if you have RPMs in your private repo, the first line has to be adapted, e.g.:
+```
+(VER=HG2103a-comp REPO="-r comp=comp.amaltaro" A=/data/cfg/admin; ARCH=slc7_amd64_gcc630;
+```
+
+Once services are deployed, there is a cronjob that queries CRIC and populates a list of DNs - and their CMS roles - that are allowed to access your services through HTTP requests. If you want to change this list and allow only a few specific persons (and WMAgent DNs), then you need to:
+1. comment out a crontab entry (the mkauthmap one, running every 4min)
+2. then you need to edit /data/srv/state/frontend/etc/authmap.json and leave only the DNs that you want
+
+Update the fake service certificate files placed under each service area, e.g.:
+```
+sudo chmod 660 /data/srv/current/auth/{reqmgr2,workqueue,acdcserver,reqmon,t0_reqmon,reqmgr2ms}/dmwm-service-{cert,key}.pem
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/reqmgr2/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/workqueue/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/acdcserver/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/reqmon/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/t0_reqmon/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-cert.pem /data/srv/current/auth/reqmgr2ms/dmwm-service-cert.pem 
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/reqmgr2/dmwm-service-key.pem
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/workqueue/dmwm-service-key.pem
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/acdcserver/dmwm-service-key.pem
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/reqmon/dmwm-service-key.pem
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/t0_reqmon/dmwm-service-key.pem
+sudo cp /data/auth/dmwm-service-key.pem /data/srv/current/auth/reqmgr2ms/dmwm-service-key.pem
+sudo chmod 440 /data/srv/current/auth/{reqmgr2,workqueue,acdcserver,reqmon,t0_reqmon,reqmgr2ms}/dmwm-service-{cert,key}.pem
+sudo chmod 400 /data/srv/current/auth/{workqueue,reqmgr2ms}/dmwm-service-key.pem
+sudo chown _reqmgr2ms:_config /data/srv/current/auth/reqmgr2ms/dmwm-service-key.pem
+sudo chown _workqueue:_config /data/srv/current/auth/workqueue/dmwm-service-key.pem
+```
+
+If patches need to be applied, this is how you can proceed (mind the service you need patching - in this example we are only patching reqmgr2 - replace $PR by the pull request number):
+```
+cd /data/srv/current
+wget -nv https://patch-diff.githubusercontent.com/raw/dmwm/WMCore/pull/$PR.patch -O - | patch -d apps/reqmgr2/lib/python2.7/site-packages/ -p 3
+```
+
+Make sure there are no services running yet:
+```
+(A=/data/cfg/admin; cd /data; $A/InstallDev -s status)
+```
+
+### Injecting campaign configurations into your central CouchDB
+This step is required to allow workflows to move on in the system, otherwise they won't pass the `assigned` status.
+Here is a description of how to inject those json documents into your VM [Injecting campaigns into CouchDB](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-Transferor#injecting-unified-campaigns-into-central-couchdb-plus-test-campaigns)
+
+### Certificate authentication
 If you see SSL authorization issues between your Agent and your VM (as shown below), you need to follow this step in order to add an unencrypted version of your host certificate to all your VM services. You can follow [this link](https://github.com/dmwm/WMCore/wiki/setup-wmcore-unittest#6-in-case-your-unittests-need-to-access-central-services) for instructions on how to create such service certificates. It is probably better (and safer) to just create a proxy and copy it to the location.
-
 ```
 WARNING:root:Http request failed, retrying once again..
 [07/Dec/2018:23:55:04]  SERVER OTHER ERROR ssl.SSLError 241537094a833a156b6bb10c78b9e82b ([SSL] PEM lib (_ssl.c:2709))
@@ -77,17 +154,7 @@ INFO:cherrypy.error:[07/Dec/2018:23:55:35]    SSLError: [SSL] PEM lib (_ssl.c:27
 INFO:cherrypy.access:[07/Dec/2018:23:55:35] kwmcore.cern.ch 127.0.0.1 "GET /reqmgr2/data/about HTTP/1.1" 500 Internal Server Error [data: 338 in 743 out 29575 us ] [auth: OK "" "" ] [ref: "" "ServerMonitor/2.0" ]
 ```
 
-Copy your host cert and key as: `dmwm-service-cert.pem` and `dmwm-service-key.pem` with `_sw:_config` ownership inside
-
-```
-/data/srv/current/auth/workqueue/
-/data/srv/current/auth/reqmgr2/
-/data/srv/current/auth/reqmon/
-/data/srv/current/auth/couchdb/
-/data/srv/current/auth/reqmgr2ms/
-```
-
-One can use a simple script to copy a valid proxy to these required certificate locations.
+You need to copy a valid proxy to these required certificate locations (here's a simple script for that).
 ```
 $ cat ~/cert_copy.sh 
 export X509_USER_PROXY=/data/user/myproxy.pem
@@ -109,24 +176,8 @@ sudo chown _reqmgr2ms:_config /data/srv/current/auth/reqmgr2ms/dmwm-service-key.
 sudo chown _workqueue:_config /data/srv/current/auth/workqueue/dmwm-service-key.pem
 ```
 
-## Configuration changes needed to run reqmgr2, wmstats and workqueue threads.
-If you don't change this, only your agent will show up under the "agent info" tab in wmstats. You should see "global_workqueue", "reqmgr2", "wmstats" and any test agents you have deployed under that tab.
 
-```
-# For each of these config files:
-/data/srv/current/config/reqmon/config.py
-/data/srv/current/config/reqmgr2/config.py
-/data/srv/current/config/workqueue/config.py
-
-# Add your vm name to any if blocks starts with
-if HOST.startswith( 
-
-->
-if HOST.startswith("your-dev-vm")
-
-```
-
-# Manage your services via manage script
+## Manage your services via manage script
 Here are a few commands that you can use to manage your central services:
 ```
 (A=/data/cfg/admin; cd /data; $A/InstallDev -s status)
@@ -138,7 +189,7 @@ or if you want to perform an action on only one of them, you can execute somethi
 (A=/data/cfg/admin; cd /data; $A/InstallDev -s stop:reqmgr2)
 ```
 
-# Remove central services from VM
+## Remove central services from VM
 This step stops all CMS services running on your VM, kills any python application that is left, and remove all CMSWEB related data (make sure to update your dev vm node name in the first line):
 ```
 ([ "$(hostname -f)" = "your-dev-vm.cern.ch" ] || exit;
@@ -153,3 +204,13 @@ This step stops all CMS services running on your VM, kills any python applicatio
 and this to make sure ServerMonitor is completely shutdown as well:
 ps auxww | grep ServerMonitor | awk '{print $2}' | xargs sudo kill -9
 ```
+
+## Permissions to create requests and create CouchDB documents
+In order to be able to create documents in CouchDB, which means:
+* inject new ConfigCache documents (PSet) before actually creating a request; and
+* create new WorkQueue Elements from the global workqueue cycle
+you need to have one of these permissions:
+https://github.com/dmwm/WMCore/blob/master/src/couchapps/WorkQueue/validate_doc_update.js#L16-L18
+
+the same applies to ReqMgr2, which has a slightly wider list though:
+https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/ReqMgr/DataStructs/DefaultConfig/PERMISSION_BY_REQUEST_TYPE.py#L9
