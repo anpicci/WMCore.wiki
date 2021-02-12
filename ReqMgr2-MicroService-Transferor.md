@@ -153,6 +153,19 @@ In order to properly test MSTransferor and MSMonitor services, we need to inject
 the real campaigns available in the Unified database/MongoDB). Here is what we can do at this very moment,
 until we have a way to keep unified campaigns in synchronized in central CouchDB.
 
+### Using a snapshot of the Unified campaigns
+Connect to a WMAgent box and run the following commands:
+```
+source apps/wmagent/etc/profile.d/init.sh 
+wget -nv https://raw.githubusercontent.com/dmwm/WMCore/master/src/python/WMCore/MicroService/DataStructs/campaigns.json
+wget -nv https://raw.githubusercontent.com/dmwm/WMCore/master/bin/adhoc-scripts/parseUnifiedCampaigns.py
+python parseUnifiedCampaigns.py --fin=campaigns.json --url=https://YOUR_VM.cern.ch/reqmgr2 --verbose=10 --testcamp
+```
+
+this will source the agent environment, download a json snapshot of the campaigns, download the script to inject campaigns into CouchDB and finally the execution of that script. Note that you need to update `YOUR_VM` parameter when executing that command. The option `--testcamp` will, in addition to the Unified campaigns, add some WMCore test campaigns that we are used to use in our daily tests.
+
+### Using current Unified campaigns
+In this case, you need to log in to one of the Unified nodes and fetch an up-to-date copy of all the Unified campaigns. Here are the steps:
 1. Log in to vocms0274 as yourself and
 ```
 cd /data/admin  # or another directory that you like
