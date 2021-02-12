@@ -1,8 +1,4 @@
-# Central Services VM Deployment
-* [Request vm and set cmsweb env](https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/vm-setup.html)
-
-# Deployment of cmsweb services needed for WMAgent
-The following section includes the required commands to run from the link above. Click the link for more detailed information and troubleshooting tips.
+This wiki describes how you can create a CERN Openstack VM and deploy WMCore central services on it. Full - and slightly outdated - documentation can be found in the HTTP group documentation webpage: [Request vm and set cmsweb env](https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/vm-setup.html)
 
 ## VM node creation and initial setup
 Once your CC7 VM has been created (usually through your personal Openstack project), you need to instal some extra RPMs required to run some of our central services:
