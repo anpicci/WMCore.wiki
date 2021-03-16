@@ -59,6 +59,12 @@ $ /usr/bin/python3 -m venv WMCore.venv3
 And just for keeping track on how the size of the virtual environment grows in 
 the process:
 ```
+$ du -hs ../WMCore.venv2/
+4.0K	WMCore.venv2/
+$ du -hs ../WMCore.venv3/
+6.7M	WMCore.venv3/
+
+```
 
 # Installing all WMCore dependencies:
 *NOTE:*  The following instruction is a repetition of several trail and error attempts. 
