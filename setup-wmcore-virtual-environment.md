@@ -445,7 +445,7 @@ script so that a minimal set of `msconfig` parameters could be provided to the s
 
 ```
 (WMCore.venv3)$ mkdir -p ../test/ms-rulecleaner-standalone
-(WMCore.venv3)$ cat << EOF > ../test/rulecleaner-standalone/init.py
+(WMCore.venv3)$ cat << EOF > ../test/ms-rulecleaner-standalone/init.py
 
 import logging
 from pprint import pformat
