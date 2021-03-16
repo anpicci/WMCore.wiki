@@ -8,8 +8,8 @@ but I will try to cover both setups as much as I can.
 The so described method bellow is to have your WMCore/WMAgent development virtual 
 environment setup and running, where in addition to the major dependency packages you can also 
 setup all the utilities, IDEs and tools that you find useful in making your development 
-process as comfortable and productive as you wish. Giving that this is a virtual 
-environment one may set it up wherever one finds it convenient, but the two most 
+process as comfortable and productive as you wish. Given that this is a virtual 
+environment one may set it up wherever found to be convenient, but the two most 
 probable places would be either the remote CERN infrastructure or the developer's 
 personal PC. There are pros and cons for both approaches:
    * Remote deployment:
