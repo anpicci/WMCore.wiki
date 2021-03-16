@@ -288,8 +288,8 @@ possible situations and ways to react on this (independent of the python version
 
 # Adding Ipython into your virtual environment directly:
 In case you have `ipython` in the OS/VM/Container where you are setting up your development environment, 
-you may run into the absurd situation to have a python3 environment but once you try to start `ipython` you see 
-the interpreter you start is actually a python2. In this case, and actually in general, it is 
+you may run into the absurd situation of having a python3 environment but once you try to start `ipython` you find out 
+the interpreter is actually a python2. In this case, and also in general, it is 
 strongly recommended to have the `ipython` package setup inside the virtual environment so that 
 any interpreter or packages or library version mismatches with the ones coming from outside the virtual 
 environment may be avoided. 
