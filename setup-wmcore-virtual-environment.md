@@ -152,6 +152,8 @@ ERROR: Command errored out with exit status 1: /home/tivanov/Projects/WMCoreDev.
 The solution should be:
 ```
 (WMCore.venv2)$ sed '/st_mysql_options options;/a unsigned int reconnect;' /usr/include/mysql/mysql.h -i.bkp
+(WMCore.venv2)$ pip install -r requirementsNoOracle.txt
+
 ```
 
 
