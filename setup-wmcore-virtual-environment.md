@@ -25,7 +25,7 @@ single line tests/queries on the go, which speeds things a lot.
 where you are doing your development without the need for a full service deployment, just by changing your python source path 
       * Pro: You have the ability to patch an already deployed service as it already runs in 
 your VM/Container directly from your development virtual environment (supposed the service is running on 
-the same VM/Container you are deploying your virtual environment at).
+the same VM/Container you are deploying your virtual environment at or your virtual environment is hosted on a shared filesystem so that it is accessible from the VM or Condor container where you run the service).
    * Local deployment:
       * Pro: You have the comfort of being able to work locally and fully offline
       * Pro: You do not need to use VMs or Containers for the setup
