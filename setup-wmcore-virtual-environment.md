@@ -261,7 +261,7 @@ http://pycurl.io/docs/latest/install.html#ssl
 
 
 In case one runs into such a `libcurl` - `pycurl` backend mismatch, there are two 
-possible situation to this (independent of the python version):
+possible situations and ways to react on this (independent of the python version):
 
    * Use pycrl with openssl:
 ```
@@ -272,6 +272,8 @@ possible situation to this (independent of the python version):
 (WMCore.venv2)$ export LDFLAGS=-L/usr/local/opt/openssl/lib
 (WMCore.venv2)$ export CPPFLAGS=-I/usr/include/openssl/
 (WMCore.venv2)$ unset LDFLAGS
+(WMCore.venv2)$ pip install --compile --no-cache-dir pycurl  
+
 ```
 
    * Or in case you need to use pycurl with nss:
