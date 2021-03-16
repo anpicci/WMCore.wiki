@@ -30,8 +30,8 @@ the same VM/Container you are deploying your virtual environment at or your virt
       * Pro: You have the comfort of being able to work locally and fully offline
       * Pro: You do not need to use VMs or Containers for the setup
       * Con: Some of the CERN services are out of (direct) reach for you since they live 
-behind of the CERN firewall and sometimes you may need to create a tunnel or a 
-socks proxy in order to do so.
+behind the CERN firewall and sometimes you may need to create a tunnel or a 
+socks proxy in order to access them.
       * Con: you cannot patch a live service directly from your development environment. 
 You will have to either make a PR and redeploy or patch the running service using 
 the PR as a patch or in case you want to avoid an early PR you must create a 
