@@ -58,10 +58,15 @@ $ /usr/bin/python3 -m venv WMCore.venv3
 
 And just for keeping track on how the size of the virtual environment grows in 
 the process:
+* python2:
 ```
-$ du -hs ../WMCore.venv2/
+$ du -hs WMCore.venv2/
 4.0K	WMCore.venv2/
-$ du -hs ../WMCore.venv3/
+```
+
+* python3:
+```
+$ du -hs WMCore.venv3/
 6.7M	WMCore.venv3/
 
 ```
