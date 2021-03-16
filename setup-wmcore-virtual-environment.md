@@ -232,10 +232,11 @@ The solution should be:
 
 ```
 (WMCore.venv3)$ pip install --upgrade pip
+(WMCore.venv3)$ pip install -r requirements_py3.txt
 ```
 
-   * Any of the equivalent errors as in the Python2 environment should have the 
-identical solutions too.
+   * Any of the equivalent errors as in the python2 environment should have the 
+identical solution for python3 too.
 
    * The virtual environment size at the end of this step:
 ```
