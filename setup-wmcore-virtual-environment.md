@@ -425,7 +425,7 @@ your local code repository. This in theory should be achievable by just changing
 your python path to point to the desired place where you have synced WMCore core 
 from github. In practice this is tested and proven to work very well only for Micros Services. 
 
-Here is what you need to do in order to do that:
+Here is what you need to do in order to make it happen:
 
 ```
 (WMCore.venv3)$ cat << EOF |tee -a ../WMCore.venv3/bin/activate
@@ -439,20 +439,16 @@ EOF
 ```
 
 Since we are about to run without the central services deployment environment and 
-without the configurations coming from there we need to construct an `init.py` 
-script so that a minimal set of `msconfig` parameters could be passed to the service. 
+without the configurations coming from there, we need to construct an `init.py` 
+script so that a minimal set of `msconfig` parameters could be provided to the service. 
 
 
 ```
 (WMCore.venv3)$ mkdir -p ../test/ms-rulecleaner-standalone
 (WMCore.venv3)$ cat << EOF > ../test/rulecleaner-standalone/init.py
-import sys
-import os
-import pdb
+
 import logging
-
 from pprint import pformat
-
 from WMCore.MicroService.Unified.MSRuleCleaner import MSRuleCleaner
 
 FORMAT = "%(asctime)s:%(levelname)s:%(module)s:%(funcName)s(): %(message)s"
@@ -485,7 +481,6 @@ reqStatus = ['announced', 'rejected', 'aborted-completed']
 
 msRuleCleaner = MSRuleCleaner(msConfig)
 msRuleCleaner.resetCounters()
-# result = msRuleCleaner._execute(reqRecords)
 result = msRuleCleaner.execute(reqStatus)
 logger.info('Execute result: %s', pformat(result))
 
@@ -496,12 +491,12 @@ And then we have two options, either run it outside  and just observe/debug the
 results or explore within `ipython`:
 
 ```
-(WMCore.venv3)$ ipython test/ms-rulecleaner-standalone/init.py
+(WMCore.venv3)$ ipython ../test/ms-rulecleaner-standalone/init.py
 ```
 or:  
 
 ```
-(WMCore.venv3) tivanov@tot-t590:WMCore$ ipython
+(WMCore.venv3)$ ipython
 Python 3.7.3 (default, Jul 25 2020, 13:03:44) 
 Type 'copyright', 'credits' or 'license' for more information
 IPython 7.21.0 -- An enhanced Interactive Python. Type '?' for help.
@@ -513,20 +508,21 @@ In [2]: %autoreload 2
 In [3]: %run ../test/ms-rulecleaner-standalone/init.py
 ```
 
-p.s. We need the `aoutoreload` so that we get assured every time a change in the
+p.s. We need `%aoutoreload 2` so that we get assured that every time a change in the
 source code happens the relevant module will be reloaded at runtime while re-executing
-with ipython.  
+with `%run init.py` inside ipython.  
 
-From here on the Code/TestRun cycles repeats on your pace.
+From here on the Code/Test/Run cycles repeats on your pace.
 
-# Patching a live WMCore service direclty from the local working tree:
+# Patching a live WMCore service directly from the local working tree:
 In case you chose to deploy your virtual environment and develop directly on a 
-machine or container which is having the WMCore central services running you can 
+machine or container which is having the WMCore central services running (or on a 
+shared filesystem accessible from the central services instance) you can 
 patch a running service directly from your working area and just restart it:
 
 ```
 (WMCore.venv3)$ git diff --no-color src/python/WMCore/Services/pycurl_manager.py | sudo bin/patchComponent.sh reqmgr2ms
-Patching component: wmagent
+Patching component: reqmgr2ms
 Hmm...  Looks like a unified diff to me...
 The text leading up to this was:
 --------------------------
@@ -543,11 +539,11 @@ done
 (WMCore.venv3)$  (A=/data/cfg/admin; cd /data; $A/InstallDev -s start:reqmgr2ms)
 ```
 
-or in case you have a commit ready to be added to a PR but not yet uploaded upstream.
+Or in case you have a commit ready to be added to a PR but not yet uploaded/pushed upstream.
 
 ```
 (WMCore.venv3)$ git show e6bfaf41f3f370201fb1fe656b0c5b82409e04a2 --no-color | sudo bin/patchComponent.sh reqmgr2ms
-Patching component: wmagent
+Patching component: reqmgr2ms
 Hmm...  Looks like a unified diff to me...
 The text leading up to this was:
 --------------------------
