@@ -291,10 +291,10 @@ In case you have `ipython` in the OS/VM/Container where you are setting up your 
 you may run into the absurd situation to have a python3 environment but once you try to start `ipython` you see 
 the interpreter you start is actually a python2. In this case, and actually in general, it is 
 strongly recommended to have the `ipython` package setup inside the virtual environment so that 
-any interpreter, packages or library mismatches with version from outside the virtual 
-environment may happen. 
+any interpreter or packages or library version mismatches with the ones coming from outside the virtual 
+environment may be avoided. 
 
-Here is the actual mistake visualised:
+Here is the actual mistake visualized:
 
 * python2:
 
@@ -310,7 +310,7 @@ Here is the actual mistake visualised:
 /home/user/.local/bin//ipython
 
 (WMCore.venv3)$ ipython
-/home/tivanov/.local/lib/python2.7/site-packages/IPython/core/interactiveshell.py:726: UserWarning: Attempting to work in a virtualenv. If you encounter problems, please install IPython inside the virtualenv.
+/home/user/.local/lib/python2.7/site-packages/IPython/core/interactiveshell.py:726: UserWarning: Attempting to work in a virtualenv. If you encounter problems, please install IPython inside the virtualenv.
   warn("Attempting to work in a virtualenv. If you encounter problems, please "
 Python 2.7.16 (default, Oct 10 2019, 22:02:15) 
 Type "copyright", "credits" or "license" for more information.
@@ -354,8 +354,8 @@ In [1]:
 # Rucio and Wmcore virtual environment:
 In the next step we are about to run a WMCore service from inside the virtual environment. 
 We presume the development environment have been deployed on a VM. 
-We already have the rucio package installed there from pip and also the Rucio Client
-configuration file. Now  we need need to change the configuration at the proper place:
+We already have the Rucio Client package installed there with `pip` and we also have the Rucio Client
+configuration file inside the venv. Now  we need need to change the configuration at the proper place:
 
 ```
 (WMCore.venv3)$ cat << EOF >../WMCore.venv3/etc/rucio.cfg
@@ -373,11 +373,15 @@ EOF
 
 ```
 
-Test the result:
-
+Just for the current test export the paths to the user key and cert files. In the next step those variables will enter the virtual environment `activate` script so they will never be repeated again.
 ```
 (WMCore.venv3)$ export X509_USER_CERT=/data/auth/dmwm-service-cert.pem
 (WMCore.venv3)$ export X509_USER_KEY=/data/auth/dmwm-service-key.pem
+```
+
+And test the result:
+
+```
 (WMCore.venv3)$ rucio -a wmcore_transferor whoami
 status     : ACTIVE
 account    : wmcore_transferor
@@ -393,10 +397,14 @@ In case you would prefer to use your credentials instead of the wmcore ones then
 in the rucio cfg just use:
 
 ```
-auth_type = x509_proxy
+(WMCore.venv3)$ sed -i -e 's/auth_type = x509/auth_type = x509_proxy/g' ../WMCore.venv3/etc/rucio.cfg
 ```
 
-And generate your proxy yourself as usual with `voms-proxy-init --voms cms
+And generate your proxy yourself as usual with 
+```
+(WMCore.venv3)$ voms-proxy-init --voms cms
+(WMCore.venv3)$ rucio whoami
+```
 
 
 # Running services locally directly from your source code local repository:
