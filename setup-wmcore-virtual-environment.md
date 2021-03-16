@@ -402,8 +402,19 @@ in the rucio cfg just use:
 
 And generate your proxy yourself as usual with 
 ```
+(WMCore.venv3)$ unset X509_USER_CERT X509_USER_KEY
+(WMCore.venv3)$ export X509_USER_PROX=/tmp/x509up_u`id -u`
 (WMCore.venv3)$ voms-proxy-init --voms cms
-(WMCore.venv3)$ rucio whoami
+(WMCore.venv3)$ rucio -a `whoami` whoami
+status     : ACTIVE
+account    : ****
+account_type : USER
+created_at : 2020-04-28T23:38:10
+updated_at : 2020-04-28T23:38:10
+suspended_at : None
+deleted_at : None
+email      : ****@cern.ch
+
 ```
 
 
