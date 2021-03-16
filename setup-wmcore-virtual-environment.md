@@ -101,7 +101,7 @@ $ sudo apt-get install gcc libpython2-dev python2-dev libpython3-dev python3-dev
 ```
 $ cd WMCore
 $ source ../WMCore.venv2/bin/activate
-(WMCore.venv2)$ pip install -r requirements.txt
+(WMCore.venv2) [user@host:WMCore]$ pip install -r requirements.txt
 ```
 
    * You will most probably face the following error:
@@ -125,10 +125,10 @@ since in private deployments or at any FNAL machine we would never use Oracle bu
 rather have mariadb as a backend instead, the suggested solution would be:
 
 ```
-(WMCore.venv2)$ cp requirements.txt  requirementsNoOracle.txt
-(WMCore.venv2)$ sed -i -e 's/cx-Oracle.*//g' requirementsNoOracle.txt
-(WMCore.venv2)$ pip cache purge
-(WMCore.venv2)$ pip install -r requirementsNoOracle.txt
+(WMCore.venv2) [user@host:WMCore]$ cp requirements.txt  requirementsNoOracle.txt
+(WMCore.venv2) [user@host:WMCore]$ sed -i -e 's/cx-Oracle.*//g' requirementsNoOracle.txt
+(WMCore.venv2) [user@host:WMCore]$ pip cache purge
+(WMCore.venv2) [user@host:WMCore]$ pip install -r requirementsNoOracle.txt
 ```
 
    * In case you run into the following error (happens mostly for Debian due to packages versions mismatch:
@@ -151,15 +151,15 @@ ERROR: Command errored out with exit status 1: /home/tivanov/Projects/WMCoreDev.
 
 The solution should be:
 ```
-(WMCore.venv2)$ sed '/st_mysql_options options;/a unsigned int reconnect;' /usr/include/mysql/mysql.h -i.bkp
-(WMCore.venv2)$ pip install -r requirementsNoOracle.txt
+(WMCore.venv2) [user@host:WMCore]$ sed '/st_mysql_options options;/a unsigned int reconnect;' /usr/include/mysql/mysql.h -i.bkp
+(WMCore.venv2) [user@host:WMCore]$ pip install -r requirementsNoOracle.txt
 
 ```
 
 
    * The virtual environment size at the end of this step:
 ```
-(WMCore.venv2)$ du -hs ../WMCore.venv2/
+(WMCore.venv2) [user@host:WMCore]$ du -hs ../WMCore.venv2/
 213M	../WMCore.venv2/
 ```
 
@@ -168,7 +168,7 @@ The solution should be:
 ```
 $ cd WMCore
 $ source ../WMCore.venv3/bin/activate
-(WMCore.venv3)$ pip install -r requirements_py3.txt
+(WMCore.venv3) [user@host:WMCore]$ pip install -r requirements_py3.txt
 ```
 
    * In case you run into the following error or anything related to missing `wheel` package:
@@ -190,8 +190,8 @@ $ source ../WMCore.venv3/bin/activate
 The solution should be:
 
 ```
-(WMCore.venv3)$ pip install wheel
-(WMCore.venv3)$ pip install -r requirements_py3.txt
+(WMCore.venv3) [user@host:WMCore]$ pip install wheel
+(WMCore.venv3) [user@host:WMCore]$ pip install -r requirements_py3.txt
 ```
 
    * In case one runs into this error:
@@ -231,8 +231,8 @@ rust 0.1.1 has requirement mock<=1.0.1, but you'll have mock 4.0.3 which is inco
 The solution should be:
 
 ```
-(WMCore.venv3)$ pip install --upgrade pip
-(WMCore.venv3)$ pip install -r requirements_py3.txt
+(WMCore.venv3) [user@host:WMCore]$ pip install --upgrade pip
+(WMCore.venv3) [user@host:WMCore]$ pip install -r requirements_py3.txt
 ```
 
    * Any of the equivalent errors as in the python2 environment should have the 
@@ -240,7 +240,7 @@ identical solution for python3 too.
 
    * The virtual environment size at the end of this step:
 ```
-(WMCore.venv3)$ du -hs ../WMCore.venv3/
+(WMCore.venv3) [user@host:WMCore]$ du -hs ../WMCore.venv3/
 375M	../WMCore.venv3/
 
 ```
@@ -265,23 +265,23 @@ possible situations and ways to react on this (independent of the python version
 
    * Use pycrl with openssl:
 ```
-(WMCore.venv2)$ sudo yum install python-devel openssl openssl-devel
-(WMCore.venv2)$ export PYCURL_SSL_LIBRARY=openssl
-(WMCore.venv2)$ export CPLUS_INCLUDE_PATH=/usr/include/python2.7/
-(WMCore.venv2)$ export C_INCLUDE_PATH=/usr/include/python2.7/
-(WMCore.venv2)$ export LDFLAGS=-L/usr/local/opt/openssl/lib
-(WMCore.venv2)$ export CPPFLAGS=-I/usr/include/openssl/
-(WMCore.venv2)$ unset LDFLAGS
-(WMCore.venv2)$ pip install --compile --no-cache-dir pycurl  
+(WMCore.venv2) [user@host:WMCore]$ sudo yum install python-devel openssl openssl-devel
+(WMCore.venv2) [user@host:WMCore]$ export PYCURL_SSL_LIBRARY=openssl
+(WMCore.venv2) [user@host:WMCore]$ export CPLUS_INCLUDE_PATH=/usr/include/python2.7/
+(WMCore.venv2) [user@host:WMCore]$ export C_INCLUDE_PATH=/usr/include/python2.7/
+(WMCore.venv2) [user@host:WMCore]$ export LDFLAGS=-L/usr/local/opt/openssl/lib
+(WMCore.venv2) [user@host:WMCore]$ export CPPFLAGS=-I/usr/include/openssl/
+(WMCore.venv2) [user@host:WMCore]$ unset LDFLAGS
+(WMCore.venv2) [user@host:WMCore]$ pip install --compile --no-cache-dir pycurl  
 
 ```
 
    * Or in case you need to use pycurl with nss:
 
 ```
-(WMCore.venv2)$ pip uninstall pycurl
-(WMCore.venv2)$ export PYCURL_SSL_LIBRARY=nss
-(WMCore.venv2)$ pip install --compile --install-option="--with-nss" --no-cache-dir pycurl  
+(WMCore.venv2) [user@host:WMCore]$ pip uninstall pycurl
+(WMCore.venv2) [user@host:WMCore]$ export PYCURL_SSL_LIBRARY=nss
+(WMCore.venv2) [user@host:WMCore]$ pip install --compile --install-option="--with-nss" --no-cache-dir pycurl  
 ```
 
 
@@ -299,17 +299,17 @@ Here is the actual mistake visualized:
 * python2:
 
 ```
-(WMCore.venv2)$ which ipython
+(WMCore.venv2) [user@host:WMCore]$ which ipython
 /home/user/.local/bin//ipython
 ```
 
 * python3:
 
 ```
-(WMCore.venv3)$ which ipython
+(WMCore.venv3) [user@host:WMCore]$ which ipython
 /home/user/.local/bin//ipython
 
-(WMCore.venv3)$ ipython
+(WMCore.venv3) [user@host:WMCore]$ ipython
 /home/user/.local/lib/python2.7/site-packages/IPython/core/interactiveshell.py:726: UserWarning: Attempting to work in a virtualenv. If you encounter problems, please install IPython inside the virtualenv.
   warn("Attempting to work in a virtualenv. If you encounter problems, please "
 Python 2.7.16 (default, Oct 10 2019, 22:02:15) 
@@ -328,15 +328,15 @@ In [1]:
 The solution in both cases python{2,3} should be:
 
 ```
-(WMCore.venv3)$ pip install ipython
-(WMCore.venv3)$ deactivate
+(WMCore.venv3) [user@host:WMCore]$ pip install ipython
+(WMCore.venv3) [user@host:WMCore]$ deactivate
 
 $ source ../WMCore.venv3/bin/activate
 
-(WMCore.venv3)$ which ipython
+(WMCore.venv3) [user@host:WMCore]$ which ipython
 /home/tivanov/Projects/WMCoreDev.d/WMCore.venv3/bin/ipython
 
-(WMCore.venv3)$ ipython
+(WMCore.venv3) [user@host:WMCore]$ ipython
 Python 3.7.3 (default, Jul 25 2020, 13:03:44) 
 Type 'copyright', 'credits' or 'license' for more information
 IPython 7.21.0 -- An enhanced Interactive Python. Type '?' for help.
@@ -346,7 +346,7 @@ In [1]:
 
    * The virtual environment size at the end of this step:
 ```
-(WMCore.venv3)$ du -hs ../WMCore.venv3/
+(WMCore.venv3) [user@host:WMCore]$ du -hs ../WMCore.venv3/
 397M	../WMCore.venv3/
 
 ```
@@ -358,7 +358,7 @@ We already have the Rucio Client package installed there with `pip` and we also 
 configuration file inside the venv. Now  we need need to change the configuration at the proper place:
 
 ```
-(WMCore.venv3)$ cat << EOF >../WMCore.venv3/etc/rucio.cfg
+(WMCore.venv3) [user@host:WMCore]$ cat << EOF >../WMCore.venv3/etc/rucio.cfg
 [common]
 [client]
 rucio_host = http://cmsrucio-int.cern.ch
@@ -375,14 +375,14 @@ EOF
 
 Just for the current test export the paths to the user key and cert files. In the next step those variables will enter the virtual environment `activate` script so they will never be repeated again.
 ```
-(WMCore.venv3)$ export X509_USER_CERT=/data/auth/dmwm-service-cert.pem
-(WMCore.venv3)$ export X509_USER_KEY=/data/auth/dmwm-service-key.pem
+(WMCore.venv3) [user@host:WMCore]$ export X509_USER_CERT=/data/auth/dmwm-service-cert.pem
+(WMCore.venv3) [user@host:WMCore]$ export X509_USER_KEY=/data/auth/dmwm-service-key.pem
 ```
 
 And test the result:
 
 ```
-(WMCore.venv3)$ rucio -a wmcore_transferor whoami
+(WMCore.venv3) [user@host:WMCore]$ rucio -a wmcore_transferor whoami
 status     : ACTIVE
 account    : wmcore_transferor
 account_type : SERVICE
@@ -397,15 +397,15 @@ In case you would prefer to use your credentials instead of the wmcore ones then
 in the rucio cfg just use:
 
 ```
-(WMCore.venv3)$ sed -i -e 's/auth_type = x509/auth_type = x509_proxy/g' ../WMCore.venv3/etc/rucio.cfg
+(WMCore.venv3) [user@host:WMCore]$ sed -i -e 's/auth_type = x509/auth_type = x509_proxy/g' ../WMCore.venv3/etc/rucio.cfg
 ```
 
 And generate your proxy yourself as usual with 
 ```
-(WMCore.venv3)$ unset X509_USER_CERT X509_USER_KEY
-(WMCore.venv3)$ export X509_USER_PROX=/tmp/x509up_u`id -u`
-(WMCore.venv3)$ voms-proxy-init --voms cms
-(WMCore.venv3)$ rucio -a `whoami` whoami
+(WMCore.venv3) [user@host:WMCore]$ unset X509_USER_CERT X509_USER_KEY
+(WMCore.venv3) [user@host:WMCore]$ export X509_USER_PROX=/tmp/x509up_u`id -u`
+(WMCore.venv3) [user@host:WMCore]$ voms-proxy-init --voms cms
+(WMCore.venv3) [user@host:WMCore]$ rucio -a `whoami` whoami
 status     : ACTIVE
 account    : ****
 account_type : USER
@@ -428,7 +428,7 @@ from github. In practice this is tested and proven to work very well only for Mi
 Here is what you need to do in order to make it happen:
 
 ```
-(WMCore.venv3)$ cat << EOF |tee -a ../WMCore.venv3/bin/activate
+(WMCore.venv3) [user@host:WMCore]$ cat << EOF |tee -a ../WMCore.venv3/bin/activate
 export PYTHONPATH=</FIXME/PATH/TO/LOCAL/REPO>/WMCore/src/python/:$PYTHONPATH
 export export RUCIO_HOME=</FIXME/PATH/TO/LOCAL/VENVHOME>/WMCore.venv3/
 export X509_USER_CERT=/data/auth/dmwm-service-cert.pem
@@ -444,8 +444,8 @@ script so that a minimal set of `msconfig` parameters could be provided to the s
 
 
 ```
-(WMCore.venv3)$ mkdir -p ../test/ms-rulecleaner-standalone
-(WMCore.venv3)$ cat << EOF > ../test/ms-rulecleaner-standalone/init.py
+(WMCore.venv3) [user@host:WMCore]$ mkdir -p ../test/ms-rulecleaner-standalone
+(WMCore.venv3) [user@host:WMCore]$ cat << EOF > ../test/ms-rulecleaner-standalone/init.py
 
 import logging
 from pprint import pformat
@@ -491,12 +491,12 @@ And then we have two options, either run it outside  and just observe/debug the
 results or explore within `ipython`:
 
 ```
-(WMCore.venv3)$ ipython ../test/ms-rulecleaner-standalone/init.py
+(WMCore.venv3) [user@host:WMCore]$ ipython ../test/ms-rulecleaner-standalone/init.py
 ```
 or:  
 
 ```
-(WMCore.venv3)$ ipython
+(WMCore.venv3) [user@host:WMCore]$ ipython
 Python 3.7.3 (default, Jul 25 2020, 13:03:44) 
 Type 'copyright', 'credits' or 'license' for more information
 IPython 7.21.0 -- An enhanced Interactive Python. Type '?' for help.
@@ -521,7 +521,7 @@ shared filesystem accessible from the central services instance) you can
 patch a running service directly from your working area and just restart it:
 
 ```
-(WMCore.venv3)$ git diff --no-color src/python/WMCore/Services/pycurl_manager.py | sudo bin/patchComponent.sh reqmgr2ms
+(WMCore.venv3) [user@host:WMCore]$ git diff --no-color src/python/WMCore/Services/pycurl_manager.py | sudo bin/patchComponent.sh reqmgr2ms
 Patching component: reqmgr2ms
 Hmm...  Looks like a unified diff to me...
 The text leading up to this was:
@@ -536,13 +536,13 @@ Using Plan A...
 Hunk #1 succeeded at 99.
 done
 
-(WMCore.venv3)$  (A=/data/cfg/admin; cd /data; $A/InstallDev -s start:reqmgr2ms)
+(WMCore.venv3) [user@host:WMCore]$  (A=/data/cfg/admin; cd /data; $A/InstallDev -s start:reqmgr2ms)
 ```
 
 Or in case you have a commit ready to be added to a PR but not yet uploaded/pushed upstream.
 
 ```
-(WMCore.venv3)$ git show e6bfaf41f3f370201fb1fe656b0c5b82409e04a2 --no-color | sudo bin/patchComponent.sh reqmgr2ms
+(WMCore.venv3) [user@host:WMCore]$ git show e6bfaf41f3f370201fb1fe656b0c5b82409e04a2 --no-color | sudo bin/patchComponent.sh reqmgr2ms
 Patching component: reqmgr2ms
 Hmm...  Looks like a unified diff to me...
 The text leading up to this was:
@@ -566,7 +566,7 @@ Hunk #3 succeeded at 82.
 Hunk #4 succeeded at 100.
 done
 
-(WMCore.venv3)$  (A=/data/cfg/admin; cd /data; $A/InstallDev -s start:reqmgr2ms)
+(WMCore.venv3) [user@host:WMCore]$  (A=/data/cfg/admin; cd /data; $A/InstallDev -s start:reqmgr2ms)
 
 ```
 
