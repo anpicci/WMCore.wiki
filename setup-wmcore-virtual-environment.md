@@ -120,13 +120,13 @@ ERROR: Command errored out with exit status 1: python setup.py egg_info Check th
 
 ```
 
-This is because Oracle for WMAgent is a centrally provided (by CERN) service and 
-since in private deployments or at FNAL machines we would neve use it but we would 
-mariadb as backend instead, the suggested solution would be:
+This is because Oracle for WMAgent is a centrally provided service (by CERN) and 
+since in private deployments or at any FNAL machine we would never use Oracle but we would 
+rather have mariadb as a backend instead, the suggested solution would be:
 
 ```
 (WMCore.venv2)$ cp requirements.txt  requirementsNoOracle.txt
-(WMCore.venv2)$ sed -e 's/cx-Oracle.*//g' requirementsNoOracle.txt
+(WMCore.venv2)$ sed -i -e 's/cx-Oracle.*//g' requirementsNoOracle.txt
 (WMCore.venv2)$ pip cache purge
 (WMCore.venv2)$ pip install -r requirementsNoOracle.txt
 ```
