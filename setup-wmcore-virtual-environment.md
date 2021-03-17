@@ -491,15 +491,17 @@ EOF
 ```
 
 And once we are  ready with the init script  we have two options:
-   *  Either runinng it once from outside and just observing/debuging the results
+   *  Either runinng it once from outside and just observing/debuging the results:
 
 ```
-(WMCore.venv3) [user@host:WMCore]$ ipython ../test/ms-rulecleaner-standalone/init.py
+(WMCore.venv3) [user@host:WMCore]$ cd ../test/ms-rulecleaner-standalone/
+(WMCore.venv3) [user@host:WMCore]$ ipython init.py
 ```
 
-   *  Or running it from within `ipython` and explore/debug
+   *  Or running it from within `ipython` and explore/debug:
 
 ```
+(WMCore.venv3) [user@host:WMCore]$ cd ../test/ms-rulecleaner-standalone/
 (WMCore.venv3) [user@host:WMCore]$ ipython
 Python 3.7.3 (default, Jul 25 2020, 13:03:44) 
 Type 'copyright', 'credits' or 'license' for more information
@@ -509,7 +511,7 @@ In [1]: %load_ext autoreload
 
 In [2]: %autoreload 2
 
-In [3]: %run ../test/ms-rulecleaner-standalone/init.py
+In [3]: %run init.py
 ```
 
 *p.s.* We need `%aoutoreload 2` so that we get assured that every time a change in the
