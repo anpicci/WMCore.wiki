@@ -495,14 +495,14 @@ And once we are  ready with the init script  we have two options:
 
 ```
 (WMCore.venv3) [user@host:WMCore]$ cd ../test/ms-rulecleaner-standalone/
-(WMCore.venv3) [user@host:WMCore]$ ipython init.py
+(WMCore.venv3) [user@host:ms-rulecleaner-standalone]$ ipython init.py
 ```
 
    *  Or running it from within `ipython` and explore/debug:
 
 ```
 (WMCore.venv3) [user@host:WMCore]$ cd ../test/ms-rulecleaner-standalone/
-(WMCore.venv3) [user@host:WMCore]$ ipython
+(WMCore.venv3) [user@host:ms-rulecleaner-standalone]$ ipython
 Python 3.7.3 (default, Jul 25 2020, 13:03:44) 
 Type 'copyright', 'credits' or 'license' for more information
 IPython 7.21.0 -- An enhanced Interactive Python. Type '?' for help.
