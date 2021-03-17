@@ -253,9 +253,23 @@ so it is a must at the end of the deployment procedure to check if this is the c
 coming with `pip install pycrl`. The error that one should expect at run time should be similar to:
 
 ```
-ImportError: pycurl: libcurl link-time ssl backend (openssl) is different from compile-time ssl backend (none/other)
+(WMCore.venv2) [user@host:WMCore]$ curl --version
+curl 7.29.0 (x86_64-redhat-linux-gnu) libcurl/7.29.0 NSS/3.53.1 zlib/1.2.7 libidn/1.28 libssh2/1.8.0
+Protocols: dict file ftp ftps gopher http https imap imaps ldap ldaps pop3 pop3s rtsp scp sftp smtp smtps telnet tftp 
+Features: AsynchDNS GSS-Negotiate IDN IPv6 Largefile NTLM NTLM_WB SSL libz unix-sockets 
+
+(WMCore.venv2) [user@host:WMCore]$ python
+Python 2.7.5 (default, Nov 16 2020, 22:23:17) 
+[GCC 4.8.5 20150623 (Red Hat 4.8.5-44)] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import pycurl
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ImportError: pycurl: libcurl link-time ssl backend (nss) is different from compile-time ssl backend (none/other)
+
 ```
 
+    
 And the exact reason how it happens is highlighted here: 
 http://pycurl.io/docs/latest/install.html#ssl
 
