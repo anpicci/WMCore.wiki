@@ -431,7 +431,7 @@ Here is what you need to do in order to make it happen:
 
 ```
 (WMCore.venv3) [user@host:WMCore]$ cat << EOF |tee -a ../WMCore.venv3/bin/activate
-export PYTHONPATH=</FIXME/PATH/TO/LOCAL/WORKINGTREE>/WMCore/src/python/:$PYTHONPATH
+export PYTHONPATH=</FIXME/PATH/TO/LOCAL/WORKINGTREE>/WMCore/src/python/:\$PYTHONPATH
 export export RUCIO_HOME=</FIXME/PATH/TO/LOCAL/WORKINGTREE>/WMCore.venv3/
 export X509_USER_CERT=/data/auth/dmwm-service-cert.pem
 export X509_USER_KEY=/data/auth/dmwm-service-key.pem
