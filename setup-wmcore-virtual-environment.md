@@ -61,7 +61,7 @@ the process:
 * python2:
 ```
 $ du -hs WMCore.venv2/
-4.0K	WMCore.venv2/
+6.7K	WMCore.venv2/
 ```
 
 * python3:
