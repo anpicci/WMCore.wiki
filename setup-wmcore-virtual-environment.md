@@ -353,9 +353,9 @@ In [1]:
 
 # Rucio and Wmcore virtual environment:
 In the next step we are about to run a WMCore service from inside the virtual environment. 
-We presume the development environment have been deployed on a VM. 
+In the current one we are about to test the setup the Rucio Client. We presume the development environment have been deployed on a VM. 
 We already have the Rucio Client package installed there with `pip` and we also have the Rucio Client
-configuration file inside the venv. Now  we need need to change the configuration at the proper place:
+configuration file inside the virtual environment. Now we need to change the configuration at the proper place:
 
 ```
 (WMCore.venv3) [user@host:WMCore]$ cat << EOF >../WMCore.venv3/etc/rucio.cfg
@@ -373,13 +373,14 @@ EOF
 
 ```
 
-Just for the current test export the paths to the user key and cert files. In the next step those variables will enter the virtual environment `activate` script so they will never be repeated again.
+Just for the current test we need to export the paths to the user key and cert files. 
+In the next step those variables will enter the virtual environment `activate` script so those exports will never be repeated again.
 ```
 (WMCore.venv3) [user@host:WMCore]$ export X509_USER_CERT=/data/auth/dmwm-service-cert.pem
 (WMCore.venv3) [user@host:WMCore]$ export X509_USER_KEY=/data/auth/dmwm-service-key.pem
 ```
 
-And test the result:
+And test the final configuration:
 
 ```
 (WMCore.venv3) [user@host:WMCore]$ rucio -a wmcore_transferor whoami
@@ -394,13 +395,13 @@ email      : *****@cern.ch
 ```
 
 In case you would prefer to use your credentials instead of the wmcore ones then 
-in the rucio cfg just use:
+change the authentication method in the rucio .cfg file:
 
 ```
 (WMCore.venv3) [user@host:WMCore]$ sed -i -e 's/auth_type = x509/auth_type = x509_proxy/g' ../WMCore.venv3/etc/rucio.cfg
 ```
 
-And generate your proxy yourself as usual with 
+And generate your proxy yourself as usual with:
 ```
 (WMCore.venv3) [user@host:WMCore]$ unset X509_USER_CERT X509_USER_KEY
 (WMCore.venv3) [user@host:WMCore]$ export X509_USER_PROX=/tmp/x509up_u`id -u`
@@ -418,19 +419,20 @@ email      : ****@cern.ch
 ```
 
 
-# Running services locally directly from your source code local repository:
+# Running services from the virtual environment - directly from your source code repository:
 In case you have chosen to setup this environment remotely behind the CERN firewall,
-in something like a VM or a Docker Container, you may try to run a WMCore service directly from 
+in something like a VM or a Docker Container or a shared filesystem reachable by a
+VM or Docker image running the central services, you may try to run a WMCore service directly from 
 your local code repository. This in theory should be achievable by just changing 
-your python path to point to the desired place where you have synced WMCore core 
-from github. In practice this is tested and proven to work very well only for Micros Services. 
+your python path to point to the desired place (your working tree where you have synced WMCore code 
+from github). In practice this is tested and proven to work very well only for micro services. 
 
 Here is what you need to do in order to make it happen:
 
 ```
 (WMCore.venv3) [user@host:WMCore]$ cat << EOF |tee -a ../WMCore.venv3/bin/activate
-export PYTHONPATH=</FIXME/PATH/TO/LOCAL/REPO>/WMCore/src/python/:$PYTHONPATH
-export export RUCIO_HOME=</FIXME/PATH/TO/LOCAL/VENVHOME>/WMCore.venv3/
+export PYTHONPATH=</FIXME/PATH/TO/LOCAL/WORKINGTREE>/WMCore/src/python/:$PYTHONPATH
+export export RUCIO_HOME=</FIXME/PATH/TO/LOCAL/WORKINGTREE>/WMCore.venv3/
 export X509_USER_CERT=/data/auth/dmwm-service-cert.pem
 export X509_USER_KEY=/data/auth/dmwm-service-key.pem
 unset X509_USER_PROXY
@@ -455,6 +457,8 @@ FORMAT = "%(asctime)s:%(levelname)s:%(module)s:%(funcName)s(): %(message)s"
 logging.basicConfig(stream=sys.stdout, format=FORMAT, level=logging.DEBUG)
 logger = logging.getLogger()
 
+baseUrl = "https://FIXME.cern.ch/"
+
 # Service config
 msConfig = {"enableRealMode": False,
             "verbose": True,
@@ -464,18 +468,17 @@ msConfig = {"enableRealMode": False,
             "rucioMStrAccount": "wmcore_transferor",
             "useRucio": True,
             "rucioAccount": "wma_test",
-            "wmstatsUrl": "https://tivanov-unit02.cern.ch/wmstatsserver",
-            "logDBUrl": "https://tivanov-unit02.cern.ch/couchdb/wmstats_logdb",
-            'logDBReporter': 'reqmgr2ms_ruleCleaner',
-            'archiveDelayHours': 8,
-            'reqmgr2Url': 'https://tivanov-unit02.cern.ch/reqmgr2',
-            'msOutputUrl': 'https://tivanov-unit02.cern.ch/ms-output',
-            'reqmgrCacheUrl': 'https://tivanov-unit02.cern.ch/couchdb/reqmgr_workload_cache',
-            'phedexUrl': 'https://tivanov-unit02.cern.ch/phedex/datasvc/json/prod',
-            'dbsUrl': 'https://cmsweb-testbed.cern.ch/dbs/int/global/DBSReader',
-            'couchDBUrl': 'https://cmsweb-testbed.cern.ch/couchdb',
-            'rucioUrl': 'http://cmsrucio-int.cern.ch',
-            'rucioAuthUrl': 'https://cmsrucio-auth-int.cern.ch'}
+            "wmstatsUrl": "%s/%s" % (baseUrl, "wmstatsserver"),
+            "logDBUrl": "%s/%s" % (baseUrl, "couchdb/wmstats_logdb"),
+            "logDBReporter": 'reqmgr2ms_ruleCleaner',
+            "archiveDelayHours": 8,
+            "reqmgr2Url": "%s/%s" % (baseUrl, "reqmgr2"),
+            "msOutputUrl": "%s/%s" % (baseUrl, "ms-output"),
+            "reqmgrCacheUrl": "%s/%s" % (baseUrl, "couchdb/reqmgr_workload_cache"),
+            "dbsUrl": 'https://cmsweb-testbed.cern.ch/dbs/int/global/DBSReader',
+            "couchDBUrl": 'https://cmsweb-testbed.cern.ch/couchdb',
+            "rucioUrl": 'http://cmsrucio-int.cern.ch',
+            "rucioAuthUrl": 'https://cmsrucio-auth-int.cern.ch'}
 
 reqStatus = ['announced', 'rejected', 'aborted-completed']
 
@@ -487,13 +490,14 @@ logger.info('Execute result: %s', pformat(result))
 EOF
 ```
 
-And then we have two options, either run it outside  and just observe/debug the 
-results or explore within `ipython`:
+And once we are  ready with the init script  we have two options:
+   *  Either runinng it once from outside and just observing/debuging the results
 
 ```
 (WMCore.venv3) [user@host:WMCore]$ ipython ../test/ms-rulecleaner-standalone/init.py
 ```
-or:  
+
+   *  Or running it from within `ipython` and explore/debug
 
 ```
 (WMCore.venv3) [user@host:WMCore]$ ipython
@@ -508,11 +512,11 @@ In [2]: %autoreload 2
 In [3]: %run ../test/ms-rulecleaner-standalone/init.py
 ```
 
-p.s. We need `%aoutoreload 2` so that we get assured that every time a change in the
+*p.s.* We need `%aoutoreload 2` so that we get assured that every time a change in the
 source code happens the relevant module will be reloaded at runtime while re-executing
 with `%run init.py` inside ipython.  
 
-From here on the Code/Test/Run cycles repeats on your pace.
+From here on the Code-Test-Run cycles repeats on your pace.
 
 # Patching a live WMCore service directly from the local working tree:
 In case you chose to deploy your virtual environment and develop directly on a 
