@@ -298,7 +298,24 @@ possible situations and ways to react on this (independent of the python version
 (WMCore.venv2) [user@host:WMCore]$ pip install --compile --install-option="--with-nss" --no-cache-dir pycurl  
 ```
 
+Once the mismatch have been resolved, you should be able to see the same backend 
+library for both `curl` and `pycurl`:
 
+```
+(WMCore.venv2) [user@host:WMCore]$ curl --version
+curl 7.29.0 (x86_64-redhat-linux-gnu) libcurl/7.29.0 NSS/3.53.1 zlib/1.2.7 libidn/1.28 libssh2/1.8.0
+Protocols: dict file ftp ftps gopher http https imap imaps ldap ldaps pop3 pop3s rtsp scp sftp smtp smtps telnet tftp 
+Features: AsynchDNS GSS-Negotiate IDN IPv6 Largefile NTLM NTLM_WB SSL libz unix-sockets 
+
+
+(WMCore.venv2) [user@host:WMCore]$ python
+Python 2.7.5 (default, Nov 16 2020, 22:23:17) 
+[GCC 4.8.5 20150623 (Red Hat 4.8.5-44)] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import pycurl
+>>> pycurl.version
+'PycURL/7.43.0.5 libcurl/7.29.0 NSS/3.53.1 zlib/1.2.7 libidn/1.28 libssh2/1.8.0'
+```
 
 # Adding Ipython into your virtual environment directly:
 In case you have `ipython` in the OS/VM/Container where you are setting up your development environment, 
@@ -365,7 +382,7 @@ In [1]:
 
 ```
 
-# Rucio and Wmcore virtual environment:
+# Rucio and WMCore virtual environment:
 In the next step we are about to run a WMCore service from inside the virtual environment. 
 In the current one we are about to test the setup the Rucio Client. We presume the development environment have been deployed on a VM. 
 We already have the Rucio Client package installed there with `pip` and we also have the Rucio Client
