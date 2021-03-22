@@ -42,3 +42,16 @@ where:
 * labels.severity: it can be one of these: `["high", "medium", "low"]`. For WMCore usage, `medium` severity will trigger a slack notification only; while `high` will trigger both slack and email notifications.
 
 From the AlertManagerAPI implementation, the following parameters are mandatory when sending an alert: `alertName, severity, summary, description, service`.
+
+# Listing alerts with CLI tools
+As informed by Valentin, there is an `alert` CLI tool available in CVMFS: /cvmfs/cms.cern.ch/cmsmon/alert, which can be used to look-up all our alerts.
+It has a `-help` option explaining what are the supported options and how to use it. However, a few examples are:
+```
+# Get all alerts based on multi filters. Ex tag=wmcore, severity=high:
+alert -tag=wmcore -severity=high
+
+# Get all alerts of specific service/severity/tag/name.
+alert -service=ms-transferor -severity=medium -tag=wmcore -name=Campaign
+```
+
+The alerts can be viewed in plain (human friendly) and json formats. The tool can be used on any linux, and inside or outside of CERN network (for later it will require a valid token).
