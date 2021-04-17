@@ -1,3 +1,3 @@
 ## Diagram for interactions in Workload Management Applications
  
-![State diagram not displayed](https://raw.githubusercontent.com/dmwm/WMCore/master/doc/wmcore/production_schematic.png)
+![State diagram not displayed](https://github.com/dmwm/WMCore/raw/master/doc/wmcore/WM_Schematic.png)
