@@ -4,9 +4,9 @@ When an agent is set to drain mode, this is what happens:
 * it maximizes the pending slots for all sites, as if there was a single agent connected to the same team (normally pending thresholds are distributed among the agents sharing the same team).
 
 # How to drain an agent
-Set the agent to drain mode:
+Set the agent to drain mode via reqmgr_aux agent document:
 ```
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X PUT -H "Content-type: application/json" -d '{"UserDrainMode":true}' https://cmsweb.cern.ch/reqmgr2/data/wmagentconfig/`hostname -f`
+"UserDrainMode": True
 ```
 
 This means the agent won't pull any workqueue elements from global workqueue. It will only process what's already
