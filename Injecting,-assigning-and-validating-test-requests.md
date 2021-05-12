@@ -5,6 +5,13 @@ This is a quick tutorial aimed for the creation and assignment of test requests 
 1. have a valid proxy in your environment (X509_USER_PROXY)
 2. download this script: https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/inject-test-wfs.py
 
+and with the migration to python3, you need to have the python2 `future` library in the path as well. You can take it from CVMFS:
+```
+source /cvmfs/cms.cern.ch/COMP/slc7_amd64_gcc630/external/py2-future/0.18.2/etc/profile.d/init.sh
+```
+
+or source it from one of the WMAgents.
+
 Here is a simple example on how to quickly inject a test workflow
 ```
 If you use key and cert. (need to set the correct location not exact copy of following
