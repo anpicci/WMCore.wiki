@@ -38,9 +38,9 @@ export KUBECONFIG=$PWD/config.cmsweb-testbed
 ```
 export OS_PROJECT_NAME="CMS Webtools Mig"
 export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test1
-or
+# or
 export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test2
-...
+# ...
 export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test6
 ```
 
@@ -68,7 +68,7 @@ kubectl logs <pod-name> -n dmwm
 
 Before deploying any service one should check if all the needed configuration changes
 are merged in the [service-config](https://gitlab.cern.ch/cmsweb-k8s/services_config.git) repository,
-using the table from [bellow](#environment-names-mappings) to map the current deployment to the proper branch in gitlab.
+using the table from [bellow](#environment-names-mapping) to map the current deployment to the proper branch in gitlab.
 Then:
 
  * Clone the service config repository and set it to the proper branch:
@@ -154,7 +154,7 @@ Where:
   * `<image-tag>` - refers to `HG2***`
 
   * `<environment>` - refers to the cluster name where the deployment should happen (rather than to the environment name itself),
- which maps to environment names as in the table [bellow](#environment-names-mappings) :
+ which maps to environment names as in the table [bellow](#environment-names-mapping) :
 
 
 **e.g.** Example for testbed deployments:
@@ -182,7 +182,7 @@ reqmgr2-8c9dd6d8f-vw6nx            1/1     PodInitializing     0          21s
 
 ```
 
-### Environment names mappings
+### Environment names mapping
 ```
  +----------------+----------------+------------------------------+
  |EnvironmentName | ClusterName[s] | service-config BranchName    |
@@ -231,8 +231,8 @@ kubectl get pods -n tzero
 
 ## Automation:
 
-So in order to automate the configuration and deployment of all of them one may
-use the following small set of commands (e.g. for Testbed):
+So in order to automate the configuration and deployment of all WMCore central services
+one may use the following small set of commands (e.g. for Testbed):
 
 ```
 
