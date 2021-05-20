@@ -3,7 +3,7 @@ on a kubernetes cluster. The detailed documentation is provided by CMSWeb Team h
 https://cms-http-group.docs.cern.ch/k8s_cluster/quickstart/
 
 ## Setting up cluster environment:
-[CMSWeb doc](https://cms-http-group.docs.cern.ch/k8s_cluster/cmsweb_testbed_cluster_doc/)
+[CMSWeb original instructions](https://cms-http-group.docs.cern.ch/k8s_cluster/cmsweb_testbed_cluster_doc/)
 
 As explained in the document above before starting the actual service deployment
 One needs to setup the proper environment for the cluster where the deployment is
@@ -64,7 +64,7 @@ kubectl logs <pod-name> -n dmwm
 
 
 ## Secrets/config deployment:
-[CMSWeb doc](https://cms-http-group.docs.cern.ch/k8s_cluster/deploy-secrets/)
+[CMSWeb original instructions](https://cms-http-group.docs.cern.ch/k8s_cluster/deploy-secrets/)
 
 Before deploying any service one should check if all the needed configuration changes
 are merged in the [service-config](https://gitlab.cern.ch/cmsweb-k8s/services_config.git) repository,
@@ -120,7 +120,7 @@ Where:
 
 
 ## Service deployment:
-[CMSWeb doc](https://cms-http-group.docs.cern.ch/k8s_cluster/deploy-srv/)
+[CMSWeb original instructions](https://cms-http-group.docs.cern.ch/k8s_cluster/deploy-srv/)
 
 For service deployment one needs to clone the [CMSKubernetes](https://github.com/dmwm/CMSKubernetes.git)
 gitlab repository containing all the K8 specific configurations needed for depoloyng
