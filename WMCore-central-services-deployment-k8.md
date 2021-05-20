@@ -1,0 +1,290 @@
+This wiki describes all the steps related to the deployment of WMCore central services
+on a kubernetes cluster. The detailed documentation is provided by CMSWeb Team here:
+https://cms-http-group.docs.cern.ch/k8s_cluster/quickstart/
+
+## Setting up cluster environment:
+[CMSWeb doc](https://cms-http-group.docs.cern.ch/k8s_cluster/cmsweb_testbed_cluster_doc/)
+
+As explained in the document above before starting the actual service deployment
+One needs to setup the proper environment for the cluster where the deployment is
+about to happen. The possible clusters are as follows:
+
+```
+ssh lxplus8
+
+workPath=deploymentK8
+mkdir $workPath
+cd $workPath
+export OS_TOKEN=$(openstack token issue -c id -f value)
+```
+
+ * Production:
+
+```
+wget https://cernbox.cern.ch/index.php/s/M4UtMwA2IxJhvx6/download -O config.cmsweb-k8s-services-prodnew
+export KUBECONFIG=$PWD/config.cmsweb-k8s-services-prodnew
+```
+
+ * Testbed:
+
+```
+
+wget https://cernbox.cern.ch/index.php/s/o4pP0BKhNdbPhCv/download -O config.cmsweb-testbed
+export KUBECONFIG=$PWD/config.cmsweb-testbed
+```
+
+ * Develop:
+
+```
+export OS_PROJECT_NAME="CMS Webtools Mig"
+export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test1
+or
+export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test2
+...
+export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test6
+```
+
+
+### Optional:
+To check if your environment have been set:
+
+```
+kubectl get pods -n dmwm
+```
+
+To login to a pod:
+```
+kubectl exec -it <pod-name> bash -n dmwm
+```
+
+To see logs of a pod:
+```
+kubectl logs <pod-name> -n dmwm
+```
+
+
+## Secrets/config deployment:
+[CMSWeb doc](https://cms-http-group.docs.cern.ch/k8s_cluster/deploy-secrets/)
+
+Before deploying any service one should check if all the needed configuration changes
+are merged in the [service-config](https://gitlab.cern.ch/cmsweb-k8s/services_config.git) repository,
+using the table from [bellow](#service-deployment) to map the current deployment to the proper branch in gitlab.
+Then:
+
+ * Clone the service config repository and set it to the proper branch:
+
+**NOTE:** You should clone it in a private area since the repository contains sensitive information!
+
+```
+git clone https://gitlab.cern.ch/cmsweb-k8s/services_config.git
+
+cd services_config
+
+git checkout preprod
+git pull origin
+
+cd ../
+```
+
+ * Clone the Kubernetes config repository:
+
+```
+git clone https://github.com/dmwm/CMSKubernetes.git
+```
+
+ * Go to the cmsweb area:
+```
+cd CMSKubernetes/kubernetes/cmsweb
+```
+
+ * Deploy secrets/configs:
+
+The general format of the command is:
+
+```
+./scripts/deploy-secrets.sh <namespace> <service-name> <path_to_services_config>
+```
+
+Where:
+
+  * `<namespace>` - should be `dmwm`
+  * `<service-name>` - refers to the relevant K8 configuration file name taken form:
+`CMSKubernetes/kubernetes/cmsweb/<service-name>.yaml`, rather than to the docker image name for the service.
+  * `<path_to_services_config>` - refers to the path where one have cloned the service config repository
+
+e.g. For reqmgr2:
+
+```
+./scripts/deploy-secrets.sh dmwm reqmgr2 ../../../services_config
+```
+
+
+## Service deployment:
+[CMSWeb doc](https://cms-http-group.docs.cern.ch/k8s_cluster/deploy-srv/)
+
+For service deployment one needs to clone the [CMSKubernetes](https://github.com/dmwm/CMSKubernetes.git)
+gitlab repository containing all the K8 specific configurations needed for depoloyng
+the different services.
+
+ * Clone the Kubernetes config repository:
+
+```
+git clone https://github.com/dmwm/CMSKubernetes.git
+```
+
+ * Go to the cmsweb area:
+
+```
+cd CMSKubernetes/kubernetes/cmsweb
+```
+
+ * Deploy the service:
+
+The general format of the command is:
+
+```
+./scripts/deploy-srv.sh <service-name> <image-tag> <environment>
+```
+
+Where:
+
+  * `<service-name>` - refers to the relevant K8 configuration file name taken form:
+`CMSKubernetes/kubernetes/cmsweb/<service-name>.yaml`, rather than to the docker image name for the service.
+
+  * `<image-tag>` - refers to `HG2***`
+
+  * `<environment>` - refers to the cluster name where the deployment should happen (rather than to the environment name itself),
+ which maps to environment names as follows:
+
+```
+ +----------------+----------------+------------------------------+
+ |EnvironmentName | ClusterName[s] | service-config BranchName    |
+ +----------------+----------------+------------------------------+
+ | prod           | prod           | prod                         |
+ +----------------+----------------+------------------------------+
+ | testbed        | preprod        | preprod                      |
+ +----------------+----------------+------------------------------+
+ | develop        | test[1-6]      | test                         |
+ +----------------+----------------+------------------------------+
+```
+
+
+e.g. Example for testbed deployments:
+
+```
+./scripts/deploy-srv.sh reqmgr2 HG2106b preprod
+```
+
+**NOTE:** Immediately after deploying you may list the existing pods and you
+should see duplicated instances of pods per service:
+ * The OLD pod in status `Terminating`
+ * The NEW pod in status `PodInitializing` or `Running`
+You'd better wait until pod instances equalize/normalize before continuing with any further debugging.
+
+e.g.
+```
+kubectl get pods -n dmwm
+
+
+NAME                               READY   STATUS              RESTARTS   AGE
+reqmgr2-657c79f94-hdbvx            1/1     Terminating         0          3d
+reqmgr2-657c79f94-pnbsl            1/1     Running             0          3d
+reqmgr2-8c9dd6d8f-sd8bl            1/1     Running             0          20s
+reqmgr2-8c9dd6d8f-vw6nx            1/1     PodInitializing     0          21s
+
+```
+
+
+## The full set of central services deployment
+
+### For WMCore:
+ * reqmgr2
+ * reqmgr2-tasks
+ * reqmgr2ms-monitor
+ * reqmgr2ms-transferor
+ * reqmgr2ms-ruleCleaner
+ * reqmgr2ms-output
+ * workqueue
+ * reqmon
+ * reqmon-tasks
+
+
+**NOTE:** The following two services are still in VMs:
+ * acdcserver
+ * couchdb
+
+### For T0:
+...
+
+* t0_reqmon
+
+**NOTE:** This is to be discussed, since the T0 deployment is currently under
+a different name space `tzero` and we need to adapt it to the `dmwm` one:
+
+```
+kubectl get pods -n tzero
+```
+
+
+
+## Automation:
+
+So in order to automate the configuration and deployment of all of them one may
+use the following small set of commands (e.g. for Testbed):
+
+```
+
+ssh lxplus8
+
+workPath=deploymentK8
+mkdir $workPath
+cd $workPath
+
+
+wget https://cernbox.cern.ch/index.php/s/o4pP0BKhNdbPhCv/download -O config.cmsweb-testbed
+export OS_TOKEN=$(openstack token issue -c id -f value)
+export KUBECONFIG=$PWD/config.cmsweb-testbed
+
+
+
+servicesConfig=../../../services_config
+namespace=dmwm
+envr=preprod
+depTag=HG2106b
+serviceList="reqmgr2 \
+             reqmgr2-tasks \
+             reqmgr2ms-monitor \
+             reqmgr2ms-transferor \
+             reqmgr2ms-rulecleaner \
+             reqmgr2ms-output \
+             workqueue \
+             reqmon \
+             reqmon-tasks"
+
+
+git clone https://gitlab.cern.ch/cmsweb-k8s/services_config.git
+
+cd services_config
+git checkout $envr
+git pull origin
+cd ../
+
+git clone https://github.com/dmwm/CMSKubernetes.git
+
+cd CMSKubernetes/kubernetes/cmsweb
+
+configErrList=""
+deployErrList=""
+for service in $serviceList
+do
+    ./scripts/deploy-secrets.sh $namespace $service $servicesConfig || configErrList="$configErrList $service"
+    ./scripts/deploy-srv.sh $service $depTag $envr || deployErrList="$deployErrList $service"
+done
+
+echo -e "Services failed configuration:  \n$configErrList"
+echo -e "Services failed deployment:  \n$deployErrList"
+
+sleep 5
+
+kubectl get pods -n dmwm
+```
