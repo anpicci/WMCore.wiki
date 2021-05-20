@@ -68,7 +68,7 @@ kubectl logs <pod-name> -n dmwm
 
 Before deploying any service one should check if all the needed configuration changes
 are merged in the [service-config](https://gitlab.cern.ch/cmsweb-k8s/services_config.git) repository,
-using the table from [bellow](#service-deployment) to map the current deployment to the proper branch in gitlab.
+using the table from [bellow](environment-names-mappings) to map the current deployment to the proper branch in gitlab.
 Then:
 
  * Clone the service config repository and set it to the proper branch:
@@ -112,7 +112,7 @@ Where:
 `CMSKubernetes/kubernetes/cmsweb/<service-name>.yaml`, rather than to the docker image name for the service.
   * `<path_to_services_config>` - refers to the path where one have cloned the service config repository
 
-e.g. For reqmgr2:
+**e.g.** Example for reqmgr2 service:
 
 ```
 ./scripts/deploy-secrets.sh dmwm reqmgr2 ../../../services_config
@@ -154,8 +154,35 @@ Where:
   * `<image-tag>` - refers to `HG2***`
 
   * `<environment>` - refers to the cluster name where the deployment should happen (rather than to the environment name itself),
- which maps to environment names as follows:
+ which maps to environment names as in the table [bellow](environment-names-mappings) :
 
+
+**e.g.** Example for testbed deployments:
+
+```
+./scripts/deploy-srv.sh reqmgr2 HG2106b preprod
+```
+
+**NOTE:** Immediately after deploying you may list the existing pods and you
+should see duplicated instances of pods per service:
+ * The OLD pod in status `Terminating`
+ * The NEW pod in status `PodInitializing` or `Running`
+You'd better wait until pod instances equalize/normalize before continuing with any further debugging.
+
+**e.g.**
+```
+kubectl get pods -n dmwm
+
+
+NAME                               READY   STATUS              RESTARTS   AGE
+reqmgr2-657c79f94-hdbvx            1/1     Terminating         0          3d
+reqmgr2-657c79f94-pnbsl            1/1     Running             0          3d
+reqmgr2-8c9dd6d8f-sd8bl            1/1     Running             0          20s
+reqmgr2-8c9dd6d8f-vw6nx            1/1     PodInitializing     0          21s
+
+```
+
+### Environment names mappings
 ```
  +----------------+----------------+------------------------------+
  |EnvironmentName | ClusterName[s] | service-config BranchName    |
@@ -168,31 +195,6 @@ Where:
  +----------------+----------------+------------------------------+
 ```
 
-
-e.g. Example for testbed deployments:
-
-```
-./scripts/deploy-srv.sh reqmgr2 HG2106b preprod
-```
-
-**NOTE:** Immediately after deploying you may list the existing pods and you
-should see duplicated instances of pods per service:
- * The OLD pod in status `Terminating`
- * The NEW pod in status `PodInitializing` or `Running`
-You'd better wait until pod instances equalize/normalize before continuing with any further debugging.
-
-e.g.
-```
-kubectl get pods -n dmwm
-
-
-NAME                               READY   STATUS              RESTARTS   AGE
-reqmgr2-657c79f94-hdbvx            1/1     Terminating         0          3d
-reqmgr2-657c79f94-pnbsl            1/1     Running             0          3d
-reqmgr2-8c9dd6d8f-sd8bl            1/1     Running             0          20s
-reqmgr2-8c9dd6d8f-vw6nx            1/1     PodInitializing     0          21s
-
-```
 
 
 ## The full set of central services deployment
