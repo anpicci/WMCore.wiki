@@ -167,9 +167,9 @@ Where:
 should see duplicated instances of pods per service:
  * The OLD pod in status `Terminating`
  * The NEW pod in status `PodInitializing` or `Running`
+
 You'd better wait until pod instances equalize/normalize before continuing with any further debugging.
 
-**e.g.**
 ```
 kubectl get pods -n dmwm
 
