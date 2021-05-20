@@ -238,7 +238,7 @@ one may use the following small set of commands (e.g. for Testbed):
 
 ssh lxplus8
 
-workPath=deploymentK8
+workPath=deploymentK8.`date -I`
 mkdir $workPath
 cd $workPath
 
