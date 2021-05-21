@@ -10,7 +10,7 @@ One needs to setup the proper environment for the cluster where the deployment i
 about to happen. The possible clusters are as follows:
 
 ```
-ssh lxplus8
+ssh lxplus8.cern.ch
 
 workPath=deploymentK8
 mkdir $workPath
@@ -235,19 +235,15 @@ So in order to automate the configuration and deployment of all WMCore central s
 one may use the following small set of commands (e.g. for Testbed):
 
 ```
-
-ssh lxplus8
+ssh lxplus8.cern.ch
 
 workPath=deploymentK8.`date -I`
 mkdir $workPath
 cd $workPath
 
-
 wget https://cernbox.cern.ch/index.php/s/o4pP0BKhNdbPhCv/download -O config.cmsweb-testbed
 export OS_TOKEN=$(openstack token issue -c id -f value)
 export KUBECONFIG=$PWD/config.cmsweb-testbed
-
-
 
 servicesConfig=../../../services_config
 namespace=dmwm
@@ -263,7 +259,6 @@ serviceList="reqmgr2 \
              reqmon \
              reqmon-tasks"
 
-
 git clone https://gitlab.cern.ch/cmsweb-k8s/services_config.git
 
 cd services_config
@@ -277,6 +272,7 @@ cd CMSKubernetes/kubernetes/cmsweb
 
 configErrList=""
 deployErrList=""
+
 for service in $serviceList
 do
     ./scripts/deploy-secrets.sh $namespace $service $servicesConfig || configErrList="$configErrList $service"
@@ -288,5 +284,5 @@ echo -e "Services failed deployment:  \n$deployErrList"
 
 sleep 5
 
-kubectl get pods -n dmwm
+kubectl get pods -n $namespace
 ```
