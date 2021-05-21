@@ -71,7 +71,7 @@ This means that line 643 of the proposed version of HTCondorDataWorkflow.py had 
 This is a short summary and break down of every single job/project executed in the DMWM Jenkins setup. I also try to highlight jobs using a docker container and checks for python3 compatibility.
 
 However, in short:
-* DMWM-WMCore-PR-test starts DMWM-PR-unittests, DMWM-WMCore-PR-pylint and DMWM-WMCore-PR-27.
+* DMWM-WMCore-PR-test starts DMWM-PR-unittests, DMWM-WMCore-PR-pylint, DMWM-WMCore-PR-pylint3k and DMWM-WMCore-PR-27.
 * DMWM-PR-unittests actually starts 12 jobs, where each of them corresponds to an "slice" of the unit. Each of those slices reports back to the DMWM-PR-unittests job, which aggregates the results of each slice.
 * DMWM-PR-unittests, DMWM-WMCore-PR-pylint and DMWM-WMCore-PR-27 all feed their results back to DMWM-WMCore-PR-test, which does a final analysis of the results and decides if your pull request passes or fails.
 
@@ -99,6 +99,13 @@ cat `which pep8` >> ../pep8
 chmod +x ../pep8
 # Run PEP-8 checker but not in pylint format
 ../pep8 --format=default --exclude=test/data,.svn,CVS,.bzr,.hg,.git,__pycache__,.tox.
+```
+
+**DMWM-WMCore-PR-pylint3k**
+Runs a pylint python3 compatibility check on the master branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pylint3kTest.sh. 
+This is the actual command:
+```
+pylint --py3k -d W1618,W1619 --evaluation='10.0 - ((float(5 * error + warning) / statement) * 10)'  --rcfile standards/.pylintrc
 ```
 
 **DMWM-WMCore-pylint3**
