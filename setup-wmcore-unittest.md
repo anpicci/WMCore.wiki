@@ -1,3 +1,22 @@
+- [Initial node setup and/or creation](#initial-node-setup-and-or-creation)
+- [Set up for WMCore Unittest](#set-up-for-wmcore-unittest)
+    + [1. Download script to deploy services](#1-download-script-to-deploy-services)
+    + [1.1 Alternate using docker (If you use docker container, test can run in different OS)](#11-alternate-using-docker--if-you-use-docker-container--test-can-run-in-different-os-)
+    + [2.1 Run a simple unittest](#21-run-a-simple-unittest)
+    + [2.1 Run a simple unittest with nose](#21-run-a-simple-unittest-with-nose)
+    + [2.1.1 Run a single test with nose](#211-run-a-single-test-with-nose)
+    + [2.2 Running several unittests](#22-running-several-unittests)
+    + [2.3 Running tests like Jenkins](#23-running-tests-like-jenkins)
+    + [2.4 Recovering from a corrupt database](#24-recovering-from-a-corrupt-database)
+    + [3. Checking code quality](#3-checking-code-quality)
+    + [4. Shutdown mysql and couch server](#4-shutdown-mysql-and-couch-server)
+    + [5. Update the current code base.](#5-update-the-current-code-base)
+    + [6. In case your unittests need to access central services:](#6-in-case-your-unittests-need-to-access-central-services-)
+    + [7. Setup GitHub access](#7-setup-github-access)
+    + [8. Using git bisect to find which commit breaks a particular test](#8-using-git-bisect-to-find-which-commit-breaks-a-particular-test)
+- [Set up for WMCore Unittest with Oracle](#set-up-for-wmcore-unittest-with-oracle)
+  * [Troubleshooting](#troubleshooting)
+
  Brief Summary (for Linux)
 
 * WMCore unittest requires setting up db, (mysql/oracle and couchdb) other various external library, cherrypy etc. The easiest way getting or required external sources is deploying wmagent rpm from cmsrep.
