@@ -14,6 +14,8 @@
     + [6. In case your unittests need to access central services:](#6-in-case-your-unittests-need-to-access-central-services-)
     + [7. Setup GitHub access](#7-setup-github-access)
     + [8. Using git bisect to find which commit breaks a particular test](#8-using-git-bisect-to-find-which-commit-breaks-a-particular-test)
+- [Set up for Python3 WMCore Unittest with docker](#set-up-for-python3-wmcore-unittest-with-docker)
+    + [1. Download script to deploy services](#1-download-script-to-deploy-services-1)
 - [Set up for WMCore Unittest with Oracle](#set-up-for-wmcore-unittest-with-oracle)
   * [Troubleshooting](#troubleshooting)
 
@@ -34,7 +36,7 @@ You can choose between two different resources/hardware:
 
 If you create an openstack VM, mind the following recommended settings:
 * flavor: m2.medium
-* boot source: from image (the latest "SLC6 CERN Server - x86_64" image). In case you want to test the new architecture, select the latest "CC7 Base - x86_64" image.
+* boot source: from the latest `CC7 Base - x86_64` image.
 
 
 # Set up for WMCore Unittest
@@ -71,7 +73,7 @@ Prerequisite:
 Download docker
 https://www.docker.com/products/overview/
 
-Run the docker container which contains an SLC6 distribution, all our software, and some extras:
+Run the docker container which contains an CC7 distribution, all our software, and some extras:
 
 
 ```
@@ -218,6 +220,45 @@ Bisecting: 400 revisions left to test after this (roughly 9 steps)
 error: You have local changes to 'src/couchapps/AlertsCollector/vendor/couchapp/_attachments/jquery.js'; cannot switch branches.
 ```
 Ok, now the checkout failed to switch because of local changes. This is probably because git is changing end-of-line characters on me. Change your config settings with `git config core.autocrlf false`, do a force checkout of the last commit mentioned in `git bisect log`, and carry on.
+
+# Set up for Python3 WMCore Unittest with docker
+
+This section explains how to get the Docker image for a Python3 WMCore stack, which is very similar to the [instructions_above](#11-alternate-using-docker--if-you-use-docker-container--test-can-run-in-different-os-).
+
+Pull and run the Python3-based WMCore container with:
+```
+docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
+docker run -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
+```
+
+Next, you need to source the python3 WMCore environment with:
+```
+source env_unittest_py3.sh 
+```
+
+now you can start services (CouchDB and MySQL):
+```
+$manage start-services
+```
+
+and you are ready to run the unit tests - with python3 - for a single module, e.g.:
+```
+cd wmcore_unittest/WMCore/
+nosetests test/python/Utils_t/FileTools_t.py 
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.061s
+
+OK
+```
+
+alternatively, you can run those unit tests as they are executed in Jenkins. So, running a full slice out of 10, e.g.:
+```
+cd wmcore_unittest/WMCore/
+python3 setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python --testTotalSlices=10 --testCurrentSlice=2
+```
+
+### 1. Download script to deploy services
 
 # Set up for WMCore Unittest with Oracle
 
