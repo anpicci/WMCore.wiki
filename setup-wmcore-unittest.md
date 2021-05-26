@@ -17,12 +17,14 @@
 - [Set up for WMCore Unittest with Oracle](#set-up-for-wmcore-unittest-with-oracle)
   * [Troubleshooting](#troubleshooting)
 
- Brief Summary (for Linux)
+Brief Summary (for Linux)
 
-* WMCore unittest requires setting up db, (mysql/oracle and couchdb) other various external library, cherrypy etc. The easiest way getting or required external sources is deploying wmagent rpm from cmsrep.
-* This tutorial assumes condor is installed in the testing machine and proper cert is available to submit the jobs and git client. (Some unittest require these to run the unit test - i.e. BossAirt_t package
+* WMCore unittests requires setting up a RDBMS (MariaDB or Oracle) and CouchDB, in addition to many python libraries. The easiest way to get the full stack is through the deployment of the WMAgent RPM from the `cmsrep` repository.
+* This tutorial assumes you have the proper grid certificates available (for external service communication)
+* This tutorial assumes you also have the `git` client installed.
+* It also assumes you have Condor installed on the same node, even though it's not mandatory to have it. Some unit tests require Condor to run properly, e.g. BossAir_t module
 * Deployment of wmagent-dev rpm is only used for setting up external sources (including nose). Actual WMCore code will be checked out from git and linked with symbolic link.
-* deploy_unittest.sh will do all the work for you. There is no need to deploy anything in advance.
+* `deploy_unittest.sh` will do all the work for you. There is no need to deploy anything in advance.
 
 # Initial node setup and/or creation
 
@@ -38,24 +40,20 @@ If you create an openstack VM, mind the following recommended settings:
 # Set up for WMCore Unittest
 
 ### 1. Download script to deploy services
-First we need to dowload the script to set up unittests (in the directory you want to set up unittest).
+First we need to download the script to set up unittests (in your current working directory).
 
    `$ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/deploy_unittest.sh > deploy_unittest.sh`
 
-Command below will deploy whatever version specified in the script and update the src to current master head.
+The command below will deploy the latest `wmagent-dev` version available in `cmsrep` comp repository. It will also update the source code to `master` HEAD.
 You can also change the WMA_TAG inside the script to the WMAgent version you want to deploy.
-
-   `$ sh deploy_unittest.sh` 
-
-Or Alternatively (you can specify version (-v) and git repository (-r) and branch (-b) 
-
-   `$ sh deploy_unittest.sh -v 1.0.16.pre2 -r dmwm -b master`
-
-Or if you don't specify the version you will get the latest version in the repository (comp) (still set git repository (-r) and branch (-b) 
 
    `$ sh deploy_unittest.sh -r dmwm -b master`
 
-If everything goes well it will prompt to set up db password, type 'passwd'
+Alternatively, you can specify a `wmagent-dev` version (-v), the git organization (-r) and the branch to pull the source code from (-b) 
+
+   `$ sh deploy_unittest.sh -v 1.0.16.pre2 -r dmwm -b master`
+
+If everything goes well, it will prompt to set up the db password, type 'passwd'
 
 ```
 source env_unittest.sh 
@@ -230,12 +228,12 @@ It follows basically the same procedure as above. However, we need to make a few
 
 1. WMAgent_unittest.secrets file: replace MYSQL by the ORACLE credentials, for instance:
 ```
-ORACLE_USER=(REPLACE with your oracle user name)
-ORACLE_PASS=(REPLACE with your oracle password)
-ORACLE_TNS=(REPLACE with your tns name, e.g. INT2R)
+ORACLE_USER=(write your oracle user name)
+ORACLE_PASS=(write your oracle password)
+ORACLE_TNS=(write your tns name, e.g. INT2R_NOLB)
 ```
 
-2. env_unittest.sh file: remove the DBSOCK line; update the DATABASE and the DIALECT (Oracle) variables. Diff would be something like:
+2. env_unittest.sh file: remove the DBSOCK line; update the DATABASE (you need to provide the actual values, it does not get automatically filled from the secrets file) and the DIALECT (Oracle) variables. Diff would be something like:
 ```
 amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup env_unittest.sh.ori env_unittest.sh | colordiff
 -export DBSOCK=$INSTALL_DIR/current/install/mysql/logs/mysql.sock
@@ -246,9 +244,7 @@ amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup env_unittest.sh.ori en
 +export DIALECT=Oracle
 ```
 
-Achtung! In `DATABASE`, replace `ORACLE_*` with the same values as in `WMAgent_unittest.secrets`. The `DATABASE` variable is not automatically changed!
-
-3. deploy_unittest.sh: two things to change here. 1) comment out the mysql database creation line and 2) make sure init.sh, env_unittest.sh and WMAgent_unittest.secrets files are not going to get overwritten. Diff would be something like:
+3. deploy_unittest.sh: before you run this script, make sure to first comment out the `mysql` database creation line; als comment out the line downloading the `env_unittest.sh` and `WMAgent_unittest.secrets` files, since you do not want them to get overwritten. Diff would be something like:
 ```
 amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup deploy_unittest.sh.ori deploy_unittest.sh | colordiff
 -    curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/env_unittest.sh > env_unittest.sh
