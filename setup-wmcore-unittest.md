@@ -15,7 +15,6 @@
     + [7. Setup GitHub access](#7-setup-github-access)
     + [8. Using git bisect to find which commit breaks a particular test](#8-using-git-bisect-to-find-which-commit-breaks-a-particular-test)
 - [Set up for Python3 WMCore Unittest with docker](#set-up-for-python3-wmcore-unittest-with-docker)
-    + [1. Download script to deploy services](#1-download-script-to-deploy-services-1)
 - [Set up for WMCore Unittest with Oracle](#set-up-for-wmcore-unittest-with-oracle)
   * [Troubleshooting](#troubleshooting)
 
@@ -258,7 +257,6 @@ cd wmcore_unittest/WMCore/
 python3 setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python --testTotalSlices=10 --testCurrentSlice=2
 ```
 
-### 1. Download script to deploy services
 
 # Set up for WMCore Unittest with Oracle
 
