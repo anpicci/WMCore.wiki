@@ -312,7 +312,7 @@ https://forums.docker.com/t/no-space-left-on-device-error/10894
 
 ## Useful scripts
 
-Convert the unittest identifier that Jenkins provide, such as `WMCore_t.JobSplitting_t.RunBased_t.RunBasedTest:testMultipleRunsCombine`, to a path that can be passed to `nosetests, such as `test/python/WMCore_t/JobSplitting_t/RunBased_t.py:RunBasedTest.testMultipleRunsCombine` with the script
+Convert the unittest identifier that Jenkins provide, such as `WMCore_t.JobSplitting_t.RunBased_t.RunBasedTest:testMultipleRunsCombine`, to a path that can be passed to `nosetests`, such as `test/python/WMCore_t/JobSplitting_t/RunBased_t.py:RunBasedTest.testMultipleRunsCombine` with the script
 
 ```python
 #!/usr/bin/python3
