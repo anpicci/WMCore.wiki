@@ -309,3 +309,29 @@ Do following
 >rm  ~/Library/Containers/com.docker.docker/Data/com.docker.driver.amd64-linux/Docker.qcow2
 
 https://forums.docker.com/t/no-space-left-on-device-error/10894
+
+## Useful scripts
+
+Convert the unittest identifier that Jenkins provide, such as `WMCore_t.JobSplitting_t.RunBased_t.RunBasedTest:testMultipleRunsCombine`, to a path that can be passed to `nosetests, such as `test/python/WMCore_t/JobSplitting_t/RunBased_t.py:RunBasedTest.testMultipleRunsCombine` with the script
+
+```python
+#!/usr/bin/python3
+
+# add ~/.local/bin to $PATH
+# cd  ~/.local/bin
+# ln -s path/to/convert_unittest_to_path.py convert_unittest_to_path.py
+
+import sys
+import os
+
+ut = sys.argv[1]
+ut = ut.split(".")
+ut[-2] = ut[-2] + ".py"
+tmp = ut[-1].replace(":", ".")
+ut.pop(-1)
+ut[-1] = ut[-1] + ":" + tmp
+ut = "/".join(ut)
+ut = os.path.join("test/python", ut)
+
+print(ut)
+```
