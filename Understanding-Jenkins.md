@@ -90,16 +90,8 @@ It's also supposed to run a coverage check, which is apparently disabled at the 
 It aggregates the results of "DMWM-WMAgent-TestAll" and archive the results for posterior comparison with PR tests.
 
 **DMWM-WMCore-pylint**
-Run pylint checks on the master branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_tests/TestScripts/pylintWMCore.sh . It keeps a history of the WMCore pylint/pep8 analysis.
-Besides the pylint check, it also runs a pep8 scan like:
-```
-# Fix pep8 which has the wrong python executable
-echo "#! /usr/bin/env python" > ../pep8
-cat `which pep8` >> ../pep8
-chmod +x ../pep8
-# Run PEP-8 checker but not in pylint format
-../pep8 --format=default --exclude=test/data,.svn,CVS,.bzr,.hg,.git,__pycache__,.tox.
-```
+Run pylint checks on the master branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_tests/TestScripts/pylintWMCore.sh . 
+It keeps a history of the WMCore pylint analysis; and it runs once a day.
 
 **DMWM-WMCore-PR-pylint3k**
 Runs a pylint python3 compatibility check on the master branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pylint3kTest.sh. 
