@@ -2,7 +2,7 @@
 
 The homepage for our Jenkins tests is https://cmssdt.cern.ch/dmwm-jenkins/ which is behind the CERN SSO service. 
 
-There are two tests that ultimately decide what Jenkins thinks about your pull request: DMWM-WMCore-PR-test and DMWM-WMAgent-TestAll. Each of these tests or "builds" starts other builds that test specific aspects.
+The test that ultimately decides what Jenkins thinks about your pull request is `DMWM-WMCore-PR-test`, which compares all the results from your feature branch against the baseline results collected twice a day, through `DMWM-WMAgent-TestAll` for python2, and `DMWM-WMAgentPy3-TestAll` for python3. Each of these tests also trigger other Jenkins jobs to perform other specific checks.
 
 ## How to interpret Jenkins's comments on your pull request
 
@@ -10,7 +10,9 @@ Jenkins will post a summary message of how our tests and checks went into the Gi
 
 ### Unit tests
 
-Jenkins runs every unit test we have in the code base (currently about 1300) and compares them with the last time the baseline unit tests were run against the master branch (this should happen twice per day). It reports on the differences it finds. Your PR is failed if you add a failing unit test or cause any existing unit tests to fail that previously succeeded. Unit tests that are known to be unstable ([test/etc/UnstableTests.txt](https://github.com/dmwm/WMCore/blob/master/test/etc/UnstableTests.txt)) are reported on, but won't trigger a failure of your pull request.
+Jenkins runs every unit test we have in the code base (currently about 1400) and compares them with the last time the baseline unit tests were run against the master branch (this should happen twice per day). It reports on the differences it finds. Your PR is failed if you add a failing unit test or cause any existing unit tests to fail that previously succeeded. Unit tests that are known to be unstable ([test/etc/UnstableTests.txt](https://github.com/dmwm/WMCore/blob/master/test/etc/UnstableTests.txt)) are reported on, but won't trigger a failure of your pull request.
+
+Starting in WMCore tag `1.4.9.pre5`, we have integrated Python3 checks to our CI Jenkins setup. So the same set of checks and comparisons will be performed against the Python3 unit tests.
 
 If you do have a failure and want to see the unit test output
 * The detailed report will tell you which tests failed, but not the details of how
@@ -18,13 +20,17 @@ If you do have a failure and want to see the unit test output
 * then click on *Test Result*
 * and finally find the failing test you are interested in and click on it. This will give you all the info that nose captured while it was running your test.
 
-**False positives:** Because of how the snapshot of the master branch is taken, it happens occasionally that code added to master since then will show up in your report. These should only be successful unit tests because no one would push a broken test to master, right?
+**False positives:** Because of how the snapshot of the master branch is taken (twice a day), it happens occasionally that code recently added to master will also show up in your PR report. Those could actually not be affected by your feature branch, but from recent changes made to master.
 
-### pylint code quality checks
+### Pylint code quality checks
 
-Jenkins runs a pylint check on changed files on both the master (or other) branch you are pulling towards and your proposed branch. It fails your PR under some circumstances. Check the full report. Things in bold are causing your pull request fail testing. Everything listed under the report is something you should investigate fixing, even it is in a part of the code you did not change. Things that are making the check fail must be fixed unless it is not possible.
+Jenkins runs a pylint check on changed files on both the master (or other) branch you are pulling towards and your proposed branch. It fails your PR under some circumstances, usually when there are either Errors or Warnings (reported in bold). Please check the full report and make sure we have zero pylint messages - if possible - even if it is in a part of the code that you did not change. Things that are making the check fail **must** be fixed, unless it is not possible.
 
-### python future code quality checks
+Starting in WMCore tag `1.4.9.pre5`, we have integrated Python3 checks to our CI Jenkins setup. So, Python3 pylint and Pep-8 checks will be performed from a python3 stack as well.
+
+### Python future code quality checks
+
+**These checks have been DECOMMISSIONED from the WMCore Jenkins CI as of 1st of June, 2021. And this documentation will be removed in the coming months!**
 
 The last set of checks run is to verify that our code did not regress when it comes to our python 3 compatibility. This is the "27" (python 2.7) check.
 
@@ -35,7 +41,7 @@ Three checks are done:
 
 ## How to debug Jenkins when it doesn't produce results
 
-In principle, none of these sub-jobs is supposed to fail. It doesn't work out that way, though
+In principle, none of these jobs is supposed to fail. It doesn't work out that way, though
 * Any of them can fail because they can't install the WMAgent RPMs from cmsweb
 * Any of them can fail because they can't contact GitHub
 * Unit test slices can fail because they get stuck or take too long, in which case Jenkins kills them
