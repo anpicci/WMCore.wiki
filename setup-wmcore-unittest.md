@@ -346,6 +346,7 @@ WMCore_t.WorkQueue_t.DataStructs_t.WorkQueueElement_t.WorkQueueElementTest:testP
 WMCore_t.WorkQueue_t.DataStructs_t.WorkQueueElement_t.WorkQueueElementTest:testPossibleSites
 ```
 
+List of unstable unittests in py3. The cause for these instabilities has not been investigated yet
 
 ```plaintext
 WMCore_t.JobSplitting_t.EventAwareLumiByWork_t.EventAwareLumiByWorkTest:testHardLimitSplitting
