@@ -79,9 +79,8 @@ This is a short summary and break down of every single job/project executed in t
 ![WMCore_Jenkins_Diagram](https://github.com/dmwm/WMCore/blob/master/doc/wmcore/WMCore_Jenkins.png)
 
 However, in short:
-* DMWM-WMCore-PR-test: is the entry door for the pull request checks, in charge of runnnig the full suite of checks for a PR
-* DMWM-WMAgent-TestAll: runs all the Python2 unit tests (spawning many slices).
-* DMWM-WMAgentPy3-TestAll: runs all the Python2 unit tests (spawning many slices).
+* DMWM-WMCore-PR-test: is the entry door for the pull request checks, in charge of running the full suite of checks for a PR.
+* DMWM-WMCore-TagBaseline: runs twice a day, creating a new baseline tag and running all Python2 and Python3 unit tests (spawning dozens of unit test slices).
 
 ### HEAD/master tasks
 **DMWM-WMCore-TagBaseline**
