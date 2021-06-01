@@ -76,7 +76,7 @@ This means that line 643 of the proposed version of HTCondorDataWorkflow.py had 
 ## Tasks executed by the CI Jenkins setup
 
 This is a short summary and break down of every single job/project executed in the DMWM Jenkins setup. Our current WMCore CI Jenkins setup can be seen in this diagram:
-
+![WMCore_Jenkins_Diagram](https://github.com/dmwm/WMCore/blob/master/doc/wmcore/WMCore_Jenkins.png)
 
 However, in short:
 * DMWM-WMCore-PR-test is the entry door for the pull request checks. starts DMWM-PR-unittests, DMWM-WMCore-PR-pylint, DMWM-WMCore-PR-pylint3k and DMWM-WMCore-PR-27.
