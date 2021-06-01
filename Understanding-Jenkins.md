@@ -74,61 +74,67 @@ RefactoringTool: Can't parse src/python/CRABInterface/HTCondorDataWorkflow.py: P
 This means that line 643 of the proposed version of HTCondorDataWorkflow.py had a syntax error. 
 
 ## Tasks executed by the CI Jenkins setup
-This is a short summary and break down of every single job/project executed in the DMWM Jenkins setup. I also try to highlight jobs using a docker container and checks for python3 compatibility.
+
+This is a short summary and break down of every single job/project executed in the DMWM Jenkins setup. Our current WMCore CI Jenkins setup can be seen in this diagram:
+
 
 However, in short:
-* DMWM-WMCore-PR-test starts DMWM-PR-unittests, DMWM-WMCore-PR-pylint, DMWM-WMCore-PR-pylint3k and DMWM-WMCore-PR-27.
+* DMWM-WMCore-PR-test is the entry door for the pull request checks. starts DMWM-PR-unittests, DMWM-WMCore-PR-pylint, DMWM-WMCore-PR-pylint3k and DMWM-WMCore-PR-27.
 * DMWM-PR-unittests actually starts 12 jobs, where each of them corresponds to an "slice" of the unit. Each of those slices reports back to the DMWM-PR-unittests job, which aggregates the results of each slice.
 * DMWM-PR-unittests, DMWM-WMCore-PR-pylint and DMWM-WMCore-PR-27 all feed their results back to DMWM-WMCore-PR-test, which does a final analysis of the results and decides if your pull request passes or fails.
 
 ### HEAD/master tasks
 **DMWM-WMCore-TagBaseline**
-This one is simply creating and pushing a tag to the repository (and deleting old tags), such that we know what the baseline is (which is compared against each PR results), this is done via *docker* container. This also triggers the "DMWM-WMAgent-TestAll" task.
+This one is simply creating and pushing a tag to the repository (and deleting old tags), such that we know what the baseline is (which is compared against each PR results), this is done via *docker* container. Once this job is completed and successful, it will also trigger: DMWM-WMAgent-TestAll and DMWM-WMAgentPy3-TestAll.
 
 **DMWM-WMAgent-TestAll**
-It installs WMAgent and test the master branch using this script: https://github.com/cms-sw/cms-bot/blob/master/DMWM/test-wmcore.sh . It also triggers the "DMWM-WMCore-TagBaseline" task.
-It's also supposed to run a coverage check, which is apparently disabled at the moment. Comand line is
-```
-# coverage xml -i --include=$PWD/install* || true
-```
+It installs a Python2 WMAgent and run all the unit tests (in 11 different nodes/slices) against the master branch, using this script: https://github.com/cms-sw/cms-bot/blob/master/DMWM/test-wmcore.sh . Once it's done, it will trigger the following jenkins job: DMWM-WMCore-UnitTests
 
 **DMWM-WMCore-UnitTests**
-It aggregates the results of "DMWM-WMAgent-TestAll" and archive the results for posterior comparison with PR tests.
+It aggregates the results of "DMWM-WMAgent-TestAll" and archive the results for posterior comparison with PR tests. It also archives the unit test results in a JUnit format, which can then be used by Jenkins to keep a graph of the unit tests status and some extra information for each package/unit test.
+
+**DMWM-WMAgentPy3-TestAll**
+Exactly the same as `DMWM-WMAgent-TestAll`, but running on a Python3 stack. It triggers the jenkins job: DMWM-WMCorePy3-UnitTests
+
+**DMWM-WMCorePy3-UnitTests**
+Exactly the same as `DMWM-WMCore-UnitTests`, but running on a Python3 stack. 
 
 **DMWM-WMCore-pylint**
-Run pylint checks on the master branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_tests/TestScripts/pylintWMCore.sh . 
-It keeps a history of the WMCore pylint analysis; and it runs once a day.
+This is a standalone job that runs Python2 pylint checks on the master branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_tests/TestScripts/pylintWMCore.sh . 
+It keeps a history of the WMCore Python2 pylint analysis, and it runs once a day.
+
+**DMWM-WMCore-PR-pylintpy3**
+Exactly the same as `DMWM-WMCore-pylint`, but running on a Python3 stack.
 
 **DMWM-WMCore-PR-pylint3k**
-Runs a pylint python3 compatibility check on the master branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pylint3kTest.sh. 
+This is a standalone job that runs Python2 pylint checks on the master branch, checking for Python3 compatibility, using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pylint3kTest.sh. 
 This is the actual command:
 ```
 pylint --py3k -d W1618,W1619 --evaluation='10.0 - ((float(5 * error + warning) / statement) * 10)'  --rcfile standards/.pylintrc
 ```
 
-**DMWM-WMCore-pylint3**
-Analyze code base for python3 issues reported by pylint using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_tests/TestScripts/pylint3WMCore.sh
-Which basically runs this check against the master/HEAD branch:
-```
-pylint --py3k -f parseable -d W1618 src/python/* test/python/*
-```
-
 **DMWM-WMCore-TestOracle**
+**CURRENTLY DISABLED**
 This project is disabled at the moment, but it's meant to have the same executing flow as "DMWM-WMAgent-TestAll", however, executing tests in a single worker node and using Oracle as a database backend.
 
 ### Pull request triggered checks
 **DMWM-WMCore-PR-test**
-Responsible for testing Pull requests; including mark the PR as `pending` status using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestTestBegin.py
+This is the main job responsible for testing pull requests. It's triggered by a new pull request, or a commit, or via `test this please` message. It marks the PR status to `pending`, using a *docker* container and running this script:: https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestTestBegin.py
 
-then triggering all these other tests: DMWM-PR-unittests, DMWM-WMCore-PR-27, DMWM-WMCore-PR-pylint
+then it triggers many downstream jenkins jobs, such as: DMWM-PR-unittests, DMWM-WMCorePy3-PR-unittests, DMWM-WMCore-PR-pylint, DMWM-WMCore-PR-pylint3k, DMWM-WMCore-PR-pylintpy3
 
-and finally aggregating all those results/artifacts and reporting back to the PR using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestReport.py
+once all of those have completed, it parses all their output artifacts and create the final HTML report. It also updates the final outcome of each of those checks in the PR. All of this happens from inside a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/jenkins_python/scripts/PullRequestReport.py
 
 **DMWM-PR-unittests**
-It installs WMAgent and rebase it to the PR branch, then it executes the unit tests wit this script:
+This check is actually executed in 11 different nodes/slices. It installs a Python2 WMAgent and rebase the code to the feature branch (the one provided in the PR). Then it executes the unit tests with this script:
 https://github.com/cms-sw/cms-bot/blob/master/DMWM/test-wmcore.sh
 
+**DMWM-WMCorePy3-PR-unittests**
+Exactly the same as `DMWM-PR-unittests`, but running on a Python3 stack. Output artifacts are suffixed with `py3. The script executed to run the unit tests is:
+https://github.com/cms-sw/cms-bot/blob/master/DMWM/test-wmcorepy3.sh
+
 **DMWM-WMCore-PR-27**
+**DECOMMISSIONED**
 Check pull requests for inadvertent reintroduction of pre-python 2.7 idioms using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pyfutureTest.sh
 Which basically checks all python files changed in the PR against futurize, e.g.:
 ```
@@ -140,7 +146,7 @@ Which basically checks all python files changed in the PR against futurize, e.g.
 In addition to that, it also checks whether new python files have `from __future__ import division`, from this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/AnalyzePyFuture.py
 
 **DMWM-WMCore-PR-pylint**
-Compares pylint report between master and the feature branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pylintTest.sh
+This job executes Python2 pylint and PEP-8 checks on all the python files that have changed within the feature branch. It then compares the pylint report between master and the feature branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pylintTest.sh
 thus a test like the following is executed:
 ```
   pylint --evaluation='10.0 - ((float(5 * error + warning) / statement) * 10)'  --rcfile standards/.pylintrc --msg-template='{path}:{line}: [{msg_id}({symbol}), {obj}] {msg}'  $name > pylint.out || true
@@ -152,6 +158,15 @@ In addition to that, it also creates a PEP8 report for all python files that wer
 ./pep8 NOTHING `< changedFiles.txt` > pep8.txt
 ```
 
+**DMWM-WMCore-PR-pylintpy3**
+Exactly the same as `DMWM-WMCore-PR-pylint`, but running on a Python3 stack. Output artifacts are suffixed with `py3`.
+
+**DMWM-WMCore-PR-pylint3k**
+This job executes Python2 pylint in python3 compatibility mode, thus using the `--py3k` option, on all the python files that have changed within the feature branch. It then compares the pylint report between master and the feature branch using a *docker* container and running this script: https://github.com/dmwm/Docker/blob/master/wmcore_base/ContainerScripts/pylint3kTest.sh
+thus a test like the following is executed:
+```
+  pylint --py3k -d W1618,W1619 --evaluation='10.0 - ((float(5 * error + warning) / statement) * 10)'  --rcfile standards/.pylintrc  --msg-template='{path}:{line}: [{msg_id}({symbol}), {obj}] {msg}'  $name  > pylint.out || true
+```
 
 
 
