@@ -335,3 +335,22 @@ ut = os.path.join("test/python", ut)
 
 print(ut)
 ```
+
+## Unstable tests
+
+Unstable because assumes order of files in list (easily fixable unittest)
+
+```plaintext
+
+WMCore_t.WorkQueue_t.DataStructs_t.WorkQueueElement_t.WorkQueueElementTest:testPossibleSitesLocationFlags
+WMCore_t.WorkQueue_t.DataStructs_t.WorkQueueElement_t.WorkQueueElementTest:testPossibleSites
+```
+
+
+```plaintext
+WMCore_t.JobSplitting_t.EventAwareLumiByWork_t.EventAwareLumiByWorkTest:testHardLimitSplitting
+WMCore_t.JobSplitting_t.RunBased_t.RunBasedTest:testMultipleRunsCombine
+WMCore_t.MicroService_t.MSRuleCleaner_t.MSRuleCleanerWflow_t.MSRuleCleanerWflowTest:testMultiPU
+WMCore_t.WMBS_t.JobSplitting_t.EventBased_t.EventBasedTest:test100EventMultipleSite
+WMCore_t.WorkQueue_t.DataStructs_t.WorkQueueElement_t.WorkQueueElementTest:testPossibleSitesLocationFlags
+```
