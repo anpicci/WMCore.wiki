@@ -16,6 +16,7 @@ In order to create a micro service such as this, to create clean up jobs that ar
 - Check if files were indeed deleted or not (post job processing)
 
 ## Submitting from a Micro Service to a remote production schedd
+Short version: It can be done. Details to follow:
 
 ### Authentication mechanism between service and production schedd:
 - This can be done at the host level, by including the proper subnet as part of:
