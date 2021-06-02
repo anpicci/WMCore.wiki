@@ -357,4 +357,5 @@ WMCore_t.WMBS_t.JobSplitting_t.EventBased_t.EventBasedTest:test100EventMultipleS
 WMCore_t.WMBS_t.JobSplitting_t.RunBased_t.EventBasedTest:testMultipleRunsCombine
 WMCore_t.WorkQueue_t.DataStructs_t.WorkQueueElement_t.WorkQueueElementTest:testPossibleSitesLocationFlags
 WMCore_t.WMBS_t.JobSplitting_t.FileBased_t.FileBasedTest:testLocationSplit
+WMCore_t.Services_t.LogDB_t.LogDB_t.LogDBTest:test_heartbeat
 ```
