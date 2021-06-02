@@ -77,5 +77,6 @@ sub['My.x509userproxy'] = classad.quote('/tmp/x509up_%s' % os.getuid())
 clusterid =  submit(schedd, sub)
 ```
 
-Note the remote submission assumes paths to be available in the remote schedd ( e.g.: `/tmp/hello.sh` is expected to exist in the remote schedd)
+Note the remote submission assumes paths to be available in the remote schedd ( e.g.: `/tmp/hello.sh` is expected to exist in the remote schedd).
 
+Notes: If we want these jobs to run at a particular site, we likely need to replicate some of the classads we use in the [condor plugin](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py), especially `DESIRED_Sites`.
