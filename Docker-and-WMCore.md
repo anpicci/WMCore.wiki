@@ -19,7 +19,8 @@ docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_test
 docker run gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_test
 ```
 
-# Install python packages via `pip`
+# Install python2 packages via `pip`
+
 In case we want to test new python packages from the WMAgent docker container under:
 ```
 gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
@@ -66,3 +67,34 @@ And we should be all set by now. So proceed and install whatever python packages
 [root@59a797f0f172 Utils_t]# pip install funcsigs==1.0.2
 ...
 ```
+
+# Install python3 packages via `pip`
+
+In order to install `pip3` in our python3 docker container, you can run the container as usual (no need for root) and source the usual environment script:
+```
+source env_unittest_py3.sh 
+``` 
+
+then you can install `pip` with the following command (which will be using the python3 binary shipped with WMCore, currently 3.8.2):
+```
+python3 -m ensurepip
+```
+
+If you get a cryptography/openssl error, you need to first set this environment variable:
+```
+export CRYPTOGRAPHY_ALLOW_OPENSSL_102=1
+```
+
+and run again the `python3 -m ensurepip` command. It should succeed this time.
+
+Now you can go ahead and install whatever python3 packages you would like to, e.g.:
+```
+pip3 install rucio-clients==1.25.5
+```
+
+In case you want to check at which location it was installed, you can check it with:
+```
+pip3 show rucio-clients
+```
+
+NOTE: you might have to update `LD_LIBRARY_PATH`, `PATH` and `PYTHONPATH` environment variables.
