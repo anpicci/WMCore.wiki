@@ -296,7 +296,7 @@ amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup deploy_unittest.sh.ori
 +#    mysql -u unittestagent -p --sock $INSTALL_DIR/current/install/mysql/logs/mysql.sock --exec "create database wmcore_unittest"
 ```
 
-## Troubleshooting
+# Troubleshooting
 If you get following error in Mac
 ```
 [dmwm@486dbd7e0a4e ~]$ $manage start-services
@@ -310,7 +310,7 @@ Do following
 
 https://forums.docker.com/t/no-space-left-on-device-error/10894
 
-## Useful scripts
+# Useful scripts
 
 Convert the unittest identifier that Jenkins provide, such as `WMCore_t.JobSplitting_t.RunBased_t.RunBasedTest:testMultipleRunsCombine`, to a path that can be passed to `nosetests`, such as `test/python/WMCore_t/JobSplitting_t/RunBased_t.py:RunBasedTest.testMultipleRunsCombine` with the script
 
@@ -336,26 +336,3 @@ ut = os.path.join("test/python", ut)
 print(ut)
 ```
 
-## Unstable tests in py3
-
-Unstable because assumes order of files in list (easily fixable unittest)
-
-```plaintext
-
-WMCore_t.WorkQueue_t.DataStructs_t.WorkQueueElement_t.WorkQueueElementTest:testPossibleSitesLocationFlags
-WMCore_t.WorkQueue_t.DataStructs_t.WorkQueueElement_t.WorkQueueElementTest:testPossibleSites
-```
-
-List of unstable unittests in py3. The cause for these instabilities has not been investigated yet
-
-```plaintext
-WMCore_t.JobSplitting_t.EventAwareLumiByWork_t.EventAwareLumiByWorkTest:testHardLimitSplitting
-WMCore_t.JobSplitting_t.RunBased_t.RunBasedTest:testMultipleRunsCombine
-WMCore_t.MicroService_t.MSRuleCleaner_t.MSRuleCleanerWflow_t.MSRuleCleanerWflowTest:testMultiPU
-WMCore_t.WMBS_t.JobSplitting_t.EventAwareLumiByWork_t.EventAwareLumiByWorkTest:testHardLimitSplitting
-WMCore_t.WMBS_t.JobSplitting_t.EventBased_t.EventBasedTest:test100EventMultipleSite
-WMCore_t.WMBS_t.JobSplitting_t.RunBased_t.EventBasedTest:testMultipleRunsCombine
-WMCore_t.WorkQueue_t.DataStructs_t.WorkQueueElement_t.WorkQueueElementTest:testPossibleSitesLocationFlags
-WMCore_t.WMBS_t.JobSplitting_t.FileBased_t.FileBasedTest:testLocationSplit
-WMCore_t.Services_t.LogDB_t.LogDB_t.LogDBTest:test_heartbeat
-```
