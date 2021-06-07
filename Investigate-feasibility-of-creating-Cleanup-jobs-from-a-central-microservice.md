@@ -104,6 +104,40 @@ Re-using the delete files executor above, would take care of the technical detai
 
 A job that gets the WMCore dependency from CVMFS, could load the [site local config](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/SiteLocalConfig.py#L66) to get the local stage out command and use it for deleting the files (see [the StageOutMgr](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/StageOutMgr.py#L308) for example)
 
+```
+# Loading a site config example
+
+from WMCore.Storage.SiteLocalConfig import loadSiteLocalConfig
+from WMCore.Storage.Registry import retrieveStageOutImpl
+
+# Load site config (by default: "$CMS_PATH/SITECONF/local/JobConfig/site-local-config.xml")
+# but this can be overridden by setting the following environment variable: overVarName
+mySiteConfig = loadSiteLocalConfig()
+print("Site name = %s" % mySiteConfig.siteName)
+
+# Get local stageout command
+cmd = mySiteConfig.localStageOut.get("command", None)
+options = mySiteConfig.localStageOut.get('option', None)
+print("cmd, options = %s, %s" % (cmd, options))
+
+# Get stage-out implementation from Backends
+impl = retrieveStageOutImpl(cmd)
+impl.numRetries = 3
+impl.retryPause = 30
+
+# Delete some file given its lfn
+lfn = "/some/lfn/path"
+tfc = mySiteConfig.trivialFileCatalog()
+pfn = tfc.matchLFN(self.tfc.preferredProtocol, lfn)
+
+try:
+    impl.removeFile(pfn)
+except Exception as ex:
+    print("Failed to delete file: %s", pfn)
+    raise ex
+
+```
+
 ## Check if files were indeed deleted or not (post job processing)
 The [DeleteMgr](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/DeleteMgr.py#L202-L212) checks whether a file was successfully deleted or not.
 
