@@ -81,3 +81,30 @@ clusterid =  submit(schedd, sub)
 Note the remote submission assumes paths to be available in the remote schedd ( e.g.: `/tmp/hello.sh` is expected to exist in the remote schedd).
 
 Notes: If we want these jobs to run at a particular site, we likely need to replicate some of the classads we use in the [condor plugin](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py), especially `DESIRED_Sites`.
+
+## Create the clean up jobs, with all dependencies needed 
+One goal while creating the clean up job, would be to reuse as much as possible, the logic and code of the [delete step executor](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Executors/DeleteFiles.py).
+
+Since this would be a MicroService, we would need to be able to use the WMCore framework from it, in order to create the sandbox and a job package.
+
+Job packages and sandboxes can be created following examples [[1]](https://github.com/dmwm/WMCore/blob/1bb206d606c4acc09c29a19c08a057a51de2c235/test/python/WMCore_t/WMRuntime_t/SandboxCreator_t.py) [[2]](https://github.com/dmwm/WMCore/blob/1bb206d606c4acc09c29a19c08a057a51de2c235/test/python/WMCore_t/DataStructs_t/JobPackage_t.py)
+
+The WMCore could be added to CVMFS in order to solve this dependency in the Micro Service.
+
+### How are executors executed?
+Here is the general procedure following in jobs at runtime
+
+1. We start with a working area with a sandbox, a job package and job index (transferred via condor), using the [SimpleCondorPlugin](https://github.com/dmwm/WMCore/blob/1bb206d606c4acc09c29a19c08a057a51de2c235/src/python/WMCore/BossAir/Plugins/SimpleCondorPlugin.py#L506-L510) 
+2. Condor executes bash script that [unpacks the job](https://github.com/dmwm/WMCore/blob/1cb2ab8b856129bfce89037c58d95f7c1f78109b/etc/submit.sh#L174)
+3. The [startup script](https://github.com/dmwm/WMCore/blob/1cb2ab8b856129bfce89037c58d95f7c1f78109b/etc/submit.sh#L188) is [invoked](https://github.com/dmwm/WMCore/blob/1cb2ab8b856129bfce89037c58d95f7c1f78109b/etc/submit.sh#L188)
+4. The script above will load the job definition and [run the executor](https://github.com/dmwm/WMCore/blob/48b21a6ea5f560d94d47f4717f34a5b4282535ad/src/python/WMCore/WMRuntime/Startup.py#L41)
+
+## Read the site local config and figure out the right mechanism to delete the files "locally"
+Re-using the delete files executor above, would take care of the technical details regarding figuring out how to delete a file using the proper commands for the site (via the [DeleteMgr](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/DeleteMgr.py#L40)), but if we want to avoid creating a job package and building a sandbox from the Micro Service, an alternative would be to create a job that directly reads a few things from WMCore via CVMFS and use it to this specific task (deleting files).
+
+A job that gets the WMCore dependency from CVMFS, could load the [site local config](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/SiteLocalConfig.py#L66) to get the local stage out command and use it for deleting the files (see [the StageOutMgr](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/StageOutMgr.py#L308) for example)
+
+## Check if files were indeed deleted or not (post job processing)
+The [DeleteMgr](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/DeleteMgr.py#L202-L212) checks whether a file was successfully deleted or not.
+
+We could either check at runtime, what files were successfully deleted or not and put it in a report. However, if the "list of files to be deleted" doesn't depend on this to be updated, we could simply leave it as-is.
