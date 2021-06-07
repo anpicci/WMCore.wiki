@@ -102,7 +102,7 @@ Here is the general procedure following in jobs at runtime
 ## Read the site local config and figure out the right mechanism to delete the files "locally"
 Re-using the delete files executor above, would take care of the technical details regarding figuring out how to delete a file using the proper commands for the site (via the [DeleteMgr](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/DeleteMgr.py#L40)), but if we want to avoid creating a job package and building a sandbox from the Micro Service, an alternative would be to create a job that directly reads a few things from WMCore via CVMFS and use it to this specific task (deleting files).
 
-A job that gets the WMCore dependency from CVMFS, could load the [site local config](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/SiteLocalConfig.py#L66) to get the local stage out command and use it for deleting the files (see [the StageOutMgr](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/StageOutMgr.py#L308) for example)
+A job that gets the WMCore dependency from CVMFS, could load the [site local config](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/SiteLocalConfig.py#L66) to get the local stage out command and use it for deleting the files (see [the StageOutMgr](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/StageOutMgr.py#L308) for example) using the [Storage Registry](https://github.com/dmwm/WMCore/blob/75c5abd83738a6a3534027369cd6e109667de74e/src/python/WMCore/Storage/Registry.py#L27)
 
 ```
 # Loading a site config example
@@ -120,7 +120,7 @@ cmd = mySiteConfig.localStageOut.get("command", None)
 options = mySiteConfig.localStageOut.get('option', None)
 print("cmd, options = %s, %s" % (cmd, options))
 
-# Get stage-out implementation from Backends
+# Get stage-out implementation using storage backends
 impl = retrieveStageOutImpl(cmd)
 impl.numRetries = 3
 impl.retryPause = 30
