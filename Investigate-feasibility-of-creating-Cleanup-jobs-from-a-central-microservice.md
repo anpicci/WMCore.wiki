@@ -128,7 +128,7 @@ impl.retryPause = 30
 # Delete some file given its lfn
 lfn = "/some/lfn/path"
 tfc = mySiteConfig.trivialFileCatalog()
-pfn = tfc.matchLFN(self.tfc.preferredProtocol, lfn)
+pfn = tfc.matchLFN(tfc.preferredProtocol, lfn)
 
 try:
     impl.removeFile(pfn)
