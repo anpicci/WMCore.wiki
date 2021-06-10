@@ -3,7 +3,7 @@ This wiki describes how you can create a CERN Openstack VM and deploy WMCore cen
 ## VM node creation and initial setup
 Once your CC7 VM has been created (usually through your personal Openstack project), you need to instal some extra RPMs required to run some of our central services:
 ```
-[user@your-dev-vm ~]$ sudo yum install libXcursor libXrandr libXi libXinerama
+[user@your-dev-vm ~]$ sudo yum install libXcursor libXrandr libXi libXinerama unzip
 ```
 and given that we no longer ship a specific OpenSSL library with our services, we need to also ensure openssl packages are available in our VM. So install these if not yet available:
 ```
