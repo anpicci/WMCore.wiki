@@ -74,6 +74,34 @@ Then:
  * Clone the service config repository and set it to the proper branch:
 
 **NOTE:** You should clone it in a private area since the repository contains sensitive information!
+**NOTE:** The secrets themselves must be populated by hand (beware not to upload those in the gitlab repository itself). Here is how a local path with the secrets populated should look like:
+
+```
+── reqmgr2
+│   ├── config.py
+│   └── ReqMgr2Secrets.py
+├── reqmgr2ms-monitor
+│   ├── config-monitor.py
+│   └── ReqMgr2MSSecrets.py
+├── reqmgr2ms-output
+│   ├── config-output.py
+│   ├── manage
+│   └── ReqMgr2MSSecrets.py
+├── reqmgr2ms-rulecleaner
+│   ├── config-ruleCleaner.py
+│   └── ReqMgr2MSSecrets.py
+├── reqmgr2ms-transferor
+│   ├── config-transferor.py
+│   └── ReqMgr2MSSecrets.py
+├── reqmgr2ms-unmerged
+│   ├── config-unmerged.py
+│   └── ReqMgr2MSSecrets.py
+├── reqmgr2-tasks
+│   ├── config.py
+│   └── ReqMgr2Secrets.py
+``` 
+
+And here are the commands to be executed:
 
 ```
 git clone https://gitlab.cern.ch/cmsweb-k8s/services_config.git
