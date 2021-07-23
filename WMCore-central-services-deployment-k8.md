@@ -199,6 +199,12 @@ should see duplicated instances of pods per service:
 
 You'd better wait until pod instances equalize/normalize before continuing with any further debugging.
 
+**NOTE:** In case you want to force things a little, then some pods may be deleted (especially while redeploying due to a config change):
+
+```
+kubectl delete pod ms-um-t2-t3-5db9fcf5b9-hppfv -n dmwm
+```
+
 ```
 kubectl get pods -n dmwm
 
