@@ -125,6 +125,7 @@ git clone https://github.com/dmwm/CMSKubernetes.git
 cd CMSKubernetes/kubernetes/cmsweb
 ```
 
+ * Populate the corresponding secrets where they belong as shown in the tree above.
  * Deploy secrets/configs:
 
 The general format of the command is:
