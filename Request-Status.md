@@ -28,7 +28,7 @@ Running open requests have at least one work element injected into Local Workque
 
 ### running-closed
 
-Running closed requests are requests that all the workqueue element are in Running states or further.
+Running closed requests are requests that all the workqueue element are in Running states or further (thus, there should not be any elements in `Available` or `Acquired` status).
 Which means all the work is in WMBS. And no work is remain in GQ or LQ as Available. (All the element will Running) (ReqMgr2, via GlobalWQ elements' status checking)
 
 ### force-complete
