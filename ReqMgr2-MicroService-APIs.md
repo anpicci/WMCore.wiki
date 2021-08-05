@@ -58,3 +58,66 @@ An example of a curl command to read the agent configuration is:
 ```
 curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-monitor/data/info?request=pdmvserv_task_B2G-RunIISummer16NanoAODv6-02873__v1_T_200331_212615_94
 ```
+
+# MSOutput REST APIs
+This microservice is responsible for the workflow output data placement. It has MongoDB as a backend database, where it persists a workflow record for the output data placement. This microservice fetches workflows in the status `closed-out` or `announced`.
+
+## Fetch the status of the service
+This returns very basic information of the service, like its status and version.
+One can also provide the `detail=true` query string in order to retrieve a few more details of the service. This extra information contains data regarding its last execution cycle, like the number of requests processed/consumed in the service's last cycle.
+```
+GET /ms-output/data/status HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+An example of a curl command to read the agent configuration is:
+```
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-output/data/status?detail=true
+```
+
+## Fetch information for a given request
+This API can be used to retrieve information for a given workflow. The information returned contains information regarding the output data produced, amount of Disk copies made, destinations, replication rule IDs, others.
+Once all the output data transfers have been successfully done, the workflow record is marked as `TransferStatus=done` (instead of `pending`) status.
+Note that such workflow records should only be created for workflows that went through either the `closed-out` or the `announced` status.
+```
+GET /ms-output/data/info?request=WORKFLOW_NAME HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+An example of a curl command to read the agent configuration is:
+```
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-output/data/info?request=pdmvserv_RVCMSSW_12_0_0_pre5BuMixing_14_210730_160440_5107
+```
+
+# MSUnmerged REST APIs
+This microservice is responsible for the unmerged area cleanup for the sites storage elements. At the current state, it only contains information kept in memory and RSE-specific information is not yet available.
+
+This service is executed with 3 different classes - corresponding to 3 different services/replicas in the Kubernetes realm - in order to contact each of those replicas, we have initially implemented a specific query string, where:
+* `rse_type=t1`: will fetch information from the MSUnmerged replica responsible for all the T1 storage elements;
+* `rse_type=t2t3us`: will fetch information from the MSUnmerged replica responsible for all the T2 and T3 storage elements, in US (United States);
+* `rse_type=t2t3`: will fetch information from the MSUnmerged replica responsible for all the remaining T2 and T3 storage elements.
+
+## Fetch the status of the service
+This returns very basic information of the service, like its status and version.
+One can also provide the `detail=true` query string in order to retrieve a few more details of the service. This extra information contains data regarding the service itself and RSE cleanup, collected at the last execution cycle of the service.
+```
+GET /ms-unmerged/data/status?rse_type=t2t3 HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+An example of a curl command to read the agent configuration is:
+```
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-unmerged/data/status?detail=true&rse_type=t2t3
+```
+
+## Fetch information for a given request (TO BE UPDATED)
+This API can be used to retrieve information for a given storage element (RSE). At its current state, it still does not support the `rse_name` query string. So, the current information retrieved from it is the same as the one provided in the `status` API.
+```
+GET /ms-unmerged/data/info?rse_type=t2t3&rse_name=RSE_NAME HTTP/1.1
+Accept: application/json
+Host: cmsweb.cern.ch
+```
+An example of a curl command to read the agent configuration is:
+```
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-unmerged/data/info?rse_type=t2t3&rse_name=T2_IT_Rome
+```
