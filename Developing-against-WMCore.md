@@ -138,7 +138,7 @@ I will briefly describe here the required steps, leaving all the details to the 
       - `@laptop $ scp lxplus.cern.ch:/tmp/x509up_u${UID} ${CERT_DIR}` use the same `${CERT_DIR}` as above, set `${UID}` to your lxplus user id. Anyway, `voms-proxy` should tell you the path where it created the proxy file. 
       - `@dockercontainer $ cp ~/certs-mount/x509up_u99307 /tmp/x509up_u1000`
 
-What to expect: vscode shouls
+What to expect: vscode should
 - identify the correct version of the python runtime: `3.8.2` under `/home/dmwm/unittestdeploy/wmagent/current/...`
 - be able to run a unittest `*_t.py` file as a standalone program in the debugger
 - find all the unittests
