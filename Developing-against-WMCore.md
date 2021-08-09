@@ -72,4 +72,100 @@ The Pro Git book: http://www.git-scm.com/book/en/v2 is a great resource.
 On a Mac, Eric finds the following tools useful:
  * SourceTree - this gives a visual representation of the git repository and any remotes you have configured. It can also be used to give single button clicks to most all of the commands in the standard workflow
  * PyCharm - This is a full featured IDE for python. Eric uses it mostly as a glorified editor, but one that knows how to reformat code to PEP-8 standards, spot variable typos, etc.
- * MacFusion - mount any SSH-accessible directory as if it was local so that I can edit, with PyCharm, remote files 
+ * MacFusion - mount any SSH-accessible directory as if it was local so that I can edit, with PyCharm, remote files
+
+
+## Integrate WMCore development container with your IDE
+
+### VSCode
+
+It is possible to integrate `cmsdocks/dmwm:wmcorepy3_tests` with VSCode, so that you can for example run a unittest inside the python debugger from vscode gui. The integration is maintained on [gitlab.cern.ch/cms-dmwm-test/dmwm-wmcore-docker-dev-personalized](https://gitlab.cern.ch/cms-dmwm-test/dmwm-wmcore-docker-dev-personalized) (which should be visible after logging in with CERN SSO). It is possible to fully integrate the py3 container only, for example the debugger provided with the py2 container is not recognized by vscode.
+
+I will briefly describe here the required steps, leaving all the details to the README.md of the aforementioned repository. 
+
+1. First you should get a new docker image. You can either download the repo from gitlab and build the image on you machine, or you can get the image with
+  ```bash
+  git clone https://gitlab.cern.ch/cms-dmwm-test/dmwm-wmcore-docker-dev-personalized.git # or ssh URI
+  docker build -t gitlab-registry.cern.ch/cms-dmwm-test/dmwm-wmcore-docker-dev-personalized/dmwm/wmcorepy3_tests_vscode .
+  # OR
+  docker login gitlab-registry.cern.ch # i suggest using a `read_registry` access token, obtained from https://gitlab.cern.ch/-/profile/personal_access_tokens for this step
+  docker pull gitlab-registry.cern.ch/cms-dmwm-test/dmwm-wmcore-docker-dev-personalized/dmwm/wmcorepy3_tests_vscode
+  ```
+
+2. Run the container with (replace `${CERT_DIR}` with the directory that you keep you certificates in your laptop)
+  ```bash
+  docker run \
+  -v ${CERT_DIR}:/home/dmwm/certs-mount \ 
+  # -v ${CERT_DIR}:/home/dmwm/certs-mount:z # for fedora
+  -v ${PATH_TO}/github.com/WMCore:/home/dmwm/wmcore_unittest/WMCore \
+#  -v ${PATH_TO}/github.com/WMCore:/home/dmwm/wmcore_unittest/WMCore:z \ # for fedora
+  -it --rm \
+  --name cms_dmwm_wmcore_py3_vscode \
+  gitlab-registry.cern.ch/cms-dmwm-test/dmwm-wmcore-docker-dev-personalized/dmwm/wmcorepy3_tests_vscode bash
+  ```
+
+3. Setup the environment in the container
+  - `@dockercontainer $ source env_unittest_py3.sh`: this should already have been done automatically
+  - `@dockercontainer $ $manage start-services`: this is not compulsory, but if you need it, you can do it now
+  - If you need to run unittest that require authentication, make sure that host/user certificates are ok (i.e. if have been loaded when sourcing `env_unittest_py3.sh`). If not, you can **either** (beware! the files you will deal with in the following commands can be used to impersonate you if they fall into the wrong hands! handle them with caution):
+
+    a. manually source the new locations of your certificates
+
+      - get a `.p12` Grid certificate file from cern account service, save it to `${CERT_DIR}` on your laptop.
+      - `@dockercontainer $ openssl pkcs12 -in ~/certs-mount/2021_myCertificate.p12 -clcerts -nokeys -out ~/certs/usercert.pem`: (enter your grid certificate pwd)
+      - `@dockercontainer $ openssl pkcs12 -in ~/certs-mount/2021_myCertificate.p12 -nocerts -out ~/certs/userkey.pem
+`: unlock the grid certificate inserting your grid certificate pwd, enter two times a new pwd for protecting your private key `userkey.pem`.
+      - `@dockercontainer $ chmod 400 ~/certs/userkey.pem`
+      - `@dockercontainer $ openssl rsa -in ~/certs/userkey.pem -out ~/certs/userkey_nopwd.pem`: enter the pwd of your private key `userkey.pem` to get a passwordless private key
+      - `@dockercontainer $ chmod 400 ~/certs/userkey_nopwd.pem`
+      - `@dockercontainer $ export X509_HOST_CERT=/home/dmwm/certs/usercert.pem`
+      - `@dockercontainer $ export X509_HOST_KEY=/home/dmwm/certs/userkey_nopwd.pem`
+      - `@dockercontainer $ export X509_USER_CERT=/home/dmwm/certs/usercert.pem`
+      - `@dockercontainer $ export X509_USER_KEY=/home/dmwm/certs/userkey_nopwd.pem`
+      - annotation: I export the grid certificate into a private that lives only in the docker filesystem, not in a dicrectory that is mounted into the host. this way i am sure that when i exit the container the `--rm` parameter above will remove the passwordless private key from my system
+      
+    b. provide into the docker container at the path `/tmp/x509up_u1000` the proxy file you get in `lxplus` when you run `voms-proxy-init -voms cms` with (the proxy expires after ~1day, so you may need to repeat this procedure even if you do not exit the docker container)
+
+      - `@laptop $ ssh -XY lxplus.cern.ch`
+      - `@lxplus $ voms-proxy-init -voms cms`
+      - `@laptop $ scp lxplus.cern.ch:/tmp/x509up_u${UID} ${CERT_DIR}` use the same `${CERT_DIR}` as above, set `${UID}` to your lxplus user id. Anyway, `voms-proxy` should tell you the path where it created the proxy file. 
+      - `@dockercontainer $ cp ~/certs-mount/x509up_u99307 /tmp/x509up_u1000`
+
+4. configure VSCode accordingly
+  - Open VSCode, even without specifying any directory on the host
+  - press the green button in the lower left corner, then press "attach to  running container"
+  - go the explorer tab, select a directory inside the running container, i suggest `/home/dmwm/wmcore_unittest/WMCore`
+  - press F1, then `remote containers, open attach container config file`, then select the configuration file related to the current container. Copy inside the content from [containername.json](https://gitlab.cern.ch/cms-dmwm-test/dmwm-wmcore-docker-dev-personalized/-/blob/master/containername.json). If it does not start automatically downloading the new extensions, press the green button in the lower left corner, then "close remote connection", then click again the green button, then "attach to running container", select the wmcore docker running container. In any case, if it does not download the extentions, you only need "Pylance", or the current official python extension for VSCode provided bny microsoft. After the extensions have been downloaded, just make sure that the configuration file (which vscode uses to remember how to connect to running docker containers) contains `	"postAttachCommand": "source /home/dmwm/env_unittest_py3.sh"`. This line is paramount!
+  - copy the content of [settings.json](https://gitlab.cern.ch/cms-dmwm-test/dmwm-wmcore-docker-dev-personalized/-/blob/master/settings.json) into `/home/dmwm/wmcore_unittest/WMCore/.vscode/setting.json`.
+
+What to expect: vscode shouls
+- identify the correct version of the python runtime: `3.8.2` under `/home/dmwm/unittestdeploy/wmagent/current/...`
+- be able to run a unittest `*_t.py` file as a standalone program in the debugger
+- find all the unittests
+- run a single unittest in the debugger
+
+#### Troubleshoot
+
+
+If vscode does not find unittests, that you can troubleshoot by manually running 
+the following command in a shell attached to the container, after sourcing `env_unittest_py.sh`:
+
+```bash
+python3 -m unittest discover --verbose --start-directory test/python --pattern *_t.py
+```
+
+if you encounter the error
+
+> ImportError: 'Daemon_t' module incorrectly imported from '/home/dmwm/wmcore_unittest/WMCore/test/python/WMCore_t/Agent_t/Daemon_t'. Expected '/home/dmwm/wmcore_unittest/WMCore/test/python/WMCore_t/Agent_t'. Is this module globally installed?
+
+then you have to remove the file `test/python/WMCore_t/Agent_t/Daemon_t/__init__.py`.
+
+VSCode should discover all the unittests by itself, but you can also force it to search for them.
+
+#### Disclaimer
+ 
+Disclaimer: tested on debian and fedora. If it doesn't work on your system, please feel free to point that out and we can find a solution!
+
+
+
+
