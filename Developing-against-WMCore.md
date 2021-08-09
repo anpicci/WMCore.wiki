@@ -114,7 +114,7 @@ I will briefly describe here the required steps, leaving all the details to the 
     - press F1, then `remote containers, open attach container config file`, then select the configuration file related to the current container. Copy inside the content from [containername.json](https://gitlab.cern.ch/cms-dmwm-test/dmwm-wmcore-docker-dev-personalized/-/blob/master/containername.json). If it does not start automatically downloading the new extensions, press the green button in the lower left corner, then "close remote connection", then click again the green button, then "attach to running container", select the wmcore docker running container. In any case, if it does not download the extentions, you only need "Pylance", or the current official python extension for VSCode provided bny microsoft. After the extensions have been downloaded, just make sure that the configuration file (which vscode uses to remember how to connect to running docker containers) contains `	"postAttachCommand": "source /home/dmwm/env_unittest_py3.sh"`. This line is paramount!
     - copy the content of [settings.json](https://gitlab.cern.ch/cms-dmwm-test/dmwm-wmcore-docker-dev-personalized/-/blob/master/settings.json) into `/home/dmwm/wmcore_unittest/WMCore/.vscode/setting.json`.
 
-4. Setup the environment in the container. For some unittests you need either/both to start the services or/and to setup your certificates every time you start the docker container
+4. For some unittests you need either/both to start the services or/and to setup your certificates every time you start the docker container. Setup the environment in the container with:
 
     - `@dockercontainer $ source env_unittest_py3.sh`: this should already have been done automatically when the container is launched
     - `@dockercontainer $ $manage start-services`: this is not compulsory, but if you need it, you can do it now
@@ -142,7 +142,7 @@ I will briefly describe here the required steps, leaving all the details to the 
             - `@laptop $ scp lxplus.cern.ch:/tmp/x509up_u${UID} ${CERT_DIR}` use the same `${CERT_DIR}` as above, set `${UID}` to your lxplus user id. Anyway, `voms-proxy` should tell you the path where it created the proxy file. 
             - `@dockercontainer $ cp ~/certs-mount/x509up_u99307 /tmp/x509up_u1000`
 
-What to expect: vscode should
+What to expect: vscode now should
 - identify the correct version of the python runtime: `3.8.2` under `/home/dmwm/unittestdeploy/wmagent/current/...`
 - be able to run a unittest `*_t.py` file as a standalone program in the debugger
 - find all the unittests
