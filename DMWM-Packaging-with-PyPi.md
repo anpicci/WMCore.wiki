@@ -1,8 +1,20 @@
 This document outlines the transition of DMWM software to the Python Package Index, https://pypi.org/
-## General Information
-DMWM PyPi account: cms-oc-dmwm
+## Account Information
 
-Erik Gough and Andrew Melo have the password if needed.
+Developers should create their own personal PyPI accounts for maintaining DMWM software packages in PyPI. DMWM uses PyPI collaborator roles to make all projects owned by the user cms-oc-dmwm, with maintainer access going to individual developers.  More info about roles can be found here: https://pypi.org/help/#collaborator-roles
+
+DMWM PyPi project owner account: `cms-oc-dmwm` 
+
+Projects: https://pypi.org/user/cms-oc-dmwm/
+
+## Procedure for transitioning ownership to the cms-oc-dmwm account
+
+* Initial upload of packages to PyPI should be performed by the developer under their account
+* Once you have uploaded, give the `cms-oc-dmwm` account the "Owner" role under the "Collaboration" settings
+* The `cms-oc-dmwm` account owners (Erik/Alan) will be notified of the change in role via email
+* We will change your role to "Maintainer", allowing you to release new versions, but not delete the project, etc.
+
+## General Information
 
 General docs for packaging projects: https://packaging.python.org/tutorials/packaging-projects/
 
@@ -29,7 +41,7 @@ index-servers =
 
 [pypi]
 repository: https://upload.pypi.org/legacy/
-username: cms-oc-dmwm
+username: <your username>
 ```
 
 #### Clone the WMCore repo and fetch the set of tags
@@ -132,7 +144,7 @@ index-servers =
 
 [pypi]
 repository: https://upload.pypi.org/legacy/
-username: cms-oc-dmwm
+username: <your account>
 ```
 #### Changes to be made at release time
 
