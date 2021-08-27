@@ -153,6 +153,52 @@ If you screw up the underlying MySQL/MariaDB database, you may need to drop and 
 and at the DB prompt type  
    `drop database wmcore_unittest; create database wmcore_unittest;`
 
+### 2.5 Authenticate yourself when running unittests
+
+Some unittests check the inetraction between WMCore code and external existing services. In order to run such tests, it is necessary that the user authenticates himself. There are two ways of authenticating. You can either use a proxy file, or you can use certificates files. Some unittests will work with either, while some require to have certificate files (such as `DQMUpload_t`). 
+
+BEWARE: The files you will deal with in the following commands can be used to impersonate you if they fall into the wrong hands! handle them with caution.
+
+Start by setting up the environment in the container or VM with:
+
+```plaintext
+[@dockercontainer ~]$ source env_unittest_py3.sh`
+[@dockercontainer ~]$ $manage start-services  # this is not compulsory, but if you need it, you can do it now
+```
+
+Make sure that host/user certificates are ok (i.e. if have been loaded when sourcing `env_unittest_py3.sh`), checking that the following env variables point to existing files: 
+
+```bash
+[@dockercontainer ~]$ ls $X509_HOST_CERT 
+[@dockercontainer ~]$ ls $X509_HOST_KEY  
+[@dockercontainer ~]$ ls $X509_USER_CERT 
+[@dockercontainer ~]$ ls $X509_USER_KEY 
+```
+
+If not, you can manually source the new locations of your certificates:
+
+- I assume that you run the docker container with `docker run -v ${CERT_DIR}:/home/dmwm/certs-mount`, where  `${CERT_DIR}` is the directory that you keep you certificates in your laptop. The same steps applies in a VM, you just have to adjust the paths.
+- get a `.p12` Grid certificate file from cern account service, save it to `${CERT_DIR}` on your laptop.
+-`[@dockercontainer ~]$ openssl pkcs12 -in ~/certs-mount/2021_myCertificate.p12 -clcerts -nokeys -out ~/certs/usercert.pem`: (enter your grid certificate pwd)
+- `[@dockercontainer ~]$ openssl pkcs12 -in ~/certs-mount/2021_myCertificate.p12 -nocerts -out ~/certs/userkey.pem
+`: unlock the grid certificate inserting your grid certificate pwd, enter two times a new pwd for protecting your private key `userkey.pem`.
+- `[@dockercontainer ~]$ chmod 400 ~/certs/userkey.pem`
+- `[@dockercontainer ~]$ openssl rsa -in ~/certs/userkey.pem -out ~/certs/userkey_nopwd.pem`: enter the pwd of your private key `userkey.pem` to get a passwordless private key. This allows you to run unittests without inserting the password protecting the certificate key every time that it is used by a unittest. Beware: this file can be used to impersonate you!
+- `[@dockercontainer ~]$ chmod 400 ~/certs/userkey_nopwd.pem`
+- `[@dockercontainer ~]$ export X509_HOST_CERT=/home/dmwm/certs/usercert.pem`
+- `[@dockercontainer ~]$ export X509_HOST_KEY=/home/dmwm/certs/userkey_nopwd.pem`
+- `[@dockercontainer ~]$ export X509_USER_CERT=/home/dmwm/certs/usercert.pem`
+- `[@dockercontainer ~]$ export X509_USER_KEY=/home/dmwm/certs/userkey_nopwd.pem`
+- annotation: I export the grid certificate into a directory that lives only in the docker filesystem, not in a dicrectory that is mounted into the host. this way i am sure that when i exit the container the `--rm` parameter above will remove the passwordless private key from my system
+    
+Instead of dealing with certificates, a faster way of authenticating yourself is using a proxy file, but this does not work for every unittest. I suggest trying this out frist, then if the unittest fail try using the certificates.
+Using a proxy file means providing into the docker container at the path `/tmp/x509up_u1000` (similar statements apply in the case of a VM) the proxy file you get in `lxplus` when you run `voms-proxy-init -voms cms` with (the proxy expires after ~1day, so you may need to repeat this procedure even if you do not exit the docker container)
+
+- `[@laptop ~]$ ssh -XY lxplus.cern.ch`
+- `[@lxplus ~]$ voms-proxy-init -voms cms`
+- `[@laptop ~]$ scp lxplus.cern.ch:/tmp/x509up_u${UID} ${CERT_DIR}` use the same `${CERT_DIR}` as above, set `${UID}` to your lxplus user id. Anyway, `voms-proxy` should tell you the path where it created the proxy file. 
+- `[@dockercontainer ~]$ cp ~/certs-mount/x509up_u99307 /tmp/x509up_u1000`
+
 ### 3. Checking code quality
 
 We use pylint to automatically analyze our code for errors and bad coding practice. We keep our own standards file which allows us to use camel case for variables, etc. To run a report, execute a command like this:
