@@ -8,6 +8,7 @@
     + [2.2 Running several unittests](#22-running-several-unittests)
     + [2.3 Running tests like Jenkins](#23-running-tests-like-jenkins)
     + [2.4 Recovering from a corrupt database](#24-recovering-from-a-corrupt-database)
+    + [2.5 Authenticate yourself when running unittests](#25-authenticate-yourself-when-running-unittests)
     + [3. Checking code quality](#3-checking-code-quality)
     + [4. Shutdown mysql and couch server](#4-shutdown-mysql-and-couch-server)
     + [5. Update the current code base.](#5-update-the-current-code-base)
