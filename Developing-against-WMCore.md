@@ -118,29 +118,7 @@ I will briefly describe here the required steps, leaving all the details to the 
 
     - `@dockercontainer $ source env_unittest_py3.sh`: this should already have been done automatically when the container is launched
     - `@dockercontainer $ $manage start-services`: this is not compulsory, but if you need it, you can do it now
-    - If you need to run unittest that require authentication, make sure that host/user certificates are ok (i.e. if have been loaded when sourcing `env_unittest_py3.sh`). If not, you can **either** (beware! the files you will deal with in the following commands can be used to impersonate you if they fall into the wrong hands! handle them with caution):
-
-        1. manually source the new locations of your certificates
-
-            - get a `.p12` Grid certificate file from cern account service, save it to `${CERT_DIR}` on your laptop.
-            - `@dockercontainer $ openssl pkcs12 -in ~/certs-mount/2021_myCertificate.p12 -clcerts -nokeys -out ~/certs/usercert.pem`: (enter your grid certificate pwd)
-            - `@dockercontainer $ openssl pkcs12 -in ~/certs-mount/2021_myCertificate.p12 -nocerts -out ~/certs/userkey.pem
-`: unlock the grid certificate inserting your grid certificate pwd, enter two times a new pwd for protecting your private key `userkey.pem`.
-            - `@dockercontainer $ chmod 400 ~/certs/userkey.pem`
-            - `@dockercontainer $ openssl rsa -in ~/certs/userkey.pem -out ~/certs/userkey_nopwd.pem`: enter the pwd of your private key `userkey.pem` to get a passwordless private key
-            - `@dockercontainer $ chmod 400 ~/certs/userkey_nopwd.pem`
-            - `@dockercontainer $ export X509_HOST_CERT=/home/dmwm/certs/usercert.pem`
-            - `@dockercontainer $ export X509_HOST_KEY=/home/dmwm/certs/userkey_nopwd.pem`
-            - `@dockercontainer $ export X509_USER_CERT=/home/dmwm/certs/usercert.pem`
-            - `@dockercontainer $ export X509_USER_KEY=/home/dmwm/certs/userkey_nopwd.pem`
-            - annotation: I export the grid certificate into a private that lives only in the docker filesystem, not in a dicrectory that is mounted into the host. this way i am sure that when i exit the container the `--rm` parameter above will remove the passwordless private key from my system
-      
-        2. provide into the docker container at the path `/tmp/x509up_u1000` the proxy file you get in `lxplus` when you run `voms-proxy-init -voms cms` with (the proxy expires after ~1day, so you may need to repeat this procedure even if you do not exit the docker container)
-
-            - `@laptop $ ssh -XY lxplus.cern.ch`
-            - `@lxplus $ voms-proxy-init -voms cms`
-            - `@laptop $ scp lxplus.cern.ch:/tmp/x509up_u${UID} ${CERT_DIR}` use the same `${CERT_DIR}` as above, set `${UID}` to your lxplus user id. Anyway, `voms-proxy` should tell you the path where it created the proxy file. 
-            - `@dockercontainer $ cp ~/certs-mount/x509up_u99307 /tmp/x509up_u1000`
+    - If you need to run unittest that require authentication, follow [these instructions](https://github.com/dmwm/WMCore/wiki/setup-wmcore-unittest#25-authenticate-yourself-when-running-unittests)
 
 What to expect: vscode now should
 - identify the correct version of the python runtime: `3.8.2` under `/home/dmwm/unittestdeploy/wmagent/current/...`
