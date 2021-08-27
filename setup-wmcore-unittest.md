@@ -199,6 +199,7 @@ Using a proxy file means providing into the docker container at the path `/tmp/x
 - `[@lxplus ~]$ voms-proxy-init -voms cms`
 - `[@laptop ~]$ scp lxplus.cern.ch:/tmp/x509up_u${UID} ${CERT_DIR}` use the same `${CERT_DIR}` as above, set `${UID}` to your lxplus user id. Anyway, `voms-proxy` should tell you the path where it created the proxy file. 
 - `[@dockercontainer ~]$ cp ~/certs-mount/x509up_u99307 /tmp/x509up_u1000`
+- This is it. [This line](https://github.com/dmwm/WMCore/blob/72307539f2aa6278e8eac6c9dee3214fe13114b9/src/python/Utils/CertTools.py#L27) will load your proxy file without requiring any env variable.
 
 ### 3. Checking code quality
 
