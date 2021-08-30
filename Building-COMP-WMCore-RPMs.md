@@ -28,6 +28,7 @@ c5cda944f574078b305ad4ff2f04f89ab862db76 (HEAD, V00-32-XX) save deps files in WE
 
 4. Now we can start building RPMs. Note that the output/source/RPMs will be written out to the `w` directory, if you want a fresh build, it's always better to clean that directory up (`rm -rf w`). In addition to that, with the command below we are actually building the `comp` metapackage, so it will check if packages are available upstream, and it will build whatever has changed and needs to be built.
 ```
+cd /build/amaltaro/
 pkgtools/cmsBuild -c cmsdist --repository comp \
    -a slc7_amd64_gcc630 --builders 8 -j 4 --work-dir w \
    build comp | tee logBuild
@@ -40,6 +41,7 @@ ls w/RPMS/slc7_amd64_gcc630/
 
 6. Last but not least, you can now upload them to your cmsrep area, with the command:
 ```
+cd /build/amaltaro/
 pkgtools/cmsBuild -c cmsdist --repository comp \
    -a slc7_amd64_gcc630 --builders 8 -j 4 --work-dir w \
    --upload-user=$USER upload comp | tee logUpload
