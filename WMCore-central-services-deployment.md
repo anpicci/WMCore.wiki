@@ -28,7 +28,7 @@ This step adds several users and groups and also will add your user to several g
 [user@your-dev-vm ~]$ mkdir -p /data/auth/wmcore
 ```
 
-You might have to copy your proxy (or a pair of cert/key service certificate) under /data/auth, e.g.:
+Copy cert/key service certificate (/data/certs/service{cert,key}.pem) from a wmagent node and place it under /data/auth, e.g.:
 ```
 [user@your-dev-vm ~]$ mv servicecert.pem dmwm-service-cert.pem
 [user@your-dev-vm ~]$ mv servicekey.pem dmwm-service-key.pem
@@ -36,6 +36,7 @@ You might have to copy your proxy (or a pair of cert/key service certificate) un
 [user@your-dev-vm ~]$ chmod ug=r,o-rwx $(find /data/auth -type f)
 [user@your-dev-vm ~]$ chmod u=rwx,g=rx,o-rwx $(find /data/auth -type d) 
 ```
+Using your proxy here will not work with Rucio so the copying of a service cert from an agent is now required.
 
 ## Automated deployment of WMCore CMSWEB-services into your own VM
 In order to automate the above process one can use the script suggested in this PR: https://github.com/dmwm/WMCore/pull/10014
