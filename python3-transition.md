@@ -25,6 +25,8 @@ The second phase will require some development and the main steps will be
   - these are only examples. such changes need to be done also when the iteration over as dictionary is not used in a loop but in other cases, such as [creating a set](https://github.com/dmwm/WMCore/blob/fe7a36fe7629a004baf73225fbf644a34bd9d217/src/python/PSetTweaks/WMTweak.py#L272). Every `view*()` and `list*()` iterator provided by python future's `builtins` needs to be replaced by the appropriate statement.
 - remove `standard_library.install_aliases()`, which was mainly used to access the backported version of py3 urllib and httplib into py2
 
+Then, we can start using all the shiny new features that py3 provides!
+
 ### old information
 
 The python3 transition within WMCore isn't really a migration to python3, but it's meant to be a modernization of our code such that it's compatible with python 2.7 and python 3 (latest stable release being 3.8.x at the moment). It's unclear whether python 2.6 would have to be supported as well (especially for the WMRuntime package).
