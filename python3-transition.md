@@ -20,6 +20,7 @@ The second phase will require some development and the main steps will be
   - `for k, v in viewitems(mydict)` -> `for k, v in mydict.items()`
   - `for k, v in listitems(mydict)` -> `for k, v in list(mydict.items())`
   - these are only examples. such changes need to be done also when the iteration over as dictionary is not used in a loop but in other cases, such as [creating a set](https://github.com/dmwm/WMCore/blob/fe7a36fe7629a004baf73225fbf644a34bd9d217/src/python/PSetTweaks/WMTweak.py#L272). Every `view*()` and `list*()` iterator provided by python future's `builtins` needs to be replaced by the appropriate statement.
+- remove `standard_library.install_aliases()`, which was mainly used to access the backported version of py3 urllib and httplib into py2
 
 ### old information
 
