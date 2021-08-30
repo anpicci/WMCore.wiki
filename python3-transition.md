@@ -12,7 +12,10 @@ The second phase will require some development and the main steps will be
 - if using python 3.8.2, move to using pickle protocol 5 everywhere
   - i would suggest using everywhere [this variable](https://github.com/dmwm/WMCore/blob/fe7a36fe7629a004baf73225fbf644a34bd9d217/src/python/Utils/PythonVersion.py#L17) and fixing it to a specific number, so that we do not encounter bad surprises when comp changes the runtime version.
 - remove `from __future__ import` statements
-- remove `from builtins improt` statements
+- remove `from builtins import` statements
+- the following step means that we should also stop using `basestring`. it should be enough to
+  - remove the `from past.builtins import basestring`
+  - `isinstance(_, basestring)` -> `isinstance(_, (str, bytes))`
 - fix how dictionaries are iterated over:
   - `for k in viewkeys(mydict):` -> `for k in mydict`
   - `for v in viewvalues(mydict):` -> `for v in mydict.values()`
