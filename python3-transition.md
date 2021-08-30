@@ -1,3 +1,28 @@
+### How to drop py2 support
+
+This is not urgent and can be divided into two main phases:
+
+1. Stop using the py2 runtime, do not provide bugfix for errors occurring in py2 only, but maintain potential py2 compatibility for WMCore clients
+2. Remove the compatibility layer for both py2 and py3, so that dmwm/WMCore works with py3 only
+
+The first phase will not require any change in our code, it is merely a change in how we address bugs and communication with other teams.
+
+The second phase will require some development and the main steps will be
+
+- if using python 3.8.2, move to using pickle protocol 5 everywhere
+  - i would suggest using everywhere [this variable](https://github.com/dmwm/WMCore/blob/fe7a36fe7629a004baf73225fbf644a34bd9d217/src/python/Utils/PythonVersion.py#L17) and fixing it to a specific number, so that we do not encounter bad surprises when comp changes the runtime version.
+- remove `from __future__ import` statements
+- remove `from builtins improt` statements
+- fix how dictionaries are iterated over:
+  - `for k in viewkeys(mydict):` -> `for k in mydict`
+  - `for v in viewvalues(mydict):` -> `for v in mydict.values()`
+  - `for v in listvalues(mydict):` -> `for v in list(mydict.values())`
+  - `for k, v in viewitems(mydict)` -> `for k, v in mydict.items()`
+  - `for k, v in listitems(mydict)` -> `for k, v in list(mydict.items())`
+  - these are only examples. such changes need to be done also when the iteration over as dictionary is not used in a loop but in other cases, such as [creating a set](https://github.com/dmwm/WMCore/blob/fe7a36fe7629a004baf73225fbf644a34bd9d217/src/python/PSetTweaks/WMTweak.py#L272). Every `view*()` and `list*()` iterator provided by python future's `builtins` needs to be replaced by the appropriate statement.
+
+### old information
+
 The python3 transition within WMCore isn't really a migration to python3, but it's meant to be a modernization of our code such that it's compatible with python 2.7 and python 3 (latest stable release being 3.8.x at the moment). It's unclear whether python 2.6 would have to be supported as well (especially for the WMRuntime package).
 
 Many of the CMS Computing services are maintained and built by our own group, as well as many of their dependencies. The CMS Computing software stack is currently maintained in this repository/branch:
