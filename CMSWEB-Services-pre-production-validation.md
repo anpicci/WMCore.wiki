@@ -8,7 +8,7 @@ wget https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/injec
 ```
 **NOTE:** Take the latest release deployed in CMSWeb TestBed from here: [HG20** Validation Results](https://gitlab.cern.ch/cms-http-group/doc/issues?scope=all&utf8=%E2%9C%93&state=opened&search=validation)
 
-**NOTE** In case you are about to use your private setup for the validation it is a must to have the latest version of central services and agent deployed in your private setup. Here are some very important notes for things to watch about: 
+**NOTE:** In case you are about to use your private setup for the validation it is a must to have the latest version of central services and agent deployed in your private setup. Here are some very important notes for things to watch about: 
 https://github.com/dmwm/WMCore/issues/10659#issuecomment-918547140
 
 
