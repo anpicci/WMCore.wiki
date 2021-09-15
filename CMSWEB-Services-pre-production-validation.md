@@ -45,8 +45,8 @@ grep 'Create request' injection_${vcamp}_tivanov_int.log |awk  '{print$5}' | sed
 
 ```
 curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/validate-test-wfs.py > validate-test-wfs.py
-python validate-test-wfs.py -i validation_${vcamp}_tivanov_dmwm.list -v |tee -a validation_${vcamp}_tivanov_dmwm.val
-python validate-test-wfs.py -i validation_${vcamp}_tivanov_int.list -v |tee -a validation_${vcamp}_tivanov_int.val
+python validate-test-wfs.py -r $centServ -i validation_${vcamp}_tivanov_dmwm.list -v |tee -a validation_${vcamp}_tivanov_dmwm.val
+python validate-test-wfs.py -r $centServ -i validation_${vcamp}_tivanov_int.list -v |tee -a validation_${vcamp}_tivanov_int.val
 ```
 ### 3. Fill in the twikies:
    - [Release](https://twiki.cern.ch/twiki/bin/view/CMS/DMWMReleaseNotesReqMgrHG1912)
