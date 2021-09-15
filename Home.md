@@ -48,6 +48,7 @@ This section contains special pages which describe a particular phenomenon in th
 * [[Deterministic Pileup | Deterministic-Pileup]]
 * [[TimePerEvent convention | TimePerEvent-convention]]
 * [[Job priority handling in Agent system | Job-priority-handling-in-Agent-system]]
+* [[GPU Support in WMCore | GPU-Support]]
 
 ## Installation (Deployment): 
 
