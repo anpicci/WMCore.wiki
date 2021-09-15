@@ -39,3 +39,9 @@ TaskChain workflows are specified in a nested python dictionary model, such that
 
 Any of the other WMCore specific tasks, such as Merge, LogCollect, Cleanup and Harvesting shall remain with the default GPU parameter values (thus, keeping the default `forbidden` value).
 For informational purposes, this support has been implemented through this PR [#10805](https://github.com/dmwm/WMCore/pull/10805)
+
+# GPU Support in StepChain Workflows
+Requirements need to be clarified with the stakeholders
+
+# GPU Job Description in WMCore x GlideinWMS
+To be implemented
