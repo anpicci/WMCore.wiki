@@ -66,12 +66,16 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[WMStats APIs | wmstatsserver-api]]
 * [[ReqMgr2 MicroService APIs | ReqMgr2-MicroService-APIs]] (not yet in production)
 
-## Operation related documents
+## Operations-related documents
 * [[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
 * [[workqueue couch db replication procedure | workqueue-couch-db-replication-procedure]]
+
+## Monitoring documentation
 * [[WMAgent monitoring documentation | WMAgent-monitoring]]
 * [[Global WorkQueue monitoring documentation | Global-WorkQueue-monitoring]]
 * [[ReqMgr2 monitoring documentation | ReqMgr2-monitoring]]
+* [[Prometheus AlertManager wrapper APIs | Prometheus-AlertManager-wrapper-APIs]]
+* [[Monitoring of CMSWEB services with Prometheus AlertManager | Monitoring-of-CMSWEB-services-with-Prometheus-AlertManager]]
 
 ## Trouble shooting
 * [[WMAgent/ReqMgr/WorkQueue trouble shooting | trouble shooting]]
