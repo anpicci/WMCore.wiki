@@ -44,4 +44,13 @@ For informational purposes, this support has been implemented through this PR [#
 Requirements need to be clarified with the stakeholders
 
 # GPU Job Description in WMCore x GlideinWMS
-To be implemented
+This section describes how the workflow level GPU configuration gets reflected in the job classad description.
+Note that, as agreed with the Submission Infrastructure team, we decided not to support the `optional` value at this moment, and if a workflow is marked as `RequiresGPU=optional`, WMAgent will map that to not required.
+
+We have implemented 4 new job parameters (actually two already exists in HTCondor), they are:
+* `RequiresGPU`: will be a string with value `1` in the case GPUs are required by that specific job. Otherwise it will have a `0` value, and GPUs won't be required.
+* `GPUMemoryMB`: a string with the value GPU memory (in MB) required by that job. It defaults to `undefined`.
+* `CUDACapability`: a comma-separated string with the CUDA capability required by that job. It defaults to `undefined`.
+* `CUDARuntime`: a string with the CUDA capability required by that job. It defaults to `undefined`.
+
+Once a new stable WMAgent branch is released (likely in the 1.5.4 series), these 4 new classads will be present in every single central production job.
