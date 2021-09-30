@@ -200,7 +200,7 @@ teamName=$(grep -i teamName config.py.$(date -I)|awk '{print $3}') && teamName=$
 agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
 centServ=$(grep -i ReqMgr2ServiceURL config.py.$(date -I)|awk '{print $3}'); centServ=${centServ##*//} ;centServ=${centServ%%/*}
 
-sh deploy-wmagent.sh -w $agentTag -d $depTag -t $teamName -c $centServ -n $agentNumber |tee -a /data/srv/deployment.log.$(date -I) 
+sh deploy-wmagent.sh -w $agentTag -d $depTag -t $teamName -3 -n $agentNumber |tee -a /data/srv/deployment.log.$(date -I) 
 ```
 
 Or in case we need a patched deployment:
@@ -213,7 +213,7 @@ agentNumber=$(grep -i agentNumber config.py.$(date -I)|awk '{print $3}')
 centServ=$(grep -i ReqMgr2ServiceURL config.py.$(date -I)|awk '{print $3}'); centServ=${centServ##*//} ;centServ=${centServ%%/*}
 patchNum="9439"
 
-sh deploy-wmagent.sh -w $agentTag -d $depTag -t $teamName -c $centServ -n $agentNumber -p "$patchNum" |tee -a /data/srv/deployment.log.$(date -I) 
+sh deploy-wmagent.sh -w $agentTag -d $depTag -t $teamName -3 -n $agentNumber -p "$patchNum" |tee -a /data/srv/deployment.log.$(date -I) 
 ```
 
 Watch out for errors. Need to go through every step in the installation and confirm that  it finished with no errors. Especially the parts related to CouchDB
