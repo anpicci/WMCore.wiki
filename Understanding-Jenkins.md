@@ -113,7 +113,7 @@ pylint --py3k -d W1618,W1619 --evaluation='10.0 - ((float(5 * error + warning) /
 ```
 
 **DMWM-WMCore-TestOracle**
-Exactly the same as `DMWM-WMAgentPy3-TestAll`, however, a single slice of tests execute on one worker node identified by the "oracle-env" label (cms-dmwm-cc7-031). These tests use Oracle as a database backend.
+Exactly the same as `DMWM-WMAgentPy3-TestAll`, however, a single slice of tests execute on one worker node identified by the "oracle-env" label. These tests use Oracle as a database backend. Since the tests must share a single instance of a remote database, one slice is used so there is no contention between the tests for database access.
 
 ### Pull request triggered checks
 **DMWM-WMCore-PR-test**
