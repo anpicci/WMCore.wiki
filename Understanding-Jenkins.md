@@ -113,8 +113,7 @@ pylint --py3k -d W1618,W1619 --evaluation='10.0 - ((float(5 * error + warning) /
 ```
 
 **DMWM-WMCore-TestOracle**
-**CURRENTLY DISABLED**
-This project is disabled at the moment, but it's meant to have the same executing flow as "DMWM-WMAgent-TestAll", however, executing tests in a single worker node and using Oracle as a database backend.
+Exactly the same as `DMWM-WMAgentPy3-TestAll`, however, a single slice of tests execute on one worker node identified by the "oracle-env" label (cms-dmwm-cc7-031). These tests use Oracle as a database backend.
 
 ### Pull request triggered checks
 **DMWM-WMCore-PR-test**
