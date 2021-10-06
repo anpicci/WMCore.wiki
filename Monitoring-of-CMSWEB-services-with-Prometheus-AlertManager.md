@@ -2,7 +2,7 @@ Central services that run in the CMSWEB Kubernetes cluster are monitored with Pr
 
 Prometheus and these exporters are fetching node and services metrics, which are then made available in a centralized database (elastic search?), and those metrics are constantly evaluated with the service rules defined in the [CMSKubernetes](https://github.com/dmwm/CMSKubernetes) repository. Further information has been provided by the Monitoring team [HERE](https://cmsmonit-docs.web.cern.ch/training/metrics/).
 
-UPDATE: some extra rules - for instance, for Central CouchDB services - can also be found in THIS Gitlab CMSMonitoring repository
+Please check the CMSMonitoring documentation [HERE](https://cmsmonit-docs.web.cern.ch/infrastructure/alertmanager/) for more information on these alerts, where the rules are stored, and how to check which rules are enforced on the Prometheus server. 
 
 # Updating rules for a given service
 Whenever we want to update the Prometheus/AM based rules and alerts, changes must be provided to the CMSKubernetes repository. There are two files that need to be considered:
