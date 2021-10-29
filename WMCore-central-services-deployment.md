@@ -10,6 +10,24 @@ and given that we no longer ship a specific OpenSSL library with our services, w
 [user@your-dev-vm ~]$ openssl openssl-devel openssl-libs
 ```
 
+In order to properly run MSUnmerged, which depends on the GFAL2 library, we need to perform an extra setup to bring up-to-date packages.
+We need to install and enable the DMC EL7 repository, which brings a newer and more stable gfal2 library and plugins, it can be done like:
+```
+sudo yum-config-manager --add-repo https://dmc-repo.web.cern.ch/dmc-repo/dmc-el7.repo
+sudo yum-config-manager --enable dmc-el7/x86_64
+```
+
+with the new repository configured, we can now install and/or upgrade the gfal2 libraries (glib2 is likely already up-to-date, but I keep here for completeness):
+```
+sudo yum install glib2 glib2-devel gfal2 gfal2-devel
+```
+
+if everything goes fine, you should see GFAL2 libraries under the version of `2.20.0-1.el7.cern`.
+In case you want to have all the gfal2 protocol plugins available, you need to also install these:
+```
+yum install gfal2-plugin-gridftp gfal2-plugin-file gfal2-plugin-http gfal2-plugin-srm gfal2-plugin-xrootd
+```
+
 ### Perform basic cmsweb development vm install
 ```
 [user@your-dev-vm ~]$ mkdir /tmp/foo && cd /tmp/foo
