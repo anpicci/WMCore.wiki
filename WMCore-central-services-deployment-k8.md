@@ -322,13 +322,15 @@ sleep 5
 kubectl get pods -n $namespace
 ```
 
-## Building Docker images
-[CMSWeb original instructions1](https://cms-http-group.docs.cern.ch/k8s_cluster/build/)
-[CMSWeb original instructions2](https://indico.cern.ch/event/1075972/contributions/4525200/attachments/2309691/3930153/CMSWEB%20%40%20CERN%20Registry.pdf)
+# Building Docker images
+
+    [CMSWeb original instructions1](https://cms-http-group.docs.cern.ch/k8s_cluster/build/)
+
+    [CMSWeb original instructions2](https://indico.cern.ch/event/1075972/contributions/4525200/attachments/2309691/3930153/CMSWEB%20%40%20CERN%20Registry.pdf)
 
 
 
-# Obtaining CLI credentials for CERN Registry:
+## Obtaining CLI credentials for CERN Registry:
 
 One needs to login at least once at CERN registry (The hub where all the images are uploaded) and obtain a CLI password for his user to be used from lxplus cluster VM.
 For the purpose login at: https://registry.cern.ch/harbor/projects/1771/repositories. Then: upper right corner `Drop Down Box (username)` -> `User Profile` -> `CLI Secret` (copy to clipboard button).
@@ -340,7 +342,7 @@ echo "<CHANGEME: with string from clipboard>" | openssl enc -aes256 -out registr
 ```
 
 
-# Login to CERN Registry from a VM or lxplus
+## Login to CERN Registry from a VM or lxplus
 
 ```
 docker login registry.cern.ch
