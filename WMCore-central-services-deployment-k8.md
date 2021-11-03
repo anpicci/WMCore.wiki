@@ -324,9 +324,9 @@ kubectl get pods -n $namespace
 
 # Building Docker images
 
-    [CMSWeb original instructions1](https://cms-http-group.docs.cern.ch/k8s_cluster/build/)
+[CMSWeb original instructions1](https://cms-http-group.docs.cern.ch/k8s_cluster/build/)
 
-    [CMSWeb original instructions2](https://indico.cern.ch/event/1075972/contributions/4525200/attachments/2309691/3930153/CMSWEB%20%40%20CERN%20Registry.pdf)
+[CMSWeb original instructions2](https://indico.cern.ch/event/1075972/contributions/4525200/attachments/2309691/3930153/CMSWEB%20%40%20CERN%20Registry.pdf)
 
 
 
