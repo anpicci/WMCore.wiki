@@ -39,9 +39,8 @@ export KUBECONFIG=$PWD/config.cmsweb-testbed
 export OS_PROJECT_NAME="CMS Webtools Mig"
 export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test1
 # or
-export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test2
-# ...
-export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test6
+export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test5
+
 ```
 
 
