@@ -332,12 +332,28 @@ kubectl get pods -n $namespace
 
 ## Obtaining CLI credentials for CERN Registry:
 
+The whole process should be issued from an docker enabled VM:
+
+```
+ssh lxplus8.cern.ch
+ssh <CHANGEME:yourVM>
+
+sudo systemctl status docker
+sudo systemctl start docker
+
+workPath=`pwd`/deploymentK8
+namespace=dmwm
+envr=develop
+depTag=HG2111c
+
+cd $workPath
+```
+
 One needs to login at least once at CERN registry (The hub where all the images are uploaded) and obtain a CLI password for his user to be used from lxplus cluster VM.
 For the purpose login at: https://registry.cern.ch/harbor/projects/1771/repositories. Then: upper right corner `Drop Down Box (username)` -> `User Profile` -> `CLI Secret` (copy to clipboard button).
 In case you'd like to preserve it on a file it's better be encrypted. A suggested optional command could be:
 
 ```
-cd $workPath
 echo "<CHANGEME: with string from clipboard>" | openssl enc -aes256 -out registry.pwd.enc
 ```
 
@@ -351,7 +367,7 @@ Enter CLI Secret
 
 or:
 
-docker login -u <FIXME:username> -p `openssl enc -aes256 -d -in registry.pwd.enc 2>/dev/null` registry.cern.ch
+docker login -u <CHANGEME:username> -p `openssl enc -aes256 -d -in registry.pwd.enc 2>/dev/null` registry.cern.ch
 ```
 
 
@@ -359,12 +375,6 @@ docker login -u <FIXME:username> -p `openssl enc -aes256 -d -in registry.pwd.enc
 
 
 ```
-ssh lxplus8.cern.ch
-
-workPath=`pwd`/deploymentK8
-namespace=dmwm
-envr=develop
-depTag=HG2111c
 pkgList="reqmgr2 \
          reqmgr2ms \
          reqmgr2ms-unmerged \
