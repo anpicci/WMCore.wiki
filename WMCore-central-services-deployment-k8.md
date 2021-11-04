@@ -12,7 +12,7 @@ about to happen. The possible clusters are as follows:
 ```
 ssh lxplus8.cern.ch
 
-workPath=deploymentK8
+workPath=`pwd`/deploymentK8
 mkdir $workPath
 cd $workPath
 export OS_TOKEN=$(openstack token issue -c id -f value)
@@ -272,7 +272,7 @@ one may use the following small set of commands (e.g. for Testbed):
 ```
 ssh lxplus8.cern.ch
 
-workPath=deploymentK8.`date -I`
+workPath=`pwd`/deploymentK8.`date -I`
 mkdir $workPath
 cd $workPath
 
@@ -280,7 +280,7 @@ wget https://cernbox.cern.ch/index.php/s/o4pP0BKhNdbPhCv/download -O config.cmsw
 export OS_TOKEN=$(openstack token issue -c id -f value)
 export KUBECONFIG=$PWD/config.cmsweb-testbed
 
-servicesConfig=../../../services_config
+servicesConfig=$workPath/services_config
 namespace=dmwm
 envr=preprod
 depTag=HG2106b
@@ -351,5 +351,46 @@ Enter CLI Secret
 
 or:
 
-docker login -u tivanov -p `openssl enc -aes256 -d -in registry.pwd.enc 2>/dev/null` registry.cern.ch
+docker login -u <FIXME:username> -p `openssl enc -aes256 -d -in registry.pwd.enc 2>/dev/null` registry.cern.ch
+```
+
+
+## Build and upload the images
+
+
+```
+workPath=`pwd`/deploymentK8
+namespace=dmwm
+envr=develop
+depTag=HG2111c
+pkgList="reqmgr2 \
+         reqmgr2ms \
+         reqmgr2ms-unmerged \
+         workqueue \
+         reqmon \
+         t0_reqmon"
+
+cd $workPath/CMSKubernetes/
+git checkout master
+git pull upstream master
+git fetch upstream
+
+CMSK8STAG=$depTag
+CMSK8S=http://cmsweb-test1.cern.ch
+CMSWEB_ENV=$envr
+```
+
+**NOTE: Please pay attention that package names differ from service names during the deployment step!**
+
+
+For all cms packages **(NOTE:please avoiod doing it for all)**:
+```
+build.sh
+```
+
+Or if you want to build just the minimal set of images required for a full WMCore validation:
+
+
+```
+docker/build.sh $pkgList
 ```
