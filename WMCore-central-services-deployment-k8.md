@@ -334,11 +334,11 @@ kubectl get pods -n $namespace
 
 One needs to login at least once at CERN registry (The hub where all the images are uploaded) and obtain a CLI password for his user to be used from lxplus cluster VM.
 For the purpose login at: https://registry.cern.ch/harbor/projects/1771/repositories. Then: upper right corner `Drop Down Box (username)` -> `User Profile` -> `CLI Secret` (copy to clipboard button).
-In case you'd like to preserve it on a file one better encrypt it. A suggested optional command could be:
+In case you'd like to preserve it on a file it's better be encrypted. A suggested optional command could be:
 
 ```
 cd $workPath
-echo "<CHANGEME: with string from clipboard>" | openssl enc -aes256 -out registry.pwd.enc2
+echo "<CHANGEME: with string from clipboard>" | openssl enc -aes256 -out registry.pwd.enc
 ```
 
 
