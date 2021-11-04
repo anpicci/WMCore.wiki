@@ -398,12 +398,12 @@ CMSWEB_ENV=$envr
 
 For all cms packages **(NOTE:please avoiod doing it for all)**:
 ```
-build.sh
+./build.sh
 ```
 
 Or if you want to build just the minimal set of images required for a full WMCore validation:
 
 
 ```
-build.sh $pkgList
+./build.sh $pkgList
 ```
