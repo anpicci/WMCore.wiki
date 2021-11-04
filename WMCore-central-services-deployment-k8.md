@@ -359,6 +359,8 @@ docker login -u <FIXME:username> -p `openssl enc -aes256 -d -in registry.pwd.enc
 
 
 ```
+ssh lxplus8.cern.ch
+
 workPath=`pwd`/deploymentK8
 namespace=dmwm
 envr=develop
@@ -374,6 +376,7 @@ cd $workPath/CMSKubernetes/
 git checkout master
 git pull upstream master
 git fetch upstream
+cd docker
 
 CMSK8STAG=$depTag
 CMSK8S=http://cmsweb-test1.cern.ch
@@ -392,5 +395,5 @@ Or if you want to build just the minimal set of images required for a full WMCor
 
 
 ```
-docker/build.sh $pkgList
+build.sh $pkgList
 ```
