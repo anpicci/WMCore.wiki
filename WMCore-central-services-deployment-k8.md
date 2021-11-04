@@ -117,11 +117,15 @@ cd ../
 
 ```
 git clone https://github.com/dmwm/CMSKubernetes.git
+cd CMSKubernetes
+git checkout master
+git pull origin
+git fetch origin
 ```
 
  * Go to the cmsweb area:
 ```
-cd CMSKubernetes/kubernetes/cmsweb
+cd kubernetes/cmsweb
 ```
 
  * Populate the corresponding secrets where they belong as shown in the tree above.
@@ -158,12 +162,17 @@ the different services.
 
 ```
 git clone https://github.com/dmwm/CMSKubernetes.git
+cd CMSKubernetes
+git checkout master
+git pull origin
+git fetch origin
+
 ```
 
  * Go to the cmsweb area:
 
 ```
-cd CMSKubernetes/kubernetes/cmsweb
+cd kubernetes/cmsweb
 ```
 
  * Deploy the service:
@@ -240,7 +249,9 @@ reqmgr2-8c9dd6d8f-vw6nx            1/1     PodInitializing     0          21s
  * reqmgr2ms-transferor
  * reqmgr2ms-ruleCleaner
  * reqmgr2ms-output
- * reqmgr2ms-unmerged
+ * reqmgr2ms-unmerged-t1
+ * reqmgr2ms-unmerged-t2t3us
+ * reqmgr2ms-unmerged-t2t3
  * workqueue
  * reqmon
  * reqmon-tasks
@@ -283,13 +294,17 @@ export KUBECONFIG=$PWD/config.cmsweb-testbed
 servicesConfig=$workPath/services_config
 namespace=dmwm
 envr=preprod
-depTag=HG2106b
+depTag=HG2111c
+clusterName=preprod
 serviceList="reqmgr2 \
              reqmgr2-tasks \
              reqmgr2ms-monitor \
              reqmgr2ms-transferor \
              reqmgr2ms-rulecleaner \
              reqmgr2ms-output \
+             reqmgr2ms-unmerged-t1 \
+             reqmgr2ms-unmerged-t2t3us \
+             reqmgr2ms-unmerged-t2t3 \
              workqueue \
              reqmon \
              reqmon-tasks"
@@ -302,8 +317,12 @@ git pull origin
 cd ../
 
 git clone https://github.com/dmwm/CMSKubernetes.git
+cd CMSKubernetes
+git checkout master
+git pull origin
+git fetch origin
 
-cd CMSKubernetes/kubernetes/cmsweb
+cd kubernetes/cmsweb
 
 configErrList=""
 deployErrList=""
@@ -311,7 +330,7 @@ deployErrList=""
 for service in $serviceList
 do
     ./scripts/deploy-secrets.sh $namespace $service $servicesConfig || configErrList="$configErrList $service"
-    ./scripts/deploy-srv.sh $service $depTag $envr || deployErrList="$deployErrList $service"
+    ./scripts/deploy-srv.sh $service $depTag $envr $clusterName || deployErrList="$deployErrList $service"
 done
 
 echo -e "Services failed configuration:  \n$configErrList"
