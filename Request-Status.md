@@ -24,14 +24,13 @@ Acquired requests have been split by the global WorkQueue into work elements, bu
 
 ### running-open
 
-**Refactored on 10/Nov/2021:** with the new behavior, running-open requests have at least one GQE pulled by an agent (thus, in Acquired status or beyond) AND having more WQEs waiting in GQ (Available/Negotiating/Acquired, thus not yet in WMBS).
+**Refactored on 10/Nov/2021:** Requests will be set to running-open state when at least one WQE has been pulled by an agent (thus, in state Acquired or beyond). It also requires to have other WQEs waiting in Global Workqueue (either in Available/Negotiating/Acquired state, thus not yet in WMBS).
+
 The old behavior of running-open requests required to have at least one work element injected into Local Workqueue (having jobs created or not). It is running-open for historical reason when DBS supported open blocks and data still can be added but this definition is not valid anymore since DBS3 only allows closed blocked (ReqMgr2, via GlobalWQ elements' status checking)
 
 ### running-closed
 
-**Refactored on 10/Nov/2021:** with the new behavior, running-closed requests require to have all of the workqueue elements in at least Running status, thus no workqueue elements available in GQ (Available/Negotiating/Acquired).
-Running closed requests are requests that all the workqueue elements are in Running states or further (thus, there should not be any elements in `Available` or `Acquired` status).
-Which means all the work is in WMBS. And no work is remain in GQ or LQ as Available. (All the element will Running) (ReqMgr2, via GlobalWQ elements' status checking)
+Requests will be set to running-closed state when all of the WQEs are in at least Running state, thus everything has been injected into WMBS and there are no workqueue elements available in GQ.
 
 ### force-complete
 
