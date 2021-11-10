@@ -16,17 +16,15 @@ Requests in this status are awaiting review and assignment from the CompOps L2s.
 
 ### assigned
 
-Assigned requests have been reviewed and modified by the CompOps L2s, these requests have been provided with an appropiate site whitelist, acquisition era, processed dataset and other attributes. Requests in this state are examined by the WorkQueue and moved to acquired after creating the work elements, or in case of failure the request is moved to failed.  (Unified, Ops)
+Assigned requests have been reviewed and modified by the CompOps L2s, these requests have been provided with an appropriate site whitelist, acquisition era, processing string and other attributes. Requests in this state will be processed by MSTransferor, which will check whether any input data needs to be placed, and then the request is moved to the staging status. (MSTransferor)
 
 ### staging
 
-Workflows in this status are in the process of transferring input data. They are taken care of by `MSTransferor` which creates the  the proper Rucio rules. While being in this status workflows are monitored by `MSMonitor` for data transfer completion, which moves them in `staged`.
-
-**NOTE:** Every workflow is fetched only once by `MStransferor`. So if a change to a workflow requirements (or a service configuration change affecting the data placement logic) happens upon the workflow has passed the micro service, then this change won't affect this workflow and no new set of rules will be created for it. 
+Workflows in this status are in the process of transferring input data. Requests in this state will be processed by MSMonitor, which will check the input data placement completion, and possibly advance the workflow to status staged. Requests will remain in this state until their input data placement completion reaches the expected fraction defined in the workflow campaign. (MSMonitor)
 
 ### staged
 
-All the input data placement rules in Rucio considering the workflow has been satisfied (all the transfers are complete).   
+Workflows in this status have completed all the input data placement and are ready to be processed by global workqueue. Global workqueue will process these requests and create the first level of splitting of work. (WorkQueue)
 
 ### acquired
 
@@ -62,7 +60,7 @@ An announced request has been announced to the requestors using the usual channe
 
 ### normal-archived
 
-After a request is announced the WMAgent takes care of cleaning up most of the monitoring information from the system about it and then it is marked as normal archived. (ReqMgr2, via WMStats job information and archive delay config parameters)
+After a request is announced,  WMAgent cleans all the monitoring information for that workflow. MSRuleCleaner also does input data placement cleanup - if data no longer needs to remain locked - and transient output rucio rules are also removed. Once MSRuleCleaner goes through those successfully, MSRuleCleaner advances it to normal-archived. (MSRuleCleaner, via WMStats job information and archive delay config parameters)
 
 ### rejected
 
@@ -70,7 +68,7 @@ A request is moved to rejected when it is considered invalid at assignment or wh
 
 ### rejected-archived
 
-After a request is rejected the WMAgent takes care of cleaning up most of the monitoring information from the system about it and then it is marked as rejected archived. (ReqMgr2, via WMStats job information and archive delay config parameters)
+After a request is rejected,  WMAgent cleans all the monitoring information for that workflow. MSRuleCleaner also does input data placement cleanup - if data no longer needs to remain locked - and transient output rucio rules are also removed. Once MSRuleCleaner goes through those successfully, MSRuleCleaner advances it to rejected-archived. (MSRuleCleaner, via WMStats job information and archive delay config parameters)
 
 ### failed
 
@@ -86,7 +84,7 @@ A request is marked as aborted completed after all left-over jobs have been proc
 
 ### aborted-archived
 
-A request is moved to aborted-archived after it is aborted-completed and all monitoring information related to it has been cleaned up. (ReqMgr2, via WMStats job information and archive delay config parameters)
+After a request is aborted-completed and all its monitoring information is cleaned up, MSRuleCleaner does the input data placement cleanup - if data no longer needs to remain locked - and transient output rucio rules are also removed. Once MSRuleCleaner goes through those successfully, MSRuleCleaner advances it to aborted-archived. (MSRuleCleaner, via WMStats job information and archive delay config parameters)
 
 ## Stuck Requests
 
