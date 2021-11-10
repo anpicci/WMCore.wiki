@@ -18,6 +18,16 @@ Requests in this status are awaiting review and assignment from the CompOps L2s.
 
 Assigned requests have been reviewed and modified by the CompOps L2s, these requests have been provided with an appropiate site whitelist, acquisition era, processed dataset and other attributes. Requests in this state are examined by the WorkQueue and moved to acquired after creating the work elements, or in case of failure the request is moved to failed.  (Unified, Ops)
 
+### staging
+
+Workflows in this status are in the process of transferring input data. They are taken care of by `MSTransferor` which creates the  the proper Rucio rules. While being in this status workflows are monitored by `MSMonitor` for data transfer completion, which moves them in `staged`.
+
+**NOTE:** Every workflow is fetched only once by `MStransferor`. So if a change to a workflow requirements (or a service configuration change affecting the data placement logic) happens upon the workflow has passed the micro service, then this change won't affect this workflow and no new set of rules will be created for it. 
+
+### staged
+
+All the input data placement rules in Rucio considering the workflow has been satisfied (all the transfers are complete).   
+
 ### acquired
 
 Acquired requests have been split by the global WorkQueue into work elements, but no work element has been injected into the Local Workqueue of any WMAgent and therefore not considered as running yet. (ReqMgr2)
