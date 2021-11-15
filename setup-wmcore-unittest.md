@@ -25,8 +25,8 @@ Brief Summary (for Linux)
 * This tutorial assumes you have the proper grid certificates available (for external service communication)
 * This tutorial assumes you also have the `git` client installed.
 * It also assumes you have Condor installed on the same node, even though it's not mandatory to have it. Some unit tests require Condor to run properly, e.g. BossAir_t module
-* Deployment of wmagent-dev rpm is only used for setting up external sources (including nose). Actual WMCore code will be checked out from git and linked with symbolic link.
-* `deploy_unittest.sh` will do all the work for you. There is no need to deploy anything in advance.
+* Deployment of wmagentpy3-dev rpm is only used for setting up external sources (including nose). Actual WMCore code will be checked out from git and linked with symbolic link.
+* `deploy_unittest_py3.sh` will do all the work for you. There is no need to deploy anything in advance.
 
 # Initial node setup and/or creation
 
@@ -44,21 +44,21 @@ If you create an openstack VM, mind the following recommended settings:
 ### 1. Download script to deploy services
 First we need to download the script to set up unittests (in your current working directory).
 
-   `$ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/deploy_unittest.sh > deploy_unittest.sh`
+   `$ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/deploy_unittest_py3.sh > deploy_unittest_py3.sh`
 
-The command below will deploy the latest `wmagent-dev` version available in `cmsrep` comp repository. It will also update the source code to `master` HEAD.
+The command below will deploy the latest `wmagentpy3-dev` version available in `cmsrep` comp repository. It will also update the source code to `master` HEAD.
 You can also change the WMA_TAG inside the script to the WMAgent version you want to deploy.
 
-   `$ sh deploy_unittest.sh -r dmwm -b master`
+   `$ sh deploy_unittest_py3.sh -r dmwm -b master`
 
-Alternatively, you can specify a `wmagent-dev` version (-v), the git organization (-r) and the branch to pull the source code from (-b) 
+Alternatively, you can specify a `wmagentpy3-dev` version (-v), the git organization (-r) and the branch to pull the source code from (-b) 
 
-   `$ sh deploy_unittest.sh -v 1.0.16.pre2 -r dmwm -b master`
+   `$ sh deploy_unittest_py3.sh -v 1.0.16.pre2 -r dmwm -b master`
 
-If everything goes well, it will prompt to set up the db password, type 'passwd'
+If everything goes well, it will prompt to set up the MariaDB database password, type 'passwd'
 
 ```
-source env_unittest.sh 
+source env_unittest_py3.sh 
 $manage start-services
 ```
 
@@ -97,7 +97,7 @@ While the container comes with a version of our code (current at the time of cre
 Setup the environment, start couch and MySQL:
 
 ```
-source env_unittest.sh 
+source env_unittest_py3.sh 
 $manage start-services
 ```
 
@@ -218,7 +218,7 @@ Once unittest is set you don't have go through the first step for new update.
 Assume everything was set up before, go to the directory where the initial setup was made.
 (-u for update, -r for git repository name, -b for branch name)
 
-   `$ sh deploy_unittest.sh -u -r dmwm -b master`
+   `$ sh deploy_unittest_py3.sh -u -r dmwm -b master`
 
 ### 6. In case your unittests need to access central services:
    In order to contact central services (DBS, PhEDEx, etc), we need to also create a proxy and copy this file into (example):
@@ -320,9 +320,9 @@ ORACLE_PASS=(write your oracle password)
 ORACLE_TNS=(write your tns name, e.g. INT2R_NOLB)
 ```
 
-2. env_unittest.sh file: remove the DBSOCK line; update the DATABASE (you need to provide the actual values, it does not get automatically filled from the secrets file) and the DIALECT (Oracle) variables. Diff would be something like:
+2. env_unittest_py3.sh file: remove the DBSOCK line; update the DATABASE (you need to provide the actual values, it does not get automatically filled from the secrets file) and the DIALECT (Oracle) variables. Diff would be something like:
 ```
-amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup env_unittest.sh.ori env_unittest.sh | colordiff
+amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup env_unittest_py3.sh.ori env_unittest_py3.sh | colordiff
 -export DBSOCK=$INSTALL_DIR/current/install/mysql/logs/mysql.sock
  
 -export DATABASE=mysql://unittestagent:passwd@localhost/wmcore_unittest
@@ -331,12 +331,12 @@ amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup env_unittest.sh.ori en
 +export DIALECT=Oracle
 ```
 
-3. deploy_unittest.sh: before you run this script, make sure to first comment out the `mysql` database creation line; als comment out the line downloading the `env_unittest.sh` and `WMAgent_unittest.secrets` files, since you do not want them to get overwritten. Diff would be something like:
+3. deploy_unittest_py3.sh: before you run this script, make sure to first comment out the `mysql` database creation line; als comment out the line downloading the `env_unittest_py3.sh` and `WMAgent_unittest.secrets` files, since you do not want them to get overwritten. Diff would be something like:
 ```
-amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup deploy_unittest.sh.ori deploy_unittest.sh | colordiff
--    curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/env_unittest.sh > env_unittest.sh
+amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup deploy_unittest_py3.sh.ori deploy_unittest_py3.sh | colordiff
+-    curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/env_unittest_py3.sh > env_unittest_py3.sh
 -    curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/WMAgent_unittest.secrets > WMAgent_unittest.secrets
-+    #curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/env_unittest.sh > env_unittest.sh
++    #curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/env_unittest_py3.sh > env_unittest_py3.sh
 +    #curl -s https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/WMAgent_unittest.secrets > WMAgent_unittest.secrets
  
 -    mysql -u unittestagent --password=passwd --sock $INSTALL_DIR/current/install/mysql/logs/mysql.sock --exec "create database wmcore_unittest"
