@@ -55,11 +55,10 @@ Alternatively, you can specify a `wmagentpy3-dev` version (-v), the git organiza
 
    `$ sh deploy_unittest_py3.sh -v 1.0.16.pre2 -r dmwm -b master`
 
-If everything goes well, it will prompt to set up the MariaDB database password, type 'passwd'
-
+If everything goes well, both MariaDB and CouchDB should be up and running. You can check it with:
 ```
 source env_unittest_py3.sh 
-$manage start-services
+$manage status
 ```
 
 PS.: In case the WMAgent deployment fails in the installation step (sw), you might need to manually install one RPM dependency:
@@ -83,8 +82,8 @@ git clone https://github.com/dmwm/WMCore.git
 # assume there is certs directory with your certificates in ~/your_local_path/
 
 # Pull down the latest image. This is optional the first time and only needs to be done when you want to update
-docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
-docker run  -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
+docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
+docker run  -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
 ```
 
 This will download the container image from Docker Hub and start it. You don't have to "get" the image yourself if you don't want to, but without the ```docker pull``` command it will not be kept up to date.
@@ -268,19 +267,19 @@ error: You have local changes to 'src/couchapps/AlertsCollector/vendor/couchapp/
 ```
 Ok, now the checkout failed to switch because of local changes. This is probably because git is changing end-of-line characters on me. Change your config settings with `git config core.autocrlf false`, do a force checkout of the last commit mentioned in `git bisect log`, and carry on.
 
-# Set up for Python3 WMCore Unittest with docker
+# Set up for Python2 WMCore Unittest with docker
 
-This section explains how to get the Docker image for a Python3 WMCore stack, which is very similar to the [instructions_above](#11-alternate-using-docker--if-you-use-docker-container--test-can-run-in-different-os-).
+This section explains how to get the Docker image for a Python2 WMCore stack, which is very similar to the [instructions_above](#11-alternate-using-docker--if-you-use-docker-container--test-can-run-in-different-os-).
 
-Pull and run the Python3-based WMCore container with:
+Pull and run the Python2-based WMCore container with:
 ```
-docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
-docker run -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
+docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
+docker run -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
 ```
 
 Next, you need to source the python3 WMCore environment with:
 ```
-source env_unittest_py3.sh 
+source env_unittest.sh 
 ```
 
 now you can start services (CouchDB and MySQL):
@@ -288,7 +287,7 @@ now you can start services (CouchDB and MySQL):
 $manage start-services
 ```
 
-and you are ready to run the unit tests - with python3 - for a single module, e.g.:
+and you are ready to run the unit tests - with python2 - for a single module, e.g.:
 ```
 cd wmcore_unittest/WMCore/
 nosetests test/python/Utils_t/FileTools_t.py 
@@ -302,7 +301,7 @@ OK
 alternatively, you can run those unit tests as they are executed in Jenkins. So, running a full slice out of 10, e.g.:
 ```
 cd wmcore_unittest/WMCore/
-python3 setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python --testTotalSlices=10 --testCurrentSlice=2
+python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python --testTotalSlices=10 --testCurrentSlice=2
 ```
 
 
