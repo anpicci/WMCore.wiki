@@ -9,3 +9,5 @@ Thus, if we get a request with:
 * Multicore=1 and TimePerEvent=5: it means we'll process 10 events in 50 secs (using 1 core)
 
 If the submitter estimates TpE by timing an 8 core job, but then submits a corresponding 1 core workflow to ReqMgr, the TpE estimates may be off by a factor of 8.
+
+NOTE: The time per event is calculated based on the events that made it to the output file, thus, steps with filter efficiency < 1.0 have their time per event calculated on the output, not on the number of events generated.
