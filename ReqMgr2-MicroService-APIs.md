@@ -90,12 +90,14 @@ curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/m
 ```
 
 # MSUnmerged REST APIs
-This microservice is responsible for the unmerged area cleanup for the sites storage elements. At the current state, it only contains information kept in memory and RSE-specific information is not yet available.
+This microservice is responsible for the unmerged area cleanup for the sites storage elements. 
 
 This service is executed with 3 different classes - corresponding to 3 different services/replicas in the Kubernetes realm - in order to contact each of those replicas, we have initially implemented a specific query string, where:
 * `rse_type=t1`: will fetch information from the MSUnmerged replica responsible for all the T1 storage elements;
 * `rse_type=t2t3us`: will fetch information from the MSUnmerged replica responsible for all the T2 and T3 storage elements, in US (United States);
 * `rse_type=t2t3`: will fetch information from the MSUnmerged replica responsible for all the remaining T2 and T3 storage elements.
+
+Currently the `rse_type` option is used only int the `status` interface, as shown bellow.  
 
 ## Fetch the status of the service
 This returns very basic information of the service, like its status and version.
@@ -107,17 +109,17 @@ Host: cmsweb.cern.ch
 ```
 An example of a curl command to read the agent configuration is:
 ```
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-unmerged/data/status?detail=true&rse_type=t2t3
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-unmerged/data/status?&rse_type=t2t3
 ```
 
 ## Fetch information for a given request (TO BE UPDATED)
-This API can be used to retrieve information for a given storage element (RSE). At its current state, it still does not support the `rse_name` query string. So, the current information retrieved from it is the same as the one provided in the `status` API.
+This API can be used to retrieve information for a given storage element (RSE). At its current state.
 ```
-GET /ms-unmerged/data/info?rse_type=t2t3&rse_name=RSE_NAME HTTP/1.1
+GET /ms-unmerged/data/info?&rse=RSE_NAME HTTP/1.1
 Accept: application/json
 Host: cmsweb.cern.ch
 ```
 An example of a curl command to read the agent configuration is:
 ```
-curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-unmerged/data/info?rse_type=t2t3&rse_name=T2_IT_Rome
+curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-unmerged/data/info?rse=T2_IT_Rome&detail=true
 ```
