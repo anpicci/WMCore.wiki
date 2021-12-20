@@ -112,7 +112,7 @@ An example of a curl command to read the agent configuration is:
 curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-unmerged/data/status?&rse_type=t2t3
 ```
 
-## Fetch information for a given request
+## Fetch information for a given RSE
 This API can be used to retrieve information for a given storage element (RSE). For directory detailed information, one needs to provide `detail=true` as a query string, in addition to the RSE name. At its current state.
 ```
 GET /ms-unmerged/data/info?&rse=RSE_NAME HTTP/1.1
