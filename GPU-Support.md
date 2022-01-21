@@ -14,7 +14,8 @@ Two new optional request parameters have been created to support GPU in central 
   * `GPUMemoryMB`: the minimum amount of GPU memory in MB, that must be available in the worker node. It's expected to be a python integer data type and greater than 0.
   * `CUDACapabilities`: a list of CUDA Compute Capability that must be available in the worker node. It's expected to be a list of python strings data type, where each CUDA Capability is up to 100 characters and it matches this regular expression `r"^\d+\.\d+(\.\d+)?$"`.
   * `CUDARuntime`: it defines which CUDA Runtime (API?) version must be available in the worker node. It's expected to be a python string data type, up to 100 characters and matching this regular expression `r"^\d+\.\d+(\.\d+)?$"`.
-The 3 extra optional arguments are:
+
+while these 3 extra **optional** arguments - within `GPUParams` - are supported as well:
   * `GPUName`: the GPU name that must be available in the worker node. It's expected to be a python string data type and up to 100 characters.
   * `CUDADriverVersion`: it defines which CUDA Driver Version must be available in the worker node. It's expected to be a python string data type, up to 100 characters and matching this regular expression `r"^\d+\.\d+(\.\d+)?$"`.
   * `CUDARuntimeVersion`: it defines which CUDA Runtime Version must be available in the worker node. It's expected to be a python string data type, up to 100 characters and matching this regular expression `r"^\d+\.\d+(\.\d+)?$"`.
