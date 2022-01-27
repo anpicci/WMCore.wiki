@@ -14,11 +14,11 @@ Jenkins runs every unit test we have in the code base (currently about 1400) and
 
 Starting in WMCore tag `1.4.9.pre5`, we have integrated Python3 checks to our CI Jenkins setup. So the same set of checks and comparisons will be performed against the Python3 unit tests.
 
-If you do have a failure and want to see the unit test output
-* The detailed report will tell you which tests failed, but not the details of how
-* If you click on "Details" under the `default` status box/row 
-* then click on *Test Result*
-* and finally find the failing test you are interested in and click on it. This will give you all the info that nose captured while it was running your test.
+If you do have a failure and want to see the unit test output in Jenkins, please follow these steps:
+* In your GitHub pull request page, there is a row and its status for each test executed by Jenkins (e.g.: Py3 Pylint, Py3 Unit tests, default, etc)
+* Click in the "Details" link, to the right side of the `default` check/row. This link will bring you to dmwm-jenkins page, which gives you a summary of your PR tests
+* Now in the Jenkins webpage, click in the "Test Result" link, which should show all the failed and successful unit tests.
+* finally, select which unit test test you want to look at, click on it and it brings up details of the unit test execution, status, traceback, etc.
 
 **False positives:** Because of how the snapshot of the master branch is taken (twice a day), it happens occasionally that code recently added to master will also show up in your PR report. Those could actually not be affected by your feature branch, but from recent changes made to master.
 
