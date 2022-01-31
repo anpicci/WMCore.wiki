@@ -66,7 +66,7 @@ PS.: In case the WMAgent deployment fails in the installation step (sw), you mig
 
 Just a FYI, the "unittestdeploy" directory will contain the RPM content while "wmcore_unittest" directory contains the content as checked out from git.
 
-### 1.1 Alternate using docker (If you use docker container, test can run in different OS)
+### 1.1 Alternative using docker (If you use docker container, test can run in different OS)
 
 Prerequisite:
 Download docker
@@ -191,7 +191,7 @@ If not, you can manually source the new locations of your certificates:
 - `[@dockercontainer ~]$ export X509_USER_KEY=/home/dmwm/certs/userkey_nopwd.pem`
 - annotation: I export the grid certificate into a directory that lives only in the docker filesystem, not in a dicrectory that is mounted into the host. this way i am sure that when i exit the container the `--rm` parameter above will remove the passwordless private key from my system
     
-Instead of dealing with certificates, a faster way of authenticating yourself is using a proxy file, but this does not work for every unittest. I suggest trying this out frist, then if the unittest fail try using the certificates.
+Instead of dealing with certificates, a faster way of authenticating yourself is using a proxy file, but this does not work for every unittest. I suggest trying this out first, then if the unittest fail try using the certificates.
 Using a proxy file means providing into the docker container at the path `/tmp/x509up_u1000` (similar statements apply in the case of a VM) the proxy file you get in `lxplus` when you run `voms-proxy-init -voms cms` with (the proxy expires after ~1day, so you may need to repeat this procedure even if you do not exit the docker container)
 
 - `[@laptop ~]$ ssh -XY lxplus.cern.ch`
@@ -267,7 +267,7 @@ error: You have local changes to 'src/couchapps/AlertsCollector/vendor/couchapp/
 ```
 Ok, now the checkout failed to switch because of local changes. This is probably because git is changing end-of-line characters on me. Change your config settings with `git config core.autocrlf false`, do a force checkout of the last commit mentioned in `git bisect log`, and carry on.
 
-# Set up for Python2 WMCore Unittest with docker
+# Set up for Python2 WMCore Unittest with docker (DEPRECATED)
 
 This section explains how to get the Docker image for a Python2 WMCore stack, which is very similar to the [instructions_above](#11-alternate-using-docker--if-you-use-docker-container--test-can-run-in-different-os-).
 
