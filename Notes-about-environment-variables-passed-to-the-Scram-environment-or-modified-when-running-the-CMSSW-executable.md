@@ -15,7 +15,7 @@ Usage example:
     scram.project() # creates project area
     scram.runtime() # creates runtime environment
 
-    # run something requireing scram env
+    # run something requiring scram env
     retval = scram("edmFileUtil")
     print(retval, scram.stdout, scram.stderr)
 ```
@@ -30,7 +30,7 @@ WMCore will use the method [execute()](https://github.com/dmwm/WMCore/blob/90a3c
 
 The CMSSW executor runs different scripts:
 - preScripts:
-If a pre-script (this is, a script that is run before the CMSSW executable itself) doesn't need the scram environment, it usesa [subprocess call](https://github.com/dmwm/WMCore/blob/a746fe30112dcb17fb336b4fe89cffc8742051ea/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L199-L204). The main example for this is the [SetupCMSSWPset](https://github.com/dmwm/WMCore/blob/f73f3f9e35272e5f4bd88396f48f72306e399b6e/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py) pre-script. Not though this is called outside a scram environment, this script uses multiple other scripts from [cmssw-wm-tools](https://github.com/cms-sw/cmssw-wm-tools) that do depend on the CMSSW environment, so we invoke them inside [Scram()](https://github.com/dmwm/WMCore/blob/f73f3f9e35272e5f4bd88396f48f72306e399b6e/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L88-L121)
+If a pre-script (this is, a script that is run before the CMSSW executable itself) doesn't need the scram environment, it uses a [subprocess call](https://github.com/dmwm/WMCore/blob/a746fe30112dcb17fb336b4fe89cffc8742051ea/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L199-L204). The main example for this is the [SetupCMSSWPset](https://github.com/dmwm/WMCore/blob/f73f3f9e35272e5f4bd88396f48f72306e399b6e/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py) pre-script. Note though that this is called outside a scram environment, this script uses multiple other scripts from [cmssw-wm-tools](https://github.com/cms-sw/cmssw-wm-tools) that do depend on the CMSSW environment, so we invoke them inside [Scram()](https://github.com/dmwm/WMCore/blob/f73f3f9e35272e5f4bd88396f48f72306e399b6e/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L88-L121)
 
 Direct scram pre-scripts use the regular procedure of calling [scram.project()](https://github.com/dmwm/WMCore/blob/a746fe30112dcb17fb336b4fe89cffc8742051ea/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L174) , [scram.runtime()] (https://github.com/dmwm/WMCore/blob/a746fe30112dcb17fb336b4fe89cffc8742051ea/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L186) and the [Scram _call()](https://github.com/dmwm/WMCore/blob/a746fe30112dcb17fb336b4fe89cffc8742051ea/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L231) method.
 
