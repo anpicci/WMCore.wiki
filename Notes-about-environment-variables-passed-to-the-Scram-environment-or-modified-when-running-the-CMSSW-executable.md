@@ -2,7 +2,7 @@ The [CMSSW](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/
 
 The reason to execute scripts outside the Scram environment, is so we don't mix dependencies from WMCore and CMSSW itself. This allow us to run WMCore and CMSSW with different python versions if necessary. The [PSet pre-scripts](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py) for example, will be executed using an independent COMP version of python and make external calls to scripts that depend on the CMSSW framework inside the scram environment, when needed (as in [HERE](https://github.com/dmwm/WMCore/blob/f73f3f9e35272e5f4bd88396f48f72306e399b6e/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py#L238-L247), for example).
 
-The scram environment used to call CMSSW dependent executables will clean up the original WMCore environment and setup the CMSSW framework by default.
+The scram environment used to call executables that depend on the CMSSW environment, will clean up the original WMCore environment and setup the CMSSW framework by default.
 
 Usage example:
 
