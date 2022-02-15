@@ -34,8 +34,8 @@ If a pre-script (this is, a script that is run before the CMSSW executable itsel
 
 Direct scram pre-scripts use the regular procedure of calling [scram.project()](https://github.com/dmwm/WMCore/blob/a746fe30112dcb17fb336b4fe89cffc8742051ea/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L174) , [scram.runtime()] (https://github.com/dmwm/WMCore/blob/a746fe30112dcb17fb336b4fe89cffc8742051ea/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L186) and the [Scram _call()](https://github.com/dmwm/WMCore/blob/a746fe30112dcb17fb336b4fe89cffc8742051ea/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L231) method.
 
-- The CMSSW executable
-The CMSSW executable (cmsRun) is not executed directly by the executor. Instead, it runs a wrapper script that setups its own environment (with a name `stepName-main.sh`. E.g.: cmsRun1-main.sh). This bash script is written on the fly and defined [HERE](https://github.com/dmwm/WMCore/blob/232f3abd7e4c67db11d4209bc3d332a585979a91/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L390-L468).
+- The CMSSW executable:
+The CMSSW executable (cmsRun) is not executed directly by the executor with Scram(). Instead, it runs a wrapper script that setups its own environment (with a name `stepName-main.sh`. E.g.: cmsRun1-main.sh). This bash script is written on the fly and defined [HERE](https://github.com/dmwm/WMCore/blob/232f3abd7e4c67db11d4209bc3d332a585979a91/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L390-L468).
 
 Since this wrapper script is setting up its own scram environment, the script itself is called by simply using a subprocess call. However, some environment variables need to be overridden in order to avoid problems between the CMSSW environment and the WM environment.
 
