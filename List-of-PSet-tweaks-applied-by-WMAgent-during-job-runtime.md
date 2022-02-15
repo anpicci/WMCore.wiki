@@ -31,6 +31,10 @@ https://github.com/dmwm/WMCore/blob/master/etc/submit.sh
 5. For a CMSSW executor, prescripts are added [here](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L86) and looked [here](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMSpec/Steps/ExecuteMaster.py#L128), being [SetupCMSSWPset](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py) the only one added by this method.
 This is where the Pset tweaking is called.
 
+More detailed information on the Scram environment and the environment used while running the CMSSW executable:
+
+https://github.com/dmwm/WMCore/wiki/Notes-about-environment-variables-passed-to-the-Scram-environment-or-modified-when-running-the-CMSSW-executable
+
 ## SetupCMSSWPset prescript
 
 - Each CMSSW step (cmsRun1, cmsRun2, etc) will call [SetupCMSSWPset once](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMRuntime/Scripts/SetupCMSSWPset.py)
