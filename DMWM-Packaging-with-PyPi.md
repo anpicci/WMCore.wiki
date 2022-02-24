@@ -7,7 +7,9 @@ DMWM PyPi project owner account: `cms-oc-dmwm`
 
 Projects: https://pypi.org/user/cms-oc-dmwm/
 
-## Procedure for transitioning ownership to the cms-oc-dmwm account
+## Procedure for transitioning ownership of an existing PyPI project to the cms-oc-dmwm account
+
+This should be used if a developer has created a new PyPI project and wants to combine it with other DMWM PyPI projects managed by the cms-oc-dmwm account.
 
 * Initial upload of packages to PyPI should be performed by the developer under their account
 * Once you have uploaded, give the `cms-oc-dmwm` account the "Owner" role under the "Collaboration" settings
