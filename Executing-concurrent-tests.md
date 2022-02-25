@@ -73,3 +73,5 @@ Latency distribution:
   95% in 4.7520 secs
   99% in 6.3769 secs
 ```
+
+For further information on the `hey` tool, please refer to this document [hey_http_group](https://cms-http-group.docs.cern.ch/k8s_cluster/benchmark/)
