@@ -43,6 +43,51 @@ export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-tes
 
 ```
 
+### Automating environment setup:
+In order to automate the above steps, one may consider creating the following script (or even putting the whole `k8init` function from bellow in its `~/.bashrc`):
+
+```
+cat << 'EOF' > k8init.sh
+#!/bin/bash
+
+
+k8init(){
+    workPath=~/WMCoreDev.d/deploy/deploymentK8
+    [[ -d $workPath ]] || mkdir -p $workPath
+    cd $workPath
+    export OS_TOKEN=$(openstack token issue -c id -f value)
+    case $1 in
+        'prod')
+            [[ -f config.cmsweb-k8s-services-prodnew ]] || wget https://cernbox.cern.ch/index.php/s/M4UtMwA2IxJhvx6/download -O config.cmsweb-k8s-services-prodnew
+            export KUBECONFIG=$workPath/config.cmsweb-k8s-services-prodnew
+            ;;
+        'testbed')
+            [[ -f config.cmsweb-testbed ]] || wget https://cernbox.cern.ch/index.php/s/o4pP0BKhNdbPhCv/download -O config.cmsweb-testbed
+            export KUBECONFIG=$workPath/config.cmsweb-testbed
+            ;;
+        'dev')
+            export OS_PROJECT_NAME="CMS Webtools Mig"
+            export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test1
+            ;;
+        *)
+            echo "Unsupported K8 cluster instance: $1"
+            echo "You may chose between: [ 'prod' | 'testbed' | 'dev']"
+            exit 1
+            ;;
+    esac
+}
+
+
+k8init $*
+EOF
+
+chmod 777 k8init.sh
+```
+
+And then use it as:
+```
+./k8init.sh testbed
+```
 
 ### Optional:
 To check if your environment have been set:
