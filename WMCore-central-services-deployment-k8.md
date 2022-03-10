@@ -81,7 +81,7 @@ k8init(){
 k8init $*
 EOF
 
-chmod 777 k8init.sh
+chmod 755 k8init.sh
 ```
 
 And then use it as:
