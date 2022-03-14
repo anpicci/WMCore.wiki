@@ -6,11 +6,15 @@ MSOutput performs disk and tape placements in dataset level with CMS terminology
 
 Here is an important note about the usage of Unified configuration and campaign configuration in WMCore, which will be useful in reading this document:
 
-
-
 1. P&R is in charge of setting [Unified configuration](https://github.com/CMSCompOps/WmAgentScripts/blob/master/unifiedConfiguration.json) and [campaign configurations](https://github.com/CMSCompOps/WmAgentScripts/blob/master/campaigns.json).
 2. Currently WMCore fetches a copy of the Unified configuration (every hour), and that’s how the Unified is used within the MicroServices. However, in the future, it is planned to have all these configurations available within WMCore.
 3. WMCore does not use Unified campaigns. However, whenever there is a change in the Unified campaigns, Unified also pushes the same changes to the WMCore maintained campaign configuration. So, any decisions based on campaign configuration are taken from the WMCore-based campaigns.
+
+Note that Tape and Disk RSE expression are configured in the MSOutput service configuration, their current values in production are:
+```
+data.rucioTapeExpression = "rse_type=TAPE\cms_type=test"
+data.rucioDiskExpression = "(tier=2|tier=1)&cms_type=real&rse_type=DISK"
+```
 
 ## Disk Placements:
 
@@ -39,8 +43,7 @@ It is important to note that MSOutput does these checks in the aforementioned or
 
 1. **Destination:**
     1. **RelVal:**
-        1. Currently MSOutput uses the old logic which was applied by Unified in the past, that is, distributing the outputs to CERN and FNAL according to their data tiers, primary dataset and processing string.
-        2. This logic has many flaws and it is planned to be updated: [https://github.com/dmwm/WMCore/issues/10106](https://github.com/dmwm/WMCore/issues/10106)
+        1. Destination is decided based on the output dataset datatier. The dictionary policy is defined in the MSOutput service configuration. For each final destination, a new copy of the output dataset will be made.
     2. **Non-RelVal:**
         1. MSOutput gives an RSE expression to Rucio which specifies that this dataset can be placed to any T1 and T2 disk and Rucio handles the rest. This is the RSE expression: `(tier=2|tier=1)&cms_type=real&rse_type=DISK`
 
@@ -125,19 +128,34 @@ It is important to note that MSOutput does these checks in the aforementioned or
 8. **Comment:**
     1. It is set to `WMCore MSOutput output data placement`
 
+## RelVal Disk Policy:
+
+Starting in March 2022, with this PR: https://github.com/dmwm/WMCore/pull/11024, RelVal Disk output data placement has been redesigned such that the output data policy can be configured - by datatier - in the MSOutput service configuration, as a python object (list/dict).
+The current policy defined in production is:
+```
+data.relvalPolicy = [{"datatier": "GEN-SIM", "destinations": ["T2_CH_CERN"]},
+                     {"datatier": "ALCARECO", "destinations": ["T2_CH_CERN"]},
+                     {"datatier": "default", "destinations": ["T2_CH_CERN"]}]
+```
+
+where all RelVal output datasets are placed under T2_CH_CERN, with a single copy. If the dataset has a datatier that is not defined in the policy, then destination would be set according to the `default` value, thus T2_CH_CERN.
+
+If a given datatier is defined to have more than one destination, then the Rucio rule would be modified to have more than 1 copies as well, it would actually have 1 copy for each destination.
+
+Note that this policy is validated during the startup of MSOutput, including the validation of the datatier and destination names.
+In case the policy is updated, we need to push the new configuration to the CMSWEB MSOutput production system and restart the service.
+
+
 ## Weak points and possible improvements:
 
 
-
-1. RelVal disk placement:
-    1. [https://github.com/dmwm/WMCore/issues/10106](https://github.com/dmwm/WMCore/issues/10106) 
-2. Data-tier selection for disk placement:
+1. Data-tier selection for disk placement:
     1. As discussed above, whether a data-tier is going to be placed to disk or not is determined by Unified configuration (`tiers_to_DDM`and `tiers_no_DDM`) and it seems like this configuration does not have a strong justification behind and it should be re-visited.
-3. Lifetimes of relVal and non-RelVal outputs:
+2. Lifetimes of relVal and non-RelVal outputs:
     1. Lifetimes are set as 12 months and 1 month respectively and this does not have a strong justification. This information should be discussed with PPD.
-4. Data-tier selection for tape placement:
+3. Data-tier selection for tape placement:
     1. As discussed above, whether a data-tier is banned for tape placements or not is determined by Unified configuration (`tiers_with_no_custodial`) and it seems like this configuration does not have a strong justification behind and it should be re-visited.
-5. Asking for approval for tape selections:
+4. Asking for approval for tape selections:
     1. If a tape placement is not approved, then CMS might lose that data. I guess, all tape requests are approved, but it would be good to think about the case where they are not for some reason.
-6. Considering remaining space:
+5. Considering remaining space:
     1. Disk and tape selections are performed according to the `weight=ddm_quota` parameter which specifies the CMS quota for each RSE. If I am not wrong, this parameter is static and it does not take the remaining space information into account. This might be an obstacle for distributing the outputs in a balanced manner and it should be re-visited 
