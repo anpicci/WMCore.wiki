@@ -7,7 +7,7 @@ This is a quick tutorial aimed for the creation and assignment of test requests 
 
 and with the migration to python3, you need to have the python2 `future` library in the path as well. You can take it from CVMFS:
 ```
-source /cvmfs/cms.cern.ch/COMP/slc7_amd64_gcc630/external/py2-future/0.18.2/etc/profile.d/init.sh
+source /cvmfs/cms.cern.ch/COMP/slc7_amd64_gcc630/external/py3-future/0.18.2/etc/profile.d/init.sh
 ```
 
 or source it from one of the WMAgents.
