@@ -5,13 +5,55 @@ This is a quick tutorial aimed for the creation and assignment of test requests 
 1. have a valid proxy in your environment (X509_USER_PROXY)
 2. download this script: https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/inject-test-wfs.py
 
-and with the migration to python3, you need to have the python2 `future` library in the path as well. You can take it from CVMFS:
+and with the migration to python3, you need to have the python2 `future`
+library in the path as well. You can take it from CVMFS (if it is available
+on your node):
 ```
 source /cvmfs/cms.cern.ch/COMP/slc7_amd64_gcc630/external/py3-future/0.18.2/etc/profile.d/init.sh
 ```
-
 or source it from one of the WMAgents.
 
+### WMAgent setup
+In order to use WMAgent setup please follow these steps:
+- obtain access to one of the WMAgent nodes, e.g. in this example we will use
+  vocms0262
+
+- login to the node
+
+- switch to `cmst1` account
+```
+amaltaro@vocms0262:~ $ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc
+cmst1@vocms0262:/afs/cern.ch/user/a/amaltaro $
+```
+If you don't have access to `cmst1` account please request it from dmwm/WMCore
+admins, your name should appear in the following
+[puppet config](https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/blob/master/code/manifests/modules/cmst1.pp)
+
+- setup WMAgent environment
+```
+## setup the agent environment
+$ agentenv
+
+## optionally you may also set your PYTHON path using wmagent init script
+source /data/srv/wmagent/current/apps/wmagentpy3/etc/profile.d/init.sh
+```
+
+- perform some action with WMAgent
+```
+# start services (CouchDB + MariaDB)
+$ $manage start-services (or to stop: $manage stop-services)
+
+# start all the components (WorkQueueManager, DBS3Upload, and a bunch others)
+$ $manage start-agent (or to stop: $manage stop-agent)
+
+# restart a single component
+$manage execute-agent wmcoreD --restart --components=JobSubmitter
+
+# shutdown a single component
+$manage execute-agent wmcoreD --shutdown --components=JobSubmitter
+```
+
+### Injection and assigning workflows
 Here is a simple example on how to quickly inject a test workflow
 ```
 If you use key and cert. (need to set the correct location not exact copy of following
@@ -52,7 +94,9 @@ where:
 * **-m**: mode, either DMWM or Integration directories
 * **-c**: campaign name (so you can look for this campaign in WMStats)
 * **-r**: request string (how your workflow will be named, excluding the usual username and timestamp)
-* **-t**: team name (the agent you want to assign this workflow)
+* **-t**: team name (the agent you want to assign this workflow), the team name
+  can be found by visiting `wmstats->agent info` tab in
+  [wmstats](https://cmsweb-testbed.cern.ch/wmstats/index.html)
 * **-a**: acquisition era (for TaskChain workflows, it will use the CMSSWVersion from the template - due to DQM harvesting rules...)
 * **-p**: processing string (for TaskChain workflows, it will append your string provided to the TaskName)
 
