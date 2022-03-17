@@ -8,10 +8,10 @@ The procedure goes I like this.
 
 2. Throughly test the patch and apply to production. 
 
- `$ curl https://patch-diff.githubusercontent.com/raw/dmwm/WMCore/pull/[PR_NUMBER].patch | patch -d /data/srv/wmagent/current/apps/wmagent/lib/python2.7/site-packages/ -p3`
+ `$ curl https://patch-diff.githubusercontent.com/raw/dmwm/WMCore/pull/[PR_NUMBER].patch | patch -d /data/srv/wmagent/current/apps/wmagentpy3/lib/python*/site-packages/ -p3`
 
   Tier0Agent code location: need to change [] with current version of Tier0 and WMAgent respectfully in order below.
- `/data/tier0/srv/wmagent/[2.1.2]/sw/slc7_amd64_gcc630/cms/wmagent/[1.1.12.patch2]/lib/python2.7/site-packages/ `
+ `/data/tier0/srv/wmagent/[2.1.2]/sw/slc7_amd64_gcc630/cms/wmagentpy3/[1.1.12.patch2]/lib/python*/site-packages/ `
 
 2.1 adding couch patch. 
 
