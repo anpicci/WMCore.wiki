@@ -18,10 +18,10 @@ Note, however, in case this issue is happening to all the agents, then it probab
 
 
 ### **Datasets were produced with None either for AcquisitionEra or ProcessingString.**
-  1. In these cases these blocks and files will bug DBS3Upload all the time since it does not pass the Lexicon validation in DBS. So, what we need to do is basically to close those blocks and mark them (and its files) as injected in dbsbuffer tables.
-    1. Shutdown PhEDExInjector and DBS3Upload
-    2. Gather a list of workflow names and their bad output dataset names:
-    ```
+1. In these cases these blocks and files will bug DBS3Upload all the time since it does not pass the Lexicon validation in DBS. So, what we need to do is basically to close those blocks and mark them (and its files) as injected in dbsbuffer tables.
+* Shutdown PhEDExInjector and DBS3Upload
+* Gather a list of workflow names and their bad output dataset names:
+```
     SELECT DISTINCT dbsbuffer_workflow.name,
        dbsbuffer_dataset.path
        FROM dbsbuffer_dataset
@@ -35,34 +35,42 @@ Note, however, in case this issue is happening to all the agents, then it probab
          dbsbuffer_workflow.id = dbsbuffer_file.workflow
        WHERE dbsbuffer_block.blockname LIKE '/%/None-%'
        AND dbsbuffer_block.status != 'Closed';
-    ```
-    3. Find the blocks and files that needs manual intervention (just to keep record)
-    ```
+```
+
+* Find the blocks and files that needs manual intervention (just to keep record)
+
+```
     SELECT blockname FROM dbsbuffer_block WHERE blockname LIKE '/%/None-%' AND status!='Closed';
     SELECT lfn FROM dbsbuffer_file WHERE lfn LIKE '/store/%/None/%' AND status!='InDBS';
-    ```
-    4. Close and mark them as injected
-    ```
+```
+
+* Close and mark them as injected
+
+```
     UPDATE dbsbuffer_block SET status='Closed' WHERE blockname LIKE '/%/None-%' AND status!='Closed';
     UPDATE dbsbuffer_file SET status='InDBS', in_phedex='1' WHERE lfn LIKE '/store/%/None/%' AND status!='InDBS';
-    ```
-    5. elog them in the workflow team.
+```
 
-  1. If there are children of these None samples (usually correctly named), they will fail DBS injection because their parent information is missing as well. Those will also have to be marked as injected, we better perform the following procedure for them:
-    1. Find the exact block name in the DBS3Upload logs
-    2. Get a list of files that belong to that block (**replace BLOCKNAME** in the query below):
+* elog them in the workflow team.
+
+2. If there are children of these None samples (usually correctly named), they will fail DBS injection because their parent information is missing as well. Those will also have to be marked as injected, we better perform the following procedure for them:
+
+* Find the exact block name in the DBS3Upload logs
+* Get a list of files that belong to that block (**replace BLOCKNAME** in the query below):
     ```
     SELECT lfn FROM dbsbuffer_file 
       WHERE block_id=(SELECT id FROM dbsbuffer_block WHERE blockname='BLOCKNAME' AND status!='Closed')
       AND status!='InDBS';
     ```
-    3. Then we mark all its files as injected in DBS and PhEDEx (**replace BLOCKNAME** in the query below):
+
+* Then we mark all its files as injected in DBS and PhEDEx (**replace BLOCKNAME** in the query below):
     ```
     UPDATE dbsbuffer_file SET status='InDBS', in_phedex='1'
       WHERE block_id=(SELECT id FROM dbsbuffer_block WHERE blockname='BLOCKNAME' AND status!='Closed')
       AND status!='InDBS';
     ```
-    4. Finally, we mark the same block as Closed (**replace BLOCKNAME** in the query below):
+
+* Finally, we mark the same block as Closed (**replace BLOCKNAME** in the query below):
     ```
     UPDATE dbsbuffer_block SET status='Closed' WHERE blockname='BLOCKNAME' AND status!='Closed';
     ```
