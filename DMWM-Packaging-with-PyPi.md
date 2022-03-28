@@ -11,7 +11,7 @@ Projects: https://pypi.org/user/cms-oc-dmwm/
 
 This should be used when a developer wants access to manage DMWM PyPI projects.
 
-* Email `cms-oc-dmwm` account owners (Erik/Alan) and request to be added as a maintainer of a project
+* Email `cms-oc-dmwm-pypi` E-Group and request to be added as a maintainer of a project
 * Once the role is configured, you will receive a notification email about the new role.
 
 ## Procedure for transitioning ownership of an existing PyPI project to the cms-oc-dmwm account
@@ -20,7 +20,7 @@ This should be used if a developer has created a new PyPI project and wants to c
 
 * Initial upload of packages to PyPI should be performed by the developer under their account
 * Once you have uploaded, give the `cms-oc-dmwm` account the "Owner" role under the "Collaboration" settings
-* The `cms-oc-dmwm` account owners (Erik/Alan) will be notified of the change in role via email
+* The `cms-oc-dmwm-pypi` E-Group members will be notified of the change in role via email
 * We will change your role to "Maintainer", allowing you to release new versions, but not delete the project, etc.
 
 ## General Information
