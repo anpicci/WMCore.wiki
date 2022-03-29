@@ -41,32 +41,7 @@ If you create an openstack VM, mind the following recommended settings:
 
 # Set up for WMCore Unittest
 
-### 1. Download script to deploy services
-First we need to download the script to set up unittests (in your current working directory).
-
-   `$ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/deploy_unittest_py3.sh > deploy_unittest_py3.sh`
-
-The command below will deploy the latest `wmagentpy3-dev` version available in `cmsrep` comp repository. It will also update the source code to `master` HEAD.
-You can also change the WMA_TAG inside the script to the WMAgent version you want to deploy.
-
-   `$ sh deploy_unittest_py3.sh -r dmwm -b master`
-
-Alternatively, you can specify a `wmagentpy3-dev` version (-v), the git organization (-r) and the branch to pull the source code from (-b) 
-
-   `$ sh deploy_unittest_py3.sh -v 1.0.16.pre2 -r dmwm -b master`
-
-If everything goes well, both MariaDB and CouchDB should be up and running. You can check it with:
-```
-source env_unittest_py3.sh 
-$manage status
-```
-
-PS.: In case the WMAgent deployment fails in the installation step (sw), you might need to manually install one RPM dependency:
-`bzip2 tk perl-ExtUtils-Embed compat-libstdc++-33 libXmu libXcursor libXrandr libXft mesa-libGLU libXi libXinerama libXft-devel libXpm perl-Test-Harness libX11-devel libXpm-devel libXext-devel mesa-libGLU-devel perl-Switch perl-Env perl-Thread-Queue`
-
-Just a FYI, the "unittestdeploy" directory will contain the RPM content while "wmcore_unittest" directory contains the content as checked out from git.
-
-### 1.1 Alternative using docker (If you use docker container, test can run in different OS)
+### 1. Using the WMAgent docker container
 
 Prerequisite:
 Download docker
@@ -107,6 +82,33 @@ See https://github.com/dmwm/WMCore/wiki/Docker-and-WMCore for a discussion on ho
 PS.: If your docker container run out of space, you might have to run the following command in order to make
 some space by deleting old containers:
 `docker system prune -a -f`
+
+
+### 1.1. Alternative: using an OpenStack VM to deploy services
+First we need to download the script to set up unittests (in your current working directory).
+
+   `$ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/deploy_unittest_py3.sh > deploy_unittest_py3.sh`
+
+The command below will deploy the latest `wmagentpy3-dev` version available in `cmsrep` comp repository. It will also update the source code to `master` HEAD.
+You can also change the WMA_TAG inside the script to the WMAgent version you want to deploy.
+
+   `$ sh deploy_unittest_py3.sh -r dmwm -b master`
+
+Alternatively, you can specify a `wmagentpy3-dev` version (-v), the git organization (-r) and the branch to pull the source code from (-b) 
+
+   `$ sh deploy_unittest_py3.sh -v 1.0.16.pre2 -r dmwm -b master`
+
+If everything goes well, both MariaDB and CouchDB should be up and running. You can check it with:
+```
+source env_unittest_py3.sh 
+$manage status
+```
+
+PS.: In case the WMAgent deployment fails in the installation step (sw), you might need to manually install one RPM dependency:
+`bzip2 tk perl-ExtUtils-Embed compat-libstdc++-33 libXmu libXcursor libXrandr libXft mesa-libGLU libXi libXinerama libXft-devel libXpm perl-Test-Harness libX11-devel libXpm-devel libXext-devel mesa-libGLU-devel perl-Switch perl-Env perl-Thread-Queue`
+
+Just a FYI, the "unittestdeploy" directory will contain the RPM content while "wmcore_unittest" directory contains the content as checked out from git.
+
 
 ### 2.1 Run a simple unittest
 This example test spec which doesn't use db.
