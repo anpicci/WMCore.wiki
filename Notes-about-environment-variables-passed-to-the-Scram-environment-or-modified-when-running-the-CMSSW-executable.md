@@ -41,7 +41,7 @@ Since this wrapper script is setting up its own scram environment, the script it
 
 The environment override is defined [HERE](https://github.com/dmwm/WMCore/blob/a746fe30112dcb17fb336b4fe89cffc8742051ea/src/python/WMCore/WMSpec/Steps/Executors/CMSSW.py#L264-L276) and basically make sure that:
 
-- The WM PYTHONPATH is not passed in the subprocess call.
+- The WM PYTHONPATH is not passed in the subprocess call (This is to remove the WMCore.zip libraries we introduce in [submit.sh](https://github.com/dmwm/WMCore/blob/a02c3634c436716f4f5e6847a22bfa200eab94c1/etc/submit.sh#L183)), we let `scram runtime` handle anything else related to the environment.
 - It sets `XRD_LOADBALANCERTTL` to workaround a problem at CERN related to the GSI authentication plugin and EOS with XRootD
 - It sets the `HOME` environment variable
 
