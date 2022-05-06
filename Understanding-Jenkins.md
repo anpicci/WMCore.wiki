@@ -22,22 +22,9 @@ If you do have a failure and want to see the unit test output in Jenkins, please
 
 **False positives:** Because of how the snapshot of the master branch is taken (twice a day), it happens occasionally that code recently added to master will also show up in your PR report. Those could actually not be affected by your feature branch, but from recent changes made to master.
 
-### Pylint code quality checks
+### Pylint and pycodestyle code quality checks
 
-Jenkins runs a pylint check on changed files on both the master (or other) branch you are pulling towards and your proposed branch. It fails your PR under some circumstances, usually when there are either Errors or Warnings (reported in bold). Please check the full report and make sure we have zero pylint messages - if possible - even if it is in a part of the code that you did not change. Things that are making the check fail **must** be fixed, unless it is not possible.
-
-Starting in WMCore tag `1.4.9.pre5`, we have integrated Python3 checks to our CI Jenkins setup. So, Python3 pylint and Pep-8 checks will be performed from a python3 stack as well.
-
-### Python future code quality checks
-
-**These checks have been DECOMMISSIONED from the WMCore Jenkins CI as of 1st of June, 2021. And this documentation will be removed in the coming months!**
-
-The last set of checks run is to verify that our code did not regress when it comes to our python 3 compatibility. This is the "27" (python 2.7) check.
-
-Three checks are done: 
- 1. The entire code base is checked for the "futurize stage 1" changes that were already made. If any regressions are found, your PR is failed.
- 1. Any new files you add are checked to make sure you are using python3 versions of print and division. If **new** files do not contain `from __future__ import (print_function, division)` your PR is failed
- 1. Any files you change are checked for non-breaking but suggested future changes. This is mostly for things like `type(var) == int` instead of the preferred `isintance(var, int)`. Your PR is not failed for these infractions, but you should fix it if you can to be more pythonic
+The Jenkins job `DMWM-WMCore-PR-pylintpy3` runs a pylint and pycodestyle check on changed files on both the master (or other) branch you are pulling towards and your proposed branch. It fails your PR under some circumstances, usually when there are either Errors or Warnings (reported in bold). Please check the full report and make sure we have zero pylint messages - if possible - even if it is in a part of the code that you did not change. Things that are making the check fail **must** be fixed, unless it is not possible.
 
 ## How to debug Jenkins when it doesn't produce results
 
