@@ -12,14 +12,14 @@
 ## Design
 
 WMStats uses MVVM (Model view view-model) architectural pattern. 
-Codes connecting to DB (couchdb) and retrieving data is organized under [Models | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Models]. 
-Then those data is converted to the data structures used in wmstats [DataStruct | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/DataStruct]
-Codes for displaying retrieved data is resides in [Views | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Views]
-Connection between data retrieval between Model and View is through by creating the custom events ([WMStats.Globals.js | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/WMStats.Globals.js]) and EventListener. EventListener is not directly attached to [Views | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Views] but attached to [ViewModels | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/ViewModels].
+Codes connecting to DB (couchdb) and retrieving data is organized under [Models](https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Models). 
+Then those data is converted to the data structures used in wmstats [DataStruct](https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/DataStruct)
+Codes for displaying retrieved data is resides in [Views](https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Views)
+Connection between data retrieval between Model and View is through by creating the custom events [WMStats.Globals.js](https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/WMStats.Globals.js) and EventListener. EventListener is not directly attached to [Views](https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Views) but attached to [ViewModels](https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/ViewModels).
 ViewModels is abstract layer of the Views.
 So when data is retrieved, it will fire custom events and change the ViewModels and which eventually display the necessary view.
 
-For the user interactions, [Controller | https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Controller] connects between user interaction (typing, mouse click to ViewModel).
+For the user interactions, [Controller](https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Controller) connects between user interaction (typing, mouse click to ViewModel).
 
 The separation between Views and ViewModels is to support easier switch to different views with the same events. (i.e. same data and user interaction can trigger table view or graph (not yet implemented).
 
@@ -29,7 +29,7 @@ All the active data (not archived status requests) is pulled down to the cache p
 WMStats GUI interfaces is created using JavaScript, JQuery. It is client heavy operation (pull down all the data at once). Then data is refreshed every 5 min in the background. (Currently there is memory leak on client side)
 
 ## Deployment
-WMStats contains duplicate code in minified version. Only Minified js files (which contains all the js files) are deployed but not the original versions.  This minified version is create by running the script [[combineMinifyWMStats.py | https://github.com/dmwm/WMCore/blob/master/bin/combineMinifyWMStats.py]]. (Don't manually change those [[miified files| https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/minified]])
+WMStats contains duplicate code in minified version. Only Minified js files (which contains all the js files) are deployed but not the original versions.  This minified version is create by running the script [combineMinifyWMStats.py](https://github.com/dmwm/WMCore/blob/master/bin/combineMinifyWMStats.py). (Don't manually change those [miified files](https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/minified))
 
 Eventually this script need to be applied in deployment script so it won't be necessary to run this script manually. 
 
@@ -38,4 +38,4 @@ WMStats is designed to handle ~ 5000 active requests. The limitation comes from 
 This need to be changed if number of active requests are increased over the limit. To do that server need to send only necessary summary information and provide pagination for all other details.
 
 ## WM Monitors in CMS
-[[Various WM Monitors | https://github.com/dmwm/WMCore/blob/master/doc/wmcore/WMMonitor.pdf]]
+[Various WM Monitors](https://github.com/dmwm/WMCore/blob/master/doc/wmcore/WMMonitor.pdf)
