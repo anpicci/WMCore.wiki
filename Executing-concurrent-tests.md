@@ -29,12 +29,13 @@ Then we can execute the following command:
 ```
 
 where:
- -n : total number of requests to make
- -c : number of requests to run concurrently
- -t : timeout for each request, in seconds
- -m : the HTTP method to use
- -U : text file containing URLs to be requested
- -A : HTTP accept header
+* `-n`: total number of requests to make
+* `-c`: number of requests to run concurrently
+* `-t`: timeout for each request, in seconds
+* `-m`: the HTTP method to use
+* `-U`: text file containing URLs to be requested
+* `-A`: HTTP accept header
+
 
 The tool gives us a nice report, e.g.:
 ```
