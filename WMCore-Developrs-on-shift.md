@@ -8,10 +8,10 @@ Usually the developers in WMCore team share the load from operational responsibi
 * **Support** - if possible in some feasible response time. 
   * During those weeks many teams have questions asked through the various channels of communication we follow, concerning internals of the system to which only we can provide information, many of them concerning not only different APIs and system behavior but also policies discussed far back in time and well forgotten.  
   * Many times we need to provide support in debugging issues (especially with P&R Team) which are exceeding the level of knowledge about the system itself, not only of the people using it and asking the question, but also our won too.  
-* **System monitoring** -  We need to monitor the constantly the health of the system 24/7. We need to be sure about 
-  * we do provide an uninterrupted usage for everybody depending on the system
-  * we do not have components down resulting in stuck load and overfilling the system in short ammount of time
-  * we do provide the service bug free and mostly keeping care the service work to not result in data loss or corruption, because of continuous misbehavior of a component or an overlooked bugged - this is in general difficult task not only during shift weeks. 
+* **System monitoring** -  We need to constantly monitor the health of the system - 24/7. We need to be sure about: 
+  * we do provide an uninterrupted usage for everybody who depends on WMCore system
+  * we do not have components down resulting in stuck load and overfilling the system in short amount of time
+  * we do provide the service bug free, and mostly taking care the way of working of the whole system to not result in data loss or corruption, e.g. because of continuous misbehavior of a component or an overlooked bugg - this is in general difficult task not only during shift weeks. 
 * **Debugging**:
   * on demand
   * on system failure
