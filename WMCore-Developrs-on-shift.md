@@ -25,7 +25,7 @@ Usually the developers in WMCore team share the load from operational responsibi
  
 **A good place to look:** 
 
-Here is a wiki we started long ago for accumulating well known misbehavior cases and possible actions to mitigate the effects of them (This still needs to be updated regularly though.
+Here is a wiki we started long ago for accumulating well known misbehavior cases and possible actions to mitigate the effects of them (This still needs to be updated on a regular basis though.
  ): https://github.com/dmwm/WMCore/wiki/trouble-shooting 
 
 
