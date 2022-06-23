@@ -2,6 +2,7 @@
 From time to time we need to cleanup the central couch databases because they accumulate too much deleted docs (>90%), which causes:
 * a slowdown in the system in general, including replication to the agents workqueue_inbox db
 * an increase in the views size (central workqueue views are now about 70GB!)
+* UPDATE: HTTP timeouts - including replication - start hitting us once there is more than 3M deleted documents in the workqueue database.
 
 There are at least two ways to cleanup couch databases, either deleting the whole database (when we do not care about its data, since it can get replicated back), or by temporarily creating another database only with the documents we want (so called permanent docs). For workqueue database in CMSWEB, the latter is the procedure we need to follow.
 
@@ -111,8 +112,40 @@ curl -ks -X GET 'http://localhost:5984/workqueue/_design/WorkQueue/_view/element
 
 Keep an eye on the couch.log just to make sure it's health. Thanks!
 
-### Latest rotation numbers
-Last time we had to rotate the workqueue database (in 22/Oct/2018), numbers were:
+## Replication instructions update
+The section above is still valid and more detailed, but here is a simple summary of the commands executed in the CouchDB VM backend.
+
+The database had to be manually created (it failed to create with the replication):
+```
+curl -X PUT http://localhost:5984/new_wq
+```
+
+Define a localhost replication (note that source/target need to have full url in CouchDB +2.x). If the couch instance is not getting any income requests, we might want to use `"continuous": false` instead:
+```
+curl -ks -X POST http://localhost:5984/_replicator -H 'Content-Type:application/json' -d '{"_id":"rep_wq", "source":"workqueue", "target":"new_wq", "continuous": true, "filter":"WorkQueue/filterDeletedDocs", "checkpoint_interval": 100000}'
+```
+
+Once the replication `checkpointed_source_seq` has the same value as `update_seq` in the source database, it means replication is completed.
+
+Now we can delete the replication document (note that you need to use the correct revision number in the command below):
+```
+curl -ks -X DELETE "http://localhost:5984/_replicator/rep_wq?rev=BLAH_BLAH"
+```
+
+## Latest rotation numbers
+
+Rotation for the `workqueue` database on 22/Jun/2022, with a database summary as:
+```
+{"db_name":"workqueue","doc_count":61306,"doc_del_count":3345978,"update_seq":37812510,"purge_seq":0,"compact_running":false,"disk_size":8065179780,"data_size":2165447904,"instance_start_time":"1655923205137624","disk_format_version":6,"committed_update_seq":37812510}
+```
+* NOTE that both the database replication and the views indexing were performed while the backend was **unavailable** (no income load)
+* where we can see that the disk size was 7.6GB, while actual data size was 2GB.
+* note that despite having 3.3M deleted documents, update sequence was much higher at almost 38M, thus 38M records to process in the database replication.
+* views went up from 740MB to ~1.1GB(?) and it took around 30min to build them. Now they are 480MB though
+* replication from/to localhost in vocms0740 took around 1h50min
+* database data size went down from 2GB (data-size) to 600MB
+
+Rotation for the `workqueue` database on 22/Oct/2018, numbers were:
 * database was taking 1.4GB, with 1.5k valid docs and 930k deleted documents
 * views were taking 70GB, with 3 or 4 different file views
 after the rotation happened, the new database numbers were:
