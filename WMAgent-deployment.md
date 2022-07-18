@@ -250,6 +250,6 @@ rm /data/srv/*$(date -I)
 
 ### Change status in trello 
 
-Move the relevant card in trello from 'Drained' to 'Ready to start' [[https://trello.com]].
+Move the relevant card in the GitHub project [board](https://github.com/dmwm/WMCore/projects/5) from 'Fully drained' to 'Ready to start'.
 
 ### Update twikies:
