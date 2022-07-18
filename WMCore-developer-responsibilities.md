@@ -14,9 +14,9 @@ Expanding a bit on some of those activities:
   * be part of the "CMS DMWM" group and join most of those channels;
   * be part of the "P&R" group and join at least: "general" and "wmcore-support" channels;
   * be part of the "cms-pdmv-pnr-ops" group and join at least: "rapid-communication" channel ("data-issue" might be required too)
-* on Trello:
-  * an overview of the nodes available with WMAgent and their statuses can be found in this [Production WMAgent status](https://trello.com/b/4np6TByB/production-wmagent-status) Trello board. Production agents - under the `production` team name - that are redeployed, should be moved from the `Drained` to the `Ready to start` column. Once central production needs more agents, Unified will pick one agent from the `Ready to start` column and will move it to the `Up & Running` one. Another use case is for the case we want to drain one agent, we just need to move the respective card from the `Up & Running` to the `Draining` column; within an hour Unified should change the agent configuration in `reqmgr_aux` CouchDB to `UserDrain:True`.
-  * another important Trello to keep up-to-date concerns the status of the latest WMAgent stable releases, including the patch releases made available and which patches that needed to be applied to the production agents. More information in [THIS](https://trello.com/b/JEy8HHWr/wmagent-release-management) Trello board.
+* on GitHub project boards:
+  * an overview of the nodes available with WMAgent and their statuses can be found in this [Agents status](https://github.com/dmwm/WMCore/projects/5) GitHub board. It lists all the agents used for central production, including RelVal and HEPCloud agents (and actually CMS@Home, which is not yet part of the production effort).
+  * another important board to keep up-to-date concerns the status of the latest WMAgent stable releases, including the patch releases made available and which patches that needed to be applied to the production agents. More information in the [WMAgent recent releases](https://github.com/dmwm/WMCore/projects/29) GitHub board.
 * deploy and maintain the CMS@Home WMAgent on vocms0267 (with special resource-control and credentials; connected to testbed);
 * deploy and maintain production agents at Fermilab;
 * deploy and maintain production agents at CERN;
