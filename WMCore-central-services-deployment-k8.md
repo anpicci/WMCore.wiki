@@ -28,8 +28,7 @@ export KUBECONFIG=$PWD/config.cmsweb-k8s-services-prodnew
  * Testbed:
 
 ```
-
-wget https://cernbox.cern.ch/index.php/s/o4pP0BKhNdbPhCv/download -O config.cmsweb-testbed
+wget https://cernbox.cern.ch/index.php/s/v3gtXU88ZzP1wQD/download -O config.cmsweb-testbed
 export KUBECONFIG=$PWD/config.cmsweb-testbed
 ```
 
