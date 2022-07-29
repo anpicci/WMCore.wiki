@@ -11,7 +11,7 @@ On what concerns the configuration and secrets files, stored in the [services_co
 * `test`: contains configuration and secrets for all of the dev cluster.
 
 
-## Setting up your environment
+# Setting up your environment
 You need to:
 1. log in to lxplus8.cern.ch
 2. load an openstack token with `export OS_TOKEN=$(openstack token issue -c id -f value)`
@@ -23,7 +23,7 @@ kubectl get pods -n dmwm
 ```
 
 
-## Updating central services configuration
+# Updating central services configuration
 Complete documentation for this process can be found at [deploy secrets](https://cms-http-group.docs.cern.ch/k8s_cluster/deploy-secrets/).
 
 In short, after setting up your environment, you need to have your configuration changes merged in the `services_config` repository (which you need to contact Imran for). Once configuration changes have been merged in the correct branches, you can proceed with this process.
@@ -67,3 +67,7 @@ if you want to list the secrets names, please run (or change `dmwm` by the names
 ```
 kubectl get secrets -n dmwm
 ```
+
+# Deploying WMCore central services with kubernetes
+
+Please refer to this [wiki](https://github.com/dmwm/WMCore/wiki/WMCore-central-services-deployment-k8)
