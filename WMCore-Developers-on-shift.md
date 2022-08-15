@@ -37,28 +37,39 @@ Here is a wiki we started long ago for accumulating well known misbehavior cases
 
 ## Channels to follow:
  * **Slack channels:**
-   * P&R - all of them
+   * P&R - all of them 
    * WMCore - all of them
    * T0 people are following ours, but we do have the T0-dev channel in our slack space
    * Rucio - mostly cms, cms-ops, cms-consistency
  * **Mattermost channels:**
    * All that  may concern us in the O&C group (e.g. SI..) - people use to tag us explicitly if we are needed somewhere
-   * DMWM is a must
+   * DMWM is a must - https://mattermost.web.cern.ch/cms-o-and-c/channels/dmwm
 
 ## Meetings to follow:
  * **Monday:**
-   * WMCore
-   * Compops
+   * WMCore - 16:00 CERN Time: [indico](https://indico.cern.ch/event/1189118/)
+   * CompOPS - 17:00 CERN Time: [indico](https://indico.cern.ch/event/1190535/)
  * **Tuesday:** we used to have some but now is a day free of meetings
  * **Wednesday:**
-   * T0
-   * O&C
-   * P&R
+   * T0 - 14:00 CERN Time: [twiki page](https://twiki.cern.ch/twiki/bin/view/CMS/Tier0CoordinationWeeklyMeeting) 
+   * O&C - 15:00 CERN Time: [indico](https://indico.cern.ch/event/1181479/)
+   * P&R - 16:00 CERN Time: [google doc](http://cern.ch/go/8TbM)
  * **Thursday:** free so far.
  * **Friday:**
-   * P&R development
+   * P&R development - 16:00 CERN Time: [zoom](https://cern.zoom.us/j/98086538347)
 
 ## Monitoring we use:
  * WMAgent dashboard: https://monit-grafana.cern.ch/goto/MBjDYqjnz?orgId=11
  * Jobs dashbord: https://monit-grafana.cern.ch/goto/_S1dLqC7z?orgId=11
  * WMStats: https://cmsweb.cern.ch/wmstats/index.html
+
+## Access rights and credentials:
+
+In order to be able to fulfill ones  duties during the shift, the developer must have access to both CERN and FNAL agents. These are steps which have already been mentioned in the onboarding document [here](https://github.com/dmwm/WMCore/wiki/WMCore-new-member-setup). And to elaborate a little bit on both types of agents we work with:  
+   * Access to FNAL agents:
+      * First you need to have access to the FNAL computing resources, for which you need to send the proper request form as explained at Fermilab's site [here](https://get-connected.fnal.gov/accessandbadging/access/).
+      * Second you will need to contact the operators managing the FNAL schedds so that your username is given access to the proper set of machines and to be added to the proper groups and service accounts - meaning `cmsdataops`. The change may take effect only once FNAL regular puppet run has passed a cycle.
+   * Access to CERN agents:
+      * One needs his regular CERN account for that and needs to contact he VOC in order to give him the same access as for FNAL, with slight difference - the service account should be `cmst1`
+   * The full list of machines to get access to is listed [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases).
+   * CRIC roles one needs - ReqMgr/Data-manager 
