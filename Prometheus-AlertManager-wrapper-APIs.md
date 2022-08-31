@@ -55,3 +55,9 @@ alert -service=ms-transferor -severity=medium -tag=wmcore -name=Campaign
 ```
 
 The alerts can be viewed in plain (human friendly) and json formats. The tool can be used on any linux, and inside or outside of CERN network (for later it will require a valid token).
+
+# Alert routing
+Rules need to be defined for AlertManager such that it knows how to route notifications created by the applications. The definition of those rules is made in this GitLab [alertmanager.yaml](https://gitlab.cern.ch/cmsmonitoring/cmsmon-configs/-/blob/master/alertmanager/alertmanager.yaml) file.
+
+These rules contain the parameters and values that we want to look for, in addition to directions of where to redirect them.
+For further information and details, a JIRA ticket can be created for the CMSMonitoring team.
