@@ -68,6 +68,15 @@ if you want to list the secrets names, please run (or change `dmwm` by the names
 kubectl get secrets -n dmwm
 ```
 
+# Development clusters allocated to the DMWM team
+Several DEV clusters have been allocated to the WMCore team, however, we still have to organize and allocate those resources within our team. Kubernetes clusters dedicated to WMCore are:
+* cmsweb-test1
+* cmsweb-test5
+* cmsweb-test8
+* cmsweb-test9
+* cmsweb-test10
+
+
 # Deploying WMCore central services with kubernetes
 
 Please refer to this [wiki](https://github.com/dmwm/WMCore/wiki/WMCore-central-services-deployment-k8)
