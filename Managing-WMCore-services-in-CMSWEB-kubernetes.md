@@ -215,3 +215,12 @@ If you have problems deploying WMCore services in the cluster, with the followin
 Error from server (NotFound): secrets "dmwm-keys-secrets" not found
 ```
 you need to contact the CMSWEB/HTTP team, such that they can install this key in the cluster.
+
+NOTE: if you ever need to re-deploy the secret, e.g. you change the credentials or add/change some parameters, you can still use `deploy-secrets.sh` script, but after you only need to restart your service pod using this command:
+```
+# get list of pods
+kubectl -n dmwm get pods
+
+# restart specific port which need to re-read your secret
+kubectl -n dmwm delete pod --wait=false <name-of-your-pod>
+```
