@@ -80,3 +80,67 @@ Several DEV clusters have been allocated to the WMCore team, however, we still h
 # Deploying WMCore central services with kubernetes
 
 Please refer to this [wiki](https://github.com/dmwm/WMCore/wiki/WMCore-central-services-deployment-k8)
+
+# Deploying CouchDB in cmsweb-testX kubernetes cluster
+
+These steps are specific to CouchDB deployment in Kubernetes, which for the moment is only performed for the **dev** environment, while testbed and production remain in dedicated VMs and based on RPM deployment.
+
+Note that two different CouchDB images have been created:
+* `registry.cern.ch/cmsweb/couchdb:3.2.2-v2`: this is based on our RPM procedure, thus bringing in all the dependencies defined in cmsdist (image size of 3.7GB).
+* `registry.cern.ch/cmsweb/couchdb:3.2.2-v4`: vanilla Debian-based CouchDB image (likely with a different Erlang and SpiderMonkey version).
+
+To start this deployment, you need to first ssh to lxplus8 and export a token with:
+```
+export OS_TOKEN=$(openstack token issue -c id -f value)
+```
+
+Next you need to setup your test cluster configuration file (make sure to update the path and testXXX file below):
+```
+export KUBECONFIG=$HOME/private/cmsweb/config.cmsweb-testXXX
+```
+
+List the available namespaces in this dev cluster:
+```
+kubectl get ns
+```
+
+if `couchdb` namespace does not exist yet, we will have to create:
+```
+kubectl create ns couchdb
+```
+
+and now we need to set it up with proxy credentials. We can fetch it from the `dmwm` namespace with this command:
+```
+kubectl -n dmwm get secret proxy-secrets -o jsonpath='{.data.proxy}' | base64 --decode > ~/proxy-secrets
+```
+
+and now we deploy this secret in the couchdb namespace (and delete secrets from afs):
+```
+kubectl create secret generic proxy-secrets --from-file=$HOME/proxy-secrets --dry-run=client -o yaml | kubectl apply -n couchdb -f -
+rm -f ~/proxy-secrets
+```
+
+Now we need to clone the configuration repository to deploy further configuration and secrets (NOTE: you must checkout the proper branch, `test` is used for all our dev clusters):
+```
+cd $HOME/private
+git clone ssh://git@gitlab.cern.ch:7999/cmsweb-k8s/services_config.git && cd services_config && git checkout test
+```
+
+and we can finally deploy the remainder CouchDB configuration and secrets with (note that we do not need to deploy hmackey.ini anymore):
+```
+kubectl create secret generic couchdb-secrets --from-file=$HOME/private/cmsweb-deploy/services_config/couchdb/couch_creds --from-file=$HOME/private/services_config/couchdb/local.ini --dry-run=client -o yaml | kubectl apply --namespace=couchdb -f -
+```
+
+Now that all configuration and secrets are in place, we can proceed with the deployment of the CouchDB service itself. Start cloning the CMSKubernetes repository and then we can run a script to deploy the service:
+```
+git clone https://github.com/dmwm/CMSKubernetes.git
+cd CMSKubernetes/kubernetes/cmsweb
+./scripts/deploy-srv.sh couchdb 3.2.2-v4
+```
+
+If deployment was successful, you should be able to find a POD running for CouchDB, e.g.:
+```
+$ kubectl get pods -n couchdb
+NAME                       READY   STATUS    RESTARTS   AGE
+couchdb-858d54c457-7sk8v   1/1     Running   0          12h
+```
