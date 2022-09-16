@@ -152,7 +152,7 @@ cd /<path>/CMSKuberneters/kubernetes/cmsweb/scripts
 ./deploy-secrets.sh <namespace> <service> <path to configuration files>
 
 # for example to deploy couchdb secret files we perform
-deploy-secrets.sh dmwm couchdb /<path>/services_config
+deploy-secrets.sh couchdb couchdb /<path>/services_config
 ```
 The `deploy-secrets.sh` scripts will take care of how properly decrypt encrypted files if they exist in your service area,
 and it will read all files from the service area and create proper secret.
@@ -170,3 +170,48 @@ $ kubectl get pods -n couchdb
 NAME                       READY   STATUS    RESTARTS   AGE
 couchdb-858d54c457-7sk8v   1/1     Running   0          12h
 ```
+
+# Deploying WMCore services in cmsweb-testX kubernetes cluster
+
+Note that many of these services depend on CouchDB, so you must first deploy CouchDB in your dev cluster, as explained in the section above.
+
+Deployment of these services can be achieved with the automation provided in this wiki [k8s-automation](https://github.com/dmwm/WMCore/wiki/WMCore-central-services-deployment-k8#automation), where in short.
+You need to first define a list of the services that you would like to deploy:
+```
+serviceList="reqmgr2 \
+             reqmgr2-tasks \
+             reqmgr2ms-monitor \
+             reqmgr2ms-transferor \
+             reqmgr2ms-rulecleaner \
+             reqmgr2ms-output \
+             reqmgr2ms-unmerged-t1 \
+             reqmgr2ms-unmerged-t2t3us \
+             reqmgr2ms-unmerged-t2t3 \
+             workqueue \
+             reqmon \
+             reqmon-tasks"
+```
+
+Then, having a clone of the CMSKubernetes repository, you can deploy all their **secrets** with:
+```
+cd /<path>/CMSKuberneters/kubernetes/cmsweb/scripts
+for service in $serviceList
+do
+  ./scripts/deploy-secrets.sh dmwm $service $HOME/private/cmsweb-deploy/services_config
+done
+```
+
+and now with all the secrets available, you can proceed with the deployment of the services:
+```
+for service in $serviceList
+do
+  ./scripts/deploy-srv.sh $service HG2209d
+done
+```
+
+**One time action**
+If you have problems deploying WMCore services in the cluster, with the following error:
+```
+Error from server (NotFound): secrets "dmwm-keys-secrets" not found
+```
+you need to contact the CMSWEB/HTTP team, such that they can install this key in the cluster.
