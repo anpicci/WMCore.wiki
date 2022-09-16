@@ -108,16 +108,30 @@ if `couchdb` namespace does not exist yet, we will have to create:
 ```
 kubectl create ns couchdb
 ```
+In order to run almost every CMS based service a proper proxy file with robot certificates should be
+available to the services. For that, in CMSWEB k8s setup we rely on `/etc/secrets/proxy` file which should
+contain valid robot certificate. To create this file we rely on k8s secret. Usually, these secrets are
+created by CMSWEB operators, but if your cluster and in your namespace you lack of it you can
+take one of the existing `proxy-secrets` from a different cluster and namespace (as they all contain
+the same robot certificate).
 
-and now we need to set it up with proxy credentials. We can fetch it from the `dmwm` namespace with this command:
+Here is an example how to fetch content of `proxy-secrets` from the `dmwm` namespace located on testbed or
+another testXXX cluster:
 ```
-kubectl -n dmwm get secret proxy-secrets -o jsonpath='{.data.proxy}' | base64 --decode > ~/proxy-secrets
+kubectl -n dmwm get secret proxy-secrets -o jsonpath='{.data.proxy}' | base64 --decode > ~/proxy
+```
+Please note the name of the secret is `proxy-secrets` while it contains a single file named `proxy`.
+You can verify that by using
+```
+kubectl -n dmwm describe secret proxy-secrets
+...
+proxy:  10986 bytes
 ```
 
-and now we deploy this secret in the couchdb namespace (and delete secrets from afs):
+Once we fetched the `proxy` file from `proxy-secrets` we can deployed to our cluster as following:
 ```
-kubectl create secret generic proxy-secrets --from-file=$HOME/proxy-secrets --dry-run=client -o yaml | kubectl apply -n couchdb -f -
-rm -f ~/proxy-secrets
+kubectl create secret generic proxy-secrets --from-file=$HOME/proxy --dry-run=client -o yaml | kubectl apply -n couchdb -f -
+rm -f ~/proxy
 ```
 
 Now we need to clone the configuration repository to deploy further configuration and secrets (NOTE: you must checkout the proper branch, `test` is used for all our dev clusters):
@@ -130,6 +144,18 @@ and we can finally deploy the remainder CouchDB configuration and secrets with (
 ```
 kubectl create secret generic couchdb-secrets --from-file=$HOME/private/cmsweb-deploy/services_config/couchdb/couch_creds --from-file=$HOME/private/services_config/couchdb/local.ini --dry-run=client -o yaml | kubectl apply --namespace=couchdb -f -
 ```
+But, CMSWEB group provide an alternative approach to deploy collection of files to your k8s cluster namespace.
+The tool is called `deploy-secrets.sh` and it is located in CMSKuberneters/kubernetes/cmsweb/scripts area.
+To use this script to deploy your couchdb secrets you will use it like this:
+```
+cd /<path>/CMSKuberneters/kubernetes/cmsweb/scripts
+./deploy-secrets.sh <namespace> <service> <path to configuration files>
+
+# for example to deploy couchdb secret files we perform
+deploy-secrets.sh dmwm couchdb /<path>/services_config
+```
+The `deploy-secrets.sh` scripts will take care of how properly decrypt encrypted files if they exist in your service area,
+and it will read all files from the service area and create proper secret.
 
 Now that all configuration and secrets are in place, we can proceed with the deployment of the CouchDB service itself. Start cloning the CMSKubernetes repository and then we can run a script to deploy the service:
 ```
