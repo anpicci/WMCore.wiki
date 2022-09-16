@@ -85,9 +85,9 @@ Please refer to this [wiki](https://github.com/dmwm/WMCore/wiki/WMCore-central-s
 
 These steps are specific to CouchDB deployment in Kubernetes, which for the moment is only performed for the **dev** environment, while testbed and production remain in dedicated VMs and based on RPM deployment.
 
-Note that two different CouchDB images have been created:
+Note that two different CouchDB images have been created (bringing in a different stack):
 * `registry.cern.ch/cmsweb/couchdb:3.2.2-v2`: this is based on our RPM procedure, thus bringing in all the dependencies defined in cmsdist (image size of 3.7GB).
-* `registry.cern.ch/cmsweb/couchdb:3.2.2-v4`: vanilla Debian-based CouchDB image (likely with a different Erlang and SpiderMonkey version).
+* `registry.cern.ch/cmsweb/couchdb:3.2.2-v4`: vanilla Debian-based CouchDB image (bringing in Erlang 23.3.4.14 and SpiderMonkey 78).
 
 To start this deployment, you need to first ssh to lxplus8 and export a token with:
 ```
