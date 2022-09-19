@@ -16,3 +16,7 @@ Thus, if we get a request with:
 If the submitter estimates TpE by timing an 8 core job, but then submits a corresponding 1 core workflow to ReqMgr, the TpE estimates may be off by a factor of 8.
 
 Based on this TimePerEvent, Request Manager will automatically calculate the number of events per job such that it can create ~8h jobs. Note events per lumi is a multiple of events per job, such that almost all of the lumis have the same size in terms of events.
+
+**Special note:**
+* TaskChain: each task should have its own definition of time per event.
+* StepChain: given that all the steps are executed within the same job, time per event needs to take all of the steps into consideration.
