@@ -73,7 +73,7 @@ k8init(){
             export KUBECONFIG=$workPath/users_config/config.prod/config.cmsweb-k8s-services-prod
             ;;
         'preprod')
-            export KUBECONFIG=$workPath/users_config/config.preprod/config.cmsweb-testbednew
+            export KUBECONFIG=$workPath/users_config/config.preprod/config.cmsweb-testbed
             ;;
         'dev')
             export OS_PROJECT_NAME="CMS Webtools Mig"
