@@ -116,7 +116,7 @@ chmod 755 k8init.sh
 
 And then use it as:
 ```
-./k8init.sh testbed
+./k8init.sh preprod
 ```
 
 ### Optional:
