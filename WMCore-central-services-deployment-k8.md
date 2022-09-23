@@ -13,37 +13,49 @@ about to happen. The possible clusters are as follows:
 ssh lxplus8.cern.ch
 
 workPath=`pwd`/deploymentK8
-mkdir $workPath
+mkdir -p $workPath
 cd $workPath
 export OS_TOKEN=$(openstack token issue -c id -f value)
 ```
 
+Fist one needs all cluster configuration files. They are now all uploaded in the [users_config](https://gitlab.cern.ch/cmsweb-k8s/users_config) repository. **NOTE:** For access to the repository ask CMSWEB Team:
+
+```
+cd $workPath
+git clone https://gitlab.cern.ch/cmsweb-k8s/users_config.git
+```  
+
  * Production:
 
 ```
-wget https://cernbox.cern.ch/index.php/s/M4UtMwA2IxJhvx6/download -O config.cmsweb-k8s-services-prodnew
-export KUBECONFIG=$PWD/config.cmsweb-k8s-services-prodnew
+export KUBECONFIG=$workPath/users_config/config.prod/config.cmsweb-k8s-services-prod
 ```
 
- * Testbed:
+ * PreProduction/Testbed:
 
 ```
-wget https://cernbox.cern.ch/index.php/s/v3gtXU88ZzP1wQD/download -O config.cmsweb-testbed
-export KUBECONFIG=$PWD/config.cmsweb-testbed
+export KUBECONFIG=$workPath/users_config/config.preprod/config.cmsweb-testbed
 ```
 
  * Develop:
 
 ```
 export OS_PROJECT_NAME="CMS Webtools Mig"
-export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test1
-# or
-export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test5
-
+export KUBECONFIG=$workPath/users_config/config.test1/config.cmsweb-test1
+# or:
+export KUBECONFIG=$workPath/users_config/config.test5/config.cmsweb-test5
+# or:
+export KUBECONFIG=$workPath/users_config/config.test8/config.cmsweb-test8
+# or:
+export KUBECONFIG=$workPath/users_config/config.test9/config.cmsweb-test9
+# or:
+export KUBECONFIG=$workPath/users_config/config.test10/config.cmsweb-test10
 ```
 
 ### Automating environment setup:
 In order to automate the above steps, one may consider creating the following script (or even putting the whole `k8init` function from bellow in its `~/.bashrc`):
+
+**NOTE:** Please do change your `workPath` accordingly.
 
 ```
 cat << 'EOF' > k8init.sh
@@ -53,25 +65,44 @@ cat << 'EOF' > k8init.sh
 k8init(){
     workPath=~/WMCoreDev.d/deploy/deploymentK8
     [[ -d $workPath ]] || mkdir -p $workPath
-    cd $workPath
+    cd $workPath || { echo "ERROR: Missing working directory"; return ;}
     export OS_TOKEN=$(openstack token issue -c id -f value)
     case $1 in
         'prod')
-            [[ -f config.cmsweb-k8s-services-prodnew ]] || wget https://cernbox.cern.ch/index.php/s/M4UtMwA2IxJhvx6/download -O config.cmsweb-k8s-services-prodnew
-            export KUBECONFIG=$workPath/config.cmsweb-k8s-services-prodnew
+            config=config.cmsweb-k8s-services-prod
+            export KUBECONFIG=$workPath/users_config/config.prod/config.cmsweb-k8s-services-prod
             ;;
-        'testbed')
-            [[ -f config.cmsweb-testbed ]] || wget https://cernbox.cern.ch/index.php/s/o4pP0BKhNdbPhCv/download -O config.cmsweb-testbed
-            export KUBECONFIG=$workPath/config.cmsweb-testbed
+        'preprod')
+            export KUBECONFIG=$workPath/users_config/config.preprod/config.cmsweb-testbednew
             ;;
         'dev')
             export OS_PROJECT_NAME="CMS Webtools Mig"
-            export KUBECONFIG=/afs/cern.ch/user/m/mimran/public/cmsweb-k8s/config.cmsweb-test1
+            export KUBECONFIG=$workPath/users_config/config.test1/config.cmsweb-test1
+            ;;
+        'dev1')
+            export OS_PROJECT_NAME="CMS Webtools Mig"
+            export KUBECONFIG=$workPath/users_config/config.test1/config.cmsweb-test1
+            ;;
+        'dev5')
+            export OS_PROJECT_NAME="CMS Webtools Mig"
+            export KUBECONFIG=$workPath/users_config/config.test5/config.cmsweb-test5
+            ;;
+        'dev8')
+            export OS_PROJECT_NAME="CMS Webtools Mig"
+            export KUBECONFIG=$workPath/users_config/config.test8/config.cmsweb-test8
+            ;;
+        'dev9')
+            export OS_PROJECT_NAME="CMS Webtools Mig"
+            export KUBECONFIG=$workPath/users_config/config.test9/config.cmsweb-test9
+            ;;
+        'dev10')
+            export OS_PROJECT_NAME="CMS Webtools Mig"
+            export KUBECONFIG=$workPath/users_config/config.test10/config.cmsweb-test10
             ;;
         *)
             echo "Unsupported K8 cluster instance: $1"
-            echo "You may chose between: [ 'prod' | 'testbed' | 'dev']"
-            exit 1
+            echo "You may chose between: [ 'prod' | 'preprod' | 'dev[1,5,8,9,10]*']"
+            return 1
             ;;
     esac
 }
