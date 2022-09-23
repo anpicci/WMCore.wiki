@@ -362,9 +362,10 @@ workPath=`pwd`/deploymentK8.`date -I`
 mkdir $workPath
 cd $workPath
 
-wget https://cernbox.cern.ch/index.php/s/o4pP0BKhNdbPhCv/download -O config.cmsweb-testbed
+git clone https://gitlab.cern.ch/cmsweb-k8s/users_config.git
+
 export OS_TOKEN=$(openstack token issue -c id -f value)
-export KUBECONFIG=$PWD/config.cmsweb-testbed
+export KUBECONFIG=$workPath/users_config/config.preprod/config.cmsweb-testbed
 
 servicesConfig=$workPath/services_config
 namespace=dmwm
