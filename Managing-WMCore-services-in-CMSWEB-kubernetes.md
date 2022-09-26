@@ -183,6 +183,7 @@ serviceList="reqmgr2 \
              reqmgr2ms-monitor \
              reqmgr2ms-transferor \
              reqmgr2ms-rulecleaner \
+             ms-output-mongo \
              reqmgr2ms-output \
              reqmgr2ms-unmerged-t1 \
              reqmgr2ms-unmerged-t2t3us \
