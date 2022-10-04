@@ -170,7 +170,15 @@ $ kubectl get pods -n couchdb
 NAME                       READY   STATUS    RESTARTS   AGE
 couchdb-858d54c457-7sk8v   1/1     Running   0          12h
 ```
+# Deploying mongodb for ms-output
+Until we start using MongoDBaaS for ms-output, ms-output-mongo needs to be deployed in the k8s test clusters.
 
+Since it does not use the standard cmsweb tag, we need to deploy it with the "latest" tag instead.
+```
+./deploy-secrets.sh dmwm ms-output-mongo /<path>/services_config
+./deploy-srv.sh ms-output-mongo latest
+```
+ 
 # Deploying WMCore services in cmsweb-testX kubernetes cluster
 
 Note that many of these services depend on CouchDB, so you must first deploy CouchDB in your dev cluster, as explained in the section above.
@@ -183,7 +191,6 @@ serviceList="reqmgr2 \
              reqmgr2ms-monitor \
              reqmgr2ms-transferor \
              reqmgr2ms-rulecleaner \
-             ms-output-mongo \
              reqmgr2ms-output \
              reqmgr2ms-unmerged-t1 \
              reqmgr2ms-unmerged-t2t3us \
