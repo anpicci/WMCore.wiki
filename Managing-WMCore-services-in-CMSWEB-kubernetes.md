@@ -232,3 +232,12 @@ kubectl -n dmwm get pods
 # restart specific port which need to re-read your secret
 kubectl -n dmwm delete pod --wait=false <name-of-your-pod>
 ```
+
+### WMCore Dockefiles
+For CMSWEB services, which WMCore services belongs to, we keep all Dockerfiles in the following repository area: https://github.com/dmwm/CMSKubernetes/tree/master/docker Each individual directory named by service name, e.g. `reqmgr2` is for ReqMgr2 WMCore service. It contains at least Dockerfile and may contain additional auxiliary files used during docker build process. So far for WMCore services we have two distinct areas:
+- docker/xxx represents package area currently used in CMSWEB images and its Dockerfiles are based on RPM based images for WMCore xxx package
+- docker/pypy/xxx represents package area for Dockerfile based on pypy approach
+
+For example:
+- [docker/reqmgr2](https://github.com/dmwm/CMSKubernetes/tree/master/docker/reqmgr2) represents RPM based Dockerfile area for reqmgr2 service
+- [docker/pypy/reqmgr2](https://github.com/dmwm/CMSKubernetes/tree/master/docker/pypireqmgr2) represent pypi based Dockerfile area for reqmgr2 service
