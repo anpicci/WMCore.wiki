@@ -11,6 +11,23 @@ On what concerns the configuration and secrets files, stored in the [services_co
 * `test`: contains configuration and secrets for all of the dev cluster.
 
 
+# List of services and images that need to be provided from WMCore
+
+A current list of services - and docker images - that need to be provided from the WMCore project is:
+```
+reqmgr2
+workqueue
+reqmon
+t0_reqmon
+reqmgr2ms-transferor
+reqmgr2ms-monitor
+reqmgr2ms-output
+reqmgr2ms-rulecleaner
+reqmgr2ms-unmerged
+```
+
+It's quite possible that this list will eventually become outdated, so please be mindful with that.
+
 # Setting up your environment
 You need to:
 1. log in to lxplus8.cern.ch
