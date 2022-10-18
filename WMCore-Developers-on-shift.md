@@ -71,6 +71,9 @@ Here is a wiki we started long ago for accumulating well known misbehavior cases
  * WMAgent dashboard: https://monit-grafana.cern.ch/goto/MBjDYqjnz?orgId=11
  * Jobs dashbord: https://monit-grafana.cern.ch/goto/_S1dLqC7z?orgId=11
  * WMStats: https://cmsweb.cern.ch/wmstats/index.html
+ * The place to check/maintain the list of all currently active agents, is the following GH project board: https://github.com/dmwm/WMCore/projects/5
+ * The place where to check the latest WMAgent versions/releases is the following project board: https://github.com/dmwm/WMCore/projects/29
+
 
 ## Access rights and credentials:
 
