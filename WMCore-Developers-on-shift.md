@@ -91,3 +91,22 @@ alias cmst1='sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc'
  
    * The full list of machines to get access to is listed [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases).
    * CRIC roles one needs - ReqMgr/Data-manager 
+
+##  A set of usable initial commands to use once loged in to an agent:
+```
+[user@vocms0290]$ cmst1 
+cmst1@vocms0290:/afs/cern.ch/user/-/-------/$ agentenv
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage satus
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage stop-agent
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage sart-agent
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage stop-services
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage sart-services
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmagent-unregister-wmstats `hostname -f`
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmcoreD --restart --component JobAccountant,RucioInjector
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmagent-resource-control --site-name=T2_CH_CERN_HLT -p
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmagent-resource-control --plugin=SimpleCondorPlugin --opportunistic --pending-slots=1000 --running-slots=2000 --add-one-site T3_ES_PIC_BSC
+
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage db-prompt wmagent
+
+cmst1@vocms0290:/data/srv/wmagent/current $ $manage execute-agent kill-workflow-in-agent <FIXME:workflow-name> 
+```
