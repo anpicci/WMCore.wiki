@@ -93,20 +93,46 @@ alias cmst1='sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc'
    * CRIC roles one needs - ReqMgr/Data-manager 
 
 ##  A set of usable initial commands to use once loged in to an agent:
+* Initial login to the machine:
 ```
 [user@vocms0290]$ cmst1 
-cmst1@vocms0290:/afs/cern.ch/user/-/-------/$ agentenv
+cmst1@vocms0290:/afs/cern.ch/user$ agentenv
+```
+* Machine and components status management:
+```
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage satus
-cmst1@vocms0290:/data/srv/wmagent/current$ $manage stop-agent
-cmst1@vocms0290:/data/srv/wmagent/current$ $manage sart-agent
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage stop-services
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage sart-services
-cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmagent-unregister-wmstats `hostname -f`
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage stop-agent
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage sart-agent
+```
+
+* Restart a subset of the agent's components:
+```
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmcoreD --restart --component JobAccountant,RucioInjector
+```
+
+* Unregister an agent from WMCore central services:
+```
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmagent-unregister-wmstats `hostname -f`
+```
+
+* Check or add resources to the agent's resource control database:
+```
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmagent-resource-control --site-name=T2_CH_CERN_HLT -p
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmagent-resource-control --plugin=SimpleCondorPlugin --opportunistic --pending-slots=1000 --running-slots=2000 --add-one-site T3_ES_PIC_BSC
+```
 
+* Use the internal configuration and slql client to connect to the current agent's dataebase:
+```
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage db-prompt wmagent
+```
+Optionally you may use the `rlwrap` tool, if available at the agent, in order to have a proper console output wrapper and history. e.g.:
+```
+cmst1@vocms0290:/data/srv/wmagent/current$ rlwrap -m -pgreen -H /data/tmp/.sqlplus.hist $manage db-prompt
 
+```
+* Kill a workflow at the agent:
+```
 cmst1@vocms0290:/data/srv/wmagent/current $ $manage execute-agent kill-workflow-in-agent <FIXME:workflow-name> 
 ```
