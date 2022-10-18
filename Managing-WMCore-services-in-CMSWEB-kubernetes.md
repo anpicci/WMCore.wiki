@@ -28,6 +28,14 @@ reqmgr2ms-unmerged
 
 It's quite possible that this list will eventually become outdated, so please be mindful with that.
 
+# Development clusters allocated to the DMWM team
+Several DEV clusters have been allocated to the WMCore team, however, we still have to organize and allocate those resources within our team. Kubernetes clusters dedicated to WMCore are:
+* `cmsweb-test1` --> Todor
+* `cmsweb-test5` --> Kenyi
+* `cmsweb-test8` --> Erik
+* `cmsweb-test9` --> Alan
+* `cmsweb-test10` --> Valentin
+
 # Setting up your environment
 You need to:
 1. log in to lxplus8.cern.ch
@@ -84,15 +92,6 @@ if you want to list the secrets names, please run (or change `dmwm` by the names
 ```
 kubectl get secrets -n dmwm
 ```
-
-# Development clusters allocated to the DMWM team
-Several DEV clusters have been allocated to the WMCore team, however, we still have to organize and allocate those resources within our team. Kubernetes clusters dedicated to WMCore are:
-* cmsweb-test1 --> Todor
-* cmsweb-test5 --> Kenyi
-* cmsweb-test8 --> Erik
-* cmsweb-test9 --> Alan
-* cmsweb-test10 --> Valentin
-
 
 # Deploying WMCore central services with kubernetes
 
