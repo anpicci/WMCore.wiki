@@ -137,7 +137,9 @@ cmst1@vocms0290:/data/srv/wmagent/current$ rlwrap -m -pgreen -H /data/tmp/.sqlpl
 cmst1@vocms0290:/data/srv/wmagent/current $ $manage execute-agent kill-workflow-in-agent <FIXME:workflow-name> 
 ```
 
-## Minimal depth WMAgent's tree :
+## The WMAgent tree
+* Minimal depth of the WMAgent tree, starting from the `current`deployment  
+
 ```
 cmst1@vocms0290:/data/srv/wmagent/current $ tree -lL 3
 .
