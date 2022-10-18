@@ -35,8 +35,15 @@ Our current central CouchDB setup relies on 4 different backends, where each bac
 Full information of CMSWEB services and CouchDB databases can be found in the CMSWEB documentation:
 https://gitlab.cern.ch/cms-http-group/doc/blob/master/doc/activity.md
 
-In summary, this is how the databases are organized at this very moment:
+With the recent VM migration - to more powerful and SSD nodes - the organization of databases is the following:
+| backend | databases |
+| ------- | --------- |
+| vocms0841 | workqueue, workqueue_inbox |
+| vocms0842 |reqmgr_workload_cache, reqmgr_config_cache, acdcserver, reqmgr_auxiliary |
+| vocms0843 | wmstats, workloadsummary, wmstats_logdb |
+| vocms0844 | tier0_wmstats, t0_workloadsummary, t0_request, t0_logdb |
 
+while before the VM migration, this is how the databases were distributed:
 | backend | databases |
 | ------- | --------- |
 | vocms0740 | workqueue, workqueue_inbox |
