@@ -136,3 +136,114 @@ cmst1@vocms0290:/data/srv/wmagent/current$ rlwrap -m -pgreen -H /data/tmp/.sqlpl
 ```
 cmst1@vocms0290:/data/srv/wmagent/current $ $manage execute-agent kill-workflow-in-agent <FIXME:workflow-name> 
 ```
+
+## Minimal depth WMAgent's tree :
+```
+cmst1@vocms0290:/data/srv/wmagent/current $ tree -lL 3
+.
+├── apps -> apps.sw
+│   ├── wmagent -> ../sw/slc7_amd64_gcc630/cms/wmagentpy3/2.1.1.pre3
+│   │   ├── bin
+│   │   ├── data
+│   │   ├── doc
+│   │   ├── etc
+│   │   ├── lib
+│   │   ├── xbin
+│   │   ├── xdata
+│   │   ├── xdoc
+│   │   └── xlib
+│   └── wmagentpy3 -> ../sw/slc7_amd64_gcc630/cms/wmagentpy3/2.1.1.pre3  [recursive, not followed]
+├── apps.sw
+│   ├── wmagent -> ../sw/slc7_amd64_gcc630/cms/wmagentpy3/2.1.1.pre3  [recursive, not followed]
+│   └── wmagentpy3 -> ../sw/slc7_amd64_gcc630/cms/wmagentpy3/2.1.1.pre3  [recursive, not followed]
+├── auth
+├── bin
+├── config
+│   ├── couchdb
+│   │   └── local.ini
+│   ├── mysql
+│   │   └── my.cnf
+│   ├── rucio
+│   │   └── etc
+│   ├── wmagent -> ../config/wmagentpy3
+│   │   ├── config.py
+│   │   ├── config.py~
+│   │   ├── config-template.py
+│   │   ├── deploy
+│   │   ├── local.ini
+│   │   ├── manage
+│   │   ├── my.cnf
+│   │   ├── __pycache__
+│   │   └── rucio.cfg
+│   └── wmagentpy3
+│       ├── config.py
+│       ├── config.py~
+│       ├── config-template.py
+│       ├── deploy
+│       ├── local.ini
+│       ├── manage
+│       ├── my.cnf
+│       ├── __pycache__
+│       └── rucio.cfg
+├── install
+│   ├── couchdb
+│   │   ├── certs
+│   │   ├── database
+│   │   └── logs
+│   ├── mysql
+│   │   ├── database
+│   │   └── logs
+│   └── wmagentpy3
+│       ├── AgentStatusWatcher
+│       ├── AnalyticsDataCollector
+│       ├── ArchiveDataReporter
+│       ├── DBS3Upload
+│       ├── ErrorHandler
+│       ├── JobAccountant
+│       ├── JobArchiver
+│       ├── JobCreator
+│       ├── JobStatusLite
+│       ├── JobSubmitter
+│       ├── JobTracker
+│       ├── JobUpdater
+│       ├── RetryManager
+│       ├── RucioInjector
+│       ├── TaskArchiver
+│       └── WorkQueueManager
+└── sw
+    ├── bin
+    │   ├── cmsarch -> ../common/cmsarch
+    │   ├── cmsos -> ../common/cmsarch
+    │   └── scramv1 -> ../common/scramv1
+    ├── bootstrap.sh
+    ├── bootstrap-slc7_amd64_gcc630.log
+    ├── bootstraptmp
+    ├── cmsset_default.csh
+    ├── cmsset_default.sh
+    ├── common
+    │   ├── cmsarch
+    │   ├── cmsos
+    │   ├── cmspkg
+    │   ├── migrate-cvsroot
+    │   ├── scram
+    │   ├── scramv0 -> scram
+    │   └── scramv1 -> scram
+    ├── data -> /data
+    │   ├── admin
+    │   ├── certs
+    │   ├── khurtado
+    │   ├── lost+found
+    │   ├── srv
+    │   └── tmp
+    ├── etc
+    │   └── cms-common
+    ├── share
+    │   └── cms
+    └── slc7_amd64_gcc630
+        ├── cms
+        ├── etc
+        ├── external
+        ├── tmp
+        └── var
+
+```
