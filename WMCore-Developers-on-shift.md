@@ -80,5 +80,11 @@ In order to be able to fulfill ones  duties during the shift, the developer must
       * Second you will need to contact the operators managing the FNAL schedds so that your username is given access to the proper set of machines and to be added to the proper groups and service accounts - meaning `cmsdataops`. The change may take effect only once FNAL regular puppet run has passed a cycle.
    * Access to CERN agents:
       * One needs his regular CERN account for that and needs to contact he VOC in order to give him the same access as for FNAL, with slight difference - the service account should be `cmst1`
+      * For accessing the `cmst1` user without the need of a password one needs to do `sudo` instead of `su`, this way the individual kerberos credentials are forwarded with the login sessions. For convenience the following alias may be set in everybody's `.bashrc` file:
+```
+alias cmst1='sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc'
+
+``` 
+ 
    * The full list of machines to get access to is listed [here](https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeamWmAgentRealeases).
    * CRIC roles one needs - ReqMgr/Data-manager 
