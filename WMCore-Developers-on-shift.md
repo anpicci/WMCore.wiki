@@ -1,4 +1,4 @@
-## This Document is supposed to serve as a short list of responsibilities to be covered during shift weeks by the WMCore Developers.
+This Document is supposed to serve as a short list of responsibilities to be covered during shift weeks by the WMCore Developers.
 
 Usually the developers in WMCore team share the load from operational responsibilities, but a portion of those are regular ones, like following meetings and providing support to other teams which use to cost a lot of time during which a parallel task requiring strong concentration is difficult to follow. The shift week is a week during which one developer is dedicated to cover most of the operational activities with a regular schedule and hence during that week his time is mostly filled  with meetings and debugging. A non exhaustive list is provided bellow.    
 
@@ -33,7 +33,8 @@ Here is a wiki we started long ago for accumulating well known misbehavior cases
  ): https://github.com/dmwm/WMCore/wiki/trouble-shooting 
 
 
-## Possible responsibilities agreed upon in the past, but ones which could not fit in a fairly manner, because of the hard misaligned between the schedules of deployment cycles and shift weeks rotation:
+## Extra responsibilities
+Possible responsibilities agreed upon in the past, but ones which could not fit in a fairly manner, because of the hard misaligned between the schedules of deployment cycles and shift weeks rotation:
  * **Release validation** -  we decided to follow that in github issues and assign them on a mutual agreement
  * **Monitor and support to CMSWEB Team during regular central services deployments** - this more or less still holds as a pure responsibility to the person on shift, even though sometimes one of us needs to follow few consecutive cycles.
  * **WMAgent deployment campaigns** - currently mostly driven by Alan, because of many reasons, but we can cover him at any time if needed. The draining and monitoring is still a shared responsibility. 
