@@ -101,11 +101,11 @@ cmst1@vocms0290:/afs/cern.ch/user$ agentenv
 ```
 * Machine and components status management:
 ```
-cmst1@vocms0290:/data/srv/wmagent/current$ $manage satus
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage status
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage stop-services
-cmst1@vocms0290:/data/srv/wmagent/current$ $manage sart-services
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage start-services
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage stop-agent
-cmst1@vocms0290:/data/srv/wmagent/current$ $manage sart-agent
+cmst1@vocms0290:/data/srv/wmagent/current$ $manage start-agent
 ```
 
 * Restart a subset of the agent's components:
@@ -124,7 +124,7 @@ cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmagent-resourc
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage execute-agent wmagent-resource-control --plugin=SimpleCondorPlugin --opportunistic --pending-slots=1000 --running-slots=2000 --add-one-site T3_ES_PIC_BSC
 ```
 
-* Use the internal configuration and slql client to connect to the current agent's dataebase:
+* Use the internal configuration and sql client to connect to the current agent's dataebase:
 ```
 cmst1@vocms0290:/data/srv/wmagent/current$ $manage db-prompt wmagent
 ```
