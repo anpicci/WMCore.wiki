@@ -47,10 +47,12 @@ Possible responsibilities agreed upon in the past, but ones which could not fit 
 
 ## Channels to follow:
  * **Slack channels:**
-   * P&R - all of them 
-   * WMCore - all of them
-   * T0 people are following ours, but we do have the T0-dev channel in our slack space
-   * Rucio - mostly cms, cms-ops, cms-consistency
+   * P&R (cms-compops-pnr.slack.com) - actively watching the `#wmcore-support` channel 
+   * WMCore (cms-dmwm.slack.com) - actively watching all channels. Special attention to:
+     * `#tier0-dev`: to communicate with the T0 team
+     * `#wmcore-rucio`: to communicate with a very small set of the DM experts
+     * `#wmagent-dev`: our internal communication (it should be followed even when you are not on shift). 
+   * Rucio (rucio.slack.com) - passively (only when tagged) watching `#cms`, `#cms-ops` and `#cms-consistency`
  * **Mattermost channels:**
    * All that  may concern us in the O&C group (e.g. SI..) - people use to tag us explicitly if we are needed somewhere
    * DMWM is a must - https://mattermost.web.cern.ch/cms-o-and-c/channels/dmwm
