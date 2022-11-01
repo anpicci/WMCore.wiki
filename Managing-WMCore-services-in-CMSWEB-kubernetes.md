@@ -218,7 +218,7 @@ serviceList="reqmgr2 \
 
 Then, having a clone of the CMSKubernetes repository, you can deploy all their **secrets** with:
 ```
-cd /<path>/CMSKubernetes/kubernetes/cmsweb/scripts
+cd $HOME/CMSKubernetes/kubernetes/cmsweb/
 for service in $serviceList
 do
   ./scripts/deploy-secrets.sh dmwm $service $HOME/private/cmsweb-deploy/services_config
