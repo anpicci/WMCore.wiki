@@ -161,10 +161,10 @@ and we can finally deploy the remainder CouchDB configuration and secrets with (
 kubectl create secret generic couchdb-secrets --from-file=$HOME/private/cmsweb-deploy/services_config/couchdb/couch_creds --from-file=$HOME/private/services_config/couchdb/local.ini --dry-run=client -o yaml | kubectl apply --namespace=couchdb -f -
 ```
 But, CMSWEB group provide an alternative approach to deploy collection of files to your k8s cluster namespace.
-The tool is called `deploy-secrets.sh` and it is located in CMSKuberneters/kubernetes/cmsweb/scripts area.
+The tool is called `deploy-secrets.sh` and it is located in CMSKubernetes/kubernetes/cmsweb/scripts area.
 To use this script to deploy your couchdb secrets you will use it like this:
 ```
-cd /<path>/CMSKuberneters/kubernetes/cmsweb/scripts
+cd /<path>/CMSKubernetes/kubernetes/cmsweb/scripts
 ./deploy-secrets.sh <namespace> <service> <path to configuration files>
 
 # for example to deploy couchdb secret files we perform
@@ -218,7 +218,7 @@ serviceList="reqmgr2 \
 
 Then, having a clone of the CMSKubernetes repository, you can deploy all their **secrets** with:
 ```
-cd /<path>/CMSKuberneters/kubernetes/cmsweb/scripts
+cd /<path>/CMSKubernetes/kubernetes/cmsweb/scripts
 for service in $serviceList
 do
   ./scripts/deploy-secrets.sh dmwm $service $HOME/private/cmsweb-deploy/services_config
