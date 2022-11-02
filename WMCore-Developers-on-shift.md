@@ -61,12 +61,10 @@ Possible responsibilities agreed upon in the past, but ones which could not fit 
  * **Monday:**
    * WMCore - 16:00 CERN Time: [indico](https://indico.cern.ch/event/1189118/)
    * CompOPS - 17:00 CERN Time: [indico](https://indico.cern.ch/event/1190535/)
- * *de*Tuesday:** we used to have some but now is a day free of meetings
  * **Wednesday:**
-   * T0 - 14:00 CERN Time: [twiki page](https://twiki.cern.ch/twiki/bin/view/CMS/Tier0CoordinationWeeklyMeeting) 
+   * T0 - 14:00 CERN Time (first ~15min only): [twiki page](https://twiki.cern.ch/twiki/bin/view/CMS/Tier0CoordinationWeeklyMeeting) 
    * O&C - 15:00 CERN Time: [indico](https://indico.cern.ch/event/1181479/)
-   * P&R - 16:00 CERN Time: [google doc](http://cern.ch/go/8TbM)
- * **Thursday:** free so far.
+   * P&R - 16:00 CERN Time (first ~15min only): [google doc](http://cern.ch/go/8TbM)
  * **Friday:**
    * P&R development - 16:00 CERN Time: [zoom](https://cern.zoom.us/j/98086538347)
 
