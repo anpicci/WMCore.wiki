@@ -1,4 +1,31 @@
-### **IMPORTANT:** new REST framework requires to specify Accept header to get the result back. It should set "Accept: application/json" for json return type
+This wiki provides some instructions and documentation on the Request Manager 2 RESTful APIs.
+
+A general requirement of the WMCore REST framework is that clients must provide a `Accept` HTTP header in their request. Hence, if the end user wants to retrieve data in a JSON format, it needs to provide the following HTTP header request: `Accept: application/json`.
+
+## How to request compressed data through the REST APIs
+
+Starting in the WMCore release HG2211 - from November, 2022 - using WMCore version `2.1.4`, the capability of `gzip` compressed response has been added to the WMCore REST framework. End users are invited to request compressed data, especially for heavy APIs transferring (many) megabytes of data, including most of the `wmstatsserver` RESTful APIs.
+
+When the user is creating their HTTP request, an extra HTTP header has to be provided to communicate to the WMCore server that gzip'ed content is accepted by the client. The user has to provide this key/value parameter in their HTTP request: `Accept-Encoding: gzip`.
+
+This does **not** necessarily mean that the server will, so the user must check the HTTP response headers to decide how to read the response body, which might or not be compressed. In case the server has responded with compressed data, the following HTTP response header will be sent back to the client `Content-Encoding: gzip`, flagging that that response body is in a binary/compressed format.
+
+In order to decompress the body data, the client can use the `gzip` third-party python library and decompress the data as:
+```
+gzip.decompress(body)
+```
+
+If HTTP requests are made with the `curl` Unix tool, the same header has to be provided and the output data can be redirected to a file, example:
+```
+curl -L -k --cert $X509_USER_CERT --key $X509_USER_KEY --cacert $X509_USER_CERT https://cmsweb.cern.ch/reqmgr2/data/status -vvv -H "Accept: application/json" -H "Accept-Encoding: gzip" > out.data
+```
+
+now to see the content of `out.data`, one can use the `zcat` tool, example:
+```
+zcat out.data
+```
+
+To summarize the use of gzip, the client needs to provide the correct `Accept-Encoding` HTTP request header and when parsing the HTTP response object, a check for the HTTP response header `Content-Encoding` is required to decide how to deal with that object.
 
 ## To create and update request (data need to passed as request body part)
 1. To create the request - need POST request
