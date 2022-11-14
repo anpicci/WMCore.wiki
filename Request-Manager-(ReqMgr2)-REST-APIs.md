@@ -2,7 +2,7 @@ This wiki provides some instructions and documentation on the Request Manager 2 
 
 A general requirement of the WMCore REST framework is that clients must provide a `Accept` HTTP header in their request. Hence, if the end user wants to retrieve data in a JSON format, it needs to provide the following HTTP header request: `Accept: application/json`.
 
-## How to request compressed data through the REST APIs
+## How to request compressed data through the WMCore REST APIs
 
 Starting in the WMCore release HG2211 - from November, 2022 - using WMCore version `2.1.4`, the capability of `gzip` compressed response has been added to the WMCore REST framework. End users are invited to request compressed data, especially for heavy APIs transferring (many) megabytes of data, including most of the `wmstatsserver` RESTful APIs.
 
