@@ -62,8 +62,8 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 ## Usage and APIs
 * [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
 * [[Store result requests | StoreResults-requests]]
-* [[ReqMgr2 APIs | reqmgr2-apis]]
-* [[WMStats APIs | wmstatsserver-api]]
+* [[ReqMgr2 APIs | Request-Manager-(ReqMgr2)-REST-APIs]]
+* [[WMStats APIs | WMStats-Server-REST-APIs]]
 * [[ReqMgr2 MicroService APIs | ReqMgr2-MicroService-APIs]] (not yet in production)
 
 ## Operations-related documents
