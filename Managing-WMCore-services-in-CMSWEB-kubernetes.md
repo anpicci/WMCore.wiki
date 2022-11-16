@@ -160,15 +160,16 @@ and we can finally deploy the remainder CouchDB configuration and secrets with (
 ```
 kubectl create secret generic couchdb-secrets --from-file=$HOME/private/cmsweb-deploy/services_config/couchdb/couch_creds --from-file=$HOME/private/services_config/couchdb/local.ini --dry-run=client -o yaml | kubectl apply --namespace=couchdb -f -
 ```
+
 But, CMSWEB group provide an alternative approach to deploy collection of files to your k8s cluster namespace.
 The tool is called `deploy-secrets.sh` and it is located in CMSKubernetes/kubernetes/cmsweb/scripts area.
 To use this script to deploy your couchdb secrets you will use it like this:
 ```
-cd /<path>/CMSKubernetes/kubernetes/cmsweb/scripts
-./deploy-secrets.sh <namespace> <service> <path to configuration files>
+cd $HOME/CMSKubernetes/kubernetes/cmsweb/
+./scripts/deploy-secrets.sh <namespace> <service> <path to configuration files>
 
 # for example to deploy couchdb secret files we perform
-deploy-secrets.sh couchdb couchdb /<path>/services_config
+./scripts/deploy-secrets.sh couchdb couchdb /<path>/services_config
 ```
 The `deploy-secrets.sh` scripts will take care of how properly decrypt encrypted files if they exist in your service area,
 and it will read all files from the service area and create proper secret.
@@ -176,7 +177,7 @@ and it will read all files from the service area and create proper secret.
 Now that all configuration and secrets are in place, we can proceed with the deployment of the CouchDB service itself. Start cloning the CMSKubernetes repository and then we can run a script to deploy the service:
 ```
 git clone https://github.com/dmwm/CMSKubernetes.git
-cd CMSKubernetes/kubernetes/cmsweb
+cd $HOME/CMSKubernetes/kubernetes/cmsweb/
 ./scripts/deploy-srv.sh couchdb 3.2.2-v4
 ```
 
@@ -191,8 +192,8 @@ Until we start using MongoDBaaS for ms-output, ms-output-mongo needs to be deplo
 
 Since it does not use the standard cmsweb tag, we need to deploy it with the "latest" tag instead.
 ```
-./deploy-secrets.sh dmwm ms-output-mongo /<path>/services_config
-./deploy-srv.sh ms-output-mongo latest
+./scripts/deploy-secrets.sh dmwm ms-output-mongo /<path>/services_config
+./scripts/deploy-srv.sh ms-output-mongo latest
 ```
  
 # Deploying WMCore services in cmsweb-testX kubernetes cluster
