@@ -249,7 +249,18 @@ kubectl -n dmwm get pods
 kubectl -n dmwm delete pod --wait=false <name-of-your-pod>
 ```
 
-### WMCore Dockefiles
+## Cleaning up your old services
+If you want to delete all the current PODs from the `dmwm` and `couchdb` namespaces, you can run the following command:
+```
+for service in $serviceList
+do
+  kubectl delete -f $HOME/private/cmsweb-deploy/CMSKubernetes/kubernetes/cmsweb/services/${service}.yaml
+done
+## and similar for CouchDB
+kubectl delete -f $HOME/private/cmsweb-deploy/CMSKubernetes/kubernetes/cmsweb/services/couchdb.yaml
+```
+
+## WMCore Dockefiles
 For CMSWEB services, which WMCore services belongs to, we keep all Dockerfiles in the following repository area: https://github.com/dmwm/CMSKubernetes/tree/master/docker Each individual directory named by service name, e.g. `reqmgr2` is for ReqMgr2 WMCore service. It contains at least Dockerfile and may contain additional auxiliary files used during docker build process. So far for WMCore services we have two distinct areas:
 - docker/xxx represents package area currently used in CMSWEB images and its Dockerfiles are based on RPM based images for WMCore xxx package
 - docker/pypy/xxx represents package area for Dockerfile based on pypy approach
