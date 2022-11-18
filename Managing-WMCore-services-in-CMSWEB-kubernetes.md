@@ -261,6 +261,12 @@ done
 kubectl delete -f $HOME/private/cmsweb-deploy/CMSKubernetes/kubernetes/cmsweb/services/couchdb.yaml
 ```
 
+## Debugging PODs crashing at the startup
+If the service deployment didn't go through and your POD keeps crashing and restarting, hence not allowing you to open a bash inside the pod for further debugging, you can run the following command to get the tail of the pod log:
+```
+kubectl logs ms-monitor-65469d7cc-qgqt5 -n dmwm
+```
+
 ## WMCore Dockefiles
 For CMSWEB services, which WMCore services belongs to, we keep all Dockerfiles in the following repository area: https://github.com/dmwm/CMSKubernetes/tree/master/docker Each individual directory named by service name, e.g. `reqmgr2` is for ReqMgr2 WMCore service. It contains at least Dockerfile and may contain additional auxiliary files used during docker build process. So far for WMCore services we have two distinct areas:
 - docker/xxx represents package area currently used in CMSWEB images and its Dockerfiles are based on RPM based images for WMCore xxx package
