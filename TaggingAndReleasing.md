@@ -1,7 +1,21 @@
 # Definition of the different types of tags in WMCore
-Since WMCore is a common repository for several different software/services, we need to have different types of tags where each of them has a different purpose and a different validation. Before discussing them, it's important to mention that we have two types of validation in WMCore, and those define the type of tags we have. The validations are:
-* WMCore validation for CMSWEB: sort of a frontend-wise validation. REST/cherrypy/Couch related code, java script, WMSpecs and some Services modules (like DBS/PhEDEx/StompAMQ). In short, this is how we define when ReqMgr/WMStats/Global WorkQueue/ACDC are ready or not to go to production.
-* WMCore validation for WMAgent: mostly a backend-wise validation, including all the components code, databases interface (couchdb/mysql/oracle), all Services modules, runtime code. The WMAgent validation usually starts from a CMSWEB production-ready release, so a good fraction of the code has already been tested. In short, this is how we define whether a WMCore tag is ready to be used for WMAgent or not.
+Since WMCore is a common repository for several different software/services, we need to have different types of tags where each of them has a different purpose and a different validation. Before discussing them, it's important to mention that we have two types of validation in WMCore and those define the type of tags we have. The validations are:
+* WMCore validation for CMSWEB services: it involves mostly our CherryPy backend applications, REST APIs, CouchDB/CouchApp-related applications, java script, WMSpecs and some Services modules (like DBS/Rucio/StompAMQ). In short, this is how we define when ReqMgr/WMStats/Global WorkQueue/MicroServices/ACDC are ready or not to go to production.
+* WMCore validation for WMAgent: most of the WMCore core code - except for the REST layer - it also includes the agent components, integration with all the supported databases (CouchDB/MariaDB/Oracle), services modules and external service integration (MonIT, DBS, Rucio, CRIC, etc) and the runtime code (WMRuntime package). The WMAgent validation usually starts from a CMSWEB production-ready release, so a good fraction of the code has already been tested. In short, this is how we define whether a WMCore tag is ready to be used for WMAgent or not.
+
+## New tagging convention
+Starting in WMCore cycle 2.1.5, we adopted a new WMCore tagging convention to keep it consistent with [PEP-440](https://peps.python.org/pep-0440/) and PyPi.
+
+Regarding the type of tags we create in the WMCore repository, we have (where `a`, `b`, `c`, `d` are digits):
+* **a.b.crcX**: these are release candidate tags which are created several times during a release cycle/month. As the name suggests, they are **not** meant to be used by external projects (T0/CRAB/Unified/etc), since they're not production-ready releases. These release candidate (or pre-release) tags are usually deployed in CMSWEB, as we keep adding new features/changes and validating them.
+* **a.b.c**: this is a final and CMSWEB/WMAgent production-ready release. This stable release has the same baseline code and software stack as the latest release candidate - the one that actually gets deployed in CMSWEB. In other words, if CMSWEB is running WMCore services on `2.1.5rc3`, it means that the final and stable release in that cycle would be `2.1.5`; their baseline code is exactly the same.
+* **a.b.c.d**: these tags are only meant for WMAgent, where we create a new branch (branching off from the final release) such that we can isolate changes needed by WMAgents. This way, all WMAgent bug fixing has to be done against this special branch (named as a.b.c_wmagent), and a new patch tag is released. Note that the majority of the developments made against this wmagent branch are also ported to the master branch (thus, 2 pull requests are expected from the developers).
+
+Special attention to a CMSWEB or CRAB hotfix will be required, and the tagging and branch setup hasn't been fully defined yet.
+
+
+## Old tagging convention
+NOTE: The following convention has been deprecated in WMCore 2.1.4, after deciding to consolidate WMCore and PyPi tagging.
 
 Regarding the type of tags we create in the WMCore repository, we have:
 * **a.b.c.preX**: these are pre-release tags which are created several times during the month. As the name suggests, they are **not** meant to be used by other services, since they're not production ready releases. However, these pre-release tags are requested to be pushed to CMSWEB (testbed and production), so the last pre-release tag in the same cycle can be considered production-ready and so used by other services (e.g. 1.1.14.pre4)
