@@ -50,7 +50,7 @@ options:
 
 If you are cutting a tag against the **master** branch, your command line
 would be something like (don't forget updating your tag):
-<pre>amaltaro@vocms055:/build/amaltaro/WMCore $ ./bin/buildrelease.sh -t 1.0.14.patch2
+<pre>amaltaro@vocms055:/build/amaltaro/WMCore $ ./bin/buildrelease.sh -t 2.1.5rc2
 </pre>
 
 the command above would create the 1.0.14.patch2 tag against the master branch,
@@ -63,7 +63,7 @@ this commit + tag to the remote repository.
 In case you're tagging a specific branch, your command line would look like (don't
 forget updating the branch and tag in the command line below):
 <pre>
-amaltaro@vocms055:/build/amaltaro/WMCore $ ./bin/buildrelease.sh -g 1.0.14_wmagent -t 1.0.14.patch2
+amaltaro@vocms055:/build/amaltaro/WMCore $ ./bin/buildrelease.sh -g 2.1.6_wmagent -t 2.1.6.1
 </pre>
 
 which would tag the 1.0.14_wmagent branch with a tag 1.0.14.patch2, CHANGES file
