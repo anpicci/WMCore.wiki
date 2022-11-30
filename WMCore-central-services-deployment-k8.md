@@ -330,6 +330,8 @@ reqmgr2-8c9dd6d8f-vw6nx            1/1     PodInitializing     0          21s
  * workqueue
  * reqmon
  * reqmon-tasks
+ * t0reqmon
+ * t0reqmon-tasks
 
 
 **NOTE:** The following two services are still in VMs:
@@ -383,6 +385,8 @@ serviceList="reqmgr2 \
              reqmgr2ms-unmerged-t2t3 \
              workqueue \
              reqmon \
+             t0reqmon \
+             t0reqmon-tasks \
              reqmon-tasks"
 
 git clone https://gitlab.cern.ch/cmsweb-k8s/services_config.git
