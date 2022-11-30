@@ -75,7 +75,7 @@ Finally, you can now execute the following script to push your local up-to-date 
 ```
 ./scripts/deploy-secrets.sh <NAMESPACE> <SERVICE_NAME> <PATH_TO_SERVICES_CONFIG_ROOT_DIRECTORY>
 e.g.:
-./scripts/deploy-secrets.sh dmwm reqmgr2 /afs/cern.ch/user/a/amaltaro/private/cmsweb-deploy/services_config
+./scripts/deploy-secrets.sh dmwm reqmgr2 $HOME/private/cmsweb-deploy/services_config
 ```
 
 it will download an application called `sops`, which will be used to decrypted secrets and deploy them into k8s.
@@ -248,6 +248,23 @@ kubectl -n dmwm get pods
 
 # restart specific port which need to re-read your secret
 kubectl -n dmwm delete pod --wait=false <name-of-your-pod>
+```
+
+## Restarting all the replicas for a given service
+If you push in configuration or secrets changes to a given service, you will need to restart all the replicas/PODs such that it can be properly loaded.
+
+If you are not sure what the service name is, you can list all of them with:
+```
+kubectl get deploy -n dmwm
+```
+
+Now that you know which service you want to get restarted, you can restart all the PODs with the following command (where deployment-name would be, for instance, `reqmgr2`):
+```
+kubectl rollout restart deploy <deployment-name> -n dmwm
+```
+
+## and similar for CouchDB
+kubectl delete -f $HOME/private/cmsweb-deploy/CMSKubernetes/kubernetes/cmsweb/services/couchdb.yaml
 ```
 
 ## Cleaning up your old services
