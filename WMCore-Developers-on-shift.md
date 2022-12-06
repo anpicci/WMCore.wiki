@@ -69,8 +69,12 @@ Possible responsibilities agreed upon in the past, but ones which could not fit 
    * P&R development - 16:00 CERN Time: [zoom](https://cern.zoom.us/j/98086538347)
 
 ## Monitoring we use:
- * WMAgent dashboard: https://monit-grafana.cern.ch/goto/MBjDYqjnz?orgId=11
- * Jobs dashbord: https://monit-grafana.cern.ch/goto/_S1dLqC7z?orgId=11
+ * WMAgent dashboard: https://monit-grafana.cern.ch/d/lhVKAhNik/cms-wmagent-monitoring?orgId=11
+ * Jobs dashbords:
+   * CMS Job monitoring 12 min: https://monit-grafana.cern.ch/d/o3dI49GMz/cms-job-monitoring-12m?orgId=11
+   * CMS Job monitoring 12min bars: https://monit-grafana.cern.ch/d/chVH8ZoGk/cms-job-monitoring-12m-bars?orgId=11
+   * CMS Job Monitoring ES agg data: https://monit-grafana.cern.ch/d/000000628/cms-job-monitoring-es-agg-data-official?orgId=11&refresh=15m
+   * CMS Job Monitoring ES agg data: https://monit-grafana.cern.ch/d/Y08Xu0oGz/cms-job-monitoring-es-agg-data-official-bars?orgId=11&refresh=15m
  * WMStats: https://cmsweb.cern.ch/wmstats/index.html
  * The place to check/maintain the list of all currently active agents, is the following GH project board: https://github.com/dmwm/WMCore/projects/5
  * The place where to check the latest WMAgent versions/releases is the following project board: https://github.com/dmwm/WMCore/projects/29
