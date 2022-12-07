@@ -13,6 +13,16 @@ https://github.com/dmwm/WMCore/issues/10659#issuecomment-918547140
 
 
 ### 1. Inject DMWM + Integration
+   - before even start injecting, first do check the WMCore services' tags currently deployed. Use the following list if URLS:
+      * https://cmsweb-testbed.cern.ch/reqmgr2/data/info
+      * https://cmsweb-testbed.cern.ch/ms-transferor/data/info
+      * https://cmsweb-testbed.cern.ch/ms-monitor/data/info
+      * https://cmsweb-testbed.cern.ch/ms-output/data/info
+      * https://cmsweb-testbed.cern.ch/ms-rulecleaner/data/info
+      * https://cmsweb-testbed.cern.ch/ms-unmerged/data/info
+      * https://cmsweb-testbed.cern.ch/wmstatsserver/data/info
+      * https://cmsweb-testbed.cern.ch/t0_reqmon/data/info
+
    - create a proxy:
 ```
 export X509_USER_PROXY=`pwd`/x509up_u$UID
