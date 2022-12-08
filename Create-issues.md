@@ -24,4 +24,4 @@ Note that tickets with "High effort" label should be broken down into smaller ti
 
 In addition to the effort estimation labels, there is a big set of predefined labels helping to better identify and characterize an issue. The following two in particular are having a special meaning and are supposed to be set again by WMCore Team:
 * **Further Discussion**: The request is in an initial stage during which further discussions with the Team requesting it or within WMCore are needed in order to better understand/set all feature requirements. 
-* **Revision Needed**: The requested feature has been created with requirements or refer to a use case which are no longer valid due to  system evolution. The current need and the set of new requirements must be reassessed in communication with the feature requestor.    
+* **Revision Needed**: The requested feature has been created with requirements or refer to a use case which may be no longer valid due to  system evolution. The current need and the set of new requirements must be reassessed in communication with the feature requestor.    
