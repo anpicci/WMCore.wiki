@@ -263,7 +263,6 @@ kubectl get deploy -n dmwm
 Now that you know which service you want to get restarted, you can restart all the PODs with the following command (where deployment-name would be, for instance, `reqmgr2`):
 ```
 kubectl rollout restart deploy <deployment-name> -n dmwm
-```
 
 ## and similar for CouchDB
 kubectl delete -f $HOME/private/cmsweb-deploy/CMSKubernetes/kubernetes/cmsweb/services/couchdb.yaml
