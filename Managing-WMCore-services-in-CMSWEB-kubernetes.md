@@ -243,7 +243,7 @@ Error from server (NotFound): secrets "dmwm-keys-secrets" not found
 ```
 you need to contact the CMSWEB/HTTP team, such that they can install this key in the cluster.
 
-NOTE: if you ever need to re-deploy the secret, e.g. you change the credentials or add/change some parameters, you can still use `deploy-secrets.sh` script, but after you only need to restart your service pod using this command:
+NOTE: if you ever need to re-deploy any of the secrets, e.g. you change the credentials or add/change some configuration parameters, you can use the `deploy-secrets.sh` script. Keep in mind that a manual restart of the service is required, to ensure that the new configuration/secrets is properly loaded:
 ```
 # get list of pods
 kubectl -n dmwm get pods
