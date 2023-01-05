@@ -215,8 +215,8 @@ serviceList="reqmgr2 \
              workqueue \
              reqmon \
              reqmon-tasks \
-             t0reqmon \
-             t0reqmon-tasks"
+             t0_reqmon \
+             t0_reqmon-tasks"
 ```
 
 Then, having a clone of the CMSKubernetes repository, you can deploy all their **secrets** with:
