@@ -1,0 +1,2 @@
+- [WMStats overview](https://github.com/dmwm/WMCore/wiki/WMStats)
+- [WMStats details](https://github.com/dmwm/WMCore/wiki/WMStatsDetails)
