@@ -1,5 +1,5 @@
 ## WMStats info
-This document summaries different topics about WMStats server following [issue#11411](https://github.com/dmwm/WMCore/issues/11411). Below is a list of action items required for design discussion:
+This document summarizes different topics about WMStats server following [issue#11411](https://github.com/dmwm/WMCore/issues/11411). Below is a list of action items required for design discussion:
 - **[DONE]** current data stored in the database (including required vs likely non-required data)
 - **[DONE]** how data gets published to the wmstats database
 - **[DONE]** functionalities provided by WMStats (e.g., ACDC creation)
@@ -25,7 +25,7 @@ https://cmsweb-testbed.cern.ch/wmstatsserver/data/jobdetail/tivanov_TC_6Tasks_Sc
 ```
 The WMStats server APIs are defined in [RestApihub.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMStats/Service/RestApiHub.py)
 
-It fetches stores and fetches the data from underlying CouchDB. The CouchDB stores unstructured or semi-structured data in JSON data-format and does not impose any schema for stored data. Therefore, the data structure of stored data is driven by external services, e.g. the WMAgent info can be obtained via this URL call:
+It stores and fetches the data from underlying CouchDB. The CouchDB stores unstructured or semi-structured data in JSON data-format and does not impose any schema for stored data. Therefore, the data structure of stored data is driven by external services, e.g. the WMAgent info can be obtained via this URL call:
 ```
 https://cmsweb.cern.ch:8443/couchdb/wmstats/_design/WMStatsErl7/_view/agentInfo
 ```
@@ -34,27 +34,30 @@ while workflow information can be obtained as following:
 scurl -s -X POST -H "Content-type: application/json" -d '{"keys": ["pdmvserv_task_HIG-RunIISummer20UL17NanoAODv9-11966__v1_T_221220_021143_6816"]}' "https://cmsweb.cern.ch:8443/couchdb/reqmgr_workload_cache/_all_docs?include_docs=True" | jq
 
 ```
-The CouchDB `reqmgr_workload_cache` database stores high level description of workflow, while other parts of information come from wmstats couchdb database, mostly related to workflow evolution tasks and jobs, see
+The CouchDB `reqmgr_workload_cache` database stores high level description of workflow, while other parts of information come from wmstats couchdb database, mostly related to workflow evolution of tasks and jobs, see
 [DataCacheUpdate.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMStats/CherryPyThreads/DataCacheUpdate.py#L33).
 
 In both cases above the structure of stored documents is defined somwwhere in WMCore code base. Said that, the structure among documents within single collection of documents remain the same, e.g. all workflows documents will have common keys/values, but not all keys are mandatory. For example, `Task` sub-structure of workflow document only appear if there are tasks in given workflow, but it may be skipped if they do not exist.
 
 ### How data gets published to the WMStats database
-The WMStats database resides in CouchDB and called `reqmgr_workload_cache`. The data flows to this database comes from ReqMgr2 service which insert the initial data about request workflows, and later are updated by ReqMgr2 (during request's transitions), GlobalWorkqueue and WMAgent. The workflow JSON document comes from an initial standard spec. see [StdSpecs](https://github.com/dmwm/WMCore/tree/master/src/python/WMCore/WMSpec/StdSpecs) area. Each workflow request is create via ReqMgr service which provides create/update methods, see [Request.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/ReqMgr/Service/Request.py). For more information about data flow in CouchDB please refer to this [graph](https://github.com/dmwm/WMCore/wiki/CouchDB-Diagram).
+The WMStats database resides in CouchDB and it is called `wmstats`. This wmstats database is populated by WMAgent, either by POSTing workflow summary or by replicating job/fwjr information from the agent local CouchDB to central CouchDB.
+On what concerns the workflow description, it is stored in the `reqmgr_workload_cache` CouchDB database. Which is populated by end users (e.g. Unified, McM, users creating workflows) and also updated by some systems, like MicroServices and Global WorkQueue. The workflow JSON document comes from an initial standard spec. see [StdSpecs](https://github.com/dmwm/WMCore/tree/master/src/python/WMCore/WMSpec/StdSpecs) area. Each workflow request is create via ReqMgr2 service which provides create/update methods, see [Request.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/ReqMgr/Service/Request.py). For more information about data flow in CouchDB please refer to this [graph](https://github.com/dmwm/WMCore/wiki/CouchDB-Diagram).
+
+The WMStats web-server consumes both wmstats and reqmgr_workload_cache, and stores it all in the in-memory data cache. 
 
 ### Functionalities provided by WMStats UI server
-The WMStats UI server provide the following functionalities:
+The WMStats UI server provides the following functionalities:
 - list all known workflows in a system along with their aggregation information such as number of processed events, lumis, failure rate etc
-- current status of all WMAgents
+- current status of all WMAgents and central services
 - aggregated information about Campaigns, Sites, CMSSW releases and WMAgents
-- Infomration about failures in various requests
+- Information about failures in various requests
 - information about logs of individual requests
-- various search and filter capabilities about requests, campaings, sites, releases, etc.
+- various search and filter capabilities about requests, campaigns, sites, releases, etc.
 
 #### WMStats code base and APIs
 
 ##### WMStats reader
-The wmstats server code comes from
+The wmstats server in-memory data cache code comes from
 [DataCacheUpdate.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/WMStats/CherryPyThreads/DataCacheUpdate.py)
 module which calls
 [WMStatsReader.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/Services/WMStats/WMStatsReader.py)
@@ -96,7 +99,7 @@ scurl -s https://cmsweb-test9.cern.ch/couchdb/wmstats/_design/WMStatsErl7/_view/
 ```
 
 ##### WMStats writer
-The [WMStatsWriter.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/Services/WMStats/WMStatsWriter.py) is responsible for writing data to CouchDB. This class is used by different WMCore components like:
+The [WMStatsWriter.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/Services/WMStats/WMStatsWriter.py) is responsible for writing data to CouchDB, as aforementioned, it's not the only way to write documents to it though (replication is the main mechanism). This class is used by different WMCore components like:
 - [CleanCouchPoller](https://github.com/dmwm/WMCore/blob/master/src/python/WMComponent/TaskArchiver/CleanCouchPoller.py)
 - [AgentStatusPoller](https://github.com/dmwm/WMCore/blob/master/src/python/WMComponent/AgentStatusWatcher/AgentStatusPoller.py)
 - [AnalyticsPoller](https://github.com/dmwm/WMCore/blob/master/src/python/WMComponent/AnalyticsDataCollector/AnalyticsPoller.py)
@@ -139,7 +142,7 @@ scurl https://cmsweb.cern.ch:8443/couchdb/wmstats/_design/WMStatsErl | jq
   }
 }
 ```
-Here the designdocname is `WMStatsErl`, the view name is `requestAgentUrl`. Each view has `map` and `reduce` section of the document. The `map` stores the map function which can be either written in JavaScript or Erlang (the language CouchDB is written), while `reduce` provides reduce function used together with a given map, and it can be skipped.
+Here the designdocname is `WMStatsErl`, the view name is `requestAgentUrl`. Each view has a `map` (and sometimes a `reduce` function) section of the document. The `map` stores the map function which can be either written in JavaScript or Erlang (the language CouchDB is written), while `reduce` provides reduce function used together with a given map, and it can be skipped.
 
 To list all docs in given view we do:
 ```
@@ -168,7 +171,7 @@ scurl -s -X POST -H "Content-type: application/json" -d '{"keys": ["pdmvserv_tas
 ### Data structure of the data loaded into WMStats
 The WMStats UI server gets its data from WMStats cache server. The latter provides full list of JSON docs as single list which leads to significant size of the payload data. 
 
-A single WMStats JSON record is quite large and its data structure can be seen over [here](https://gist.github.com/vkuznet/23bf413e303cf2ca2cfafd2e06b22641). It consists of various attributes describing current workflow state, e.g. its name, prepID, Tasks, etc. All attributes follow CamelCase naming convention exept AgentJobInfo which mixes CamelCase with underscores naming conventions, e.g.
+A single WMStats JSON record is quite large and its data structure can be seen over [here](https://gist.github.com/vkuznet/23bf413e303cf2ca2cfafd2e06b22641). It consists of various attributes describing current workflow state, e.g. its name, prepID, Tasks, etc. All attributes follow CamelCase naming convention except AgentJobInfo which mixes CamelCase with underscores naming conventions, e.g.
 ```
     "AgentJobInfo": {
       "cmsgwms-submit6.fnal.gov": {
@@ -192,11 +195,11 @@ The production WMStats server data is quite large, e.g.
 scurl -s https://cmsweb.cern.ch/wmstatsserver/data/requestcache
 ```
 takes 1.5 min to fetch and its size is around 300MB. Loading such large JSON into RAM will require at least 2-3 times of JSON size regardless of underlying language. Therefore, such HTTP call not only blocks the FE, but also introduces significant overhead on client side (WMStats UI). Therefore, it is desired to modify WMStats server to provide the following:
-- Chnage its requestcache API to return subset of data using idx/limit, a.k.a pagination, e.g. return only 10 records
+- Change its requestcache API to return subset of data using idx/limit, a.k.a pagination, e.g. return only 10 records
 - change requestcache API to provide ndjson format to support data streaming
 - allow gzip encoding in HTTP request
 
-Also, the WMStats UI server needs to show aggregated data such as job, event, lumi progress, failure rate, etc. These metrics are calculated via JavaScript functions residing in WMStats UI server, see [WMStats/_attachments/js/Views](https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Views) area for all functions. Such calculations are performed all the time on WMStats UI page which leads to additional latencies (which grows with number of existing workflows in a system). It would be more appropriate to shift this functionality to either WMStats cache server or introduce appropriate views within CouchDB, and cache them in WMStats cache server. This will allow to have lightweight implementation of WMStats UI server which will only fetch and display the data.
+Also, the WMStats UI server needs to show aggregated data such as job, event, lumi progress, failure rate, etc. These metrics are calculated via JavaScript functions residing in WMStats UI server (client's browser), see [WMStats/_attachments/js/Views](https://github.com/dmwm/WMCore/tree/master/src/couchapps/WMStats/_attachments/js/Views) area for all functions. Such calculations are performed all the time on WMStats UI page which leads to additional latencies (which grows with number of existing workflows in a system). It would be more appropriate to shift this functionality to either WMStats cache server or introduce appropriate views within CouchDB, and cache them in WMStats cache server. This will allow to have lightweight implementation of WMStats UI server which will only fetch and display the data.
 
 ### New implementation of WMStats UI server
 You may find full proposal about new implementation of WMStats UI server over [here](https://docs.google.com/document/d/1PW3shmxO0pOV5MaAwN_W2xi6Pf_KgADmxyzI_cJ7IIw/edit?usp=sharing)
