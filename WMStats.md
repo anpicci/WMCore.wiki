@@ -1,3 +1,3 @@
-- [WMStats overview](https://github.com/dmwm/WMCore/wiki/WMStats)
+- [WMStats overview](https://github.com/dmwm/WMCore/wiki/WMStats-Overview)
 - [WMStats details](https://github.com/dmwm/WMCore/wiki/WMStats-details)
 - [WMStats proposal](https://github.com/dmwm/WMCore/wiki/WMStats-proposal), summer student project
