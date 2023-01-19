@@ -108,6 +108,9 @@ The [WMStatsWriter.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMC
 - [HeartbeatMonitorBase](https://github.com/dmwm/WMCore/blob/master/src/python/WMcore/REST/HeartbeatMonitorBase.py)
 
 #### CouchDB views
+
+CouchDB contains many design documents, where each design document contains a small set of views. This was designed such that views can be updated and indexed in their own unix process (one unix process for each design document).
+
 In order to understand which views are used we may find them in couchdb log
 ```
 grep _design /data/srv/logs/couchdb/couch.log | grep couchdb.couchdb | grep -v logdb | awk '{print $9,$10}' | head
