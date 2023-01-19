@@ -5,7 +5,7 @@ This document summarizes different topics about WMStats server following [issue#
 - **[DONE]** functionalities provided by WMStats (e.g., ACDC creation)
 - **[DONE]** APIs used to load data into WMStats
 - **[DONE]** data structure of the data loaded into WMStats
-- **[DONE]** weak and/or missing functionalities
+- **[DONE]** Weak and/or missing functionalities
 - **[DONE]** proposal of new WMStats UI server implementation
 
 ### WMStats information
@@ -193,12 +193,18 @@ A single WMStats JSON record is quite large and its data structure can be seen o
         ...
 ```
 
-### weak and/or missing functionalities
-The production WMStats server data is quite large, e.g.
+### Weak and/or missing functionalities
+The production WMStats data is proportional to the number of active requests - requests not archived - in the system, but it can drastically change with failure rate as well, making it hard to project the required cold storage and memory allocation for this service.
+
+The WMStats server REST endpoint `requestcache` provides all the data cached in memory:
 ```
 scurl -s https://cmsweb.cern.ch/wmstatsserver/data/requestcache
 ```
-takes 1.5 min to fetch and its size is around 300MB. Loading such large JSON into RAM will require at least 2-3 times of JSON size regardless of underlying language. Therefore, such HTTP call not only blocks the FE, but also introduces significant overhead on client side (WMStats UI). Therefore, it is desired to modify WMStats server to provide the following:
+An example of metrics for this endpoint, with 11k active requests in the system, is:
+* it takes 16 seconds to transfer 50.2MB of data over the network, allocating 251MB worth of data in disk (in JSON format); or
+* or it takes 24 seconds to transfer 6.5MB of data over the network, allocating 21MB worth of data in disk (in GZIP format).
+
+Loading such large JSON into RAM will require at least 2-3 times of JSON size, regardless of underlying language. Therefore, such HTTP call not only blocks the FE, but also introduces significant overhead on client side (WMStats UI). Therefore, it is desired to modify WMStats server to provide the following:
 - Change its requestcache API to return subset of data using idx/limit, a.k.a pagination, e.g. return only 10 records
 - change requestcache API to provide ndjson format to support data streaming
 - allow gzip encoding in HTTP request
