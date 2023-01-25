@@ -24,3 +24,12 @@ Unit Testing:  kubernetes/cmsweb/monitoring/prometheus/rules/reqmgr2.test
 ```
 
 Once everything is looking well on our side, we make a pull request for the CMSKubernetes repository, and ask the HTTP team to deploy these changes to CMSWEB.
+
+# Querying Monit and AlertManager
+
+In some use cases it is much more useful to fetch all the alerts as uploaded to monit in the form of a `.json` file rather than working with the monitoring page itself (e.g. https://cms-monitoring.cern.ch/alertmanager/#/alerts?receiver=dmwm-admins&filter={service%3D%22ms-rulecleaner%22} )
+
+For this, any machine behind the CERN firewall can be used with standard tools for making the HTTP calls. Here is an example of fetching all alarms produced by a particular service and sent to a single group:
+```
+curl -o MSRulecleanerAlarms.json  http://cms-monitoring.cern.ch:30093/api/v2/alerts\?receiver=dmwm-admins\&service=ms-rulecleaner
+``` 
