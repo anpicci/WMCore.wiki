@@ -1,5 +1,7 @@
 This wiki will list the RESTP APIs for all WMCore Microservices. They return data in json, so it requires the header "Accept: application/json" to be set.
 
+- [MSPileup APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#mspileup-rest-apis)
+
 # MSTransferor REST APIs
 This microservice is responsible for the workflow input data placement. It has CouchDB as a backend database, where it persists the workflow transfers summary and keeps updating the transfers completion in specified intervals. Once all the data placement requests have been made, the workflow is moved to the next status `staging`.
 
