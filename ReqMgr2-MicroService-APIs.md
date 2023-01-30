@@ -1,5 +1,6 @@
 This wiki will list the RESTP APIs for all WMCore Microservices. They return data in json, so it requires the header "Accept: application/json" to be set.
 
+- [MSTransferor APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#mstransferor-rest-apis)
 - [MSPileup APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#mspileup-rest-apis)
 
 # MSTransferor REST APIs
