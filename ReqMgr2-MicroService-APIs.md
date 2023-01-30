@@ -1,8 +1,9 @@
 This wiki will list the RESTP APIs for all WMCore Microservices. They return data in json, so it requires the header "Accept: application/json" to be set.
 
-- [MSOutput APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#msoutput-rest-apis)
-- [MSMonitoring APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#msmonitor-rest-apis)
 - [MSTransferor APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#mstransferor-rest-apis)
+- [MSMonitoring APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#msmonitor-rest-apis)
+- [MSOutput APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#msoutput-rest-apis)
+- [MSUnmerged APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#msunmerged-rest-apis)
 - [MSPileup APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#mspileup-rest-apis)
 
 # MSTransferor REST APIs
@@ -129,7 +130,7 @@ An example of a curl command to read the agent configuration is:
 curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-unmerged/data/info?rse=T2_IT_Rome&detail=true
 ```
 
-### MSPileup REST APIs
+# MSPileup REST APIs
 This micro-service is responsible for handling Premix pileup data. It has the following REST APIs:
 
 ### HTTP GET APIs
