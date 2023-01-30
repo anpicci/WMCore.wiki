@@ -123,3 +123,55 @@ An example of a curl command to read the agent configuration is:
 ```
 curl --cert $X509_USER_CERT --key $X509_USER_KEY -X GET https://cmsweb.cern.ch/ms-unmerged/data/info?rse=T2_IT_Rome&detail=true
 ```
+
+### MSPileup REST APIs
+This micro-service is responsible for handling Premix pileup data. It has the following REST APIs:
+
+### HTTP GET APIs
+These set of APIs are used to fetch pileup data from the micro-service. The main endpoint is `/ms-pileip/data/access`, e.g.
+```
+curl -v "http://localhost:8249/ms-pileup/data/access?pileupName=pileup"
+curl -v "http://localhost:8249/ms-pileup/data/access?campaign=Campaign"
+```
+and, we can use filters to extract certain fields from the doc, e.g.
+```
+curl -v "http://localhost:8249/ms-pileup/data/access?pileupName=pileup&filters=["campaigns", "pileupType"]"
+```
+
+### HTTP POST APIs
+The POST APIs have several roles:
+- create document in MSPileup service
+```
+curl -v -X POST -H "Content-type: application/json" -d '{"bla":1}' \
+       http://localhost:8249/ms-pileup/data/access
+```
+
+- fetch data via provided JSON query (spec)
+```
+curl -v -X POST -H "Content-type: application/json" \
+       -d '{"query":{"pileupName":"bla"}}' \
+       http://localhost:8249/ms-pileup/data/access
+```
+
+- fetch data by using query and filters
+```
+curl -v -X POST -H "Content-type: application/json" \
+       -d '{"query":{"pileupName": "bla"}, "filters":["campaigns"]}' \
+        http://localhost:8249/ms-pileup/data/access
+```
+
+### HTTP PUT APIs
+The PUT HTTP API are used to update specific data in MSPileup service, e.g.
+```
+curl -v -X PUT -H "Content-type: application/json" -d '{"bla":1}' \
+        http://localhost:8249/ms-pileup/data/access
+```
+
+### HTTP DELETE APIs
+The DELETE APIs are used to delete specific data in MSPileup service, e.g.
+```
+curl -v -X DELETE -H "Content-type: application/json" -d '{"bla":1}' \
+        http://localhost:8249/ms-pileup/data/access
+curl -v -X DELETE -H "Content-type: application/json" -d '{"pileupName":"pileup"}' \
+        http://localhost:8249/ms-pileup/data/access
+```
