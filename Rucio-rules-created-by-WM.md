@@ -46,8 +46,8 @@ Some of the common TAPE rule attributes are:
 
 Some datatiers are configured not to go do TAPE (according to the Unified configuration). In addition, note that RelVal has TAPE data placement disabled in the configuration.
 
-### Configurable output data placement
-Workflows can be assigned such that an intermediate output data placement is performed by WMAgent, at the container level.
+### WMAgent container-level rules
+This is configurable at the workflow level, during workflow assignment. If this is enabled, then an intermediate output data placement is performed by WMAgent, at the container level.
 
 Some of the common container-level rule attributes are:
 * `activity`: Production Output
