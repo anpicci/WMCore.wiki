@@ -71,6 +71,6 @@ Some of the common dataset-level rule attributes are:
 
 ### Pre-production / testbed system
 For our testbed cluster, this setup is pretty similar, other than:
-* data created by WMAgent and injected into Rucio integration uses the `wma_test` account, instead of `wma_prod`;
+* data created by WMAgents is injected into Rucio integration, using the `wma_test` account instead of `wma_prod`;
 * input data placement is - at this very moment - still using Rucio production server;
-* output data placement is - at this very moment - using the Rucio integration server (thus, not really functional due to the small amount of RSEs and Test RSEs);
+* output data placement is - at this very moment - using the Rucio integration server (thus, not really functional due to the small amount of RSEs, Test RSEs and perhaps lack of attributes);
