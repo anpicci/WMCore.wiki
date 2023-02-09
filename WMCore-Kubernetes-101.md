@@ -190,6 +190,7 @@ it will download an application called `sops`, which will be used to decrypted s
 
 # Deploying CouchDB in the dev kubernetes cluster
 [NOTE: this section is likely not relevant, given that kubernetes clusters are created and the HTTP team performs the initial setup, including namespace and secrets creation]
+
 These steps are specific to CouchDB deployment in Kubernetes, which for the moment is only performed for the **dev** environment, while testbed and production remain in dedicated VMs and based on RPM deployment.
 
 Note that two different CouchDB images have been created (bringing in a different stack):
@@ -272,6 +273,7 @@ couchdb-858d54c457-7sk8v   1/1     Running   0          12h
 
 # Deploying MongoDB in kubernetes cluster
 [NOTE: with microservices using MongoDBAaS, this step is no longer required and this service is provided by the HTTP team (together with Panos)]
+
 Until we start using MongoDBaaS for ms-output, ms-output-mongo needs to be deployed in the k8s test clusters.
 
 Since it does not use the standard cmsweb tag, we need to deploy it with the "latest" tag instead.
