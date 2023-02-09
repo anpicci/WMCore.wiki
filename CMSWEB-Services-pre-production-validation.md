@@ -1,6 +1,6 @@
 ### 0. Create your working dir:
 ```
-vcamp='HG1912'
+vcamp='WMCv2.1.7_2302'
 mkdir validation_$vcamp
 cd validation_$vcamp
 wget https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/inject-test-wfs.py
@@ -34,8 +34,8 @@ ls -la $X509_USER_PROXY
 agent='vocms0193'
 centServ='cmsweb-testbed.cern.ch'
 cat > injection_${vcamp}_tivanov.sh << EOF
-python inject-test-wfs.py -u https://$centServ -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-${agent} -a DMWM_Test -p ${vcamp}_Val_Todor_v1 -m DMWM |tee -a  injection_${vcamp}_tivanov_dmwm.log
-python inject-test-wfs.py -u https://$centServ -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-${agent} -a DMWM_Test -p ${vcamp}_Val_Todor_v1 -m Integration |tee -a  injection_${vcamp}_tivanov_int.log
+python3 inject-test-wfs.py -u https://$centServ -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-${agent} -a DMWM_Test -p ${vcamp}_Val_Todor_v1 -m DMWM |tee -a  injection_${vcamp}_tivanov_dmwm.log
+python3 inject-test-wfs.py -u https://$centServ -c ${vcamp}_Val -r ${vcamp}_Val -t testbed-${agent} -a DMWM_Test -p ${vcamp}_Val_Todor_v1 -m Integration |tee -a  injection_${vcamp}_tivanov_int.log
 EOF
 
 . ./injection_${vcamp}_tivanov.sh
