@@ -17,7 +17,7 @@ Several DEV clusters have been allocated to the WMCore team, however, we still h
 | cmsweb-test10 | Valentin |
 
 
-# List of services and images that need to be provided from WMCore
+# List of WMCore services and images
 A current list of services - and docker images - that need to be provided from the WMCore project is:
 ```
 reqmgr2
@@ -64,7 +64,7 @@ kubectl get pods -n dmwm
 ```
 
 
-# Listing secret names in a namespace
+# Listing secret names
 To list all the secrets available in a given kubernetes namespace, you can execute the following command(or change `dmwm` by the namespace you want):
 ```
 kubectl get secrets -n <NAMESPACE>
@@ -89,7 +89,7 @@ kubectl get secret rucio-secrets -n dmwm -o go-template='{{range $k,$v := .data}
 ```
 
 
-# Listing all the service names in a given namespace
+# Listing all the service names
 You can retrieve the service names available under a given namespace with the following command:
 ```
 kubectl get deploy -n <NAMESPACE>
@@ -182,7 +182,7 @@ Finally, you can now execute the following script to push your local up-to-date 
 ./scripts/deploy-secrets.sh <NAMESPACE> <SERVICE_NAME> <PATH_TO_SERVICES_CONFIG_ROOT_DIRECTORY>
 e.g.:
 ./scripts/deploy-secrets.sh dmwm reqmgr2 $HOME/private/cmsweb-deploy/services_config
-./scripts/deploy-secrets.sh dmwm rucio $HOME/private/cmsweb-deploy/services_config  # for rucio-secrets
+./scripts/deploy-secrets.sh dmwm rucio $HOME/private/cmsweb-deploy/services_config  ; for rucio-secrets
 ```
 
 it will download an application called `sops`, which will be used to decrypted secrets and deploy them into k8s. Check the logs to see if there were any errors. 
@@ -249,7 +249,7 @@ To use this script to deploy your couchdb secrets you will use it like this:
 cd $HOME/CMSKubernetes/kubernetes/cmsweb/
 ./scripts/deploy-secrets.sh <namespace> <service> <path to configuration files>
 
-# for example to deploy couchdb secret files we perform
+; for example to deploy couchdb secret files we perform
 ./scripts/deploy-secrets.sh couchdb couchdb /<path>/services_config
 ```
 The `deploy-secrets.sh` scripts will take care of how properly decrypt encrypted files if they exist in your service area,
