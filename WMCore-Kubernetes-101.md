@@ -47,7 +47,7 @@ Note that the following two services are still provided in specific VMs (excepti
  * CouchDB
 
 
-# WMCore Dockefiles
+# WMCore Dockerfiles
 For CMSWEB services, which WMCore services belongs to, we keep all Dockerfiles in the following repository area: https://github.com/dmwm/CMSKubernetes/tree/master/docker 
 
 Each individual directory is named by the service name, e.g. `reqmgr2` is for ReqMgr2 WMCore service. These directories contain at least the relevant Dockerfile, but they might contain additional auxiliary files used during the docker build process. 
