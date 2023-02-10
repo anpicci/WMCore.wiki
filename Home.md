@@ -25,14 +25,16 @@ The following pages contain detailed information about the different projects an
 
 ### [[WMStats | WMStats]]
 
-## Some MicroServices documentation
+## MicroServices documentation
 
-This section lists some important MicroService links, currently including the MSTransferor, MSMonitor and MSOutput components.
+Microservices are also key elements in the Workload Management system. Documentation for the existent microservices follows.
 
-* [[MicroServices REST APIs | ReqMgr2-MicroService-APIs]]
 * [[MicroService Transferor | ReqMgr2-MicroService-Transferor]]
 * [[MicroService Monitor | ReqMgr2-MicroService-Monitor]]
 * [[MicroService Output | ReqMgr2-MicroService-Output]]
+* [[MicroService Unmerged | ReqMgr2-MicroService-Unmerged]]
+* [[MicroService RuleCleaner | ReqMgr2-MicroService-RuleCleaner]]
+* [[MicroService Pileup | ReqMgr2-MicroService-Pileup]]
 
 ## Some important logics and concept on the system.
 
@@ -64,7 +66,7 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[Store result requests | StoreResults-requests]]
 * [[ReqMgr2 APIs | Request-Manager-(ReqMgr2)-REST-APIs]]
 * [[WMStats APIs | WMStats-Server-REST-APIs]]
-* [[ReqMgr2 MicroService APIs | ReqMgr2-MicroService-APIs]] (not yet in production)
+* [[ReqMgr2 MicroService APIs | ReqMgr2-MicroService-APIs]]
 
 ## Operations-related documents
 * [[various operation documents | https://twiki.cern.ch/twiki/bin/view/CMSPublic/CompOpsWorkflowTeam]]
@@ -100,7 +102,6 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 ## Issue tracking and release procedure
 * [[Tagging and Releasing | TaggingAndReleasing]]
 * [[Creating issues | create-issues]]
-* [[release document | release document]]
 
 ## CMS Development Tools and Support
 * [[DMWM tutorial | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/index.html]]
@@ -116,6 +117,8 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 ## On going developments
 
 ### DMWM deployment transition (packaging with PyPi and using docker)
+
+* [[WMCore in Kubernetes | Kubernetes]]
 * [[Improving WMAgent deployment | Improving-WMAgent-deployment]] (temporary transitional plan)
 * [[DWWM packaging with PyPi | DMWM-Packaging-with-PyPi]]
 * [[WMCore with Docker | Docker-and-WMCore]]
@@ -142,14 +145,11 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 ## Miscellaneous
 * [[Building a new python spec file with dependency | Building-a-new-python-spec-file---virtualenv]]
 * [[Profiling the memory usage of a function | Profiling-the-memory-usage-of-a-function]]
-* [[WMCore dependencies on other projects | Package-dependency-by-application]] (need to be updated)
 
 ## Deprecated and/or outdated documents 
 Just keeping them for the information and reference purposed or need to be updated and put in a proper category.
-* [[Request creation requirement | reqmgr2-requirements]]
 * [[How to set up all-in-one test | all-in-one test]]
 * [[BigCouch setup | BigCouch-Setup]]
-* [[Accessing the log files from cmsweb | Accessing-the-log-files-from-cmsweb]]
 * [[Draining Steps | Draining-Steps]]
 * [[Deployment legacy instructions | https://twiki.cern.ch/twiki/bin/viewauth/CMS/WMAgentDeployment]]
 
