@@ -15,7 +15,7 @@ The following table lists the CMSWEB environment, the kubernetes cluster name an
 | develop | test[1-13] | test |
 
 
-# Development clusters allocated to the DMWM team
+## Development clusters allocated to the DMWM team
 Several DEV clusters have been allocated to the WMCore team, however, we still have to organize and allocate those resources within our team. Kubernetes clusters dedicated to WMCore are:
 
 | Cluster name | Developer |
@@ -55,6 +55,33 @@ Each individual directory is named by the service name, e.g. `reqmgr2` is for Re
 WMCore have two distinct docker areas:
 - `docker/xxx`: represents package area based on the RPM images;
 - `docker/pypy/xxx`: while this area is based on the PyPi deployment approach.
+
+
+## Building Docker images
+Since December 2022, we no longer have to build the WMCore docker images manually. There is a GitHub action workflow that builds for every service provided by WMCore:
+* a PyPi package is build and uploaded
+* the same workflow builds docker image with pip install
+* docker images are uploaded to CERN Registry
+
+This process usually takes less than 15min for all the packages and images. This GH workflow is triggered whenever a new tag is created, except for those used in the Jenkins tests.
+
+However, in case an image needs to be manually built and uploaded, you need to first access a node (your laptop, a VO box, etc) that is running Docker, then login to the CERN Registry with:
+```
+docker login registry.cern.ch
+```
+
+If you are not able to login, then you need to fetch your credentials from CERN Registry. For that, access [CERN Registry](https://registry.cern.ch/harbor/projects/1771/repositories), then on the upper right corner select `Drop Down Box (username)` -> `User Profile` -> `CLI Secret` and copy it to clipboard.
+
+Finally, building one of our WMCore PyPi images from the CMSKubernetes repository:
+```
+cd docker
+
+; now build the dmwm-base image
+docker build -t registry.cern.ch/cmsweb/dmwm-base:pypi-20230110 pypi/dmwm-base
+
+; finally, upload this new image to the registry
+docker push registry.cern.ch/cmsweb/dmwm-base:pypi-20230110
+```
 
 
 # Services configuration
