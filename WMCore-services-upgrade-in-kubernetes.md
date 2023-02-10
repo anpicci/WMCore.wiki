@@ -52,6 +52,8 @@ $ SERVICE_LIST="reqmgr2 \
 This step is only required when there are changes to the services configuration (made to the [services_config](https://gitlab.cern.ch/cmsweb-k8s/services_config) repository, in the relevant branch).
 Once you have defined the list of services to deploy - called as `SERVICE_LIST` from the step above - and that you have cloned and checked out the correct services_config branch, you can deploy their secrets (service configuration and database credentials) with the following command:
 ```
+cd ~/CMSKubernetes/kubernetes/cmsweb
+
 for service in $SERVICE_LIST
 do
   echo "Deploying secrets for $service"
