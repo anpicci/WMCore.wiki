@@ -129,6 +129,26 @@ kubectl rollout restart deploy reqmgr2 -n dmwm
 ```
 
 
+# Connecting to a POD
+If you want to access a container/POD, the following command can be executed to open a bash terminal inside the container:
+```
+kubectl exec -it <POD_NAME> -n <NAMESPACE> bash
+e.g.
+kubectl exec -it ms-monitor-65469d7cc-qgqt5 -n dmwm bash
+```
+
+
+# Getting the logs of a POD
+Logs of a POD can be visualized with the following command:
+```
+kubectl logs <POD_NAME> -n <NAMESPACE>
+e.g.
+kubectl logs ms-monitor-65469d7cc-qgqt5 -n dmwm
+```
+
+which is specially important for replicas that don't manage to start up.
+
+
 # Removing old kubernetes services
 In case you want to permanently stop a given service, such that it does not get automatically restarted, you need to execute the following command:
 ```
