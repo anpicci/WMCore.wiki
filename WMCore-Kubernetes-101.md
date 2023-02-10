@@ -5,6 +5,15 @@ To execute these steps, you will need to access lxplus8.cern.ch, have the cmsweb
 * `couchdb`: only commissioned in our development clusters (testX). Production and integration still rely on this service running in specific VMs.
 
 
+# Environment names mapping
+The following table lists the CMSWEB environment, the kubernetes cluster name and the services configuration branch name.
+| Environment name | Cluster name | Configuration branch |
+| ------------ | --------- |
+| prod | prod | prod |
+| testbed | preprod | preprod |
+| develop | test[1-13] | test |
+
+
 # Development clusters allocated to the DMWM team
 Several DEV clusters have been allocated to the WMCore team, however, we still have to organize and allocate those resources within our team. Kubernetes clusters dedicated to WMCore are:
 
@@ -18,7 +27,7 @@ Several DEV clusters have been allocated to the WMCore team, however, we still h
 
 
 # List of WMCore services and images
-A current list of services - and docker images - that need to be provided from the WMCore project is:
+The current list of services - and docker images - that need to be provided from the WMCore project is:
 ```
 reqmgr2
 workqueue
@@ -31,6 +40,11 @@ reqmgr2ms-rulecleaner
 reqmgr2ms-unmerged
 reqmgr2ms-pileup
 ```
+
+Note that the following two services are still provided in specific VMs (exception for the development environment, which also has these in kubernetes):
+ * acdcserver (deployed as a CouchApp)
+ * CouchDB
+
 
 # WMCore Dockefiles
 For CMSWEB services, which WMCore services belongs to, we keep all Dockerfiles in the following repository area: https://github.com/dmwm/CMSKubernetes/tree/master/docker 
