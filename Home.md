@@ -16,13 +16,9 @@ If you are a non-developer, this will give you basic overview on WMAgent System.
 The following pages contain detailed information about the different projects and how they work.
 
 * [[WM Overview | WMOverview]]
-
 * [[WMAgent | WMAgent]]
-
 * [[ReqMgr | Request-Manager]]
-
 * [[WorkQueue | WorkQueue]]
-
 * [[WMStats | WMStats]]
 
 ## MicroServices documentation
