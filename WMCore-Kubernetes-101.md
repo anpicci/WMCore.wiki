@@ -7,8 +7,9 @@ To execute these steps, you will need to access lxplus8.cern.ch, have the cmsweb
 
 # Environment names mapping
 The following table lists the CMSWEB environment, the kubernetes cluster name and the services configuration branch name.
+
 | Environment name | Cluster name | Configuration branch |
-| ------------ | --------- |
+| ------------ | --------- | --------- |
 | prod | prod | prod |
 | testbed | preprod | preprod |
 | develop | test[1-13] | test |
