@@ -168,11 +168,6 @@ kubectl delete pod -n <NAMESPACE> --wait=false <NAME_OF_THE_POD>
 ; note that the --wait=false will execute a non-blocking command
 ```
 
-An specific example of a CouchDB restart can be:
-```
-kubectl delete -f $HOME/private/cmsweb-deploy/CMSKubernetes/kubernetes/cmsweb/services/couchdb.yaml
-```
-
 
 # Restarting all the replicas for a given service
 If you push in configuration or secret changes to a given service, you will need to restart all the replicas/PODs such that the new configuration gets properly loaded by the services. For that, you can execute the following command:
