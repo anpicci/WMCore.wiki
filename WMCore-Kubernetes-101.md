@@ -95,9 +95,21 @@ On what concerns the services configuration and secret files, stored in the [ser
 You need to:
 1. log in to lxplus8.cern.ch
 2. load an openstack token with `export OS_TOKEN=$(openstack token issue -c id -f value)`
-3. and export the correct cluster configuration to KUBECONFIG, e.g. 
+3. and export the correct cluster configuration to KUBECONFIG.
+
+For **production**:
 ```
-export KUBECONFIG=/afs/cern.ch/user/a/amaltaro/private/cmsweb/config.cmsweb-k8s-services-testbed
+export KUBECONFIG=$workPath/users_config/config.prod/config.cmsweb-k8s-services-prod
+```
+
+For **testbed**:
+```
+export KUBECONFIG=$workPath/users_config/config.preprod/config.cmsweb-k8s-services-testbed
+```
+
+For **development** cluster(s) (you need to define the proper testX cluster below):
+```
+export KUBECONFIG=$workPath/users_config/config.test1/config.cmsweb-test1
 ```
 
 Now you should be able to check which PODs and services are running in the kubernetes cluster that you loaded. To list all the DMWM pods, run:
