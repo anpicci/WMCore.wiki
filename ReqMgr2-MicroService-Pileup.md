@@ -68,9 +68,9 @@ This task is supposed to iterate over all the MongoDB documents, fetch the curre
 A short algorithm for it can be described as follows:
 1. Read pileup document from MongoDB with filter `active=true`
 2. For each rule id in `rulesList`:
-2.a. query Rucio for that rule id and fetch its state (e.g.: `afd122143kjmdskj`)
-2.b. if state=OK, log that the rule has been satisfied and add that RSE to the `currentRSEs` (unique)
-2.c. otherwise, calculate the rule completion based on the 3 locks_* field
+* query Rucio for that rule id and fetch its state (e.g.: `afd122143kjmdskj`)
+* if state=OK, log that the rule has been satisfied and add that RSE to the `currentRSEs` (unique)
+* otherwise, calculate the rule completion based on the 3 locks_* field
 3. now that all the known rules have been inspected, persist the up-to-date pileup doc in MongoDB
 
 ### Inactive pileup task
@@ -78,10 +78,10 @@ This task is supposed to look at pileup documents that have been set to inactive
 A short algorithm for it can be described as follows:
 1. Read pileup document from MongoDB with filter `active=false`
 2. for each DID and Rucio account, get a list of all the existent rules
-2.a. make a Rucio call to delete that rule id, then:
-2.a.i. remove the rule id from `rulesList` (if any) and remove the RSE name from `currentRSEs` (if any)
+* make a Rucio call to delete that rule id, then:
+  * remove the rule id from `rulesList` (if any) and remove the RSE name from `currentRSEs` (if any)
 3. make a log record if the DID + Rucio account tuple does not have any existent rules
-3.a. and set `rulesList` and `currentRSEs` to an empty list
+  * and set `rulesList` and `currentRSEs` to an empty list
 4. once all the relevant rules have been removed, persist an up-to-date version of the pileup data structure in MongoDB
 
 ### Active pileup task
@@ -91,25 +91,25 @@ There are two possible candidates for this implementation, as listed below.
 
 **CANDIDATE 1:**
 1. Read pileup document from MongoDB with filter `active=true`
-3. if `expectedRSEs` is different than `currentRSEs`, then further data placement is required (it's possible that data removal is required!)
-4. for each `expectedRSEs` not in `currentRSEs`:
-4.a. check if there is an ongoing Rucio rule for that DID + Rucio account + RSE (we might want to remove RSE from this call?)
-4.b. if there is a Rucio rule, then ensure that it's listed under `rulesList`, otherwise add it
-4.c. if there is none, then a new rule needs to be created. First, check whether the RSE has enough space available for that
-4.c.i. if it does, create the rule and append the rule id to `rulesList`
-4.c.ii. otherwise, make a log record saying that there is not enough space
-5. once all the relevant rules have been created, persist an up-to-date version of the pileup data structure in MongoDB
+2. if `expectedRSEs` is different than `currentRSEs`, then further data placement is required (it's possible that data removal is required!)
+3. for each `expectedRSEs` not in `currentRSEs`:
+* check if there is an ongoing Rucio rule for that DID + Rucio account + RSE (we might want to remove RSE from this call?)
+* if there is a Rucio rule, then ensure that it's listed under `rulesList`, otherwise add it
+* if there is none, then a new rule needs to be created. First, check whether the RSE has enough space available for that
+  * if it does, create the rule and append the rule id to `rulesList`
+  * otherwise, make a log record saying that there is not enough space
+4. once all the relevant rules have been created, persist an up-to-date version of the pileup data structure in MongoDB
 
 **CANDIDATE 2:**
 1. Read pileup document from MongoDB with filter `active=true`
 2. for each DID and Rucio account, get a list of all the existent rules
-2.a. if the rule RSE name is in `expectedRSEs`, then add the rule id in `rulesList` (keeping uniqueness)
-2.b. elif the rule RSE name is in `currentRSEs`, then (this rule should no longer exist):
-2.b.i. make a Rucio call to delete this rule, remove the RSE from `currentRSEs` and remove the rule id from `rulesList` (if any)
-2.c. else - thus RSE not in `expectedRSEs` nor in `currentRSEs` - it means that the rule has been created by someone else, delete it!
-2.c.i. make a Rucio call to delete this rule and delete the rule id from `rulesList` (if any)
+* if the rule RSE name is in `expectedRSEs`, then add the rule id in `rulesList` (keeping uniqueness)
+* elif the rule RSE name is in `currentRSEs`, then (this rule should no longer exist):
+  * make a Rucio call to delete this rule, remove the RSE from `currentRSEs` and remove the rule id from `rulesList` (if any)
+* else - thus RSE not in `expectedRSEs` nor in `currentRSEs` - it means that the rule has been created by someone else, delete it!
+  * make a Rucio call to delete this rule and delete the rule id from `rulesList` (if any)
 3. for each RSE in `expectedRSEs` that does not have an ongoing rule and/or that is not listed under `currentRSEs`
-3.a. create a new rule for the DID + Rucio account + RSE and add the rule id to the `rulesList` list
+* create a new rule for the DID + Rucio account + RSE and add the rule id to the `rulesList` list
 4. once rules have been removed or created, persist an up-to-date version of the pileup data structure in MongoDB
 
 These candidates need to be further discussed and a decision made.
@@ -118,12 +118,17 @@ These candidates need to be further discussed and a decision made.
 NOTE: this sub-section can be removed once we know these answers.
 
 Q.1: what is the definition of `currentRSEs`? 
+
   a) RSEs that have a Rucio rule (unsatisfied rucio rule)
+
   b) RSEs that have a complete copy of the data (a satisfied rucio rule)   <----- Alan's preference!
 
 Q.2.: what happens if a given rule id is deleted now and we try to delete it in an hour from now?
+
   a) does the rule deletion fails the second time?
+
   b) or does it sets a new expiration time for 2h from now?
+
 
 ## Modules already available
 NOTE: this sub-section can be removed once we know these answers.
