@@ -15,6 +15,7 @@ The MSPileup data layer defines the following MSPileup data-structure:
   "replicationGrouping": string,
   "activatedOn": integer,
   "deactivatedOn": integer,
+  "rulesList": list of strings,
   "active": boolean
 }
 ```
