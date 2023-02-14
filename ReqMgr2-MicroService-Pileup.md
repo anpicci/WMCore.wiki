@@ -1,6 +1,6 @@
-# MSPileup micro-service
+This wiki provides a description of the MSPileup service, as well as the final pileup data structure adopted and a plain english description of the logic to be implemented.
 
-### Data management layer
+## Data management layer
 The MSPileup data layer defines the following MSPileup data-structure:
 ```
 {"pileupName": string,
@@ -42,4 +42,91 @@ These pileup objects are supposed to be stored in a central database (MongoDB?) 
 [<pileup object 1>, <pileup object 2>, ..., <pileup object n>]
 ```
 
+## High level tasks and assumptions
+This section describes some architecture design choices, assumptions for the service and important information that needs to be recorded in the logs.
 
+Some assumptions to be considered for this microservice are:
+* rules will be created against a single RSE (for a single DID)
+* service is supposed to be a singleton (depending on the cost-benefit, supporting multiple instances would be a bonus)
+* polling cycle will very likely not be smaller than every hour
+* no need to adopt database transactions (likely worst case would be to perform the same action from multiple instances, overwriting documents in MongoDB)
+
+There are 3 main tasks to be executed by this service, all part of the same MSPileup microservice and running in the same service instance. These tasks should be executed sequentially, but their internal logic can apply concurrent processing:
+1. Monitoring task (listing status of rule ids and persisting it in the database)
+2. Inactive pileup task (clean up of rule ids that belong to inactive pileup objects)
+3. Active pileup task (rule creation or deletion for active pileup objects
+
+Log records should be created whenever appropriate, including a short summary by the end of each polling cycle. Nonetheless, here is a non-exhaustive list of critical logs to have:
+* start and end of each of the major activities (monitoring, active, inactive); and time spent.
+* rule creation (containing the DID, RSE and rule id)
+* rule deletion (containing the DID and rule id)
+* rule completion (either fully satisfied or partial)
+  * if rule is not completed (! OK), then it would be useful to print its state as well
+
+### Monitoring task
+This task is supposed to iterate over all the MongoDB documents, fetch the current state of each rule ID and persist this information back in MongoDB. 
+A short algorithm for it can be described as follows:
+1. Read pileup document from MongoDB with filter `active=true`
+2. For each rule id in `rulesList`:
+2.a. query Rucio for that rule id and fetch its state (e.g.: `afd122143kjmdskj`)
+2.b. if state=OK, log that the rule has been satisfied and add that RSE to the `currentRSEs` (unique)
+2.c. otherwise, calculate the rule completion based on the 3 locks_* field
+3. now that all the known rules have been inspected, persist the up-to-date pileup doc in MongoDB
+
+### Inactive pileup task
+This task is supposed to look at pileup documents that have been set to inactive. The main goal here is to ensure that there are no Rucio rules left in the system (of course, for the relevant DID and the Rucio account adopted by our microservice). Pileup documents that are updated as a result of this logic should have their data persisted back in MongoDB.
+A short algorithm for it can be described as follows:
+1. Read pileup document from MongoDB with filter `active=false`
+2. for each DID and Rucio account, get a list of all the existent rules
+2.a. make a Rucio call to delete that rule id, then:
+2.a.i. remove the rule id from `rulesList` (if any) and remove the RSE name from `currentRSEs` (if any)
+3. make a log record if the DID + Rucio account tuple does not have any existent rules
+3.a. and set `rulesList` and `currentRSEs` to an empty list
+4. once all the relevant rules have been removed, persist an up-to-date version of the pileup data structure in MongoDB
+
+### Active pileup task
+This task is supposed to look at pileup documents active in the system. Its main goal is to ensure that the pileup DID has all the requested rules (and nothing beyond them), according to the pileup object configuration. Pileup documents that are updated as a result of this logic should have their data persisted back in MongoDB.
+
+There are two possible candidates for this implementation, as listed below.
+
+**CANDIDATE 1:**
+1. Read pileup document from MongoDB with filter `active=true`
+3. if `expectedRSEs` is different than `currentRSEs`, then further data placement is required (it's possible that data removal is required!)
+4. for each `expectedRSEs` not in `currentRSEs`:
+4.a. check if there is an ongoing Rucio rule for that DID + Rucio account + RSE (we might want to remove RSE from this call?)
+4.b. if there is a Rucio rule, then ensure that it's listed under `rulesList`, otherwise add it
+4.c. if there is none, then a new rule needs to be created. First, check whether the RSE has enough space available for that
+4.c.i. if it does, create the rule and append the rule id to `rulesList`
+4.c.ii. otherwise, make a log record saying that there is not enough space
+5. once all the relevant rules have been created, persist an up-to-date version of the pileup data structure in MongoDB
+
+**CANDIDATE 2:**
+1. Read pileup document from MongoDB with filter `active=true`
+2. for each DID and Rucio account, get a list of all the existent rules
+2.a. if the rule RSE name is in `expectedRSEs`, then add the rule id in `rulesList` (keeping uniqueness)
+2.b. elif the rule RSE name is in `currentRSEs`, then (this rule should no longer exist):
+2.b.i. make a Rucio call to delete this rule, remove the RSE from `currentRSEs` and remove the rule id from `rulesList` (if any)
+2.c. else - thus RSE not in `expectedRSEs` nor in `currentRSEs` - it means that the rule has been created by someone else, delete it!
+2.c.i. make a Rucio call to delete this rule and delete the rule id from `rulesList` (if any)
+3. for each RSE in `expectedRSEs` that does not have an ongoing rule and/or that is not listed under `currentRSEs`
+3.a. create a new rule for the DID + Rucio account + RSE and add the rule id to the `rulesList` list
+4. once rules have been removed or created, persist an up-to-date version of the pileup data structure in MongoDB
+
+These candidates need to be further discussed and a decision made.
+
+## Open questions
+NOTE: this sub-section can be removed once we know these answers.
+
+Q.1: what is the definition of `currentRSEs`? 
+  a) RSEs that have a Rucio rule (unsatisfied rucio rule)
+  b) RSEs that have a complete copy of the data (a satisfied rucio rule)   <----- Alan's preference!
+
+Q.2.: what happens if a given rule id is deleted now and we try to delete it in an hour from now?
+  a) does the rule deletion fails the second time?
+  b) or does it sets a new expiration time for 2h from now?
+
+## Modules already available
+NOTE: this sub-section can be removed once we know these answers.
+
+Rucio wrapper client: https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/Services/Rucio/Rucio.py#L645
+Rucio pycurl based wrapper: https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Tools/PycurlRucio.py
