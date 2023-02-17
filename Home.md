@@ -55,7 +55,6 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 * [[WMAgent deployment script | WMAgent-deployment]]
 * [[How to patch production machine | patching-production-machine]]
 * [[DMWM deploy document | https://cms-http-group.web.cern.ch/cms-http-group/tutorials/environ/rpm-dev.html]]
-* [[Central services deployment instructions | Deploy-central-services-in-a-VM]]
 
 ## Usage and APIs
 * [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
@@ -88,7 +87,6 @@ Deploy agent (assume condor is already installed and connected to global pool. F
 
 ## Test setup
 * [[How to set up unittest env (linux) | setup-wmcore-unittest]]
-* [[How to set up WMCore central services in a CERN VM | Deploy-central-services-in-a-VM]]
 * [[All about Jenkins and our automated tests | Understanding-Jenkins]]
 * [[How to patch production/test machine (apply patches to WMAgent) | patching-production-machine]]
 * [[Injecting, assigning and validating test requests | Injecting,-assigning-and-validating-test-requests]]
