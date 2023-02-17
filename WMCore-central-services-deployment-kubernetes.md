@@ -1,4 +1,4 @@
-[DEPRECATED: please refer to [WMCore Kubernetes](https://github.com/dmwm/WMCore/wiki/Kubernetes) for an up-to-date documentation]
+**[DEPRECATED: please refer to [WMCore Kubernetes](https://github.com/dmwm/WMCore/wiki/Kubernetes) for an up-to-date documentation]**
 
 This wiki describes all the steps related to the deployment of WMCore central services
 on a kubernetes cluster. The detailed documentation is provided by CMSWeb Team here:
