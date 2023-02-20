@@ -1,5 +1,49 @@
 This wiki provides a description of the MSPileup service, as well as the final pileup data structure adopted and a plain english description of the logic to be implemented.
 
+## Architecture
+The architecture of MSPileup service follows MPV (Model, View, Controller) pattern with MongoDB as back-end database for storage. The service is based on WMCore REST framework and located in [WMCore/MicroService/MSPileup](https://github.com/dmwm/WMCore/tree/master/src/python/WMCore/MicroService/MSPileup) area. It consists of the following modules:
+-[MSPileupObj.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/DataStructs/MSPileupObj.py) provides details of MSPileup data object
+- [MSPileupData.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/MSPileupData.py) provides data layer business logic, i.e. it creates, deletes, modifies MS pileup objects in MongoDB database
+- [MSPileup.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/MSPileup.py) API layer which defines all MSPileup APIs
+- [Service/Data.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Service/Data.py) module defines all HTTP APIs (MSPileup and others used by MS micro-services)
+- [RestApiHub.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Service/RestApiHub.py) defines MSPileup HTTP end-point within WMCore REST server.
+
+Below, you can find detailed description of individual layers.
+
+## REST APIs
+MSPileup provides reach set of RESTful APIs which will allow clients to fetch, upload, modify and delete the pileup documents:
+```
+echo "HTTP GET API calls"
+curl -v "http://localhost:8249/ms-pileup/data/access?pileupName=pileup"
+curl -v "http://localhost:8249/ms-pileup/data/access?campaign=Campaign"
+# and we can use filters to extract certain fields from the doc, e.g.
+curl -v "http://localhost:8249/ms-pileup/data/access?pileupName=pileup&filters=["campaigns", "pileupType"]"
+
+
+echo "HTTP POST API calls"
+# first create document
+curl -v -X POST -H "Content-type: application/json" -d '{"bla":1}' \
+       http://localhost:8249/ms-pileup/data/access
+# second, query the data via provided JSON query (spec)
+curl -v -X POST -H "Content-type: application/json" \
+       -d '{"query":{"pileupName":"bla"}}' \
+       http://localhost:8249/ms-pileup/data/access
+# third, use query and filters
+curl -v -X POST -H "Content-type: application/json" \
+       -d '{"query":{"pileupName": "bla"}, "filters":["campaigns"]}' \
+        http://localhost:8249/ms-pileup/data/access
+
+echo "HTTP PUT API call"
+curl -v -X PUT -H "Content-type: application/json" -d '{"bla":1}' \
+        http://localhost:8249/ms-pileup/data/access
+
+echo "HTTP DELETE API calls"
+curl -v -X DELETE -H "Content-type: application/json" -d '{"bla":1}' \
+        http://localhost:8249/ms-pileup/data/access
+curl -v -X DELETE -H "Content-type: application/json" -d '{"pileupName":"pileup"}' \
+        http://localhost:8249/ms-pileup/data/access
+```
+
 ## Data management layer
 The MSPileup data layer defines the following MSPileup data-structure:
 ```
@@ -41,8 +85,9 @@ These pileup objects are supposed to be stored in a central database (MongoDB?) 
 ```
 [<pileup object 1>, <pileup object 2>, ..., <pileup object n>]
 ```
+## Data placement logic
 
-## High level tasks and assumptions
+### High level tasks and assumptions
 This section describes some architecture design choices, assumptions for the service and important information that needs to be recorded in the logs.
 
 Some assumptions to be considered for this microservice are:
@@ -114,7 +159,7 @@ There are two possible candidates for this implementation, as listed below.
 
 These candidates need to be further discussed and a decision made.
 
-## Open questions
+### Open questions
 NOTE: this sub-section can be removed once we know these answers.
 
 Q.1: what is the definition of `currentRSEs`? 
