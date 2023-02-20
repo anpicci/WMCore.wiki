@@ -115,7 +115,7 @@ A short algorithm for it can be described as follows:
 2. For each rule id in `rulesList`:
 * query Rucio for that rule id and fetch its state (e.g.: `afd122143kjmdskj`)
 * if state=OK, log that the rule has been satisfied and add that RSE to the `currentRSEs` (unique)
-* otherwise, calculate the rule completion based on the 3 locks_* field
+* otherwise, calculate the rule completion based on the 3 locks_* field and remove that RSE from the `currentRSEs` (if existent)
 3. now that all the known rules have been inspected, persist the up-to-date pileup doc in MongoDB
 
 ### Inactive pileup task
