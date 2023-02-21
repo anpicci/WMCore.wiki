@@ -115,7 +115,7 @@ This example test spec which doesn't use db.
 
    `$ cd $TEST_DIR/WMCore/test/python/WMCore_t/WMSpec_t`
 
-   `$ python WMStep_t.py` 
+   `$ python3 WMStep_t.py` 
 
 ### 2.1 Run a simple unittest with nose
 For more info about nose, see http://nose.readthedocs.org/en/latest/usage.html
@@ -139,12 +139,12 @@ You can also select all the unit tests under the patch to run.
 
    `$ cd $TEST_DIR/WMCore/`
 
-   `$ python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/WMSpec_t/StdSpecs_t/`
+   `$ python3 setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/WMSpec_t/StdSpecs_t/`
 
 ### 2.3 Running tests like Jenkins
 code is the directory where the checkout was done. SLICES is the number of slices you want create for all the unittests (jenkins use 10). SLICE is the slice number you want to run, usually it's the same SLICE that failed in Jenkins.
 
-   `$ python ./wmcore_unittest/WMCore/setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=wmcore_unittest/WMCore/test/python/ --testTotalSlices=$SLICES --testCurrentSlice=$SLICE`
+   `$ python3 ./wmcore_unittest/WMCore/setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=wmcore_unittest/WMCore/test/python/ --testTotalSlices=$SLICES --testCurrentSlice=$SLICE`
 
 ### 2.4 Recovering from a corrupt database
 
