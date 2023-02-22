@@ -126,7 +126,7 @@ A short algorithm for it can be described as follows:
 * make a Rucio call to delete that rule id, then:
   * remove the rule id from `rulesList` (if any) and remove the RSE name from `currentRSEs` (if any)
 3. make a log record if the DID + Rucio account tuple does not have any existent rules
-  * and set `rulesList` and `currentRSEs` to an empty list
+  * in this case, it would be expected to have an empty `currentRSEs` list, given that RSEs have been removed in the step above.
 4. once all the relevant rules have been removed, persist an up-to-date version of the pileup data structure in MongoDB
 
 ### Active pileup task
