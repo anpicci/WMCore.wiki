@@ -145,6 +145,22 @@ There are two possible candidates for this implementation, as listed below.
   * otherwise, make a log record saying that there is not enough space
 4. once all the relevant rules have been created, persist an up-to-date version of the pileup data structure in MongoDB
 
+**CANDIDATE 1 (rewrite):**
+1. Read pileup document from MongoDB with filter `active=true`
+2. if `expectedRSEs` is different than `currentRSEs`, then further data placement is required (it's possible that data removal is required!)
+3. make a local copy of the `currentRSEs` value to track rules incomplete but ongoing
+4. for each rule matching the DID + Rucio account, perform:
+* if rule RSE is **not** in `expectedRSEs`, then this rule needs to be deleted.
+  * upon successful rule deletion, also remove the RSE name from `currentRSEs` and `ruleIds` (if any)
+  * make a log record
+* else, save this rule RSE in the local copy of `currentRSEs`. This rule is likely still being processed by Rucio.
+5. now that we evaluated expected versus current, for each `expectedRSEs` not in our local copy of `currentRSEs`:
+* first, check whether the RSE has enough available space available for that (we can assume that any storage with less than 1 TB available cannot be considered for pileup data placement)
+  * in case of no space available, make a log record
+* in case there is enough space, make a Rucio rule for that DID + Rucio account + RSE
+  * now append the rule id to the `ruleIds` list
+5. once all the relevant rules have been created - or if there was any changes to the pileup object - persist an up-to-date version of the pileup data structure in MongoDB
+
 **CANDIDATE 2:**
 1. Read pileup document from MongoDB with filter `active=true`
 2. for each DID and Rucio account, get a list of all the existent rules
