@@ -44,7 +44,7 @@ curl -v -X DELETE -H "Content-type: application/json" -d '{"pileupName":"pileup"
         http://localhost:8249/ms-pileup/data/pileup
 ```
 
-## Data management layer
+## Data Structure
 The MSPileup data layer defines the following MSPileup data-structure:
 ```
 {"pileupName": string,
@@ -60,32 +60,34 @@ The MSPileup data layer defines the following MSPileup data-structure:
   "activatedOn": integer,
   "deactivatedOn": integer,
   "pileupSize": integer,
-  "rulesList": list of strings,
+  "ruleIds": list of strings,
   "active": boolean
 }
 ```
-where:
-* `pileupName`: pileup dataset
-* `pileupType`: either "premix" or "classic" value. Identifying which pileup data it corresponds to.
-* `insertTime`: the timestamp (seconds since epoch in GMT) of when this pileup id was first defined in the microservice (by an user)
-* `lastUpdateTime: the timestamp (seconds since epoch in GMT) of the last modification made to this pileup structure (by an user)
-* `expectedRSEs`: to be provided by someone (P&R and/or DM), ["Disk1", "Disk2"]. This list of RSEs need to be properly validated against the known RSE names and ensured that it corresponds to a Disk RSE.
-* `currentRSEs`: to be filled up by the micro-service itself. e.g. ["Disk3", "Disk4"], as a result of continuous data location. Once there is a lock for the pileup id in question, the RSE name should be written here.
-* `fullReplicas`: will eventually supersede "expectedRSEs". To be used whenever the micro-service is mature enough and automatic data placement decisions can be performed.
-* `active`: whether the pileup id is meant to be used by any campaign/workflow. `False` means it's no longer used and that replicas should be removed from Disk.
-* `campaigns`: a list of campaigns
-* `containerFraction`: a real number that corresponds to the fraction number of blocks to be replicated in a given RSE (default value is 1.0, full container at the same RSE - only supported case at this very moment)
-* `replicationGrouping`: matching the grouping granularity field provided by Rucio. Allowed values would be DATASET (data placement by block) or ALL (whole container is placed under the same RSE)
-* `activatedOn`: seconds since epoch in GMT, a date of when this pileup last became active
-* `deactivatedOn`: seconds since epoch in GMT, a date of when this pileup last became deactive.
-* `pileupSize`: to be updated by the microservice itself with the current size of the pileup in bytes
-* `rulesList`: list of strings (rules) used to lock the pileup id.
+where the **mandatory** parameters definition is:
+* `pileupName`: string with the pileup dataset name.
+* `pileupType`: either "premix" or "classic" string value, according to the pileup type.
+* `expectedRSEs`: a non-empty list of strings with the RSE names, e.g. ["T2_US_Nebraska", "T2_CH_CERN"]. This is validated against the known **Disk** RSEs in Rucio.
+* `active`: boolean flag enabling or not the pileup data placement. If `False`, then the service ensures that there are no wmcore_transferor rules for this pileup.
 
-These pileup objects are supposed to be stored in a central database (MongoDB?) in a single document, with a list data structure like:
-```
-[<pileup object 1>, <pileup object 2>, ..., <pileup object n>]
-```
-## Data placement logic
+the **optional** parameters definition is:
+* `campaigns`: a list of strings with the campaign names using this pileup. `Default: []`.
+* `containerFraction`: a real number that corresponds to the fraction - over the number of blocks - to be replicated to a given RSE. To be used whenever the micro-service is mature enough and automatic data placement decisions can be performed. `Default: 1.0`.
+* `replicationGrouping`: a string matching the grouping granularity field provided by Rucio. Allowed values would be DATASET (data placement by block) or ALL (whole container is placed under the same RSE). `Default: ALL`.
+* `fullReplicas`: an integer saying how many replicas of the pileup dataset are supposed to be created. It will eventually supersede "expectedRSEs". To be used whenever the micro-service is mature enough and automatic data placement decisions can be performed. `Default: 1`.
+
+and the **service-based** parameters definition is (parameters set by the service itself, regardless if provided by the user or not):
+* `insertTime`: integer with the timestamp (seconds since epoch in GMT) of when this pileup object was first defined in the microservice.
+* `lastUpdateTime`: integer with the timestamp (seconds since epoch in GMT) of the last modification made to this pileup object.
+* `currentRSEs`: a list of strings with the RSE names, e.g. ["T2_US_Nebraska", "T2_CH_CERN"], empty string must be supported! This is validated against the known **Disk** RSEs in Rucio. Rules that have been satisfied will have their relevant RSE name listed here.
+* `activatedOn`: integer with the timestamp (seconds since epoch in GMT) of when this pileup object last became active.
+* `deactivatedOn`: integer with the timestamp (seconds since epoch in GMT) of when this pileup object last became inactive.
+* `pileupSize`: integer with the size of the full pileup dataset (in bytes).
+* `ruleIds`: list of strings with the rule IDs that are locking this pileup.
+
+Each pileup object will be persisted in the backend database (MongoDB) in their own document
+
+## Data Placement tasks
 
 ### High level tasks and assumptions
 This section describes some architecture design choices, assumptions for the service and important information that needs to be recorded in the logs.
@@ -112,7 +114,7 @@ Log records should be created whenever appropriate, including a short summary by
 This task is supposed to iterate over all the MongoDB documents, fetch the current state of each rule ID and persist this information back in MongoDB. 
 A short algorithm for it can be described as follows:
 1. Read pileup document from MongoDB with filter `active=true`
-2. For each rule id in `rulesList`:
+2. For each rule id in `ruleIds`:
 * query Rucio for that rule id and fetch its state (e.g.: `afd122143kjmdskj`)
 * if state=OK, log that the rule has been satisfied and add that RSE to the `currentRSEs` (unique)
 * otherwise, calculate the rule completion based on the 3 locks_* field and remove that RSE from the `currentRSEs` (if existent)
@@ -124,7 +126,7 @@ A short algorithm for it can be described as follows:
 1. Read pileup document from MongoDB with filter `active=false`
 2. for each DID and Rucio account, get a list of all the existent rules
 * make a Rucio call to delete that rule id, then:
-  * remove the rule id from `rulesList` (if any) and remove the RSE name from `currentRSEs` (if any)
+  * remove the rule id from `ruleIds` (if any) and remove the RSE name from `currentRSEs` (if any)
 3. make a log record if the DID + Rucio account tuple does not have any existent rules
   * in this case, it would be expected to have an empty `currentRSEs` list, given that RSEs have been removed in the step above.
 4. once all the relevant rules have been removed, persist an up-to-date version of the pileup data structure in MongoDB
@@ -179,22 +181,22 @@ When the active task was initially discussed, we also had the following candidat
 2. if `expectedRSEs` is different than `currentRSEs`, then further data placement is required (it's possible that data removal is required!)
 3. for each `expectedRSEs` not in `currentRSEs`:
 * check if there is an ongoing Rucio rule for that DID + Rucio account + RSE (we might want to remove RSE from this call?)
-* if there is a Rucio rule, then ensure that it's listed under `rulesList`, otherwise add it
+* if there is a Rucio rule, then ensure that it's listed under `ruleIds`, otherwise add it
 * if there is none, then a new rule needs to be created. First, check whether the RSE has enough space available for that
-  * if it does, create the rule and append the rule id to `rulesList`
+  * if it does, create the rule and append the rule id to `ruleIds`
   * otherwise, make a log record saying that there is not enough space
 4. once all the relevant rules have been created, persist an up-to-date version of the pileup data structure in MongoDB
 
 **CANDIDATE 2:**
 1. Read pileup document from MongoDB with filter `active=true`
 2. for each DID and Rucio account, get a list of all the existent rules
-* if the rule RSE name is in `expectedRSEs`, then add the rule id in `rulesList` (keeping uniqueness)
+* if the rule RSE name is in `expectedRSEs`, then add the rule id in `ruleIds` (keeping uniqueness)
 * elif the rule RSE name is in `currentRSEs`, then (this rule should no longer exist):
-  * make a Rucio call to delete this rule, remove the RSE from `currentRSEs` and remove the rule id from `rulesList` (if any)
+  * make a Rucio call to delete this rule, remove the RSE from `currentRSEs` and remove the rule id from `ruleIds` (if any)
 * else - thus RSE not in `expectedRSEs` nor in `currentRSEs` - it means that the rule has been created by someone else, delete it!
-  * make a Rucio call to delete this rule and delete the rule id from `rulesList` (if any)
+  * make a Rucio call to delete this rule and delete the rule id from `ruleIds` (if any)
 3. for each RSE in `expectedRSEs` that does not have an ongoing rule and/or that is not listed under `currentRSEs`
-* create a new rule for the DID + Rucio account + RSE and add the rule id to the `rulesList` list
+* create a new rule for the DID + Rucio account + RSE and add the rule id to the `ruleIds` list
 4. once rules have been removed or created, persist an up-to-date version of the pileup data structure in MongoDB
 
 However, the algorithm described in the "Active pileup task" sub-section is the one that have been chosen and implemented.
