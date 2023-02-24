@@ -14,34 +14,34 @@ Below, you can find detailed description of individual layers.
 MSPileup provides reach set of RESTful APIs which will allow clients to fetch, upload, modify and delete the pileup documents:
 ```
 echo "HTTP GET API calls"
-curl -v "http://localhost:8249/ms-pileup/data/access?pileupName=pileup"
-curl -v "http://localhost:8249/ms-pileup/data/access?campaign=Campaign"
+curl -v "http://localhost:8249/ms-pileup/data/pileup?pileupName=pileup"
+curl -v "http://localhost:8249/ms-pileup/data/pileup?campaign=Campaign"
 # and we can use filters to extract certain fields from the doc, e.g.
-curl -v "http://localhost:8249/ms-pileup/data/access?pileupName=pileup&filters=["campaigns", "pileupType"]"
+curl -v "http://localhost:8249/ms-pileup/data/pileup?pileupName=pileup&filters=["campaigns", "pileupType"]"
 
 
 echo "HTTP POST API calls"
 # first create document
 curl -v -X POST -H "Content-type: application/json" -d '{"bla":1}' \
-       http://localhost:8249/ms-pileup/data/access
+       http://localhost:8249/ms-pileup/data/pileup
 # second, query the data via provided JSON query (spec)
 curl -v -X POST -H "Content-type: application/json" \
        -d '{"query":{"pileupName":"bla"}}' \
-       http://localhost:8249/ms-pileup/data/access
+       http://localhost:8249/ms-pileup/data/pileup
 # third, use query and filters
 curl -v -X POST -H "Content-type: application/json" \
        -d '{"query":{"pileupName": "bla"}, "filters":["campaigns"]}' \
-        http://localhost:8249/ms-pileup/data/access
+        http://localhost:8249/ms-pileup/data/pileup
 
 echo "HTTP PUT API call"
 curl -v -X PUT -H "Content-type: application/json" -d '{"bla":1}' \
-        http://localhost:8249/ms-pileup/data/access
+        http://localhost:8249/ms-pileup/data/pileup
 
 echo "HTTP DELETE API calls"
 curl -v -X DELETE -H "Content-type: application/json" -d '{"bla":1}' \
-        http://localhost:8249/ms-pileup/data/access
+        http://localhost:8249/ms-pileup/data/pileup
 curl -v -X DELETE -H "Content-type: application/json" -d '{"pileupName":"pileup"}' \
-        http://localhost:8249/ms-pileup/data/access
+        http://localhost:8249/ms-pileup/data/pileup
 ```
 
 ## Data management layer
