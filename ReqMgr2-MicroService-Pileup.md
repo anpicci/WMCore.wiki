@@ -131,21 +131,7 @@ A short algorithm for it can be described as follows:
 
 ### Active pileup task
 This task is supposed to look at pileup documents active in the system. Its main goal is to ensure that the pileup DID has all the requested rules (and nothing beyond them), according to the pileup object configuration. Pileup documents that are updated as a result of this logic should have their data persisted back in MongoDB.
-
-There are two possible candidates for this implementation, as listed below.
-
-**CANDIDATE 1:**
-1. Read pileup document from MongoDB with filter `active=true`
-2. if `expectedRSEs` is different than `currentRSEs`, then further data placement is required (it's possible that data removal is required!)
-3. for each `expectedRSEs` not in `currentRSEs`:
-* check if there is an ongoing Rucio rule for that DID + Rucio account + RSE (we might want to remove RSE from this call?)
-* if there is a Rucio rule, then ensure that it's listed under `rulesList`, otherwise add it
-* if there is none, then a new rule needs to be created. First, check whether the RSE has enough space available for that
-  * if it does, create the rule and append the rule id to `rulesList`
-  * otherwise, make a log record saying that there is not enough space
-4. once all the relevant rules have been created, persist an up-to-date version of the pileup data structure in MongoDB
-
-**CANDIDATE 1 (rewrite):**
+A short algorithm for this active task is described below:
 1. Read pileup document from MongoDB with filter `active=true`
 2. if `expectedRSEs` is different than `currentRSEs`, then further data placement is required (it's possible that data removal is required!)
 3. make a local copy of the `currentRSEs` value to track rules incomplete but ongoing
@@ -159,23 +145,10 @@ There are two possible candidates for this implementation, as listed below.
   * in case of no space available, make a log record
 * in case there is enough space, make a Rucio rule for that DID + Rucio account + RSE
   * now append the rule id to the `ruleIds` list
-5. once all the relevant rules have been created - or if there was any changes to the pileup object - persist an up-to-date version of the pileup data structure in MongoDB
+6. once all the relevant rules have been created - or if there was any changes to the pileup object - persist an up-to-date version of the pileup data structure in MongoDB
 
-**CANDIDATE 2:**
-1. Read pileup document from MongoDB with filter `active=true`
-2. for each DID and Rucio account, get a list of all the existent rules
-* if the rule RSE name is in `expectedRSEs`, then add the rule id in `rulesList` (keeping uniqueness)
-* elif the rule RSE name is in `currentRSEs`, then (this rule should no longer exist):
-  * make a Rucio call to delete this rule, remove the RSE from `currentRSEs` and remove the rule id from `rulesList` (if any)
-* else - thus RSE not in `expectedRSEs` nor in `currentRSEs` - it means that the rule has been created by someone else, delete it!
-  * make a Rucio call to delete this rule and delete the rule id from `rulesList` (if any)
-3. for each RSE in `expectedRSEs` that does not have an ongoing rule and/or that is not listed under `currentRSEs`
-* create a new rule for the DID + Rucio account + RSE and add the rule id to the `rulesList` list
-4. once rules have been removed or created, persist an up-to-date version of the pileup data structure in MongoDB
 
-These candidates need to be further discussed and a decision made.
-
-### Open questions
+## Open questions
 NOTE: this sub-section can be removed once we know these answers.
 
 Q.1: what is the definition of `currentRSEs`? 
@@ -196,3 +169,32 @@ NOTE: this sub-section can be removed once we know these answers.
 
 Rucio wrapper client: https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/Services/Rucio/Rucio.py#L645
 Rucio pycurl based wrapper: https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Tools/PycurlRucio.py
+
+## Miscellaneous
+
+When the active task was initially discussed, we also had the following candidate logics to be considered.
+
+**CANDIDATE 1:**
+1. Read pileup document from MongoDB with filter `active=true`
+2. if `expectedRSEs` is different than `currentRSEs`, then further data placement is required (it's possible that data removal is required!)
+3. for each `expectedRSEs` not in `currentRSEs`:
+* check if there is an ongoing Rucio rule for that DID + Rucio account + RSE (we might want to remove RSE from this call?)
+* if there is a Rucio rule, then ensure that it's listed under `rulesList`, otherwise add it
+* if there is none, then a new rule needs to be created. First, check whether the RSE has enough space available for that
+  * if it does, create the rule and append the rule id to `rulesList`
+  * otherwise, make a log record saying that there is not enough space
+4. once all the relevant rules have been created, persist an up-to-date version of the pileup data structure in MongoDB
+
+**CANDIDATE 2:**
+1. Read pileup document from MongoDB with filter `active=true`
+2. for each DID and Rucio account, get a list of all the existent rules
+* if the rule RSE name is in `expectedRSEs`, then add the rule id in `rulesList` (keeping uniqueness)
+* elif the rule RSE name is in `currentRSEs`, then (this rule should no longer exist):
+  * make a Rucio call to delete this rule, remove the RSE from `currentRSEs` and remove the rule id from `rulesList` (if any)
+* else - thus RSE not in `expectedRSEs` nor in `currentRSEs` - it means that the rule has been created by someone else, delete it!
+  * make a Rucio call to delete this rule and delete the rule id from `rulesList` (if any)
+3. for each RSE in `expectedRSEs` that does not have an ongoing rule and/or that is not listed under `currentRSEs`
+* create a new rule for the DID + Rucio account + RSE and add the rule id to the `rulesList` list
+4. once rules have been removed or created, persist an up-to-date version of the pileup data structure in MongoDB
+
+However, the algorithm described in the "Active pileup task" sub-section is the one that have been chosen and implemented.
