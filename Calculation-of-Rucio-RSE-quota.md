@@ -80,3 +80,5 @@ else:
 ```
 
 In short, there is no need to use the `get_local_account_limits` Rucio API.
+
+Further simplification of this, without considering any quota fraction, can rely solely on the `bytes_remaining` field.
