@@ -80,9 +80,9 @@ and the **service-based** parameters definition is (parameters set by the servic
 * `insertTime`: integer with the timestamp (seconds since epoch in GMT) of when this pileup object was first defined in the microservice.
 * `lastUpdateTime`: integer with the timestamp (seconds since epoch in GMT) of the last modification made to this pileup object.
 * `currentRSEs`: a list of strings with the RSE names, e.g. ["T2_US_Nebraska", "T2_CH_CERN"], empty string must be supported! This is validated against the known **Disk** RSEs in Rucio. Rules that have been satisfied will have their relevant RSE name listed here.
-* `activatedOn`: integer with the timestamp (seconds since epoch in GMT) of when this pileup object last became active.
-* `deactivatedOn`: integer with the timestamp (seconds since epoch in GMT) of when this pileup object last became inactive.
-* `pileupSize`: integer with the size of the full pileup dataset (in bytes).
+* `activatedOn`: integer with the timestamp (seconds since epoch in GMT) of when this pileup object last became active. If `active=True`, then `Default: integer timestamp`, otherwise `Default: None`.
+* `deactivatedOn`: integer with the timestamp (seconds since epoch in GMT) of when this pileup object last became inactive. If `active=False`, then `Default: integer timestamp`, otherwise `Default: None`.
+* `pileupSize`: integer with the size of the full pileup dataset (in bytes), to be filled asynchronously. `Default: 0`
 * `ruleIds`: list of strings with the rule IDs that are locking this pileup.
 
 Each pileup object will be persisted in the backend database (MongoDB) in their own document
