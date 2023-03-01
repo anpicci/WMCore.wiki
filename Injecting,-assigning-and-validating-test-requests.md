@@ -47,27 +47,29 @@ $manage execute-agent wmcoreD --shutdown --components=JobSubmitter
 ```
 
 ### Injection and assigning workflows
-Here is a simple example on how to quickly inject a test workflow
+
+In order to inject and/or assign test workflows using this WMCore script, you need to first setup your X509 certificate or proxy variable, e.g.:
 ```
-If you use key and cert. (need to set the correct location not exact copy of following
-
-> export X509_USER_CERT=/data/srv/current/auth/reqmgr2/dmwm-service-cert.pem
-> export X509_USER_KEY=/data/srv/current/auth/reqmgr2/dmwm-service-key.pem
-
-If you use proxy
-
-> export X509_USER_PROXY=/data/cert/myproxy.pem
-
-in the test directory you want to install test code
-> mkdir test_injection
-> cd test_injection
-> curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/inject-test-wfs.py > inject-test-wfs.py
-> python inject-test-wfs.py -u "https://reqmgr2-dev.cern.ch" -m Integration -f TaskChainPyquenZeemumuJets_PU.json -c Agent105_Validation -r Agent105_CDB16_forceComplete -t testbed-dev -a Integ_Test -p forceComplete_Alan_TEST_v13
-
+export X509_USER_CERT=/data/srv/current/auth/reqmgr2/dmwm-service-cert.pem
+export X509_USER_KEY=/data/srv/current/auth/reqmgr2/dmwm-service-key.pem
 ```
------
 
-In summary, here is what this script can do for you:
+or use your own proxy for this:
+```
+export X509_USER_PROXY=/data/cert/myproxy.pem
+```
+
+Now you need to download the `inject-test-wfs.py` script from WMCore:
+```
+curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/inject-test-wfs.py > inject-test-wfs.py
+```
+
+and finally you can create a workflow in cmsweb-testbed with the following command:
+```
+python3 inject-test-wfs.py -u "https://cmsweb-testbed.cern.ch" -m Integration -f TaskChainPyquenZeemumuJets_PU.json -c Agent105_Validation -r Agent105_CDB16_forceComplete -t testbed-dev -a Integ_Test -p forceComplete_Alan_TEST_v13
+```
+
+In summary, `inject-test-wfs.py` will perform the following actions:
 * it will clone WMCore repository (or it can use a local WMCore copy)
 * it will use the json templates available under "WMCore/test/data/ReqMgr/requests/", either from DMWM or Integration directories.
  * in general, DMWM templates should create less and smaller jobs, so you get faster results
@@ -75,13 +77,12 @@ In summary, here is what this script can do for you:
 * it will create AND assign requests for you (against ReqMgr2, by default), according to the parameters given in the command line
 * you can also only inject workflows, skipping the assignment part.  
 
------
 
 Some useful examples (**don't forget** to adapt parameters according to your needs):
 
 **1. Injecting and assigning ALL templates under DMWM directory, against cmsweb-testbed**
 
-`python inject-test-wfs.py -m DMWM -c DMWM_Test -r Test_bugFix_4scriptInject -t testbed-cmssrv95 -a DMWM_Test -p bugFix_TEST_injectScript_v4`
+`python3 inject-test-wfs.py -m DMWM -c DMWM_Test -r Test_bugFix_4scriptInject -t testbed-cmssrv95 -a DMWM_Test -p bugFix_TEST_injectScript_v4`
 
 where:
 * **-m**: mode, either DMWM or Integration directories
@@ -95,11 +96,11 @@ where:
 
 **1. Injecting and assigning a specific template against my private services:**
 
-`python inject-test-wfs.py -u "https://alan-cloud1.cern.ch" -m Integration -f TaskChainPyquenZeemumuJets_PU.json -c Agent105_Validation -r Agent105_CDB16_forceComplete -t alan-devvm -a Integ_Test -p forceComplete_Alan_TEST_v13`
+`python3 inject-test-wfs.py -u "https://alan-cloud1.cern.ch" -m Integration -f TaskChainPyquenZeemumuJets_PU.json -c Agent105_Validation -r Agent105_CDB16_forceComplete -t alan-devvm -a Integ_Test -p forceComplete_Alan_TEST_v13`
 
 **1. Only injecting a specific workflow but do not assigning it:**
 
-`python inject-test-wfs.py -m DMWM -f MonteCarlo_eff.json -c Agent105_Validation -r Agent105_CDB16_forceComplete --injectOnly`
+`python3 inject-test-wfs.py -m DMWM -f MonteCarlo_eff.json -c Agent105_Validation -r Agent105_CDB16_forceComplete --injectOnly`
 
 -----
 
@@ -112,10 +113,10 @@ files and etc.
 Here is how you can use this script to validate a workflow (you need to have the env variable set):
 ```
 > curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/validate-test-wfs.py > validate-test-wfs.py
-> python validate-test-wfs.py -r alan-cloud1.cern.ch -w WORKFLOW_NAME -v
+> python3 validate-test-wfs.py -r alan-cloud1.cern.ch -w WORKFLOW_NAME -v
 
 or, you can pass a text file with the workflow names you want to validate, like
-> python validate-test-wfs.py -i FILE_NAME -v
+> python3 validate-test-wfs.py -i FILE_NAME -v
 ```
 
 where:
