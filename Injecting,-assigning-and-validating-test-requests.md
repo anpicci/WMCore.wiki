@@ -5,47 +5,6 @@ This is a quick tutorial aimed for the creation and assignment of test requests 
 1. have a valid proxy in your environment (X509_USER_PROXY)
 2. download this script: https://github.com/dmwm/WMCore/blob/master/test/data/ReqMgr/inject-test-wfs.py
 
-
-### WMAgent setup
-In order to use WMAgent setup please follow these steps:
-- obtain access to one of the WMAgent nodes, e.g. in this example we will use
-  vocms0262
-
-- login to the node
-
-- switch to `cmst1` account
-```
-amaltaro@vocms0262:~ $ sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc
-cmst1@vocms0262:/afs/cern.ch/user/a/amaltaro $
-```
-If you don't have access to `cmst1` account please request it from dmwm/WMCore
-admins, your name should appear in the following
-[puppet config](https://gitlab.cern.ch/ai/it-puppet-hostgroup-vocms/blob/master/code/manifests/modules/cmst1.pp)
-
-- setup WMAgent environment
-```
-## setup the agent environment
-$ agentenv
-
-## optionally you may also set your PYTHON path using wmagent init script
-source /data/srv/wmagent/current/apps/wmagentpy3/etc/profile.d/init.sh
-```
-
-- perform some action with WMAgent
-```
-# start services (CouchDB + MariaDB)
-$ $manage start-services (or to stop: $manage stop-services)
-
-# start all the components (WorkQueueManager, DBS3Upload, and a bunch others)
-$ $manage start-agent (or to stop: $manage stop-agent)
-
-# restart a single component
-$manage execute-agent wmcoreD --restart --components=JobSubmitter
-
-# shutdown a single component
-$manage execute-agent wmcoreD --shutdown --components=JobSubmitter
-```
-
 ### Injection and assigning workflows
 
 In order to inject and/or assign test workflows using this WMCore script, you need to first setup your X509 certificate or proxy variable, e.g.:
