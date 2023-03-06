@@ -5,6 +5,7 @@ The architecture of MSPileup service follows MPV (Model, View, Controller) patte
 -[MSPileupObj.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/DataStructs/MSPileupObj.py) provides details of MSPileup data object
 - [MSPileupData.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/MSPileupData.py) provides data layer business logic, i.e. it creates, deletes, modifies MS pileup objects in MongoDB database
 - [MSPileup.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/MSPileup.py) API layer which defines all MSPileup APIs
+- [MSPileupTaskManager.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/MSPileupTaskManager.py) API layer which defines all MSPileupTaskManager APIs
 - [Service/Data.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Service/Data.py) module defines all HTTP APIs (MSPileup and others used by MS micro-services)
 - [RestApiHub.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Service/RestApiHub.py) defines MSPileup HTTP end-point within WMCore REST server.
 
