@@ -5,6 +5,7 @@ This wiki will list the RESTP APIs for all WMCore Microservices. They return dat
 - [MSOutput APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#msoutput-rest-apis)
 - [MSUnmerged APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#msunmerged-rest-apis)
 - [MSPileup APIs](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-APIs#mspileup-rest-apis)
+- [MSPileup tasks](https://github.com/dmwm/WMCore/wiki/ReqMgr2-MicroService-Pileup#data-placement-logic) run as independent service (daemon) which provides data placement to MSPileup workflows. This daemon does not have external APIs exposed to end-users.
 
 # MSTransferor REST APIs
 This microservice is responsible for the workflow input data placement. It has CouchDB as a backend database, where it persists the workflow transfers summary and keeps updating the transfers completion in specified intervals. Once all the data placement requests have been made, the workflow is moved to the next status `staging`.
