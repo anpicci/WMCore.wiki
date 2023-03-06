@@ -1,11 +1,21 @@
 This wiki provides a description of the MSPileup service, as well as the final pileup data structure adopted and a plain english description of the logic to be implemented.
 
 ## Architecture
-The architecture of MSPileup service follows MPV (Model, View, Controller) pattern with MongoDB as back-end database for storage. The service is based on WMCore REST framework and located in [WMCore/MicroService/MSPileup](https://github.com/dmwm/WMCore/tree/master/src/python/WMCore/MicroService/MSPileup) area. It consists of the following modules:
+The architecture of MSPileup service follows MPV (Model, View, Controller) pattern with MongoDB as back-end database for storage. The service is based on WMCore REST framework and located in [WMCore/MicroService/MSPileup](https://github.com/dmwm/WMCore/tree/master/src/python/WMCore/MicroService/MSPileup) area. It consists of two distinct services:
+- MSPileup HTTP service which provides access to MSPileup via HTTP methods
+- MSPileup Tasks daemon which handles internally data placement logic via polling cycles.
+
+The codebase has the following modules:
 -[MSPileupObj.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/DataStructs/MSPileupObj.py) provides details of MSPileup data object
 - [MSPileupData.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/MSPileupData.py) provides data layer business logic, i.e. it creates, deletes, modifies MS pileup objects in MongoDB database
 - [MSPileup.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/MSPileup.py) API layer which defines all MSPileup APIs
 - [MSPileupTaskManager.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/MSPileupTaskManager.py) API layer which defines all MSPileupTaskManager APIs
+- [MSPileupTasks.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/MSPileupTasks.py) defines all MSPileup tasks like:
+  - monitoring task
+  - pileup size task
+  - inactive workflow task
+  - active workflow task
+Within each task we process all workflows or any other tasks concurrently via asyncio module.
 - [Service/Data.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Service/Data.py) module defines all HTTP APIs (MSPileup and others used by MS micro-services)
 - [RestApiHub.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Service/RestApiHub.py) defines MSPileup HTTP end-point within WMCore REST server.
 
@@ -88,7 +98,8 @@ and the **service-based** parameters definition is (parameters set by the servic
 
 Each pileup object will be persisted in the backend database (MongoDB) in their own document
 
-## Data Placement tasks
+## Data Placement logic
+The data placement logic is defined in [MSPileupTasks.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/MSPileup/MSPileupTasks.py) module.
 
 ### High level tasks and assumptions
 This section describes some architecture design choices, assumptions for the service and important information that needs to be recorded in the logs.
