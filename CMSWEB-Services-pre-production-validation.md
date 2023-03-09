@@ -68,7 +68,7 @@ python validate-test-wfs.py -r $centServ -i validation_${vcamp}_tivanov_int.list
       must happen if there have been a patch applied in the production agents, so we test
       under the same condition here, or in case there is a new tag cut in the agent branch)
    - Validation: 
-      - [WMCore](https://twiki.cern.ch/twiki/bin/view/CMS/WMAgentEndtoEndValidationHG1912)
+      - [WMCore](https://twiki.cern.ch/twiki/bin/view/CMS/WMCore218Validation)
       - [WMAgent](https://twiki.cern.ch/twiki/bin/view/CMS/WMAgent128Validation)
 ```
 cat validation_${vcamp}_tivanov_dmwm.val
