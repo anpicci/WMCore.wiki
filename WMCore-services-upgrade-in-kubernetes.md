@@ -38,6 +38,7 @@ $ SERVICE_LIST="reqmgr2 \
                 reqmgr2ms-rulecleaner \
                 reqmgr2ms-output \
                 reqmgr2ms-pileup \
+                reqmgr2ms-pileup-tasks \
                 reqmgr2ms-unmerged-t1 \
                 reqmgr2ms-unmerged-t2t3us \
                 reqmgr2ms-unmerged-t2t3 \
