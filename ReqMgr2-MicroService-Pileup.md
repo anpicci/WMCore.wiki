@@ -22,39 +22,46 @@ Within each task we process all workflows or any other tasks concurrently via as
 Below, you can find detailed description of individual layers.
 
 ## REST APIs
-MSPileup provides reach set of RESTful APIs which will allow clients to fetch, upload, modify and delete the pileup documents:
+MSPileup provides rich set of RESTful APIs which will allow clients to fetch, upload, modify and delete the pileup documents.
+
+### HTTP GET API calls
+A few GET examples on how to fetch pileup object(s) from MSPileup are (if testing localhost, replace cmsweb by localhost:8249):
 ```
-echo "HTTP GET API calls"
-curl -v "http://localhost:8249/ms-pileup/data/pileup?pileupName=pileup"
-curl -v "http://localhost:8249/ms-pileup/data/pileup?campaign=Campaign"
+curl -v "https://cmsweb.cern.ch/ms-pileup/data/pileup?pileupName=pileup"
+curl -v "https://cmsweb.cern.ch/ms-pileup/data/pileup?campaign=Campaign"
 # and we can use filters to extract certain fields from the doc, e.g.
-curl -v "http://localhost:8249/ms-pileup/data/pileup?pileupName=pileup&filters=["campaigns", "pileupType"]"
+curl -v "https://cmsweb.cern.ch/ms-pileup/data/pileup?pileupName=pileup&filters=["campaigns", "pileupType"]"
+```
 
-
-echo "HTTP POST API calls"
+### HTTP POST API calls
+The POST API call can be used either to create a new pileup object in MSPileup, or to fetch documents with a more customized filter. Examples:
+```
 # first create document
 curl -v -X POST -H "Content-type: application/json" -d '{"bla":1}' \
-       http://localhost:8249/ms-pileup/data/pileup
+       https://cmsweb.cern.ch/ms-pileup/data/pileup
 # second, query the data via provided JSON query (spec)
 curl -v -X POST -H "Content-type: application/json" \
        -d '{"query":{"pileupName":"bla"}}' \
-       http://localhost:8249/ms-pileup/data/pileup
+       https://cmsweb.cern.ch/ms-pileup/data/pileup
 # third, use query and filters
 curl -v -X POST -H "Content-type: application/json" \
        -d '{"query":{"pileupName": "bla"}, "filters":["campaigns"]}' \
-        http://localhost:8249/ms-pileup/data/pileup
+        https://cmsweb.cern.ch/ms-pileup/data/pileup
+```
 
-# update MSPileup document, here we show how to set new active status for
-# pileupName /abc/xyz/PREMIX workflow
-echo "HTTP PUT API call"
+### HTTP PUT API calls
+The PUT method is used to update a pileup object in MSPileup. A few examples are:
+```
+# update MSPileup document and set its active status for pileupName /abc/xyz/PREMIX workflow
 curl -v -X PUT -H "Content-type: application/json" -d '{"pileupName":"/abc/xyz/PREMIX", "active":False}' \
-        http://localhost:8249/ms-pileup/data/pileup
+        https://cmsweb.cern.ch/ms-pileup/data/pileup
+```
 
-echo "HTTP DELETE API calls"
-curl -v -X DELETE -H "Content-type: application/json" -d '{"bla":1}' \
-        http://localhost:8249/ms-pileup/data/pileup
+### HTTP DELETE API calls
+Finally, the DELETE method can be used to permanently delete a pileup object in MSPileup. Note that this is only allowed at administrator level, otherwise Rucio rules might be left uncleaned.
+```
 curl -v -X DELETE -H "Content-type: application/json" -d '{"pileupName":"pileup"}' \
-        http://localhost:8249/ms-pileup/data/pileup
+        https://cmsweb.cern.ch/ms-pileup/data/pileup
 ```
 
 ## Data Structure
