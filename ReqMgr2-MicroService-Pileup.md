@@ -44,8 +44,10 @@ curl -v -X POST -H "Content-type: application/json" \
        -d '{"query":{"pileupName": "bla"}, "filters":["campaigns"]}' \
         http://localhost:8249/ms-pileup/data/pileup
 
+# update MSPileup document, here we show how to set new active status for
+# pileupName /abc/xyz/PREMIX workflow
 echo "HTTP PUT API call"
-curl -v -X PUT -H "Content-type: application/json" -d '{"bla":1}' \
+curl -v -X PUT -H "Content-type: application/json" -d '{"pileupName":"/abc/xyz/PREMIX", "active":False}' \
         http://localhost:8249/ms-pileup/data/pileup
 
 echo "HTTP DELETE API calls"
