@@ -16,6 +16,7 @@ The codebase has the following modules:
   - inactive workflow task
   - active workflow task
   - clean-up task
+
 Within each task we process all workflows or any other tasks concurrently via asyncio module.
 - [Service/Data.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Service/Data.py) module defines all HTTP APIs (MSPileup and others used by MS micro-services)
 - [RestApiHub.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Service/RestApiHub.py) defines MSPileup HTTP end-point within WMCore REST server.
@@ -171,6 +172,14 @@ A short algorithm for this active task is described below:
   * now append the rule id to the `ruleIds` list
 6. once all the relevant rules have been created - or if there was any changes to the pileup object - persist an up-to-date version of the pileup data structure in MongoDB
 
+### Clean-up pileup task
+This task looks up documents based on the following condition set:
+- If document is active=False; and
+- document has an empty ruleIds list; and
+- document has an empty currentRSEs; and
+- document has been deactivated for a while (deactivatedOn=XXX), to be configured in the service
+
+Then, it deletes the documents met these requirements.
 
 ## Open questions
 NOTE: this sub-section can be removed once we know these answers.
