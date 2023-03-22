@@ -196,8 +196,10 @@ Sometimes Jobs from some tasks of a TaskChain workflow may end up in a site whic
 ```
 2023-03-15 01:31:48,023:140567001872128:INFO:RucioInjectorPoller:Block rule created for block: /RelValQCD_FlatPt_15_3000HS_14/CMSSW_13_0_0-130X_mcRun4_realistic_v2_CNAFARM_2026D95noPU-v1/GEN-SIM#26f9db6b-0d10-4460-90a3-ded5cde28356, at: T2_IT_Legnaro, with rule id: 5d038e19c0624f248f61adf7b69e2518
 ```        
- * The whole procedure for eventual debugging:
-    * Login at the agent and fetch a job from the TaskJain sitting idle in condor:
+ **The whole procedure for eventual debugging:**
+ 
+ * Login at the agent and fetch a job from the TaskJain sitting idle in condor:
+
 ```
 $ condor_q -constraint 'JobStatus==1 && WMAgent_RequestName=="pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021"'
 
@@ -211,12 +213,16 @@ $ condor_q -constraint 'JobStatus==1 && WMAgent_RequestName=="pdmvserv_RVCMSSW_1
 Total for query: 3 jobs; 0 completed, 0 removed, 3 idle, 0 running, 0 held, 0 suspended 
 Total for all users: 2497 jobs; 0 completed, 0 removed, 2250 idle, 247 running, 0 held, 0 suspended
 ```
-    * Get the running directory for the idle job:
+
+ * Get the running directory for the idle job:
+
 ```
 $ condor_q 10895.0 -af iwd 
 /data/srv/wmagent/v2.1.6.1/install/wmagentpy3/JobCreator/JobCache/pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021/GenSimFull/GenSimFullMergeFEVTDEBUGoutput/DigiTrigger_2026D95/DigiTrigger_2026D95MergeFEVTDEBUGHLToutput/RecoGlobal_2026D95/JobCollection_50600_0/job_296076
 ``` 
-    * inspect the wmbs job description by opening the `job.pkl` file:
+
+ * inspect the wmbs job description by opening the `job.pkl` file:
+
 ```
 $ source /data/srv/wmagent/current/apps/wmagent/etc/profile.d/init.sh
 $ python3
