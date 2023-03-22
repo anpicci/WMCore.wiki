@@ -194,9 +194,9 @@ Sometimes Jobs from some tasks of a TaskChain workflow may end up in a site whic
     * The workflow: https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021
     * `RucioInjector` logs:
 ```
-2023-03-15 01:31:48,023:140567001872128:INFO:RucioInjectorPoller:Block rule created for block: /RelValQCD_FlatPt_15_3000HS_14/CMSSW_13_0_0-130X_mcRun4_realistic_v2_CNAFARM_2026D95noPU-v1/GEN-SIM#26f9db6b-0d10-4460-90a3-ded5cde28356, at: T2_IT_Legnaro, with rule id: 5d038e19c0624f248f61adf7b69e2518
 ...
-2023-03-16 08:40:05,746:140567001872128:INFO:RucioInjectorPoller:Block rule created for block: /RelValZMM_14/CMSSW_13_0_0-130X_mcRun4_realistic_v2_CNAFARM_2026D95noPU-v1/GEN-SIM-DIGI-RAW#cb698532-884d-4665-abbd-3e9269170a62, at: T2_IT_Legnaro, with rule id: 6afe25af1f674b4a9e041ad6fd332c66
+2023-03-20 16:03:14,162:140567001872128:INFO:RucioInjectorPoller:Block rule created for block: /RelValTTbar_14TeV/CMSSW_13_0_0-130X_mcRun4_realistic_v2_CNAFARM_2026D95noPU-v1/GEN-SIM-DIGI-RAW#70672412-b5f0-4394-992b-5dd70b428b43, at: T2_IT_Legnaro, with rule id: 8b75502c8e9a472190f7df7b722b59c2
+...
 
 ```        
  **The whole procedure for eventual debugging:**
