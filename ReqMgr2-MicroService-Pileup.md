@@ -16,6 +16,7 @@ The codebase has the following modules:
   - inactive workflow task
   - active workflow task
   - clean-up task
+  - cms monit task
 
 Within each task we process all workflows or any other tasks concurrently via asyncio module.
 - [Service/Data.py](https://github.com/dmwm/WMCore/blob/master/src/python/WMCore/MicroService/Service/Data.py) module defines all HTTP APIs (MSPileup and others used by MS micro-services)
@@ -180,6 +181,30 @@ This task looks up documents based on the following condition set:
 - document has been deactivated for a while (deactivatedOn=XXX), to be configured in the service
 
 Then, it deletes the documents met these requirements.
+
+
+### CMS MONIT task
+The MSPileupTaskManager executes CMS Monit task which fetches new documents from MSPileup backend database, then flatten them out (see below) and send them to CMS MONIT Elastic Search which is used for MSPileup dashboard and aggregation.
+
+Each document is flatten according to simple rule, for all attributes which has list data type except `ruleIds`, i.e. `campaigns` attribute which has list of campaigns will be converted to `campaign` which will have single value. Here is a data structure we use to send docs to ES:
+```
+{"pileupName": string,
+  "pileupType": string,
+  "insertTime": integer,
+  "lastUpdateTime": integer,
+  "expectedRSE": string,
+  "currentRSE": string,
+  "fullReplicas": integer,
+  "campaign": string,
+  "containerFraction": float,
+  "replicationGrouping": string,
+  "activatedOn": integer,
+  "deactivatedOn": integer,
+  "pileupSize": integer,
+  "ruleIds": list of strings,
+  "active": boolean
+}
+```
 
 ## Open questions
 NOTE: this sub-section can be removed once we know these answers.
