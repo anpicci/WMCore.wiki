@@ -215,7 +215,7 @@ find the parent in DBS for each primary block to be processed in the workflow.
    9. setParentChildBlocks: update the Workflow object with {"primary_block": ["parent blocks"]}
       * Note that any parent blocks not available in Rucio or in DBS are discarded
 5. Back to MSTransferor: for each request that made it out of RequestInfo
-6.TODO Check if campaign exist for the primary, parent and secondary datasets. If not, make an alert.
+6. TODO Check if campaign exist for the primary, parent and secondary datasets. If not, make an alert.
 7. Check if there is a pileup configuration (or expected RSEs) for the secondary datasets. If not, make an alert.
 8. Given the workflow configuration, set the final list of RSEs as:
    * map the site lists to PNN (RSEs)
@@ -228,6 +228,6 @@ find the parent in DBS for each primary block to be processed in the workflow.
    * for data type=parent, skip data placement which will be performed with the primary
    * for data type=secondary, skip data placement because it's done by MSPileup
    * TODO for RelVal, make data placement where the workflow is configured to (bypass campaign)
-  * for non-RelVal, match the workflow final RSEs with RSEs that have available quota
-    * if final list of RSEs is empty, skip the workflow and retry in the next cycle  
-  * get a list of dids and their sizes, their grouping and num of copies and make a Rucio rule
+   * for non-RelVal, match the workflow final RSEs with RSEs that have available quota
+      * if final list of RSEs is empty, skip the workflow and retry in the next cycle  
+   * get a list of dids and their sizes, their grouping and num of copies and make a Rucio rule
