@@ -200,34 +200,34 @@ Here is the full logic for workflow input data placement, as it's currently impl
 2. Updates cache data with: RSE quotas, pileup docs, unified configuration, CRIC PSN/PNN and campaign docs
 3. In slices of 100 requests, process all the remaining logic.
 4. In RequestInfo module, execute:
-a) setup Rucio token, unified configuration and pileup docs
-b) classify workflows according to their type and input data placement required
-c) getParentDatasets: parse workflows and if they ask for IncludeParents, find the parent dataset in DBS
-d) setParentDatasets: update parent dataset information and data campaign map
-e) setSecondaryData: update secondary names and their expected RSEs. 
-  * Also create a location intersection for multiple pileup workflows
-f) getInputDataBlocks: knowing the parent and primary dataset names, find all the block names and their sizes in Rucio
-g) setInputDataBlocks: with the rucio block names, apply the run/block/lumi filters.
-  * _handleInputDataInfo: performed against DBS and discarding blocks not VALID. Files not valid are discarded as well.
-  * Blocks that exist in DBS but not in Rucio are discarded as well. 
-h) getParentChildBlocks: for workflows with parent dataset. Use the final primary blocks resolved in the step above and
+   1. setup Rucio token, unified configuration and pileup docs
+   2. classify workflows according to their type and input data placement required
+   3. getParentDatasets: parse workflows and if they ask for IncludeParents, find the parent dataset in DBS
+   4. setParentDatasets: update parent dataset information and data campaign map
+   5. setSecondaryData: update secondary names and their expected RSEs.
+      * Also create a location intersection for multiple pileup workflows
+   6. getInputDataBlocks: knowing the parent and primary dataset names, find all the block names and their sizes in Rucio
+   7. setInputDataBlocks: with the rucio block names, apply the run/block/lumi filters.
+      *  _handleInputDataInfo: performed against DBS and discarding blocks not VALID. Files not valid are discarded as well.
+      *  Blocks that exist in DBS but not in Rucio are discarded as well. 
+   8. getParentChildBlocks: for workflows with parent dataset. Use the final primary blocks resolved in the step above and
 find the parent in DBS for each primary block to be processed in the workflow.
-i) setParentChildBlocks: update the Workflow object with {"primary_block": ["parent blocks"]}
-  * Note that any parent blocks not available in Rucio or in DBS are discarded
+   9. setParentChildBlocks: update the Workflow object with {"primary_block": ["parent blocks"]}
+      * Note that any parent blocks not available in Rucio or in DBS are discarded
 5. Back to MSTransferor: for each request that made it out of RequestInfo
 6.TODO Check if campaign exist for the primary, parent and secondary datasets. If not, make an alert.
 7. Check if there is a pileup configuration (or expected RSEs) for the secondary datasets. If not, make an alert.
 8. Given the workflow configuration, set the final list of RSEs as:
-  * map the site lists to PNN (RSEs)
-  * using the Trust flags and pileup location - and the site -> RSEs above, define the expected intersection RSE list
-  * apply the campaign SiteWhiteList/SiteBlackList as further filter the the RSE list intersection
-  * last but not least, filter any RSEs that do not have quota available
+   * map the site lists to PNN (RSEs)
+   * using the Trust flags and pileup location - and the site -> RSEs above, define the expected intersection RSE list
+   * apply the campaign SiteWhiteList/SiteBlackList as further filter the the RSE list intersection
+   * last but not least, filter any RSEs that do not have quota available
 9. checkDataLocation: check which primary/parent blocks are already available and/or within the finalRSE list
 10. makeTransferRequest:
-  * if workflow has no input data, just mark transfers as performed and advance workflow to next state
-  * for data type=parent, skip data placement which will be performed with the primary
-  * for data type=secondary, skip data placement because it's done by MSPileup
-  * TODO for RelVal, make data placement where the workflow is configured to (bypass campaign)
+   * if workflow has no input data, just mark transfers as performed and advance workflow to next state
+   * for data type=parent, skip data placement which will be performed with the primary
+   * for data type=secondary, skip data placement because it's done by MSPileup
+   * TODO for RelVal, make data placement where the workflow is configured to (bypass campaign)
   * for non-RelVal, match the workflow final RSEs with RSEs that have available quota
     * if final list of RSEs is empty, skip the workflow and retry in the next cycle  
   * get a list of dids and their sizes, their grouping and num of copies and make a Rucio rule
