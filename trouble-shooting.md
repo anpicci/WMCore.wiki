@@ -183,3 +183,119 @@ Error message example
 > "/data/srv/wmagent/v0.9.91/sw/slc5_amd64_gcc461/external/py2-sqlalchemy/0.5.2-comp7/lib/python2.6/site-packages/sqlalchemy/engine/base.py",
 > line 931, in _handle_dbapi_exception
 >     raise exc.DBAPIError.instance(statement, parameters, e, connection_invalidated=is_disconnect)
+
+
+### **Jobs from a TaskChain workflow are running on a different site which is missing from the `SiteWhiteList` in the workflow description.**
+
+Sometimes Jobs from some tasks of a TaskChain workflow may end up in a site which is not listed in the `SiteWhiteList`. The reasons for this may be many, one in particular described bellow:
+ * The output file/block from a previous task (which is considered an input for the current task) have been staged to a site considered in close proximity to the running one even though not listed in the list of possible running sites. In this case the following task will be redirected and the new place for execution of the consecutive jobs would be the new site where the data has been staged to (regardless of the fact it is missing from the `SiteWhiteList`). 
+    * This may lead to situations where the whole TaskChain may get stuck because of only few jobs not progressing and unable to negotiate resources at the new destination. 
+    * Typical example - the connection between `T1_IT_CNAF` and `T2_IT_Legnaro`: A workflow targeting `T1_IT_CNAF` and requiring `ARM` resources may stage a block from an initial task at `T2_IT_Legnaro` and never get resources to run there since `T2_IT_Legnaro`has no arm nodes: 
+    * The workflow: https://cmsweb.cern.ch/reqmgr2/fetch?rid=pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021
+    * `RucioInjector` logs:
+```
+2023-03-15 01:31:48,023:140567001872128:INFO:RucioInjectorPoller:Block rule created for block: /RelValQCD_FlatPt_15_3000HS_14/CMSSW_13_0_0-130X_mcRun4_realistic_v2_CNAFARM_2026D95noPU-v1/GEN-SIM#26f9db6b-0d10-4460-90a3-ded5cde28356, at: T2_IT_Legnaro, with rule id: 5d038e19c0624f248f61adf7b69e2518
+```        
+ * The whole procedure for eventual debugging:
+    * Login at the agent and fetch a job from the TaskJain sitting idle in condor:
+```
+$ condor_q -constraint 'JobStatus==1 && WMAgent_RequestName=="pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021"'
+
+
+-- Schedd: vocms0258.cern.ch : <188.185.24.42:4080?... @ 03/22/23 18:30:51
+ ID       OWNER            SUBMITTED     RUN_TIME ST PRI    SIZE CMD
+10895.0   cmst1           3/19 22:56   0+00:00:00 I  500000  0.0 submit_py3.sh pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021-Sandbox.tar.bz2 296076 0
+10895.1   cmst1           3/19 22:56   0+00:00:00 I  500000  0.0 submit_py3.sh pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021-Sandbox.tar.bz2 296077 0
+10902.2   cmst1           3/19 23:30   0+00:00:00 I  500000  0.0 submit_py3.sh pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021-Sandbox.tar.bz2 296083 0
+
+Total for query: 3 jobs; 0 completed, 0 removed, 3 idle, 0 running, 0 held, 0 suspended 
+Total for all users: 2497 jobs; 0 completed, 0 removed, 2250 idle, 247 running, 0 held, 0 suspended
+```
+    * Get the running directory for the idle job:
+```
+$ condor_q 10895.0 -af iwd 
+/data/srv/wmagent/v2.1.6.1/install/wmagentpy3/JobCreator/JobCache/pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021/GenSimFull/GenSimFullMergeFEVTDEBUGoutput/DigiTrigger_2026D95/DigiTrigger_2026D95MergeFEVTDEBUGHLToutput/RecoGlobal_2026D95/JobCollection_50600_0/job_296076
+``` 
+    * inspect the wmbs job description by opening the `job.pkl` file:
+```
+$ source /data/srv/wmagent/current/apps/wmagent/etc/profile.d/init.sh
+$ python3
+>>> import pickle
+>>> from pprint import pprint
+
+>>> fName = "/data/srv/wmagent/v2.1.6.1/install/wmagentpy3/JobCreator/JobCache/pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021/GenSimFull/GenSimFullMergeFEVTDEBUGoutput/DigiTrigger_2026D95/DigiTrigger_2026D95MergeFEVTDEBUGHLToutput/RecoGlobal_2026D95/JobCollection_50600_0/job_296076/job.pkl"
+
+>>> with open(fName, 'rb') as pFile:
+...     pObj = pickle.load(pFile)
+
+
+>>> pprint(pObj) 
+{'agentName': 'vocms0258.cern.ch',
+ 'agentNumber': 0,
+ 'allowOpportunistic': False,
+ 'attachments': {},
+ 'cache_dir': '/data/srv/wmagent/v2.1.6.1/install/wmagentpy3/JobCreator/JobCache/pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021/GenSimFull/GenSimFullMergeFEVTDEBUGoutput/DigiTrigger_2026D95/DigiTrigger_2026D95MergeFEVTDEBUGHLToutput/RecoGlobal_2026D95/JobCollection_50600_0/job_296076',
+ 'couch_record': None,
+ 'counter': 2,
+ 'custom': {},
+ 'estimatedDiskUsage': 1000000,
+ 'estimatedJobTime': 3600,
+ 'estimatedMemoryUsage': 8000.0,
+ 'fwjr': None,
+ 'fwjr_path': None,
+ 'gpuRequirements': {},
+ 'id': 296076,
+ 'inputDataset': None,
+ 'inputDatasetLocations': ['T2_IT_Legnaro'],
+ 'inputPileup': [],
+ 'input_files': [{'avgEvtsPerLumi': 100,
+                  'checksums': {},
+                  'events': 1000,
+                  'first_event': 0,
+                  'id': 580403,
+                  'last_event': 0,
+                  'lfn': '/store/relval/CMSSW_13_0_0/RelValTTbar_14TeV/GEN-SIM-DIGI-RAW/130X_mcRun4_realistic_v2_CNAFARM_2026D95noPU-v1/00000/618eb243-1176-4588-baa0-0efb175ce0ec.root',
+                  'locations': set(),
+                  'lowestRun': <WMCore.DataStructs.Run.Run object at 0x7f6d8da0ed30>,
+                  'lumiCount': 10,
+                  'merged': True,
+                  'minrun': 1,
+                  'newlocations': {'T2_IT_Legnaro'},
+                  'parents': set(),
+                  'runs': [<WMCore.DataStructs.Run.Run object at 0x7f6d8da0ed30>],
+                  'size': 5645788248}],
+ 'jobType': 'Processing',
+ 'jobgroup': 50600,
+ 'location': None,
+ 'mask': {'FirstEvent': None,
+          'FirstLumi': None,
+          'FirstRun': None,
+          'LastEvent': None,
+          'LastLumi': None,
+          'LastRun': None,
+          'inclusivemask': True,
+          'runAndLumis': {1: [[32, 34], [36, 42]]}},
+ 'name': '10063c6d-2d75-4e5e-9eb8-2f36a406d339-0',
+ 'numberOfCores': 4,
+ 'outcome': 'failure',
+ 'owner': 'pdmvserv',
+ 'ownerDN': '/DC=ch/DC=cern/OU=Organic '
+            'Units/OU=Users/CN=pdmvserv/CN=860734/CN=Robot: PdmV Service',
+ 'ownerGroup': 'unknown',
+ 'ownerRole': 'unknown',
+ 'possiblePSN': {'T2_IT_Legnaro'},
+ 'requestType': 'TaskChain',
+ 'requiresGPU': 'forbidden',
+ 'retry_count': 0,
+ 'sandbox': '/data/srv/wmagent/v2.1.6.1/install/wmagentpy3/WorkQueueManager/cache/pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021/pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021-Sandbox.tar.bz2',
+ 'scramArch': ['el8_aarch64_gcc11'],
+ 'spec': '/data/srv/wmagent/v2.1.6.1/install/wmagentpy3/WorkQueueManager/cache/pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021/WMSandbox/WMWorkload.pkl',
+ 'state': 'new',
+ 'state_time': 1679262876,
+ 'swVersion': ['CMSSW_13_0_0'],
+ 'task': '/pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021/GenSimFull/GenSimFullMergeFEVTDEBUGoutput/DigiTrigger_2026D95/DigiTrigger_2026D95MergeFEVTDEBUGHLToutput/RecoGlobal_2026D95',
+ 'taskType': 'relval',
+ 'workflow': 'pdmvserv_RVCMSSW_13_0_0TTbar_14TeV__CNAFARM_2026D95noPU_230313_103242_2021'}
+``` 
+
+It becomes immedately obvious from the job dump from above the `'inputDatasetLocations': ['T2_IT_Legnaro'],` and hence the `'possiblePSN': {'T2_IT_Legnaro'},` 
