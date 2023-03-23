@@ -60,7 +60,7 @@ source /cvmfs/cms.cern.ch/COMP/slc7_amd64_gcc630/external/py3-setuptools/39.2.0/
 cd job
 export WMAGENTJOBDIR=$PWD
 export PYTHONPATH=$PWD/WMCore.zip:$PWD:$PYTHONPATH
-python Startup.py
+python3 Startup.py
 ```
 
 **If you need to edit the WMCore code:** 
