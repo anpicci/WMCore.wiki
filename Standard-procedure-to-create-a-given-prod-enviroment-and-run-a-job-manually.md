@@ -1,3 +1,21 @@
+# Requirements
+In order to run a job interactively, you will need 3 pieces of information:
+1. a workflow + job id (also called as WMBS ID). This contains the job index to be used in the job package.
+2. the sandbox tarball for a given workflow
+3. the correct job package for a given workflow (and given job index)
+
+To find 1. is simple, you can access it either through WMStats, or Condor Job Monitoring, or maybe even WMArchive. However, you still need to know which agent was processing this job, such that you can find the relevant job package pickle file.
+
+With the workflow name, you need to connect to the WMAgent that created that job and fetch the workflow sandbox, e.g.:
+```
+$ ls install/wmagentpy3/WorkQueueManager/cache/WFLOW_NAME/WFLOW_NAME-Sandbox.tar.bz2
+```
+
+and the job package is indexed according to the WMBS job id, e.g. (for a job id 487517):
+```
+$ ls install/wmagentpy3/WorkQueueManager/cache/WFLOW_NAME/PackageCollection_0/batch_487517-0/JobPackage.pkl
+```
+
 # Re-running a failed job interactively
 
 The following example can be used with any job, provided that you have the Sandbox and job package for the failed job (which can be found in the job logfiles). 
