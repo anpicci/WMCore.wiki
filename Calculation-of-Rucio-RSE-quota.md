@@ -82,3 +82,7 @@ else:
 In short, there is no need to use the `get_local_account_limits` Rucio API.
 
 Further simplification of this, without considering any quota fraction, can rely solely on the `bytes_remaining` field.
+
+## Miscellaneous
+
+Rucio usage and quotas within WM have been recently (April/2023) discussed in a Data Management meeting, you can find a slide deck in the [indico](Cleaned up by MSRuleCleaner) page.
