@@ -85,4 +85,4 @@ Further simplification of this, without considering any quota fraction, can rely
 
 ## Miscellaneous
 
-Rucio usage and quotas within WM have been recently (April/2023) discussed in a Data Management meeting, you can find a slide deck in the [indico](Cleaned up by MSRuleCleaner) page.
+Rucio usage and quotas within WM have been recently (April/2023) discussed in a Data Management meeting, you can find a slide deck in the [indico](https://indico.cern.ch/event/1273219/) page.
