@@ -264,7 +264,7 @@ These steps are specific to CouchDB deployment in Kubernetes, which for the mome
 
 Note that two different CouchDB images have been created (bringing in a different stack):
 * `registry.cern.ch/cmsweb/couchdb:3.2.2-v2`: this is based on our RPM procedure, thus bringing in all the dependencies defined in cmsdist (image size of 3.7GB).
-* `registry.cern.ch/cmsweb/couchdb:3.2.2-v4`: vanilla Debian-based CouchDB image (bringing in Erlang 23.3.4.14 and SpiderMonkey 78).
+* `registry.cern.ch/cmsweb/couchdb:3.2.2-v5`: vanilla Debian-based CouchDB image (bringing in Erlang 23.3.4.14 and SpiderMonkey 78).
 
 Assuming you have performed the initial openstack, kubernetes, CMSKubernetes and services_config setup; list the available namespaces in this dev cluster:
 ```
@@ -329,7 +329,7 @@ Now that all configuration and secrets are in place, we can proceed with the dep
 ```
 git clone https://github.com/dmwm/CMSKubernetes.git
 cd $HOME/CMSKubernetes/kubernetes/cmsweb/
-./scripts/deploy-srv.sh couchdb 3.2.2-v4
+./scripts/deploy-srv.sh couchdb 3.2.2-v5
 ```
 
 If deployment was successful, you should be able to find a POD running for CouchDB, e.g.:
