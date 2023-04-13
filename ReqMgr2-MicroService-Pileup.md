@@ -56,7 +56,7 @@ curl -v -X POST -H "Content-type: application/json" \
 The PUT method is used to update a pileup object in MSPileup. A few examples are:
 ```
 # update MSPileup document and set its active status for pileupName /abc/xyz/PREMIX workflow
-curl -v -X PUT -H "Content-type: application/json" -d '{"pileupName":"/abc/xyz/PREMIX", "active":False}' \
+curl -v -X PUT -H "Content-type: application/json" -d '{"pileupName":"/abc/xyz/PREMIX", "active":false}' \
         https://cmsweb.cern.ch/ms-pileup/data/pileup
 ```
 
