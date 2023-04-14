@@ -177,6 +177,13 @@ e.g.
 kubectl rollout restart deploy reqmgr2 -n dmwm
 ```
 
+# Deleting all pods in a given namespace
+In case you need to force a restart for all the pods in a given namespace, you can delete those pods with:
+```
+kubectl delete --all pods -n dmwm
+```
+
+which will trigger the instantiation of every pod again.
 
 # Connecting to a POD
 If you want to access a container/POD, the following command can be executed to open a bash terminal inside the container:
