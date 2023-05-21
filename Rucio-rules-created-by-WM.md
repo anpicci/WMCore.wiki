@@ -50,6 +50,7 @@ Some datatiers are configured not to go do TAPE (according to the Unified config
 This is configurable at the workflow level, during workflow assignment. If this is enabled, then an intermediate output data placement is performed by WMAgent, at the container level.
 
 Some of the common container-level rule attributes are:
+* `copies`: 2
 * `activity`: Production Output
 * `lifetime`: None
 * `account`: wma_prod
