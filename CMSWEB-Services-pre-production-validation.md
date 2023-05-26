@@ -1,7 +1,7 @@
 ### 0. Create your working dir:
 ```
 vcamp='Apr2023'
-WMCVersion=`2.2.1`
+WMCVersion=2.2.1
 mkdir validation_$WMCVersion
 cd validation_$WMCVersion
 wget https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/inject-test-wfs.py
