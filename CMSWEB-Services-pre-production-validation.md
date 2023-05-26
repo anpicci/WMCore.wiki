@@ -61,6 +61,7 @@ cat validation_${vcamp}_tivanov_{dmwm,int}.list > validation_${vcamp}_tivanov_al
 curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/validate-test-wfs.py > validate-test-wfs.py
 python3 validate-test-wfs.py -r $centServ -i validation_${vcamp}_tivanov_dmwm.list -v |tee -a validation_${vcamp}_tivanov_dmwm.val
 python3 validate-test-wfs.py -r $centServ -i validation_${vcamp}_tivanov_int.list -v |tee -a validation_${vcamp}_tivanov_int.val
+
 # or:
 python3 validate-test-wfs.py -r $centServ -i validation_${vcamp}_tivanov_int.list -v |tee -a validation_${vcamp}_tivanov_all.val
 ```
