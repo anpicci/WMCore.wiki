@@ -2,8 +2,8 @@
 ```
 vcamp='Apr2023'
 WMCVersion=2.2.1
-mkdir validation_$WMCVersion
-cd validation_$WMCVersion
+mkdir validation_WMCv$WMCVersion
+cd validation_WMCv$WMCVersion
 wget https://raw.githubusercontent.com/dmwm/WMCore/master/test/data/ReqMgr/inject-test-wfs.py
 
 ```
