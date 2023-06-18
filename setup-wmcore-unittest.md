@@ -47,17 +47,21 @@ Prerequisite:
 Download docker
 https://www.docker.com/products/overview/
 
-Run the docker container which contains an CC7 distribution, all our software, and some extras:
-
-
+Run the docker container which contains a CC7 distribution, all our software, and some extras. First you need to pull the WMAgent image from the CERN Gitlab Registry:
 ```
+## you might have to first login to the registry (your CLI password is available under User Profile --> CLI Secret
+docker login gitlab-registry.cern.ch
+
+## then you can pull the latest image
+docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
+```
+
+Now that you have the image in your local machine, you can run it with the command below. But notice that you will need to mount your grid user credentials (usercert/userkey pem files) and your WMCore remote clone, for a seamless integration with your development environment.
+``` 
 cd ~/your_local_path
 git clone https://github.com/dmwm/WMCore.git
 
-# assume there is certs directory with your certificates in ~/your_local_path/
-
-# Pull down the latest image. This is optional the first time and only needs to be done when you want to update
-docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
+## note that the command below assumes that your grid certificate is available under ~/your_local_path/certs
 docker run  -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
 ```
 
