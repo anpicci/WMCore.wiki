@@ -1,23 +1,27 @@
-- [Initial node setup and/or creation](#initial-node-setup-and-or-creation)
+- [Initial node setup and/or creation](#initial-node-setup-andor-creation)
 - [Set up for WMCore Unittest](#set-up-for-wmcore-unittest)
     + [1. Using the WMAgent docker container](#1-using-the-wmagent-docker-container)
-    + [2. Alternative: using an OpenStack VM to deploy services](#11-alternative-using-an-openstack-vm-to-deploy-services)
-    + [2.1 Run a simple unittest](#21-run-a-simple-unittest)
-    + [2.1 Run a simple unittest with nose](#21-run-a-simple-unittest-with-nose)
-    + [2.1.1 Run a single test with nose](#211-run-a-single-test-with-nose)
-    + [2.2 Running several unittests](#22-running-several-unittests)
-    + [2.3 Running tests like Jenkins](#23-running-tests-like-jenkins)
-    + [2.4 Recovering from a corrupt database](#24-recovering-from-a-corrupt-database)
-    + [2.5 Authenticate yourself when running unittests](#25-authenticate-yourself-when-running-unittests)
-    + [3. Checking code quality](#3-checking-code-quality)
-    + [4. Shutdown mysql and couch server](#4-shutdown-mysql-and-couch-server)
-    + [5. Update the current code base.](#5-update-the-current-code-base)
-    + [6. In case your unittests need to access central services:](#6-in-case-your-unittests-need-to-access-central-services-)
-    + [7. Setup GitHub access](#7-setup-github-access)
-    + [8. Using git bisect to find which commit breaks a particular test](#8-using-git-bisect-to-find-which-commit-breaks-a-particular-test)
-- [Set up for Python3 WMCore Unittest with docker](#set-up-for-python3-wmcore-unittest-with-docker)
-- [Set up for WMCore Unittest with Oracle](#set-up-for-wmcore-unittest-with-oracle)
-  * [Troubleshooting](#troubleshooting)
+    + [2. Alternative: using an OpenStack VM to deploy services](#2-alternative-using-an-openstack-vm-to-deploy-services)
+- [Executing WMCore Unittest](#executing-wmcore-unittest)
+    + [3.1 Run a simple unittest](#31-run-a-simple-unittest)
+    + [3.2 Run a simple unittest with nose](#32-run-a-simple-unittest-with-nose)
+    + [3.3 Run a single test with nose](#33-run-a-single-test-with-nose)
+    + [3.4 Running several unittests](#34-running-several-unittests)
+    + [3.5 Running tests like Jenkins](#35-running-tests-like-jenkins)
+- [Miscellaneous](#miscellaneous)
+    + [4 Recovering from a corrupt database](#4-recovering-from-a-corrupt-database)
+    + [5 Authenticate yourself when running unittests](#55-authenticate-yourself-when-running-unittests)
+    + [6. Checking code quality](#6-checking-code-quality)
+    + [7. Shutdown mysql and couch server](#7-shutdown-mysql-and-couch-server)
+    + [8. Update the current code base.](#8-update-the-current-code-base)
+    + [9. In case your unittests need to access central services:](#9-in-case-your-unittests-need-to-access-central-services-)
+    + [10. Using git bisect to find which commit breaks a particular test](#10-using-git-bisect-to-find-which-commit-breaks-a-particular-test)
+- [Set up for Python2 WMCore Unittest with docker (DEPRECATED)](#set-up-for-python2-wmcore-unittest-with-docker-deprecated)
+  * [4 Recovering from a corrupt database](#4-recovering-from-a-corrupt-database)
+- [Set up for WMCore Unittest with Oracle (outdated)](#set-up-for-wmcore-unittest-with-oracle-outdated)
+- [Troubleshooting](#troubleshooting)
+- [Useful scripts](#useful-scripts)
+
 
 Brief Summary (for Linux)
 
@@ -309,7 +313,7 @@ cd wmcore_unittest/WMCore/
 python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python --testTotalSlices=10 --testCurrentSlice=2
 ```
 
-# Set up for WMCore Unittest with Oracle (outdated)
+## Set up for WMCore Unittest with Oracle (outdated)
 
 It follows basically the same procedure as above. However, we need to make a few local changes to 3 files before we run the deployment.
 
