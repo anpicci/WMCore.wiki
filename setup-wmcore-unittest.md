@@ -61,12 +61,13 @@ docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
 ```
 
 Now that you have the image in your local machine, you can run it with the command below. But notice that you will need to mount your grid user credentials (usercert/userkey pem files) and your WMCore remote clone, for a seamless integration with your development environment.
-``` 
-cd ~/your_local_path
+```
+export LOCAL_DIR=blah
+cd $LOCAL_DIR
 git clone https://github.com/dmwm/WMCore.git
 
-## note that the command below assumes that your grid certificate is available under ~/your_local_path/certs
-docker run  -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
+## note that the command below assumes that your grid certificate is available under $LOCAL_DIR/certs
+docker run  -v $LOCAL_DIR/certs:/home/dmwm/certs -v $LOCAL_DIR/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcorepy3_tests
 ```
 
 This will download the container image from Docker Hub and start it. You don't have to "get" the image yourself if you don't want to, but without the ```docker pull``` command it will not be kept up to date.
@@ -153,7 +154,7 @@ You can also select all the unit tests under the patch to run.
 ### 3.5 Running tests like Jenkins
 code is the directory where the checkout was done. SLICES is the number of slices you want create for all the unittests (jenkins use 10). SLICE is the slice number you want to run, usually it's the same SLICE that failed in Jenkins.
 
-   `$ python3 ./wmcore_unittest/WMCore/setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=wmcore_unittest/WMCore/test/python/ --testTotalSlices=$SLICES --testCurrentSlice=$SLICE`
+   `$ python3 $TEST_DIR/WMCore/setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=$TEST_DIR/WMCore/test/python/ --testTotalSlices=$SLICES --testCurrentSlice=$SLICE`
 
 # Miscellaneous
 
@@ -283,7 +284,7 @@ This section explains how to get the Docker image for a Python2 WMCore stack, wh
 Pull and run the Python2-based WMCore container with:
 ```
 docker pull gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
-docker run -v ~/your_local_path/certs:/home/dmwm/certs -v ~/your_local_path/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
+docker run -v $LOCAL_DIR/certs:/home/dmwm/certs -v $LOCAL_DIR/WMCore:/home/dmwm/wmcore_unittest/WMCore -it  --entrypoint /bin/bash gitlab-registry.cern.ch/cmsdocks/dmwm:wmcore_tests
 ```
 
 Next, you need to source the python3 WMCore environment with:
@@ -298,7 +299,7 @@ $manage start-services
 
 and you are ready to run the unit tests - with python2 - for a single module, e.g.:
 ```
-cd wmcore_unittest/WMCore/
+cd $TEST_DIR/WMCore/
 nosetests test/python/Utils_t/FileTools_t.py 
 ....
 ----------------------------------------------------------------------
@@ -309,7 +310,7 @@ OK
 
 alternatively, you can run those unit tests as they are executed in Jenkins. So, running a full slice out of 10, e.g.:
 ```
-cd wmcore_unittest/WMCore/
+cd $TEST_DIR/WMCore/
 python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python --testTotalSlices=10 --testCurrentSlice=2
 ```
 
@@ -352,6 +353,9 @@ amaltaro@alan-wmacloud:/data/amaltaro/WMAgent $ diff -rup deploy_unittest_py3.sh
 ```
 
 # Troubleshooting
+
+* No space left on device
+
 If you get following error in Mac
 ```
 [dmwm@486dbd7e0a4e ~]$ $manage start-services
@@ -360,10 +364,23 @@ Starting Services...
 starting couch...
 /home/dmwm/unittestdeploy/wmagent/1.1.10.pre7/sw/slc7_amd64_gcc630/external/couchdb15/1.6.1-comp/bin/couchdb: line 131: cannot create temp file for here-document: No space left on device
 ```
-Do following
->rm  ~/Library/Containers/com.docker.docker/Data/com.docker.driver.amd64-linux/Docker.qcow2
+It can be resolved with the following command (as suggested in this [link](https://forums.docker.com/t/no-space-left-on-device-error/10894)):
+```
+rm  ~/Library/Containers/com.docker.docker/Data/com.docker.driver.amd64-linux/Docker.qcow2
+```
 
-https://forums.docker.com/t/no-space-left-on-device-error/10894
+
+* docker.sock permission denied
+
+If you fail to run `docker login` or `docker pull` with the following error:
+```
+dial unix /var/run/docker.sock: connect: permission denied
+```
+
+it can be resolved by changing the file permission such as:
+```
+sudo chmod 666 /var/run/docker.sock
+```
 
 # Useful scripts
 
