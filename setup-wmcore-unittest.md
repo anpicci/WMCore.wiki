@@ -1,7 +1,7 @@
 - [Initial node setup and/or creation](#initial-node-setup-and-or-creation)
 - [Set up for WMCore Unittest](#set-up-for-wmcore-unittest)
     + [1. Using the WMAgent docker container](#1-using-the-wmagent-docker-container)
-    + [1.1 Alternative: using an OpenStack VM to deploy services](#11-alternative-using-an-openstack-vm-to-deploy-services)
+    + [2. Alternative: using an OpenStack VM to deploy services](#11-alternative-using-an-openstack-vm-to-deploy-services)
     + [2.1 Run a simple unittest](#21-run-a-simple-unittest)
     + [2.1 Run a simple unittest with nose](#21-run-a-simple-unittest-with-nose)
     + [2.1.1 Run a single test with nose](#211-run-a-single-test-with-nose)
@@ -88,7 +88,7 @@ some space by deleting old containers:
 `docker system prune -a -f`
 
 
-### 1.1. Alternative: using an OpenStack VM to deploy services
+### 2. Alternative: using an OpenStack VM to deploy services
 First we need to download the script to set up unittests (in your current working directory).
 
    `$ curl https://raw.githubusercontent.com/dmwm/WMCore/master/test/deploy/deploy_unittest_py3.sh > deploy_unittest_py3.sh`
@@ -113,22 +113,23 @@ PS.: In case the WMAgent deployment fails in the installation step (sw), you mig
 
 Just a FYI, the "unittestdeploy" directory will contain the RPM content while "wmcore_unittest" directory contains the content as checked out from git.
 
+# Executing WMCore Unittest
 
-### 2.1 Run a simple unittest
+### 3.1 Run a simple unittest
 This example test spec which doesn't use db.
 
    `$ cd $TEST_DIR/WMCore/test/python/WMCore_t/WMSpec_t`
 
    `$ python3 WMStep_t.py` 
 
-### 2.1 Run a simple unittest with nose
+### 3.2 Run a simple unittest with nose
 For more info about nose, see http://nose.readthedocs.org/en/latest/usage.html
 
    `$ cd $TEST_DIR/WMCore/test/python/WMCore_t`
 
    `$ nosetests WMSpec_t` 
 
-### 2.1.1 Run a single test with nose
+### 3.3 Run a single test with nose
 
 Like above, but say you just want to run the one test you are trying to fix:
 
@@ -138,19 +139,21 @@ Like above, but say you just want to run the one test you are trying to fix:
 
 where before the : you have the file name, after the : the class and function names. 
 
-### 2.2 Running several unittests
+### 3.4 Running several unittests
 You can also select all the unit tests under the patch to run.
 
    `$ cd $TEST_DIR/WMCore/`
 
    `$ python3 setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python/WMCore_t/WMSpec_t/StdSpecs_t/`
 
-### 2.3 Running tests like Jenkins
+### 3.5 Running tests like Jenkins
 code is the directory where the checkout was done. SLICES is the number of slices you want create for all the unittests (jenkins use 10). SLICE is the slice number you want to run, usually it's the same SLICE that failed in Jenkins.
 
    `$ python3 ./wmcore_unittest/WMCore/setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=wmcore_unittest/WMCore/test/python/ --testTotalSlices=$SLICES --testCurrentSlice=$SLICE`
 
-### 2.4 Recovering from a corrupt database
+# Miscellaneous
+
+### 4. Recovering from a corrupt database
 
 If you screw up the underlying MySQL/MariaDB database, you may need to drop and recreate it:
 
@@ -159,7 +162,7 @@ If you screw up the underlying MySQL/MariaDB database, you may need to drop and 
 and at the DB prompt type  
    `drop database wmcore_unittest; create database wmcore_unittest;`
 
-### 2.5 Authenticate yourself when running unittests
+### 5. Authenticate yourself when running unittests
 
 Some unittests check the inetraction between WMCore code and external existing services. In order to run such tests, it is necessary that the user authenticates himself. There are two ways of authenticating. You can either use a proxy file, or you can use certificates files. Some unittests will work with either, while some require to have certificate files (such as `DQMUpload_t`). 
 
@@ -206,7 +209,7 @@ Using a proxy file means providing into the docker container at the path `/tmp/x
 - `[@dockercontainer ~]$ cp ~/certs-mount/x509up_u99307 /tmp/x509up_u1000`
 - This is it. [This line](https://github.com/dmwm/WMCore/blob/72307539f2aa6278e8eac6c9dee3214fe13114b9/src/python/Utils/CertTools.py#L27) will load your proxy file without requiring any env variable.
 
-### 3. Checking code quality
+### 6. Checking code quality
 
 We use pylint to automatically analyze our code for errors and bad coding practice. We keep our own standards file which allows us to use camel case for variables, etc. To run a report, execute a command like this:
 
@@ -214,18 +217,18 @@ We use pylint to automatically analyze our code for errors and bad coding practi
 
 Most of the codes are self explanatory, but there is more help available for some at http://pylint-messages.wikidot.com/all-codes 
 
-### 4. Shutdown mysql and couch server
+### 7. Shutdown mysql and couch server
 
    `$ $manage stop-services`
 
-### 5. Update the current code base.
+### 8. Update the current code base.
 Once unittest is set you don't have go through the first step for new update.
 Assume everything was set up before, go to the directory where the initial setup was made.
 (-u for update, -r for git repository name, -b for branch name)
 
    `$ sh deploy_unittest_py3.sh -u -r dmwm -b master`
 
-### 6. In case your unittests need to access central services:
+### 9. In case your unittests need to access central services:
    In order to contact central services (DBS, PhEDEx, etc), we need to also create a proxy and copy this file into (example):
 
    `$ cp myproxy.pem $TEST_DIR../certs/servicecert.pem`
@@ -246,11 +249,7 @@ and change the cert, key file permission
 
    `$ chmod 400 $TEST_DIR../certs/servicekey.pem`
 
-### 7. Setup GitHub access
-
-`$ git remote set-url origin https://GHUSERNAME@github.com/GHUSERNAME/WMCore.git` will setup git so that pushes go to the right place (with password)
-
-### 8. Using git bisect to find which commit breaks a particular test
+### 10. Using git bisect to find which commit breaks a particular test
 
 First, take a look at https://www.kernel.org/pub/software/scm/git/docs/git-bisect.html which is full documentation for git bisect. Strangely, git bisect has to be run from the root directory of the git tree, so you will see all my commands have `(cd blah` prepended to them.
 
@@ -310,8 +309,7 @@ cd wmcore_unittest/WMCore/
 python setup.py test --buildBotMode=true --reallyDeleteMyDatabaseAfterEveryTest=true --testCertainPath=test/python --testTotalSlices=10 --testCurrentSlice=2
 ```
 
-
-# Set up for WMCore Unittest with Oracle
+# Set up for WMCore Unittest with Oracle (outdated)
 
 It follows basically the same procedure as above. However, we need to make a few local changes to 3 files before we run the deployment.
 
