@@ -1,5 +1,39 @@
 ## WMAgent trouble shoot
 
+### **Updating DN mapping in the Rucio server**
+Whenever we change the DN used by the agents and/or by central services, we need to update the Rucio account mapping on the Rucio server side (very likely on both Rucio Int and Rucio Prod). The following instructions show how to add a new DN identity under a given Rucio account ID. Note that this needs to be executed either with the same Rucio account, or with an admin Rucio account.
+1. Depending on where you are running these steps, you might have to allow openssl to use older versions:
+```
+export CRYPTOGRAPHY_ALLOW_OPENSSL_102=1
+```
+2. Now open a python interpreter and import the following libraries (this is either in a WMAgent box or in a WM container):
+```
+import os
+from rucio.client import Client
+from pprint import pprint
+``` 
+3. (NOTE: command below needs to be updated accordingly) Set up the certificate credentials to be used and instantiate the Rucio client object:
+```
+creds = {"client_cert": os.getenv("X509_USER_CERT", "Unknown"),
+         "client_key": os.getenv("X509_USER_KEY", "Unknown")}
+
+client = Client(rucio_host='http://cms-rucio-int.cern.ch',
+                auth_host='https://cms-rucio-auth-int.cern.ch',
+                account="wma_test",
+                ca_cert=False,
+                auth_type="x509",
+                timeout=30,
+                creds=creds)
+```
+4. (NOTE: you need to update the command below accordingly) Add the new DN to the Rucio account:
+```
+client.add_identity("wma_test", "/DC=org/ NEW DN BLAH BLAH", "X509", "cms-service-production-admins@cern.ch")
+```
+5. You can check what are the current DNs mapped to a given Rucio account with this command:
+```
+pprint(list(client.list_identities("wma_test")))
+```
+
 ### **Workqueue is not acquiring request: acquired status but not moving to running open status.**
   1. Check WorkQueueManager Component Log.
   2. If the error message is showing json parse error, wq view is corrupted. 
