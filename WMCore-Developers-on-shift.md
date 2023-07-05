@@ -43,8 +43,6 @@ Possible responsibilities agreed upon in the past, but ones which could not fit 
 ### Developer's Responsibilities:
    The more broad responsibilities of every developer in the WMCore team are listed in the following wiki: https://github.com/dmwm/WMCore/wiki/WMCore-developer-responsibilities
 
-
-
 ## Channels to follow:
  * **Slack channels:**
    * P&R (cms-compops-pnr.slack.com) - actively watching the `#wmcore-support` channel 
@@ -56,6 +54,10 @@ Possible responsibilities agreed upon in the past, but ones which could not fit 
  * **Mattermost channels:**
    * All that  may concern us in the O&C group (e.g. SI..) - people use to tag us explicitly if we are needed somewhere
    * DMWM is a must - https://mattermost.web.cern.ch/cms-o-and-c/channels/dmwm
+
+* ** Email groups: ** (in case meetings are cancelled, changed, etc and e.g.: the announcement was not sent via slack)
+   * "cms-tier0-operations (CMS tier0 operations)" <cms-tier0-operations <AT> cern.ch>
+   * "cms-comp-ops-workflow-team (cms-comp-ops-workflow-team)" <cms-comp-ops-workflow-team <AT> cern.ch>
 
 ## Meetings to follow:
  * **Monday:**
