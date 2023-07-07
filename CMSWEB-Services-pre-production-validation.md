@@ -63,7 +63,7 @@ python3 validate-test-wfs.py -r $centServ -i validation_${vcamp}_tivanov_dmwm.li
 python3 validate-test-wfs.py -r $centServ -i validation_${vcamp}_tivanov_int.list -v |tee -a validation_${vcamp}_tivanov_int.val
 
 # or:
-python3 validate-test-wfs.py -r $centServ -i validation_${vcamp}_tivanov_int.list -v |tee -a validation_${vcamp}_tivanov_all.val
+python3 validate-test-wfs.py -r $centServ -i validation_${vcamp}_tivanov_all.list -v |tee -a validation_${vcamp}_tivanov_all.val
 ```
 ### 3. Fill in the twikies:
    - [Release](https://twiki.cern.ch/twiki/bin/view/CMS/DMWMReleaseNotesReqMgrHG1912)
