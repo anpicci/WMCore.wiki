@@ -342,3 +342,53 @@ $ python3
 ``` 
 
 It becomes immedately obvious from the job dump from above the `'inputDatasetLocations': ['T2_IT_Legnaro'],` and hence the `'possiblePSN': {'T2_IT_Legnaro'},` 
+
+
+### **Unpikling a failed job Pset file from logreports**
+
+Sometimes, like the cases described in [#9043:issuecomment-1625662166](https://github.com/dmwm/WMCore/issues/9043#issuecomment-1625662166 ) one may need to look at the job `PSet`file. In this case the information we ar eabout to search is the lumilist on which those failed  jobs were workgin on. The rocedure is as followes:
+* First, if possible find the CMSSW release and arch for these jobs. For Production workflows that should come with the requests description at reqmgr. For RAW data that may not be trivial.
+* Second,you configure a CMSSW erea:
+```
+ssh lxplus.cern.ch
+source /cvmfs/cms.cern.ch/cmsset_default.sh
+cmsrel CMSSW_12_3_0
+export SCRAM_ARCH=slc7_amd64_gcc11
+cmsrel CMSSW_12_3_0
+cd CMSSW_12_3_0/src/
+cmsenv
+```
+* Then one must fetch the log archive:
+```
+cp -v /eos/cms/store/logs/prod/recent/PromptReco/PromptReco_Run349840_Cosmics_Tier0_REPLAY_2022_ID220511165314_v429_220511_1703/Reco/vocms0500.cern.ch-22748-3-log.tar.gz .
+tar -xzvf vocms0500.cern.ch-22748-3-log.tar.gz
+```
+* Open a python console, unpikle the `PSet.pkl` file and write it to a `.py` file:
+```
+ipython3
+
+In [1]: import pickle
+
+In [2]: with open('job/WMTaskSpace/cmsRun1/PSet.pkl', 'rb') as psetPkl:
+   ...:     pset = pickle.load(psetPkl)
+
+In [3]: with open('t0PSet.py', 'w') as f:
+   ...:     f.write(pset.dumpPython())
+```
+
+* And finally read the so written file:
+```
+cat t0PSet.py 
+
+import FWCore.ParameterSet.Config as cms
+from HeterogeneousCore.CUDACore.SwitchProducerCUDA import SwitchProducerCUDA
+
+process = cms.Process("RECO")
+
+process.source = cms.Source("PoolSource",
+    fileNames = cms.untracked.vstring('/store/backfill/1/data/Tier0_REPLAY_2022/Cosmics/RAW/v429/000/349/840/00000/8b5bc0d2-2a06-485c-91c3-046bc5a4c995.root'),
+    lumisToProcess = cms.untracked.VLuminosityBlockRange("349840:575-349840:575"),
+    overrideCatalog = cms.untracked.string('trivialcatalog_file:/cvmfs/cms.cern.ch/SITECONF/T0_CH_CERN/PhEDEx/storage.xml?protocol=eos')
+)
+
+```
