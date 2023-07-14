@@ -54,12 +54,14 @@ This step is only required when there are changes to the services configuration 
 Once you have defined the list of services to deploy - called as `SERVICE_LIST` from the step above - and that you have cloned and checked out the correct services_config branch, you can deploy their secrets (service configuration and database credentials) with the following command:
 ```
 WORKDIR=`pwd`
+git clone https://:@gitlab.cern.ch:8443/cmsweb-k8s/services_config.git  $WORKDIR/services_config --branch preprod
+git clone https://github.com/dmwm/CMSKubernetes.git $WORKDIR/CMSKubernetes --branch master
 cd $WORKDIR/CMSKubernetes/kubernetes/cmsweb
 
 for service in $SERVICE_LIST
 do
   echo "Deploying secrets for $service"
-  ./scripts/deploy-secrets.sh dmwm $service $WORKDIR/private/cmsweb-deploy/services_config
+  ./scripts/deploy-secrets.sh dmwm $service $WORKDIR/services_config
   echo ""
 done
 ```
