@@ -69,7 +69,7 @@ Possible responsibilities agreed upon in the past, but ones which could not fit 
    * O&C - 15:00 CERN Time: [indico](https://indico.cern.ch/event/1181479/)
    * P&R - 16:00 CERN Time (first ~15min only): [google doc](http://cern.ch/go/8TbM)
  * **Friday:**
-   * P&R development - 16:00 CERN Time: [zoom](https://cern.zoom.us/j/98086538347)
+   * P&R development - 16:00 CERN Time: [zoom](https://cern.zoom.us/j/98086538347), [agenda](https://docs.google.com/document/d/1UgcTCd3lBgidmBT9hf8jfLvLvKx9umeq7tUZeh_OS60/edit?usp=sharing)
 
 ## Monitoring we use:
  * WMAgent dashboard: https://monit-grafana.cern.ch/d/lhVKAhNik/cms-wmagent-monitoring?orgId=11
