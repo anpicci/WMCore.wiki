@@ -5,7 +5,7 @@ Usually the developers in WMCore team share the load from operational responsibi
 ### Shifter's Responsibilities:
 * **Meetings** - Besides our own weekly meeting, We do need to cover a set of regular meeting with other teams during which we try to provide useful technical information on the pieces of the WMCore system every team uses. For some of the meetings we do have the agreement with the people leading the meeting to have the WMCore section at the beginning, but it is useful to stay to the very end even tough not active, because many times we are asked questions which pop up on the go while discussions are ongoing. During those meeting we also tend to keep the other teams on track with our schedule of regular deployments and updates as well as with major changes or important bug fixes concerning them.      
 * **Producing internal reports** - The WMCore developer on shift is to be serving as a contact between the outer world and the rest of the team, so upon every meeting (we tend to keep that interval short while the info is still fresh), (s)he provides a list of topics discussed during the meeting just followed, together with the replies (s)he could or could not give or eventual outcomes if a solid decision has been taken. In some of the cases these result in action items on us, so we need to be sure each of us is on track. If an GH issue needs to be created for following such an action, most of the time we request the person who brought up the topic to create the GH issue according to the templates we have provided and we follow through there. 
-* **Support** - if possible in some feasible response time. 
+* **Support** - ideally, the person on call is expected to reply any inquiries within the same day (if during business hours). 
   * During those weeks many teams have questions asked through the various channels of communication we follow, concerning internals of the system to which only we can provide information, many of them concerning not only different APIs and system behavior but also policies discussed far back in time and well forgotten.  
   * Many times we need to provide support in debugging issues (especially with P&R Team) which are exceeding the level of knowledge about the system itself, not only of the people using it and asking the question, but also our won too.  
 * **System monitoring** -  We need to constantly monitor the health of the system - 24/7. We need to be sure about: 
@@ -52,10 +52,10 @@ Possible responsibilities agreed upon in the past, but ones which could not fit 
      * `#wmagent-dev`: our internal communication (it should be followed even when you are not on shift). 
    * Rucio (rucio.slack.com) - passively (only when tagged) watching `#cms`, `#cms-ops` and `#cms-consistency`
  * **Mattermost channels:**
-   * All that  may concern us in the O&C group (e.g. SI..) - people use to tag us explicitly if we are needed somewhere
-   * DMWM is a must - https://mattermost.web.cern.ch/cms-o-and-c/channels/dmwm
+   * `DMWM` is a must - https://mattermost.web.cern.ch/cms-o-and-c/channels/dmwm
+   * Everything else that may concern us in the O&C group (e.g. SI..) - people are used to tag us explicitly if we are needed somewhere
 
-* ** Email groups: ** (in case meetings are cancelled, changed, etc and e.g.: the announcement was not sent via slack)
+* **Email groups:** (in case meetings are cancelled, changed, etc and e.g.: the announcement was not sent via slack)
    * "cms-tier0-operations (CMS tier0 operations)" <cms-tier0-operations <AT> cern.ch>
    * "cms-comp-ops-workflow-team (cms-comp-ops-workflow-team)" <cms-comp-ops-workflow-team <AT> cern.ch>
 
