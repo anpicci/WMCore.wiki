@@ -17,44 +17,51 @@
 ## 1. Initial setup (example for CERN agents)
 At this point, you should have gone through the pre-requisites, especially the changes required to WMAgent.secrets (if not, go back there!)
 From lxplus or aiadm, access the node with your own account and then switch to cmst1.
+```
+ssh vocmsXXX
+sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc
+```
 
-`ssh vocmsXXX`
-
-`sudo -u cmst1 /bin/bash --init-file ~cmst1/.bashrc`
-
-
-Download the deployment script:
-
-`cd /data/srv`
-
-`wget -nv https://raw.githubusercontent.com/dmwm/WMCore/[wmcore_tag]/deploy/deploy-wmagent.sh`
+Download the deployment script (master branch should work, but if you prefer you could replace master by the wmcore_tag you want):
+```
+cd /data/srv
+wget -nv https://raw.githubusercontent.com/dmwm/WMCore/master/deploy/deploy-wmagent.sh`
+```
 
 ## 2. Deploying the agent
 First, read the help/usage of the script by:
-
-`sh deploy-wmagent.sh`
+```
+sh deploy-wmagent.sh`
+```
 
 There are several things you need to provide in the command line, again, read the script help from the above command. Otherwise, this would be an example of WMAgent deployment:
+```
+sh deploy-wmagent.sh -w 2.2.3.1 -t testbed-dev -p "111 222"
+```
 
-`sh deploy-wmagent.sh -w 1.1.18.patch2 -c HG1811b -t testbed-dev -p "6986" -r comp=comp`
-
-The command above would deploy WMAgent version 1.0.7.pre10, using HG1506c dmwm/deployment tag, setting the agent name to alan-devvm, applying the 5932 and 5949 official pull requests from WMCore repo and, finally, retrieving the wmagent RPM from Alan's private repository (comp.pre.amaltaro).
+The command above would deploy WMAgent version 2.2.3.1, setting the agent team name to testbed-dev, applying patches 111 and 222 from official pull requests from WMCore repo and, finally.
 
 ## 3. Final check and starting services
 Once you finish the deployment of the agent, it's worth it to check whether the config.py contains the correct configuration (according to arguments from the command line and the secrets file). Run:
 
-`source /data/admin/wmagent/env.sh`
-`less config/wmagent/config.py`
+```
+source /data/admin/wmagent/env.sh. # or you can use the alias agentenv
+less config/wmagentpy3/config.py
+```
 
 IF everything is Ok, you just need to start the components, since the services (couchdb and mysql) are started during the deployment procedure. To start all the components (the agent itself), run:
 
-`$manage start-agent`
+```
+$manage start-agent
+```
 
 ## 4. Additional commands
 If you made some changes to the code and want to restart the agent (all components), type:
 
-`$manage stop-agent`
-`$manage start-agent`
+```
+$manage stop-agent
+$manage start-agent
+```
 
 If you want restart only specific components, type:
 
