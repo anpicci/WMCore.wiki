@@ -1,3 +1,24 @@
+### Identifying Python2 code to be dropped
+
+Some of the automatic python2 to python3 translation can be performed with the `2to3` standard tool available with any python3 installation.
+It can be done with a command like:
+```
+2to3 bin/ -w -n
+```
+which would update all the files under the `bin/` directory from python2 to python3. Some wrong and/or sub-optimal updates to note are:
+* it fails to deal with `meta_classes`. The way forward here would be to manually update the class to `MyClass(parent, metaclass=MetaClass)`
+* conflicts with `past.builtins`. E.g., it changes from `from past.builtins import basestring` to `from past.builtins import str`. The way forward with that is to either delete completely that line, or to change it to `from builtins import str`.
+
+Some useful grep commands to spot what needs to be updated is listed below:
+```
+egrep -rI 'PY2|PY3|python' bin/* | grep -v 'env python'
+grep -I -r 'from future' bin/*
+grep -I -r 'from __future' bin/*
+```
+
+note that some scripts don't necessarily have the `.py` extension, so searching only for python files is an incomplete solution.
+
+
 ### How to drop py2 support
 
 This is not urgent and can be divided into two main phases:
