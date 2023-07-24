@@ -54,7 +54,7 @@ Some of the common container-level rule attributes are:
 * `activity`: Production Output
 * `lifetime`: None
 * `account`: wma_prod
-* `grouping`: ALL
+* `grouping`: DATASET
 * `rse`: '(tier=2|tier=1)&cms_type=real&rse_type=DISK'
 
 Note that TAPE data placement is disabled in the agent, even if the workflow has been configured to have one.
